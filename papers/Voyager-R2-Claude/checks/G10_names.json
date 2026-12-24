@@ -1,0 +1,706 @@
+[
+  {
+    "T": "044",
+    "id": 10007,
+    "item": {
+      "crc32c": "R4w1nA==",
+      "generation": "1574167405483074",
+      "md5Hash": "qoCi+t3wypLLkXoVRJGzTA==",
+      "name": "public_dataset/temperature_044/test/aggregated_data_10007.pickle",
+      "size": "32904813"
+    }
+  },
+  {
+    "T": "044",
+    "id": 10013,
+    "item": {
+      "crc32c": "xTC+eQ==",
+      "generation": "1574167494883141",
+      "md5Hash": "DUx8qt7bQAD/yjOdlNJ4dA==",
+      "name": "public_dataset/temperature_044/test/aggregated_data_10013.pickle",
+      "size": "32904813"
+    }
+  },
+  {
+    "T": "044",
+    "id": 10025,
+    "item": {
+      "crc32c": "lyHWVA==",
+      "generation": "1574167673319239",
+      "md5Hash": "LcORrmolTmtg6ob1PcQHMw==",
+      "name": "public_dataset/temperature_044/test/aggregated_data_10025.pickle",
+      "size": "32904813"
+    }
+  },
+  {
+    "T": "044",
+    "id": 10032,
+    "item": {
+      "crc32c": "p5ZFzw==",
+      "generation": "1574167782762139",
+      "md5Hash": "3mJZY1E2FmRfi8HKXFecgQ==",
+      "name": "public_dataset/temperature_044/test/aggregated_data_10032.pickle",
+      "size": "32904813"
+    }
+  },
+  {
+    "T": "044",
+    "id": 10048,
+    "item": {
+      "crc32c": "OYxcRQ==",
+      "generation": "1574168023589718",
+      "md5Hash": "epwcf3RVrJGtK3CKXgzf3w==",
+      "name": "public_dataset/temperature_044/test/aggregated_data_10048.pickle",
+      "size": "32904813"
+    }
+  },
+  {
+    "T": "044",
+    "id": 10055,
+    "item": {
+      "crc32c": "BeJk5Q==",
+      "generation": "1574168135461649",
+      "md5Hash": "CmCztKbeUrzMqQTLfEk8eA==",
+      "name": "public_dataset/temperature_044/test/aggregated_data_10055.pickle",
+      "size": "32904813"
+    }
+  },
+  {
+    "T": "044",
+    "id": 10066,
+    "item": {
+      "crc32c": "2acR6Q==",
+      "generation": "1574168300320355",
+      "md5Hash": "OQA3yRfKxXom+nlNzzOirg==",
+      "name": "public_dataset/temperature_044/test/aggregated_data_10066.pickle",
+      "size": "32904813"
+    }
+  },
+  {
+    "T": "044",
+    "id": 10072,
+    "item": {
+      "crc32c": "fs3KjQ==",
+      "generation": "1574168393993627",
+      "md5Hash": "dN6sjRyDl8cfrPyjTWaGnw==",
+      "name": "public_dataset/temperature_044/test/aggregated_data_10072.pickle",
+      "size": "32904813"
+    }
+  },
+  {
+    "T": "044",
+    "id": 10085,
+    "item": {
+      "crc32c": "5VghXQ==",
+      "generation": "1574168597355549",
+      "md5Hash": "3oi/eAonYwL+VdyR8gw0+w==",
+      "name": "public_dataset/temperature_044/test/aggregated_data_10085.pickle",
+      "size": "32904813"
+    }
+  },
+  {
+    "T": "044",
+    "id": 10095,
+    "item": {
+      "crc32c": "gnC6iw==",
+      "generation": "1574168753207842",
+      "md5Hash": "YRVCqiCcjTw57WY12whSSg==",
+      "name": "public_dataset/temperature_044/test/aggregated_data_10095.pickle",
+      "size": "32904813"
+    }
+  },
+  {
+    "T": "044",
+    "id": 10102,
+    "item": {
+      "crc32c": "kqfn7Q==",
+      "generation": "1574168866502276",
+      "md5Hash": "+4zKeMz6U8ffSbcySmWAfg==",
+      "name": "public_dataset/temperature_044/test/aggregated_data_10102.pickle",
+      "size": "32904813"
+    }
+  },
+  {
+    "T": "044",
+    "id": 10116,
+    "item": {
+      "crc32c": "lk+Wgw==",
+      "generation": "1574169093402953",
+      "md5Hash": "iFHWohSJSXf/h0J2ISgGWw==",
+      "name": "public_dataset/temperature_044/test/aggregated_data_10116.pickle",
+      "size": "32904813"
+    }
+  },
+  {
+    "T": "044",
+    "id": 10127,
+    "item": {
+      "crc32c": "gmPfjQ==",
+      "generation": "1574169264814530",
+      "md5Hash": "CLtOussUzhUG2orpNscpcA==",
+      "name": "public_dataset/temperature_044/test/aggregated_data_10127.pickle",
+      "size": "32904813"
+    }
+  },
+  {
+    "T": "044",
+    "id": 10135,
+    "item": {
+      "crc32c": "UE+/hw==",
+      "generation": "1574169387062308",
+      "md5Hash": "n1EYZIbTTHcSrmMsrHArTw==",
+      "name": "public_dataset/temperature_044/test/aggregated_data_10135.pickle",
+      "size": "32904813"
+    }
+  },
+  {
+    "T": "044",
+    "id": 10150,
+    "item": {
+      "crc32c": "qs1Z+w==",
+      "generation": "1574169636140724",
+      "md5Hash": "Qwser4MjVB9hMsvHf2++Ow==",
+      "name": "public_dataset/temperature_044/test/aggregated_data_10150.pickle",
+      "size": "32904813"
+    }
+  },
+  {
+    "T": "044",
+    "id": 10160,
+    "item": {
+      "crc32c": "KlJvjg==",
+      "generation": "1574169801185974",
+      "md5Hash": "UUEUn1VNsgZxgrMHIEUfNQ==",
+      "name": "public_dataset/temperature_044/test/aggregated_data_10160.pickle",
+      "size": "32904813"
+    }
+  },
+  {
+    "T": "044",
+    "id": 10168,
+    "item": {
+      "crc32c": "XQxOCQ==",
+      "generation": "1574169925596002",
+      "md5Hash": "SkR8oBWtkibUA95UB9sCug==",
+      "name": "public_dataset/temperature_044/test/aggregated_data_10168.pickle",
+      "size": "32904813"
+    }
+  },
+  {
+    "T": "044",
+    "id": 10174,
+    "item": {
+      "crc32c": "MnRLIQ==",
+      "generation": "1574170018526630",
+      "md5Hash": "/akzuO5EkN2feA7eRZL9IQ==",
+      "name": "public_dataset/temperature_044/test/aggregated_data_10174.pickle",
+      "size": "32904813"
+    }
+  },
+  {
+    "T": "044",
+    "id": 10185,
+    "item": {
+      "crc32c": "1XZ7hg==",
+      "generation": "1574170198110250",
+      "md5Hash": "owUrIuCANdCGwiIn/e4weQ==",
+      "name": "public_dataset/temperature_044/test/aggregated_data_10185.pickle",
+      "size": "32904813"
+    }
+  },
+  {
+    "T": "044",
+    "id": 10199,
+    "item": {
+      "crc32c": "fRS+Kg==",
+      "generation": "1574170421399849",
+      "md5Hash": "oyeWyGsuT1xkH9ycgLPhTg==",
+      "name": "public_dataset/temperature_044/test/aggregated_data_10199.pickle",
+      "size": "32904813"
+    }
+  },
+  {
+    "T": "044",
+    "id": 10203,
+    "item": {
+      "crc32c": "URg1sg==",
+      "generation": "1574170489433421",
+      "md5Hash": "XTxAJp669Z95Vf657Icksw==",
+      "name": "public_dataset/temperature_044/test/aggregated_data_10203.pickle",
+      "size": "32904813"
+    }
+  },
+  {
+    "T": "044",
+    "id": 10219,
+    "item": {
+      "crc32c": "cTu6Ow==",
+      "generation": "1574170739015120",
+      "md5Hash": "gn6DsISDbvmBvO7mmuG9hA==",
+      "name": "public_dataset/temperature_044/test/aggregated_data_10219.pickle",
+      "size": "32904813"
+    }
+  },
+  {
+    "T": "044",
+    "id": 10224,
+    "item": {
+      "crc32c": "nUb5IA==",
+      "generation": "1574170815989264",
+      "md5Hash": "sY+Wh9XippXeo+Psxnf1Ug==",
+      "name": "public_dataset/temperature_044/test/aggregated_data_10224.pickle",
+      "size": "32904813"
+    }
+  },
+  {
+    "T": "044",
+    "id": 10238,
+    "item": {
+      "crc32c": "HaICVQ==",
+      "generation": "1574171043558543",
+      "md5Hash": "Ia0mkNN2RIjoOCNayv5RRw==",
+      "name": "public_dataset/temperature_044/test/aggregated_data_10238.pickle",
+      "size": "32904813"
+    }
+  },
+  {
+    "T": "044",
+    "id": 10249,
+    "item": {
+      "crc32c": "quXIaw==",
+      "generation": "1574171215399900",
+      "md5Hash": "/yhZOe9dNRQA5owuBT3rTw==",
+      "name": "public_dataset/temperature_044/test/aggregated_data_10249.pickle",
+      "size": "32904813"
+    }
+  },
+  {
+    "T": "044",
+    "id": 10251,
+    "item": {
+      "crc32c": "FkRrSQ==",
+      "generation": "1574171251558786",
+      "md5Hash": "PdLM5ITJTUQmUHh2xAkYew==",
+      "name": "public_dataset/temperature_044/test/aggregated_data_10251.pickle",
+      "size": "32904813"
+    }
+  },
+  {
+    "T": "044",
+    "id": 10267,
+    "item": {
+      "crc32c": "qIjNTQ==",
+      "generation": "1574171494585197",
+      "md5Hash": "jpryNn9jOeGExvyPNDpKZQ==",
+      "name": "public_dataset/temperature_044/test/aggregated_data_10267.pickle",
+      "size": "32904813"
+    }
+  },
+  {
+    "T": "044",
+    "id": 10272,
+    "item": {
+      "crc32c": "46XNPA==",
+      "generation": "1574171576468387",
+      "md5Hash": "xFW34DxAx08GhYe4fxKIAw==",
+      "name": "public_dataset/temperature_044/test/aggregated_data_10272.pickle",
+      "size": "32904813"
+    }
+  },
+  {
+    "T": "044",
+    "id": 10286,
+    "item": {
+      "crc32c": "Gu7WpQ==",
+      "generation": "1574171797265777",
+      "md5Hash": "M5iz4lTHbmTq/vkTLlIq9A==",
+      "name": "public_dataset/temperature_044/test/aggregated_data_10286.pickle",
+      "size": "32904813"
+    }
+  },
+  {
+    "T": "044",
+    "id": 10299,
+    "item": {
+      "crc32c": "5UM1RQ==",
+      "generation": "1574171996826495",
+      "md5Hash": "vX1noHwZJmen/esdiNxt+g==",
+      "name": "public_dataset/temperature_044/test/aggregated_data_10299.pickle",
+      "size": "32904813"
+    }
+  },
+  {
+    "T": "044",
+    "id": 10302,
+    "item": {
+      "crc32c": "JRtKaw==",
+      "generation": "1574172045195899",
+      "md5Hash": "iY+uF540uq6JZZp4GQ+XKA==",
+      "name": "public_dataset/temperature_044/test/aggregated_data_10302.pickle",
+      "size": "32904813"
+    }
+  },
+  {
+    "T": "044",
+    "id": 10315,
+    "item": {
+      "crc32c": "6i8XLA==",
+      "generation": "1574172252978915",
+      "md5Hash": "WhFZEU88bwm5OKGPMGHpRQ==",
+      "name": "public_dataset/temperature_044/test/aggregated_data_10315.pickle",
+      "size": "32904813"
+    }
+  },
+  {
+    "T": "056",
+    "id": 10003,
+    "item": {
+      "crc32c": "tjOcwQ==",
+      "generation": "1574205084063774",
+      "md5Hash": "0uYp67z/vEzPQmctuXPmnw==",
+      "name": "public_dataset/temperature_056/test/aggregated_data_10003.pickle",
+      "size": "32576231"
+    }
+  },
+  {
+    "T": "056",
+    "id": 10017,
+    "item": {
+      "crc32c": "XW50MA==",
+      "generation": "1574205296245633",
+      "md5Hash": "sOCH9eJPmdwJMBpAdqsW+A==",
+      "name": "public_dataset/temperature_056/test/aggregated_data_10017.pickle",
+      "size": "32576231"
+    }
+  },
+  {
+    "T": "056",
+    "id": 10030,
+    "item": {
+      "crc32c": "m8c92A==",
+      "generation": "1574205501704800",
+      "md5Hash": "nH6KcuufBVwX5yHFyJ2uXg==",
+      "name": "public_dataset/temperature_056/test/aggregated_data_10030.pickle",
+      "size": "32576231"
+    }
+  },
+  {
+    "T": "056",
+    "id": 10037,
+    "item": {
+      "crc32c": "quVCRg==",
+      "generation": "1574205612254160",
+      "md5Hash": "9ZnG1QwtpHuRlSIKYJS1yQ==",
+      "name": "public_dataset/temperature_056/test/aggregated_data_10037.pickle",
+      "size": "32576231"
+    }
+  },
+  {
+    "T": "056",
+    "id": 10050,
+    "item": {
+      "crc32c": "nDndUA==",
+      "generation": "1574205827935187",
+      "md5Hash": "bG2rxy3oxQKyF95CgraSQA==",
+      "name": "public_dataset/temperature_056/test/aggregated_data_10050.pickle",
+      "size": "32576231"
+    }
+  },
+  {
+    "T": "056",
+    "id": 10055,
+    "item": {
+      "crc32c": "UB7zpw==",
+      "generation": "1574205902758660",
+      "md5Hash": "0P1E7JiZ5bO83KxF/rk0dg==",
+      "name": "public_dataset/temperature_056/test/aggregated_data_10055.pickle",
+      "size": "32576231"
+    }
+  },
+  {
+    "T": "056",
+    "id": 10065,
+    "item": {
+      "crc32c": "4YJuBA==",
+      "generation": "1574206055951107",
+      "md5Hash": "9vDwFbVmvC3tveUoB1cQbg==",
+      "name": "public_dataset/temperature_056/test/aggregated_data_10065.pickle",
+      "size": "32576231"
+    }
+  },
+  {
+    "T": "056",
+    "id": 10073,
+    "item": {
+      "crc32c": "BpzCgA==",
+      "generation": "1574206181623288",
+      "md5Hash": "ikCwIkdJpJ3PCMf9glYI0Q==",
+      "name": "public_dataset/temperature_056/test/aggregated_data_10073.pickle",
+      "size": "32576231"
+    }
+  },
+  {
+    "T": "056",
+    "id": 10082,
+    "item": {
+      "crc32c": "JPnFCg==",
+      "generation": "1574206327403299",
+      "md5Hash": "0Vdgm5gU59Jdsz8GNrSg6w==",
+      "name": "public_dataset/temperature_056/test/aggregated_data_10082.pickle",
+      "size": "32576231"
+    }
+  },
+  {
+    "T": "056",
+    "id": 10100,
+    "item": {
+      "crc32c": "MTfV5g==",
+      "generation": "1574206604331387",
+      "md5Hash": "NocvLvQF9KVf1isc5nNpHg==",
+      "name": "public_dataset/temperature_056/test/aggregated_data_10100.pickle",
+      "size": "32576231"
+    }
+  },
+  {
+    "T": "056",
+    "id": 10104,
+    "item": {
+      "crc32c": "Q/7VIQ==",
+      "generation": "1574206665774394",
+      "md5Hash": "G+65is5zLXgii3C84l4/0A==",
+      "name": "public_dataset/temperature_056/test/aggregated_data_10104.pickle",
+      "size": "32576231"
+    }
+  },
+  {
+    "T": "056",
+    "id": 10119,
+    "item": {
+      "crc32c": "5Y90Iw==",
+      "generation": "1574206899432900",
+      "md5Hash": "vVPXasaMwDfVJRCIHOIjhg==",
+      "name": "public_dataset/temperature_056/test/aggregated_data_10119.pickle",
+      "size": "32576231"
+    }
+  },
+  {
+    "T": "056",
+    "id": 10127,
+    "item": {
+      "crc32c": "X3BxOA==",
+      "generation": "1574207013188324",
+      "md5Hash": "4BOIrl2IxYhCbV34Cnt5nA==",
+      "name": "public_dataset/temperature_056/test/aggregated_data_10127.pickle",
+      "size": "32576231"
+    }
+  },
+  {
+    "T": "056",
+    "id": 10133,
+    "item": {
+      "crc32c": "kkfh2A==",
+      "generation": "1574207104299886",
+      "md5Hash": "I0YbUqurKw3yx4NixcGPPg==",
+      "name": "public_dataset/temperature_056/test/aggregated_data_10133.pickle",
+      "size": "32576231"
+    }
+  },
+  {
+    "T": "056",
+    "id": 10148,
+    "item": {
+      "crc32c": "BZI2Jw==",
+      "generation": "1574207329054943",
+      "md5Hash": "Pfxlthw6o7EPrfQ/6a4fZQ==",
+      "name": "public_dataset/temperature_056/test/aggregated_data_10148.pickle",
+      "size": "32576231"
+    }
+  },
+  {
+    "T": "056",
+    "id": 10160,
+    "item": {
+      "crc32c": "xUULPg==",
+      "generation": "1574207501765149",
+      "md5Hash": "mVHF313FimWlseWlKaSciw==",
+      "name": "public_dataset/temperature_056/test/aggregated_data_10160.pickle",
+      "size": "32576231"
+    }
+  },
+  {
+    "T": "056",
+    "id": 10164,
+    "item": {
+      "crc32c": "dnkVIQ==",
+      "generation": "1574207561130274",
+      "md5Hash": "g/X04j0snl0hR3mosktoQQ==",
+      "name": "public_dataset/temperature_056/test/aggregated_data_10164.pickle",
+      "size": "32576231"
+    }
+  },
+  {
+    "T": "056",
+    "id": 10179,
+    "item": {
+      "crc32c": "nKEjpg==",
+      "generation": "1574207789537036",
+      "md5Hash": "JrM316WzhQ5WMp5Apq54/Q==",
+      "name": "public_dataset/temperature_056/test/aggregated_data_10179.pickle",
+      "size": "32576231"
+    }
+  },
+  {
+    "T": "056",
+    "id": 10187,
+    "item": {
+      "crc32c": "e6PhGA==",
+      "generation": "1574207916112489",
+      "md5Hash": "G2B4AiZC4jLAkafZItK43w==",
+      "name": "public_dataset/temperature_056/test/aggregated_data_10187.pickle",
+      "size": "32576231"
+    }
+  },
+  {
+    "T": "056",
+    "id": 10191,
+    "item": {
+      "crc32c": "TFdQkw==",
+      "generation": "1574207978650729",
+      "md5Hash": "KFRioiolSqiNdzYl03Algg==",
+      "name": "public_dataset/temperature_056/test/aggregated_data_10191.pickle",
+      "size": "32576231"
+    }
+  },
+  {
+    "T": "056",
+    "id": 10210,
+    "item": {
+      "crc32c": "khERIA==",
+      "generation": "1574208257213952",
+      "md5Hash": "DpsXvoFnRfVReZ9uni5WdA==",
+      "name": "public_dataset/temperature_056/test/aggregated_data_10210.pickle",
+      "size": "32576231"
+    }
+  },
+  {
+    "T": "056",
+    "id": 10214,
+    "item": {
+      "crc32c": "Uu6UHQ==",
+      "generation": "1574208319339639",
+      "md5Hash": "r52IVaiod90UKd7SeXIBRw==",
+      "name": "public_dataset/temperature_056/test/aggregated_data_10214.pickle",
+      "size": "32576231"
+    }
+  },
+  {
+    "T": "056",
+    "id": 10227,
+    "item": {
+      "crc32c": "W/WRtA==",
+      "generation": "1574208521735487",
+      "md5Hash": "vhNqvv96CXbpIXN8/7sWYg==",
+      "name": "public_dataset/temperature_056/test/aggregated_data_10227.pickle",
+      "size": "32576231"
+    }
+  },
+  {
+    "T": "056",
+    "id": 10236,
+    "item": {
+      "crc32c": "i75+DA==",
+      "generation": "1574208657794818",
+      "md5Hash": "qzCSkKN0jyltcHVd64ZNXw==",
+      "name": "public_dataset/temperature_056/test/aggregated_data_10236.pickle",
+      "size": "32576231"
+    }
+  },
+  {
+    "T": "056",
+    "id": 10250,
+    "item": {
+      "crc32c": "dy8iBQ==",
+      "generation": "1574208877288903",
+      "md5Hash": "qZUzbhA3jjs06J+VlkFyzQ==",
+      "name": "public_dataset/temperature_056/test/aggregated_data_10250.pickle",
+      "size": "32576231"
+    }
+  },
+  {
+    "T": "056",
+    "id": 10253,
+    "item": {
+      "crc32c": "IAy2jA==",
+      "generation": "1574208921060658",
+      "md5Hash": "bcGA9oN8K1pYeEVd9QcCwA==",
+      "name": "public_dataset/temperature_056/test/aggregated_data_10253.pickle",
+      "size": "32576231"
+    }
+  },
+  {
+    "T": "056",
+    "id": 10261,
+    "item": {
+      "crc32c": "rMYGYQ==",
+      "generation": "1574209045628080",
+      "md5Hash": "vjT1yP//Xvj4n4rtUSegZg==",
+      "name": "public_dataset/temperature_056/test/aggregated_data_10261.pickle",
+      "size": "32576231"
+    }
+  },
+  {
+    "T": "056",
+    "id": 10272,
+    "item": {
+      "crc32c": "1hLDzg==",
+      "generation": "1574209213956971",
+      "md5Hash": "ePg5ZM5G3//CZdXIY+qbYg==",
+      "name": "public_dataset/temperature_056/test/aggregated_data_10272.pickle",
+      "size": "32576231"
+    }
+  },
+  {
+    "T": "056",
+    "id": 10281,
+    "item": {
+      "crc32c": "bB41zw==",
+      "generation": "1574209363847125",
+      "md5Hash": "dW3UfSuIN1NBlNzFV0UIKA==",
+      "name": "public_dataset/temperature_056/test/aggregated_data_10281.pickle",
+      "size": "32576231"
+    }
+  },
+  {
+    "T": "056",
+    "id": 10295,
+    "item": {
+      "crc32c": "E1dc2Q==",
+      "generation": "1574209585377914",
+      "md5Hash": "NNMgd5rOHZQgcSy6wtFBCQ==",
+      "name": "public_dataset/temperature_056/test/aggregated_data_10295.pickle",
+      "size": "32576231"
+    }
+  },
+  {
+    "T": "056",
+    "id": 10310,
+    "item": {
+      "crc32c": "QFAFzw==",
+      "generation": "1574209822692149",
+      "md5Hash": "IlH4vyjjtXfwxU4etqLMGQ==",
+      "name": "public_dataset/temperature_056/test/aggregated_data_10310.pickle",
+      "size": "32576231"
+    }
+  },
+  {
+    "T": "056",
+    "id": 10317,
+    "item": {
+      "crc32c": "PBp+gg==",
+      "generation": "1574209936567385",
+      "md5Hash": "Dz1bvO4AoJR1JlcKUg16zw==",
+      "name": "public_dataset/temperature_056/test/aggregated_data_10317.pickle",
+      "size": "32576231"
+    }
+  }
+]

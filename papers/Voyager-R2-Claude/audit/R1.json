@@ -1,0 +1,18 @@
+{
+  "freeze_local": "2026-12-20T02:18:47+08:00",
+  "sources": 10854,
+  "omitted_transient_dirs": [
+    ".cache",
+    ".replay",
+    ".replay_final",
+    ".release_test",
+    "__pycache__",
+    ".git",
+    ".pytest_cache"
+  ],
+  "counts": {
+    "cow": 10854,
+    "copied": 0,
+    "anchored": 0
+  }
+}

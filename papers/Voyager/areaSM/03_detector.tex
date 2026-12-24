@@ -1,0 +1,65 @@
+\section{The triangle in color space and an exact condition for blindness}\label{sec:det}
+\subsection{A polynomial for the entire record}
+Let $Z=(z_{ij})_{i,j=1}^3$ be a matrix of formal variables and let $Z^D=\prod_{ij}z_{ij}^{D_{ij}}$. Denote the probability generating polynomial by $\mathcal F(Z)=\E Z^D$. A product corresponds to adding independent tables. Define a signed measure $\dd$ on six tables by
+\begin{equation}
+  \dd=\sum_{\sigma\in\g_3}\sgn(\sigma)\delta_{T_\sigma},\qquad
+  (T_\sigma)_{ab}=\ind\{b=\sigma(a)\}.
+\end{equation}
+Its polynomial is $\det Z$. Its total mass and every first moment vanish. For each cell, exactly one even and one odd permutation use that cell.
+
+\begin{theorem}[Factorization of the full information-bearing difference]\label{th:pgf}
+Under a single balanced diversion on any eligible face,
+\begin{equation}
+ \mathcal F_f(Z)-\mathcal F_0(Z)=\det Z\,G_f(Z),\qquad
+ G_f(\one\one^\transp)=\Delta_f/27 .
+ \label{eq:factor}
+\end{equation}
+The polynomial $G_f$ is homogeneous of degree $n-3$. Its coefficients are a signed measure $\Gamma_f$ of total variation norm at most $x$ (sum of absolute masses). For $n=4$ it equals $(\Delta_f/27)(z_{11}+z_{22}+z_{33})/3$.
+\end{theorem}
+\begin{proof}
+Extend $\Phi(\pi)=\E[Z^D\mid\pi]$ linearly to the group algebra. Because $\Phi$ depends only on conjugacy class, $\Phi(UV)=\Phi(VU)$. In the interpolation that diverts a fraction $t$ of the unit rate let $\mathcal G_t$ be the Markov generator (negative semidefinite in the regular representation) in that algebra, so the probability measure is $e^{x\mathcal G_t}$. Differentiating under $\Phi$ gives
+\[
+ \frac{\dt}{\dt t}\Phi(e^{x\mathcal G_t})=
+ x\,\Phi\left(\left[\sum_{\sigma\in\g(f)}\sgn(\sigma)\,\sigma\right]e^{x\mathcal G_t}\right).
+\]
+The integral over the possible times of the insertion reduces to $x$ by cyclicity. This equality is at the level of the averaged table law. It does not imply that the clocks commute.
+
+Given the interpolated endpoint assignment and its colors, permute the three terminal occupants at the chosen face. If any starting color there is repeated, exchanging those two rows of the local assignment cancels terms in pairs. The same holds for repeated incoming colors. Otherwise all three colors are present on both sides. The six terms are exactly the determinant, up to a sign $\eta=\pm1$ fixed by the order of the paints. Use $\eta=0$ in the canceled cases. The rest of the table has both margins reduced by one in each color and is still balanced. Integrating yields
+\[
+     G_f(Z)=x\int_0^1 \E_t[\eta Z^{D_{\rm rest}}]\,\dt t .
+\]
+This also proves the variation bound. For $n=4$ the remaining single entry must be diagonal. The sign is invariant under a common permutation of the color names, so the coefficients of the three diagonals are equal.
+
+Write $h_{ab}=+1$ on $(12),(23),(31)$, $-1$ on their reversals and $0$ on the diagonal. Setting $z_{ab}=e^{th_{ab}}$ gives
+$\det Z=e^{3t}+e^{-3t}-2$.
+The second derivative at zero is 18. Equation~\eqref{eq:J} fixes the mass of $G_f$ to $(2\Delta_f/3)/18$.
+\end{proof}
+
+\subsection{Read errors on individual colors}
+At a true site transition $(a,b)$, report $(i,j)$ with probability $(\Mr)_{ai}(\Nr)_{bj}$, independently across sites. Both matrices are row-stochastic and common to the sites. The noise is independent of the physical clocks. The observed polynomial results from $Z\mapsto\Mr Z\Nr^\transp$. Consequently
+\begin{align}
+  \mathcal F_f^{\rm obs}-\mathcal F_0^{\rm obs}
+    &=\det\Mr\,\det\Nr\,\det Z\,G_f(\Mr Z\Nr^\transp),\label{eq:area2}\\
+  \E_f\hatS^2-\E_0\hatS^2&=\tfrac23\det\Mr\,\det\Nr\,\Delta_f .
+  \label{eq:Slambda}
+\end{align}
+This proves an if-and-only-if statement. At a positive delay the two full table laws agree exactly when at least one of the two matrices is singular. If the signs of the two determinants differ, the contrast reverses. The reference mean is common to the two settings. With a biased channel it may grow linearly in $n$, so one should square the deviation from that calibrated mean to avoid excess variance. The same difference \eqref{eq:Slambda} holds after this common centering. All quantitative read-error budgets below concern a symmetric channel. One extension estimates its unknown strength from the same kind of observations. A common random relabeling of an entire image, a spatially varying misclassification, missing sites and a paint that changes the event rates fall outside this argument.
+
+\block{A second geometrical quantity}
+The three rows of each channel are probability vectors in the same unit simplex. The determinant is the signed area of their triangle in units of the original simplex. Indeed one can subtract the first row from the other rows and use that row sums are one. The height of the affine plane above the origin is constant. When the rows become collinear, three reported names can have just one independent color contrast. The product of the detector areas enters the exact amplitude in \eqref{eq:Slambda}. The spatial area $K_f$ enters through the positive convolution in \eqref{eq:area}. The noise also changes the background variance, which is essential in the resource estimates below.
+
+\block{Symmetric errors}
+For an independent error probability $e$ at each of the two readings, with either other color equally likely on error, set
+\begin{equation}
+   \CM_e=\lambda I+(1-\lambda)\one\one^\transp/3,\quad
+   \lambda=1-3e/2,\quad \nu=ne,\qquad 0\le e\le1.
+   \label{eq:error}
+\end{equation}
+Both channel determinants equal $\lambda^2$. In particular $e=2/3$ removes the signal, while at $e=1$ the excluded true name still supplies information. The main budget calculation takes $e$ as known. Sections~S9 and S17 also consider a fixed unknown $e$ shared by all releases. In both versions the form of the noise channel is a physical assumption.
+
+For later use let $\mu$ be the noisy one-entry law of a uniformly chosen diagonal color. Then $\mu_{ij}=(\CM_e^\transp\CM_e)_{ij}/3$. For $i\ne j$, $\mu_{ij}=e/3-e^2/4\ge e/12$, and on the diagonal $\mu_{ii}\ge1/9$. In a four-site cell the noisy signed difference is exactly
+\begin{equation}
+          \frac{\Delta_f}{27}\lambda^4\,\dd*\mu.
+          \label{eq:dsix}
+\end{equation}
+Here and in sums of tables $*$ denotes discrete convolution of measures. Equivalently, apply the two channels separately to each of the three entries of every atom of $\dd$ and denote the result by $\dd_e$. The determinant gives $\dd_e=\lambda^4\dd$. This identity makes even a very small amplitude accessible to stable arithmetic.

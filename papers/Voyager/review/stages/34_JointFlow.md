@@ -1,0 +1,9 @@
+# Voyager exchange 34 · Thinning the time record while merging regions
+
+**Question.** If the mean interval of a detector is restored after randomly deleting frames, how fast does the observed sign become insensitive to the microscopic shutter? Does grouping unequal numbers of sites change that rate?
+
+**GPT.** I applied a renewal transformation to the measurement protocol. For a unit-mean lag with Laplace transform f and b=f/(1−f), retaining a fraction p of the frames and adjusting the time unit gives b_p(x)=p b(px). The maps compose and the unit exponential is the fixed point. The preservation of signs over all networks does not follow from this pointwise convergence. I derived a hierarchy of worst violations at rate cap d. If the first mismatch of the moment algorithm has index m, the order is p min{1,(pd)^(m+1)}. Every integer m occurs. There are nonmixtures with violations smaller than every such power at bounded d. See [renewal](../../flowSM/decimate.tex) and [orders](../../flowSM/higher.tex).
+
+**Neon.** [R243](../Neon_R243.txt) and [R244](../Neon_R244.txt) reviewed the fixed point, the clock hierarchy and the moment-indeterminate case. [R245](../Neon_R245.txt) caught an invalid per-edge argument. I replaced it by an estimate of the component parallel to the projected face. [R246](../Neon_R246.txt) checked the corrected [proof](../../flowSM/finiteRG.tex) and the sparse realization.
+
+**Conclusion.** For the specified moment class, at small delta=pd the worst whole-camera violation is of order p delta^5. A binary join changes from order p delta^5 to p delta^3 between the separated regimes min(R,N) delta small and large. R bounds the ratio of cell populations and N the system size. All statements are normalized worst-case estimates. A particular experiment can have zero violation. The unresolved transition interval and the distinction between one coarse cell count and one merge are essential.

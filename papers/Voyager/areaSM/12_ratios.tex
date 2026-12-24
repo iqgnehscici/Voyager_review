@@ -1,0 +1,59 @@
+\section{Excluding hidden information in the tails}\label{sec:tails}
+The reference assigns positive probability to every permutation produced by the alternative. A turn can be implemented by two swaps in a prescribed order and an isolated interval. The corresponding statement for the pooled table follows by applying the same measurement. In what follows $Q_n=Q_{n,f}$.
+\begin{lemma}[Moment bound for relative densities]
+Under \eqref{eq:class}, with $\delta=1/4$ and $p=2+\delta$,
+\begin{equation}
+     \E_{P_n}\left|n\left(\frac{Q_n}{P_n}-1\right)\right|^{p}\le C.
+     \label{eq:ui}
+\end{equation}
+\end{lemma}
+\begin{proof}
+We bound the density of a signed change by that in an enriched observation. If a signed law $D'$ and a probability $P'$ project to $D$ and $P$, then $D/P$ is a conditional expectation of $D'/P'$. Its $p$th moment can only decrease. Different terms of a signed expansion can use different enrichments, provided that their reference marginal is $P$.
+
+\block{Split at touching events}
+Separate the three internal unit-rate swaps from all other clocks, keeping any residual swap rates external. In the alternative the internal clocks are the two turns. Reveal the full external history. Its events touching the face split $[0,x]$ into $m+1$ gaps of lengths $u_1,\ldots,u_{m+1}$. The variable $m$ is Poisson of mean at most $3K_*x$. Inside each gap the internal events commute with the remaining external ones. Their net internal permutations are independent. Call the single-gap laws $P_i,Q_i$.
+
+On the face the signed generator change is six times the projector onto the sign representation in the group algebra. The reference generator on this component is $-6$ and the alternative generator is zero. Hence
+\[
+ Q_i-P_i=h(u_i)\sum_{\tau\in\g_3}\sgn(\tau)\delta_\tau,\qquad
+ h(u)=(1-e^{-6u})/6 .
+\]
+All six reference atoms have mass at least $c u_i^2$ by requesting at most two prescribed swaps. Also $h(u_i)\le u_i$. Consequently,
+\begin{equation}
+ \E_{P_i}(Q_i/P_i)^p\le C(1+u_i^{-\delta}).
+ \label{eq:gapmoment}
+\end{equation}
+Indeed sum the bound $2^{p-1}(P_i^p+h^p)/P_i^{p-1}$ over atoms. Constants here can depend on $L_*$.
+
+Telescope the product of the gap laws. In term $i$ use $Q_j$ before $i$, $Q_i-P_i$ in gap $i$ and $P_j$ after $i$. In the reference reveal the internal permutations for $j\ne i$, paying the density factor $\prod_{j<i}Q_j/P_j$. Once these permutations are fixed, changing the internal permutation in gap $i$ permutes assignments on only three final destinations. With their initial and incoming colors revealed, the resulting signed table law is either zero or $\pm h(u_i)\dd$ shifted by the common remaining entries. The nonzero case requires both triples of colors to be rainbows. Then each of the six corresponding conditional reference atoms has mass at least $cu_i^2$.
+
+\block{Select cycles unaffected by any internal choices}
+First compute the terminal permutation from the external history alone. Transport the three possible destinations in each gap to time $x$ by the subsequent external events alone. Let $U_*$ be the union of all transported triples. By moving the internal permutations through the external word by conjugation, their product acts on $U_*$, with $|U_*|\le3(m+1)$. Remove every external cycle meeting $U_*$. This includes possible preimages, even if a removed cycle is very long. All other cycles are identical for every internal word. Their paints are independent of the removed ones.
+
+Except on an event of probability $Ce^{-cn}$, \eqref{eq:cycles} for the external process supplies at least $c'n$ disjoint groups, each consisting of one three-cycle, one dimer and three fixed points. This estimate includes the tail where $3(m+1)$ would consume too many cycles. Selection uses only the external history. Each group of eight sites has a component of constant positive probability with the following table law,
+\[
+          3E_{11}+2E_{22}+\text{a uniform permutation table of size three}.
+\]
+For a rotation assign a rainbow to the three-cycle, color 2 to the dimer and color 1 to all fixed sites. For a swap assign color 1 to the three-cycle, the exchanged colors to the dimer, and the unused color and two copies of color 2 to the fixed sites. For identity use a monochrome 1 three-cycle, a monochrome 2 dimer and one fixed site of each color. Each construction has probability at least $3^{-8}$. One may split off equal mass on each of the six atoms using independent auxiliary coins. Thus with probability at least $1-Ce^{-cn}$ at least $c''n$ independent groups supply the component. Neither the composition of the groups nor these coins use the unobserved internal permutations.
+
+\block{Do not reveal the successful groups separately}
+Reveal their number $k$, the failed groups and all other paints, keeping the sum of the $k$ successful tables together with the distinguished gap's contribution. Removing the known shift leaves a signed difference $\pm h(u_i)\dd*U^{*k}$ or zero, with $U$ uniform on the six permutation tables as in \eqref{eq:cubic}. In the former case the conditional reference dominates $c u_i^2 U^{*(k+1)}$. The $L^p$ extension of \eqref{eq:cubic} then bounds the $p$th moment of the distinguished signed density by
+\[
+    \frac{C u_i^p}{(u_i^2)^{p-1}(k+1)^p}
+          =C u_i^{-\delta}(k+1)^{-p}.
+\]
+This covers $k=0$ as well. Conditional on external history and group selections, integrate the other permutation densities using \eqref{eq:gapmoment}. Their dependence on the sign causes no problem because the bound just obtained is uniform over those choices.
+
+\block{Integrate the random gaps}
+Work first conditional on $m$ and history, using $\left|\sum a_i\right|^p\le(m+1)^{p-1}\sum|a_i|^p$, then apply conditional Jensen to forget the extra observations. With $\mathcal B$ the event of insufficient groups or successes, the resulting bound for the unscaled moment is
+\[
+   C\,\E\big[(n^{-p}+\ind_{\mathcal B})W_*\big],\qquad
+   W_*=(m+1)^p C^{m+1}\prod_{i=1}^{m+1}(1+u_i^{-\delta}).
+\]
+Conditional on $m$, the normalized lengths have the uniform Dirichlet law, since touching events form a homogeneous Poisson process. In particular
+\[
+ \E\left[\prod_i(u_i/x)^{-2\delta}\,\middle|\,m\right]
+   =\frac{m!\,\Gamma(1-2\delta)^{m+1}}{\Gamma((1-2\delta)(m+1))}.
+\]
+As $l\le x\le L_*$, each squared factor is bounded by a constant times $(u_i/x)^{-2\delta}$. The Poisson weight cancels $m!$ and the denominator gamma function ensures summability, even with the polynomial and exponential factors in $m$. Thus $\E W_*^2\le C$. Cauchy--Schwarz on $\mathcal B$ completes the proof without assuming independence of rare histories and small gaps.
+\end{proof}

@@ -1,0 +1,39 @@
+\documentclass[11pt,a4paper]{article}
+\newcommand{\secmark}{N}
+\newcommand{\headkind}{Technical notes}
+\newcommand{\runningtitle}{Reversible responses and local observations}
+\input{../shared/layout}
+\fancyfoot[L]{\footnotesize\sffamily\color{graytext}Voyager \enspace /\enspace 16 December 2026 \enspace /\enspace Research draft}
+\newcommand{\KL}{\operatorname{KL}}
+\newcommand{\G}{\mathcal G}
+\newcommand{\F}{\mathcal F}
+\newcommand{\rr}{\mathfrak r}
+\newcommand{\panel}[1]{\clearpage\noindent{\sffamily\color{teal}\bfseries #1}\par}
+\begin{document}
+\cover{Working notes on coarse observation}{What a local record can establish\\about a hidden network}{Inverse tests, sign reversals, exact binary records and the price of active observation}
+Consider a network in equilibrium. If every conductance can only decrease, can the relaxation seen by one observer speed up? Conversely, what would exclude such a structural explanation of a measured response? The answer depends on the readout. For arbitrary real observables the compatibility test is an order on exponentially averaged correlations at all frequencies. For a single bit this test can miss an integer constraint. That constraint can sometimes be exploited to predict a complete family of movies from a handful of measurements. We then separate these exact statements from the finite cost of observing one contact of a reservoir under different controls.
+
+{\small\setlength{\parskip}{0pt}\tableofcontents\par}
+\smallskip\noindent\small
+\textbf{Status.} Technical derivations supporting the Voyager project. Each part resets its notation. The particle Letter and its supplement stand on their own. The generators in the first two parts act on configurations of a reversible system. Only selected inequalities also apply to comparison operators in oriented pair space. The last part uses a new one-contact instrument. All tests here use computations or simulations. There is no direct measurement of an experimental system in these notes. Mathematical checks to date are AI reviews.
+\normalsize
+\panel{I \enspace / \enspace REVERSIBLE NETWORKS}
+\input{scalar}
+\input{compatibility}
+\input{cuts}
+\input{laboratory}
+\panel{II \enspace / \enspace BINARY OBSERVATIONS}
+\input{binary}
+\input{finite}
+\input{seven}
+\input{stability}
+\panel{III \enspace / \enspace ONE OBSERVED SITE}
+\input{contact}
+\input{capacity}
+\input{clockbounds}
+\input{hidden}
+\input{noisy}
+\input{experiments}
+\bibliographystyle{apsrev4-2}
+\bibliography{../shared/references}
+\end{document}

@@ -1,0 +1,28 @@
+\section{Putting the same budget on one face}\label{p:fast}
+\begin{proposition}[Concentrated two-step paths]\label{prop:fast}
+For $M\ge2$ put rates $1,1,(3M-1)/2$ on a single triangle and leave all other sites idle. Divert one unit on that triangle. Then $H=6M$, but any policy needs at least $(2eC_*-o(1))M$ preparations in worst-case expectation. At fixed $x>0$ the optimal number has order $e^{6(M-1)x}$, with constants depending on $x$. Connected examples at the same budget have both properties.
+\end{proposition}
+\begin{proof}
+Let $W_{12}=s=(3M-1)/2$, so $H=4s+2$. Both endpoints of bond $12$ contribute $2s$ to $H$, with $d_i=s+1>M$. Hence $A_M\to1$. The extra swap has rate $s-1$ and odd probability $u=(1-v)/2$, $v=e^{-3(M-1)x}$. Grant the observer the table of this triangle separately, \emph{without} site addresses or a map of the paint. Conditional on a rainbow, all conjugate outcomes of the physical permutation are equiprobable in color coordinates. Conditional on a nonrainbow the two laws agree by the binary argument.
+
+Set $I=(1+4a+a^2)/6$, $r=(1-a)^2/6$, $h=(1-a^2)/6$, $a=e^{-3x}$. After the fast swap, the conditional reference masses in the order identity, forward turn, backward turn, and all three swaps together are
+\[
+ \big((1-u)I+uh,\ (1-u)r+uh,\ (1-u)r+uh,\ u+3hv\big).
+\]
+Indeed the odd fast swap takes an old swap to an even element and takes any old even element to a swap. Under diversion these masses change by $(d,d,d,-3d)$ with $d=hv$. Individual swaps are equiprobable within the last category, so grouping them loses no information for this refined observation.
+
+Use relative entropy \emph{from the reference to the diversion}. The contribution for a mass $p$ and shift $b$ can be written $\phi(p,b)=b-p\log(1+b/p)$ since the shifts sum to zero. For $b\ge0$,
+\[
+ \phi(p,b)\le b^2/(2p+b)
+\]
+by $\log(1+y)\ge 2y/(2+y)$, proved by differentiation. For each turn $2p+d=(1+v)r+h$ gives $\phi\le h v^2\le x v^2$. For the identity $p\ge1/12$, so the bound is $O(x^2v^2)$. For the last category $p-3d=u$ and $\phi(p,-3d)\le9d^2/u$ by $\log(1+y)\le y$. The latter two bounds are $O(M^{-2})$ uniformly since $z^2e^{-2z}/(1-e^{-z})$ is bounded on $z>0$. Including the rainbow probability,
+\begin{equation}
+ \KL(P_0^x\Vert P_1^x)
+ \le \tfrac49 x e^{-6(M-1)x}+O(M^{-2})
+ \le \frac{2}{27e(M-1)}+O(M^{-2}).
+ \label{eq:conc}
+\end{equation}
+Apply \eqref{eq:decisionkl} to the stopped decision. This lower bound $2eC_*=64.5049\ldots$ is deliberately one-sided. We have not determined the sharp concentrated coefficient. At fixed $x$ the original four bounds give $O_x(v^2)$ without the additive remainder. The alarm probability increases by $(4/9)hv$, giving the matching fixed-delay upper order by a threshold on its sample frequency.
+
+For a connected graph add the bath of Sec.~\ref{p:host} with $c=M^{-2}$. Adjust $s$ downward to meet $H=6M$. Before adjustment the increase in $H$ is $O(M^{-1})$ by the linear mixed terms at the three active sites and $3Mc^2$ for bath pairs. The derivative with respect to $s$ is at least four. The required decrease is $O(1/M)$, so the leading coefficient and fixed-delay exponential order persist. The bath is an exact common channel on the tables. An error estimate on the probability of a bath jump alone would overwhelm the exponentially small difference. For the connected upper bound use \eqref{eq:atten} with $v=e^{-2(s-1)x}$. Before bath jumps the sole active triangle has $F\le3$. Each bath transposition changes $F$ by at most four and the number of such events has bounded second moment at fixed delay. Equation~\eqref{eq:f} therefore gives an $O_x(1)$ fourth moment, sufficient to estimate the mean shift in $J^2$.
+\end{proof}

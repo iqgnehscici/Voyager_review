@@ -1,0 +1,83 @@
+\section{How much can a slower system lower a correlation?}
+Let $\pi_i>0$ be stationary probabilities. In the orthonormal coordinates of $L^2(\pi)$ a conductance $c_{ij}$ contributes $c_{ij}v_{ij}v_{ij}^\top$ to the positive generator, with $v_{ij}=e_i/\sqrt{\pi_i}-e_j/\sqrt{\pi_j}$. Thus decreasing conductances at fixed $\pi$ gives $0\preceq H\preceq A$. A centered feature of variance one is a unit vector $z\perp\sqrt{\pi}$ in these coordinates. Its normalized equilibrium correlation is $C_A(t)=z^\top e^{-tA}z$. Smaller correlation means faster loss of this particular overlap. Write the \emph{drop}
+\[
+ D(t)=C_A(t)-C_H(t).
+\]
+One expects $D\le0$ because the system slows. This is true after averaging at an exponential delay by inverse order. It is true at every fixed delay for commuting generators. For a general pair $D'(0)\le0$ yet $D(t)$ can later become positive. The change depends on the spectral weights of the feature as well as the decay rates.
+
+\subsection{A bound from one reference trace}
+Absorb the fixed positive delay into the rates. Write $\mu$ for the probability distribution of $A$ in $z$, i.e. the law putting mass $\|P_\lambda z\|^2$ at each eigenvalue with spectral projection $P_\lambda$.
+\begin{theorem}\label{th:chord}
+Put
+\[
+ h(a)=\frac{a^2}{e^a-1-a},\qquad
+ k(a)=(1-e^{-a})(1+h(a)/a),\qquad
+ g_a(x)=e^{-x}-1+k(a)\frac{x}{x+h(a)}.
+\]
+For $A$ fixed, among all real symmetric matrices $0\preceq H\preceq A$ the maximum of $D(1)$ equals
+\begin{equation}\label{eq:chord}
+ \min_{a>0}\int g_a(x)\,\dt\mu(x).
+\end{equation}
+For a reference curve with $m$ distinct strictly positive rates, the same optimum can be obtained by conductance reductions on some $(m+1)$-state path realizing this curve. Its masses and its real profile may be chosen. It is a supremum if we insist on connectivity after reduction. A prescribed network or an admissible set of triangle exchanges can have a smaller optimum.
+\end{theorem}
+\begin{proof}
+$h$ decreases from 2 to zero by the positive series for $1/h$. Set $s=h(a)$. The derivative of $(1-e^{-x})(x+s)/x$ has the sign of $h(x)-s$ on $(0,\infty)$, so this ratio has maximum $k(a)$ at $a$. Thus $e^{-x}\ge1-k(a)x/(x+s)$ with contacts at $0,a$. Since $H(H+sI)^{-1}\preceq A(A+sI)^{-1}$, this proves the upper bound for every $a$.
+
+If all the mass is at zero the answer is zero. Otherwise set
+\[
+ y=A(A+sI)^{-1}z,\qquad
+ m(s)=\frac{\|y\|^2}{y^\top A^+y}
+     =\frac{\int x^2/(x+s)^2\,\dt\mu}{\int x/(x+s)^2\,\dt\mu}.
+\]
+This mean is nondecreasing in $s$ because the ratio of the weights $x/(x+s)^2$ at larger and smaller $s$ is increasing in $x>0$. There is a unique $s\in(0,2)$ with $h(m(s))=s$ by continuity and the finite positive support bounds. At $a=m(s)$ use $H=a\,yy^\top/\|y\|^2$. Cauchy--Schwarz in the form of $A$ gives $H\preceq A$. Also $H(A+sI)^{-1}z=y$. Hence both resolvents agree on $z$, and $H$ has only the two contact rates. This proves equality. Only the reference is needed, since $(x+s)^{-1}$ and $(x+s)^{-2}$ are the Laplace integrals with weights $e^{-st}$ and $te^{-st}$.
+
+For the path claim take the $m$ positive rates on the diagonal of $A$, with the corresponding square roots of masses in $z$, and write $w=y/\|y\|$. The rank-one downdate $K=A-aww^\top$ has one zero and strictly interlacing positive eigenvalues. Indeed $1-a\sum w_i^2/(x_i-\lambda)$ is strictly decreasing between its poles, every $w_i$ is nonzero and $w^\top A^{-1}w=1/a$. No eigenvector of $K$ is orthogonal to $w$. For $m>1$ the law in $w$ is $\alpha\delta_0+(1-\alpha)\nu$ with $0<\alpha<1$.
+
+Choose any $c>0$ and put $b=\alpha c/(1+c-\alpha)$. Construct an $m$-state path with endpoint law $b\delta_0+(1-b)\nu$. Orthogonalize the powers $1,x,\ldots,x^{m-1}$ on this probability measure with alternating signs. Multiplication by $x$ in that basis is tridiagonal by orthogonality, with strictly negative subdiagonal by the leading coefficients. Its normalized ground vector is positive and its squares define the masses. The first mass is $b$, and multiplying each negated off-diagonal by the two corresponding ground-vector entries gives positive conductances.
+
+Add an isolated vertex of mass $c$. In the space perpendicular to the new equilibrium vector the zero eigenspace is one dimensional. The unit bond direction joining this vertex to the first path vertex has squared projection onto that null space
+\[
+ \frac{1/c+1}{1/c+1/b}=\alpha .
+\]
+Its remaining weights are proportional to $\nu$. The centered pair (generator, bond direction) is consequently orthogonally equivalent to $(K,w)$. Map $z$ by the same isometry. Add the missing bond with coefficient chosen to give $aww^\top$ in the orthonormal coordinates, then retain this bond alone in the slowed system. Normalizing all masses only requires the same scaling of conductances. Retaining a vanishing positive fraction of $K$ instead enforces connectivity. For $m=1$ there is no gain and the original two-vertex path suffices.
+\end{proof}
+
+\subsection{The absolute limit and a three-state realization}
+\begin{corollary}\label{th:limit}
+The sharp supremum for $D(t)$ over all networks, real profiles, slowdowns and delays is $C_0=k(a_*)-1=0.1336620843237009\ldots$, in units of zero-lag variance. Here $s_*=h(a_*)<1$ and $s_* k(a_*)=\exp(s_*-1)$. Three states suffice to approach it. It gives no constant bound on a ratio of two very small correlations.
+\end{corollary}
+\begin{proof}
+At $s=h(a)$ the maximum defining $k(a)$ increases strictly with $s$. Hence $s k(a)e^{-s}$ increases strictly on $(0,1)$, from zero to a value larger than $1/e$. At the stated root $(x+s_*)e^{-x}$ has maximum $s_* k(a_*)$ at $x_*=1-s_*$. Therefore $g_{a_*}(x)\le C_0$, with contacts at $x_*$ and at infinity.
+
+For sharpness set $a=a_*$, $r=\sqrt{1-x_*/a}$ and take a path with vertex masses proportional to $(r/(1-r),1,r/(1-r))$. Write $u,v$ for the unit directions of the two bonds oriented from the middle to the ends. Their inner product is $r$. Let $P$ interchange the ends and set
+\[
+ A=a(Muu^\top+vv^\top),\qquad H=a(M^{-1}uu^\top+vv^\top)=PAP^\top/M .
+\]
+Only the first conductance has changed. In the orthonormal frame $u,w$, $v=ru+\sqrt{1-r^2}\,w$. As $M\to\infty$ the fast rate diverges and the finite rate tends to $a(1-r^2)=x_*$ in direction $w$. Meanwhile $H\to avv^\top$. Choose
+\[
+ p=\frac1{1+x_*(a-x_*)},\qquad z=\sqrt{1-p}\,u+\sqrt p\,w .
+\]
+The vector $\sqrt{1-p}\,u+x_*\sqrt p\,w$ is parallel to $v$. Substitution gives
+$p e^{-x_*}-1+(1-e^{-a})(z^\top v)^2=k(a)-1$.
+The two slowed systems $H$ and $A/M$ are isospectral at every $M$. Uniform rescaling has $D\le0$ for every feature. Keeping site labels fixed distinguishes the two interventions.
+\end{proof}
+
+Half of this limit is the classical best uniform rational approximation error of type $(1,1)$ for $e^{-x}$ on $[0,\infty)$ \cite{CarpenterRV}. Indeed $1-k(a_*)x/(x+s_*)+C_0/2$ has error alternating at $0,x_*,a_*,\infty$ with amplitude $C_0/2$. A better approximant would require three roots for the difference of two pole-free type $(1,1)$ approximants, impossible for a numerator of degree at most two. The numerical constant is known. The path construction gives it an interpretation for normalized relaxation.
+
+\subsection{A single hard cell on just three sites}\label{sec:hard}
+A useful distinction emerged in review. For the symmetric mirror comparison above, no binary readout on the three vertices can show a positive drop. A binary profile either isolates the center or isolates one end, up to complementation. The former is invariant under $P$, so $C_H(t)=C_A(t/M)$. For an endpoint the following stronger path argument applies.
+
+A nearest-neighbor continuous-time chain on a path preserves monotonicity of a function. The adjacent differences of the evolving function solve a linear system with nonnegative off-diagonal entries. For example if the rates to the right and left are $b_i,d_i$, the derivative of $g_i=f_{i+1}-f_i$ is $b_{i+1}g_{i+1}+d_i g_{i-1}-(b_i+d_{i+1})g_i$ with missing terms omitted. For a common monotone profile, Duhamel's formula gives
+\[
+ C_H(t)-C_A(t)=\int_0^t
+ \IP{e^{-(t-u)H}z}{(A-H)e^{-uA}z}\,\dt u\ \ge 0.
+\]
+Each removed bond makes a nonnegative contribution, the product of two same-sign spatial differences times a nonnegative conductance. Here monotonicity refers to the original function in $L^2(\pi)$.
+
+\emph{Changing the intervention breaks the conclusion for a center readout.} With equal masses let the two rates out of the center be $M>1$ and 1, with equal rates in reverse. Reduce the first to 1. The binary center indicator, standardized, then has $C_H(t)=e^{-3t}$. In the original network
+\begin{align}
+ \lambda_\pm &= M+1\pm\sqrt{M^2-M+1},\\
+ C_A(t)&=p_M e^{-\lambda_-t}+(1-p_M)e^{-\lambda_+t},&
+ p_M&=\frac{\lambda_+-3(M+1)/2}{\lambda_+-\lambda_-}.
+\end{align}
+The eigenvalues follow from trace and the product $3M$. The weight follows from the initial slope. Both weights are positive, $\lambda_-<3<\lambda_+$ and $3(M+1)/2>3$. The ratio $e^{3t}C_A(t)$ is strictly convex. It starts at 1, decreases and eventually diverges. Thus there is exactly one crossing at positive time. For $M=2$ it occurs at $(2/\sqrt3)\log(2+\sqrt3)$, by solving the resulting quadratic in $e^{\sqrt3 t}$. For $M\to\infty$ it tends to $(4/3)\log 2$, since $\lambda_-\to3/2$ and $p_M\to1/4$. A very slow mode survives in the network but has lost all overlap with the center. A global slowdown and a faster local loss at late times coexist. A two-state system has just one decay mode, so three states are minimal. This is a reversible one-body comparison. A triangular turn substitution in the particle problem leaves this one-body curve unchanged.

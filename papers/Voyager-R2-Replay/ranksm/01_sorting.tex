@@ -1,0 +1,169 @@
+\pstart
+\section{Keeping the number of slow particles exactly fixed}\label{sec:rank}
+
+\subsection{What sorting changes}
+
+A fixed fraction of fast or slow particles has long been used in studies of heterogeneous motion \cite{donati}. We sort independently within each species. The question here concerns the fluctuations of the resulting maps \emph{between launches from the same structure}. The normalization of both the comparison and the null model matters. Even when raw observations are independent, ranks are dependent.
+
+Use $s$ for a start and $\alpha$ for a species of size $n_\alpha$. When working at one start we omit $s$. Each particle has a raw real score $X_i$. Order by increasing score, resolving ties by increasing particle ID. Put $h_i=w_{\alpha,R_i}$ for a fixed monotone list of weights and within-species rank $R_i$ starting at 1. Important examples are the indicator of selection among the lowest ranks and $w_{\alpha,r}=(r-1/2)/n_\alpha$. The list may be decreasing. A different strictly increasing transformation for each species in each launch changes none of the ranks, even if the transformation is chosen using the whole launch.
+
+Define the vector of regional sums $Y$ by $Y_b=\sum_{i\in b}h_i$ for the starting cells $b$. For two independent launches, set
+\begin{equation}
+ W=\|Y-Y'\|^2,\qquad S=\sum_i(h_i-h_i')^2,\qquad
+ \Gamma=\frac{\sum_s\E_s W}{\sum_s\E_s S}.
+ \label{eq:Gamma}
+\end{equation}
+Only positive population denominators define a ratio. A sum rather than an average over starts cancels in ratios. Here $\sum_bY_b$ is fixed. If the conditional means of these regional counts are ordered, their sum is fixed too. Comparable vectors with equal sums coincide. Thus every such explanation leaves \emph{all} of $\sum_{s,b}\Var_sY_b$ in the conditional variance $V$. Write $C$ for the corresponding sum of expected within-cell conditional covariances over ordered pairs of different sites. The conditional contribution from single particles is at most $\sum_{s,i}\Var_s h_i$ by total variance. Therefore $C/V\ge 1-1/\Gamma$ for $\Gamma>0$. Equality holds for the constant conditioning variable. The restriction concerns the ordering of \emph{ranked} regional sums. In particular, raw conditional means can be ordered while the \emph{ranks} of the same cells respond in opposite directions. These two clock classes do not have to coincide.
+
+\begin{thm}[Independent groups before sorting]\label{thm:disjoint}
+At each start suppose the raw scores, up to the common strictly increasing transformations above, are independent between disjoint groups of at most $a$ particles. Membership can vary by start and need not respect cells or species. Allow arbitrary dependence within each group and arbitrary heterogeneous marginals. Then $\Gamma\le 2a$. The constant is sharp over monotone lists, already for a binary selection.
+\end{thm}
+
+\begin{proof}
+Resample the inputs of a single group $G$ independently and denote changes by $\Delta$. Within one species let $A,B$ be the old and new sets of ranks occupied by group members. The outside particles keep their relative order. Across the cut after rank $j$, precisely
+$\big||A\cap[1,j]|-|B\cap[1,j]|\big|$
+outsiders cross, in a single direction. At least that many insiders must cross in the reverse direction. Sum over cuts with weights $|w_{j+1}-w_j|$. Monotonicity makes this the total distance traveled in score units. Sum also over species. The outside absolute change is at most $L=\sum_{i\in G}|\Delta h_i|$. Since the sum of signed changes is zero, the positive and negative masses of the regional vector are each at most $L$. Hence
+\[
+ \|\Delta Y\|^2\le 2L^2\le 2a\sum_{i\in G}(\Delta h_i)^2.
+\]
+The variance bounded by resampling independent coordinates (the Efron--Stein inequality) gives
+$\tr\Cov(Y)\le\tfrac12\sum_G\E\|\Delta_GY\|^2$.
+For each affected insider $\E(\Delta_G h_i)^2=2\E\Var(h_i\mid X_{G^c})\le2\Var h_i$ for the raw independent representation prior to the free transformations. Sum over starts.
+\end{proof}
+
+\lead{Sharpness}In a single species put $m$ groups of $a$ sites in cell 1 and $ma$ distinct fixed scores in cell 2. Each group independently chooses either below or above the entire fixed list with equal probability. Select the lowest $ma$ scores. With $J\sim{\rm Bin}(m,1/2)$ the two counts are $aJ$ and $a(m-J)$. The sum of their variances is $ma^2/2$. The moving indicators contribute $ma/4$ to $\sum_i\Var h_i$. For the ordered fixed list the sum of squared changes between launches is exactly $a|J-J'|$, of mean $O(a\sqrt m)$. Thus $\Gamma\to 2a$. An exchangeable-rank benchmark near one cannot replace the worst-case bound.
+
+\lead{A solvable exchangeable control}For independent uniform permutations within species, let $\sigma_\alpha^2$ be the population variance of the list (divisor $n_\alpha$) and $n_{\alpha b}$ the initial count in cell $b$. Different particles of a species have covariance $-\sigma_\alpha^2/(n_\alpha-1)$ because their sum is fixed. Hence
+\begin{equation}
+ \Gamma_{\rm exch}=
+ \frac{\sum_{\alpha,b} \sigma_\alpha^2 n_{\alpha b}(n_\alpha-n_{\alpha b})/(n_\alpha-1)}
+      {\sum_\alpha n_\alpha \sigma_\alpha^2}.
+ \label{eq:rank-iid}
+\end{equation}
+Sum numerator and denominator separately over starts. Omit singletons. This applies to ranks of \emph{initial speeds} in our velocity preparation. Exchangeability under arbitrary permutations and almost sure absence of ties make the joint rankings uniform on the product of the within-species permutation groups, despite the energy and momentum constraints. Neighbor subtraction changes this benchmark.
+
+\subsection{A comparison that allows inputs to overlap}\label{sec:star}
+
+For smooth ranks we can bypass any asymptotic sorting correction. In one species put $p_b=n_b/n$ for the local fractions and let $e_b$ denote a unit regional vector. Use all unordered pairs of distinct sites in different cells of this species. Orient them by site ID $i<j$. Define
+\begin{align}
+ Z_{ij}&=\ind\{i\text{ is later in the increasing order than }j\},
+ &K_\alpha&=\sum_{ij\text{ eligible in }\alpha}(Z_{ij}-Z_{ij}')^2,\\
+ G_{\alpha b}&=\sum_c p_c(e_b-e_c)(e_b-e_c)^t,
+ &\lambda_\alpha&\ge\max_{b:p_b>0}\|G_{\alpha b}\|_{\rm op}.
+\end{align}
+Here $p$ in $G_{\alpha b}$ is for species $\alpha$. Omit species with a single occupied cell. We use the least upper bound rounded upward as described below. Write
+\begin{equation}
+ D_{\rm ord}=\sum_\alpha\frac{\lambda_\alpha}{n_\alpha}K_\alpha,\qquad
+ \Xi=\frac{\sum_s\E_s W}{\sum_s\E_s D_{\rm ord}}.
+ \label{eq:Xi}
+\end{equation}
+$D_{\rm ord}$ counts weighted changes of \emph{relative order}. It differs from the single-site budget $S$. The mapping uses only comparisons. The underlying graph of physical interactions is absent.
+
+\pstart
+\begin{thm}[Variance that a conditioning variable must explain]\label{thm:star}
+For each start let $\mathcal G$ be information associated with a launch. Given $\mathcal G$, suppose the raw scores can be generated as functions of independent inputs, with each input used by at most $a$ particles in total across species. A particle can read any number of inputs. Incidences, laws and score functions can depend on $\mathcal G$ and on the start. An arbitrary common strictly increasing transformation within a species is again free. For any
+\begin{equation}
+ M\ \ge\ \max_s\left\|\sum_\alpha\frac{n_\alpha}{\lambda_\alpha}
+       (\diag p_\alpha-p_\alpha p_\alpha^t)\right\|_{\rm op}
+ \label{eq:Mstar}
+\end{equation}
+we have $\Xi\le M$. If $0<a<M$ and $\Xi>0$, then
+\begin{equation}
+ \frac{\sum_s\tr\Cov_s(\E_s[Y\mid\mathcal G])}{\sum_s\tr\Cov_s Y}
+ \ \ge\ \frac{(1-a/\Xi)_+}{1-a/M}.
+ \label{eq:envelope}
+\end{equation}
+In particular $\Xi\le a$ for constant $\mathcal G$, and also if $\mathcal G$ orders the ranked regional means. The bound is exact at every $\Xi\in[a,M]$ in the balanced examples below. The same inequality holds for any conditional model satisfying the within-group variance inequality in the proof, with a possibly noninteger coefficient.
+\end{thm}
+
+\begin{proof}
+For a pair $e=ij$ in species $\alpha$ set $u_e=e_{b(i)}-e_{b(j)}$. A particle gains a unit of rank each time it outranks another. The random part of the column vector $Y$ is therefore
+\begin{equation}
+ Y-\E Y=F z,\qquad F_e=\frac{u_e}{\sqrt{n_\alpha\lambda_\alpha}},
+ \qquad z_e=\sqrt{\lambda_\alpha/n_\alpha}\,(Z_e-\E Z_e).
+ \label{eq:compare}
+\end{equation}
+Pairs with both members in one cell cancel. At a fixed start the left-hand and input trace variances are $\E W/2$ and $\E D_{\rm ord}/2$. The full output Gram $FF^t$ is the matrix inside the norm in Eq.~\eqref{eq:Mstar}, by summing the edge matrices $u_eu_e^t$ once each. In particular $M$ controls the operator on any data, including just the conditional means.
+
+For the conditional variance, fix the value of $\mathcal G$. Work with independent input variables $U_j$. Expand any square-integrable scalar or vector $f$ into orthogonal components
+\[
+ P_T f=\sum_{A\subseteq T}(-1)^{|T|-|A|}\E[f\mid U_A],
+\]
+where $T$ ranges over finite input subsets and the empty component is the mean. Inclusion and exclusion gives the sum identity. If $j\in T$, integration over $U_j$ annihilates $P_T f$. This proves orthogonality and shows why a term cannot contain an input on which $f$ does not depend. Countably many inputs follow by conditional expectation over growing finite sets in $L^2$.
+
+For nonempty $T$ choose one input $j\in T$. A comparison with $P_T z_e\ne0$ must touch one of the at most $a$ sites using $j$. The Gram of the columns around any one such site is $G_{\alpha b}/\lambda_\alpha\preceq\mathrm{Id}$. The union of these stars has Gram bounded by $a\,\mathrm{Id}$, since counting an edge twice only adds a positive matrix. Thus
+\[
+ \E\|F P_Tz\|^2\le a\,\E\|P_T z\|^2.
+\]
+After summing over nonempty $T$, averaging over $\mathcal G$ and adding starts, we get $V_L\le a J_L$. Here $V_L,J_L$ denote sums of expected conditional trace variances of $Y,z$ respectively. Denote the trace variances of their conditional means by $V_H,J_H$. We have $V_H\le M J_H$. For $V_0=V_L+V_H$ and $J_0=J_L+J_H$,
+\[
+ V_0-V_H\le a(J_0-J_H)\le a(J_0-V_H/M).
+\]
+Using $V_0/J_0=\Xi$ proves the bound. If $a\ge M$, only the bound $\Xi\le M$ is needed to infer $\Xi\le a$.
+\end{proof}
+
+\lead{Sharpness at finite size}Take one species, $B\ge2$ cells of equal population $m$, $\lambda=1$ and $M=m$. Let $a$ divide $m$ with $a<m$. In cell 1 put $m/a$ groups of size $a$. All other cells hold deterministic scores. Given a fair sign $C$ the groups choose independently to move above the entire static list with probability $(1+C\sqrt{r})/2$ and below otherwise, $0\le r\le1$. The group members always move together. With $J$ the number choosing above, every nonconstant comparison across cells has marginal variance $1/4$. The random part of $Y$ is $a(J-\E J)(e_1-\mathbf1/B)$. Therefore
+\[
+ \Var J=\frac{m}{4a^2}\{a+(m-a)r\},\qquad
+ \Xi=a+(m-a)r,\qquad
+ V_H/V_0=\frac{m r}{\Xi}.
+\]
+The last expression equals Eq.~\eqref{eq:envelope} with $\mathcal G=\sigma(C)$, including both endpoints. In heterogeneous cells $\max_{s,b}\sum_\alpha n_{\alpha b}/\lambda_\alpha$ is a convenient upper bound on $M$ taken at equality in Eq.~\eqref{eq:Mstar}. We make no sharpness claim for that relaxation.
+
+\lead{How to read this claim}The independent-input condition is often called read-$a$ \cite{gavinsky}. The support argument is closely related to covariance decompositions for networks driven by independent sources \cite{kela,beigi}. The specific comparison weights, the two variance bounds, and the example attaining the intervening curve are derived here. For a fixed representation, one can include in $\mathcal G$ all inputs touching more than $a$ particles. Or one can test every conditioning variable leaving only restricted inputs below it. A scalar mode driving cells in opposite directions, several spatially localized sources, global constraints or chains of binary collisions can all contribute. No unique cause is identified. A strictly increasing warp cannot alter a rank. In contrast, a general shared variable may change relative ranks.
+
+\subsection{Exact propensity fields and all cross-cell pairs can still miss the fluctuation}\label{sec:propensity}
+The sharpness example has a useful second interpretation. Keep the same balanced geometry. Put all passive scores at distinct fixed points in $(1,2)$. Give each active score an independent uniform value in $(0,1)$ or $(2,3)$ according to its group's low or high bit. The independent random offset is private to that site. Compare the model with parameter $r$ to the model with $r=0$.
+
+\begin{prop}[What a spatially distributed sample misses]\label{prop:oneper}
+These models have identical single-particle score distributions, identical probabilities of the comparison of \emph{every} pair, and the same joint score law on any fixed subset sampling at most one site per cell. In particular, they match the entire field of expected ranks and the order-change denominator. Yet their regional rank variances differ by a factor $1+(m/a-1)r$. The second model needs no input shared by more than $a$ scores.
+\end{prop}
+\begin{proof}
+Any sample of the stated form contains at most one random score. Its group bit is fair in both models. Comparing any two active scores gives a fair outcome by exchange symmetry within and between groups and the continuous offsets. Comparisons elsewhere agree by the joint score laws just proved. Summing pair probabilities gives each expected rank. In two independent launches a comparison with success probability $p$ reverses with probability $2p(1-p)$, so the denominators agree. Offsets can change the order in the active cell but never a comparison between cells. The formula for $\Xi$ in the preceding example gives the factor.
+\end{proof}
+This is also an obstruction to measuring the joint statistic by probing just one site in each region per independent launch. The result extends to a succession of such launches with fresh independent samples and the choice of each subset made from previous outcomes. It does not preserve the joint law of two scores \emph{inside} the moving cell. Nor do the models automatically match each particle's \emph{rank distribution}. The raw score law in this example is a mathematical construction, not a liquid with prescribed forces.
+
+\pstart
+\subsection{Matching every individual rank distribution as well}\label{sec:nested}
+There is a different construction in which the changing scores themselves are ranks. Use two cells $A,B$ of $m$ sites each and a single species. For $i=1,\ldots,m$, pair $A_i,B_i$ and let a fair bit $X_i$ choose which member has score $i$ and which has score $2m+1-i$. Put $A_i$ above $B_i$ in increasing order when $X_i=1$. Model Q draws the $m$ bits independently. Model P draws a single fair bit and copies it to all $m$ pairs. Each input in Q reaches only two pre-ranking scores. A common strictly increasing rescaling of the scores would not alter the result.
+
+\begin{prop}[Nested pairs]\label{prop:pairs}
+The two models have the same complete score histogram on every launch. For every named site, its raw score and rank have the same law under both models. Every comparison between two sites is fair under both. Yet for smooth ranks
+\[
+ \E_{\rm P}D_{\rm ord}=\E_{\rm Q}D_{\rm ord}=m/4,\qquad
+ \Xi_{\rm P}=m,\qquad \Xi_{\rm Q}=\frac{4m^2-1}{3m^2}.
+\]
+In particular the regional variance ratio between P and Q is $3m^3/(4m^2-1)$.
+\end{prop}
+\begin{proof}
+Every realization is a permutation of $1,\ldots,2m$. Each site receives one of two ranks with equal probabilities. For $i<j$, the two possible ranks of pair $j$ lie strictly \emph{between} the two possible ranks of pair $i$. Thus any comparison with a member of the inner pair depends only on the fair bit of the outer pair. A within-pair comparison is fair as well. For a pair of independent launches the reversal probability is therefore $1/2$ on each of $m^2$ eligible edges, giving the denominator since $\lambda=1$.
+
+Let $d_i=2m+1-2i$. The fluctuating part of $Y_A$ is $\sum_i d_i(X_i-1/2)/(2m)$. The opposite cell has exactly the negative fluctuation, so $\E W=4\Var Y_A$. Under P the relevant sum of weights is $\sum_i d_i=m^2$ and $\E W=m^2/4$. Under Q it is $\sum_i d_i^2=m(4m^2-1)/3$ and $\E W=(4m^2-1)/(12m)$. Dividing proves the statements.
+\end{proof}
+At $m=10$ the means of $W$ are 25 and $133/40$ at the identical mean order budget $5/2$. The program \code{rank_twins.py} enumerates both complete launch laws at every $m=2,\ldots,10$, checking 1,536 marginal rank probability entries and 714 comparison probabilities in exact arithmetic. This is a solvable example. Its simplicity comes from nested rank intervals, not a dynamical law for the numerical glass. A joint measurement of two suitably chosen ranks can distinguish these models. Here only their individual marginals and the probability of each comparison agree. In particular the two-site score distributions for different pairs need not agree as they did across cells in Proposition~\ref{prop:oneper}.
+
+\subsection{An accuracy requirement on a separately generated ensemble}\label{sec:loss}
+An explained fraction within the observed law is not a bound on the variance error of \emph{another} law. An emulator can compensate for weak coordination by generating more changes in pair order. Here is the precise trade-off. At the same fixed starts and geometry write $v_P=\sum_s\E_{P,s} W$, $j_P=\sum_s\E_{P,s} D_{\rm ord}$, with analogous definitions for a model $Q$. Suppose $\Xi=v_P/j_P>a>0$, and $v_Q\le a j_Q$ with $j_P>0$. If $j_Q=j_P$, the relative shortfall in $v_Q$ is at least $1-a/\Xi$. In general,
+\begin{equation}
+ \max\{|v_Q/v_P-1|,\ |j_Q/j_P-1|\}\ \ge\ \frac{\Xi-a}{\Xi+a}.
+ \label{eq:loss}
+\end{equation}
+Indeed, for maximum error $\eta$ one has $(1-\eta)v_P\le a(1+\eta)j_P$. The lower bound increases in $\Xi$, so it survives substitution of a lower confidence endpoint. In the class used here no simulator has to be trained to apply this necessary condition.
+
+An order-budget match alone is always feasible. Within each species choose distinct $0<a_i<1$ and let the raw scores be $1+a_i S_i$, with independent signs satisfying $\Prob(S_i=1)=p$. Every comparison is decided by the sign at the larger amplitude, so its reversal probability is $2p(1-p)$. Every two-launch reversal probability of a fixed comparison in the target is at most $1/2$ by independence and equal launch laws. Varying $p$ from 0 to $1/2$ therefore matches any feasible pooled expected $D_{\rm ord}$. This construction makes no promise about propensities or the regional fluctuations.
+
+This difference of ratios cannot be improved uniformly. In the balanced example from Theorem~\ref{thm:star} replace the conditional probability by a random $P_*$ of mean $p=1/10$ and variance $r p(1-p)$. Take $P_*=p$ with probability $1-r$, and a fresh Bernoulli variable of mean $p$ otherwise. Conditional on $P_*$ draw independent group bits as before. The two variances scale by $4p(1-p)$ relative to the symmetric example. Thus $\Xi=a+(m-a)r$ is unchanged. Use as $Q$ the independent groups with fixed probability $q$. Choose
+\[
+ \frac{q(1-q)}{p(1-p)}=\frac{2\Xi}{\Xi+a}.
+\]
+The right side is at most two and $2p(1-p)<1/4$, so this is possible. This factor is exactly $j_Q/j_P$, and $v_Q/v_P=(a/\Xi)(j_Q/j_P)$. Both errors equal Eq.~\eqref{eq:loss}. This proves sharpness over such examples at every point of $[a,m]$. It does not assert that the optimal emulator of a given liquid attains the lower bound.
+
+\begin{figure}[!ht]
+\centering\includegraphics[width=\linewidth]{../figures/rank_pairs.pdf}
+\caption{\label{fig:pairs}Matching all individual ranks in law versus reproducing two ensemble fluctuations. (a) One possible assignment in the independent model Q of Proposition~\ref{prop:pairs}. Letters here name cells. (b) Exact ratios in that example. (c) Applying Eq.~\eqref{eq:loss} to a \emph{different} problem, the cold G6 ensemble. The star is perfect reproduction. Only the shaded wedge is allowed by the $a=2$ constraint at the lower endpoint of Sec.~\ref{sec:G6}. The square has half-width $(\Xi_{\rm low}-2)/(\Xi_{\rm low}+2)$. The tangent corner need not be achievable for this liquid.}
+\end{figure}
+\lead{Numerical normalization}Deleting empty cells, for each possible center $b$ the largest eigenvalue of $G_{\alpha b}$ lies above $\max_{c\ne b}p_c$ and solves
+$\sum_{c\ne b}p_c/(x-p_c)=1$.
+Eliminate the noncentral coordinates in the arrowhead matrix with diagonal $1-p_b,p_c$ and off-diagonals $-p_c$ to obtain this equation. The left side decreases to zero. Omitting a smallest positive $p_b$ gives the largest root by comparison above all poles. At uniform $p$ the root is one. We round the maximum upward on a mesh of $10^{-6}$ using exact rational comparisons on both sides. A larger $\lambda_\alpha$ weakens the unconditioned test. Recompute both $M$ and $\Xi$ for the same weights when using Eq.~\eqref{eq:envelope}.
+
+

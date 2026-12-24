@@ -1,0 +1,55 @@
+\section{Full-table lower certificates and one-bit upper certificates}\label{p:finite}
+\subsection{Four levels of data}
+The schedule \ttt{protocol/PALETTE_PRICE.md} was fixed after an earlier negative sensitivity check described in Sec.~\ref{p:precise}. Here the exposure time changes and each of $M$ independent triangles carries a rainbow, unless otherwise indicated. Compare a single substitution against none. For $M=2,4,8,16,32,64$ we used all nine entries
+\[
+ .125/M,\quad 1/M,\quad M^{-3/4},\quad M^{-1/2},
+ \quad\min(1,2M^{-1/2}),\quad .05,\quad .2,\quad 1,\quad 3.
+\]
+For each setting enumerate the histogram of the six local permutations, its image after summing their $3\times3$ matrices, the signed skew and the nonzero bit. The reference histogram is multinomial. The alternative density relative to it is the average of the $M$ local ratios. Two histograms at fixed $M$ have the same table precisely when they differ by a multiple of $(1,1,1,-1,-1,-1)$, from the cubic identity and the fact that the six matrices have linear rank five. One can verify the rank by subtracting the identity and checking four independent contrasts on the upper left two-by-two submatrix.
+
+Let $\rho=1-\HH^2$ be the one-trial affinity. For a fixed count $R$ the product affinity is $\rho^R$. A necessary condition for both errors at most $.1$ is $\rho^R\le.6$, since $\TV\le\sqrt{1-\rho^{2R}}$. A sufficient condition is $\rho^R\le.1$, since the sum of errors of the likelihood test is at most the affinity. This brackets a fixed-count experiment only.
+
+All 216 projection rows satisfy normalization and data processing to the $10^{-9}$ tolerance. Maximum normalization discrepancy was $7.94\times10^{-12}$ or less. Independent convolution using keys for actual matrices at the first three sizes gave 27 checks with absolute differences at most $5.56\times10^{-16}$ in $\chi^2$ and $5.56\times10^{-17}$ in $\HH^2$. At $M=64,\ x=1$ there are 11,238,513 histograms and 2,301,585 tables, compared with 129 skew values and two bit values. The products $M\chi^2$ for the histogram and $M^2\chi^2$ for the table and skew are $1.00413,2.08096,.60893$. Their predicted limits are $1.00413,2.02740,.61028$, respectively. The bit need not retain a positive fraction at this fixed delay.
+
+\subsection{One-bit decisions and controls}
+The independent signs on a rainbow group have nonzero probabilities $p=(1-a)^2/3$ and $q=2(1-a)/3$ in the two arms. With $k$ replacements the characteristic function of $J$ is
+\begin{equation}
+ (1-p+p\cos t)^{M-k}(1-q+q\cos t)^k .
+ \label{eq:walk}
+\end{equation}
+For fresh iid RGB, multiply $p,q$ by $2/9$. Invert on a grid covering $[-M,M]$ without wraparound. We used $M=16,32,128,512,2048,8192$, $k=1,2,\lfloor\sqrt M\rfloor,M/2$, and both paint conventions. Include delays $2^j$ for $-\log_2 M-4\le j\le1$, plus $k/M,M^{-3/4},M^{-1/2},1/k,1$, merging duplicates. The 780 rows in \ttt{palette_skew} retain the negative numerical mass, affinity bounds and a binary search for the minimum fixed count on the bit. For this last calculation randomize at one integer threshold to saturate the size $.1$ and compare power to $.9$ at the proposed count and its predecessor. This is a floating-point evaluation. When power is within roundoff of the threshold we make no integer-optimality claim.
+
+With $k=1$ and rainbow paint at $x=M^{-3/4}$ the null alarm probability is $\sim3Mx^2$ and the increment is $\sim2x$. Indeed at most a second active sign is needed to change the one-sign calculation, an event of relative order $Mx^2$ for the increment by conditioning on the changed triangle. For $R\sim rM$ the expected alarm count diverges and the two variances have ratio tending to one. The standardized separation tends to $2\sqrt{r/3}$. The normal limit and monotone binomial likelihood give the fixed-count target $R/M\to3\Phi^{-1}(.9)^2$. We evaluated the zero-frequency coefficient of \eqref{eq:walk} by midpoint quadratures of sizes 128, 256 and 512 on $[0,\pi]$ at $M=2^j,\ j=4,6,\dots,24$. The alarm probabilities agreed to $10^{-12}$. At the largest size the numerical cost ratio was $4.95731$ against $4.92712$, a relative discrepancy $.00613$ within the prespecified $.10$ limit. These results in \ttt{palette_bit} are separate from those for independent RGB launches.
+
+A control adds both turns without taking away swaps. The mean fixed-site count on an affected triangle changes from $1+2a$ to $1+2a^2$ and its reference variance is $(1-a)(1+3a)$. A test on the trace now needs only $O(M/k^2)$ trials for fixed $x$ and $k\le\sqrt M$ by Chebyshev's inequality. The matched comparison cancels this signal. At $x=1$ the 24 rows are in \ttt{palette_unmatched}.
+
+\subsection{A finite certificate using centered products}
+For a deterministic calculation at sizes beyond enumeration write $E_i$ for the score of the $i$th centered point mass in \eqref{eq:center}, in the order two turns, identity, three swaps. Thus $E_i(j)=\one\{i=j\}/P_i-1$ under the rainbow reference. Denote by $d$ the sum of the first three scores less the sum of the last three. In this subsection only, let $B$ and $C$ be the differences of the \emph{symmetrized} pair sums and triple products of scores on the two triples. For example each unordered pair contributes $(E_i\otimes E_j+E_j\otimes E_i)/2$ with its sign. Interpret these tensors as signed laws by multiplication by the product reference, using convolution when adding their observations. The cubic identity says $P^2 d+P B+C=0$ in this notation, with multiplication denoting convolution and $P$ here a padding factor. Multiplication by $P$ and addition of this zero times any centered score $v$ give
+\[
+ P^3 d=P^2(-B+dv)+P(-C+Bv)+Cv .
+\]
+Use $v=0$ or
+\[
+ f(i)=\E[B(i,X)d(X)],\quad D=\E d(X)^2,\qquad
+ v(i)=2 f(i)/D-d(i)\E[f(X)d(X)]/D^2 .
+\]
+The latter removes the projection onto symmetric tensors containing $d$ in one slot, as verified by contraction against $d$ in the first slot. Let $T_2,T_3,T_4$ be the three symmetrized scores inside the decomposition. By the orthogonal-averages argument of Sec.~\ref{p:pool}, for $M\ge4$
+\begin{equation}
+ \chi^2_{\rm table}\le U_M=\sum_{j=2}^4
+ \frac{h^2\|T_j\|_{L^2(P^{\otimes j})}^2}{\binom Mj}.
+ \label{eq:tensor}
+\end{equation}
+The bound uses only $6^4$ entries in the largest tensor. All tensor expressions, probabilities, binomial tails and integer lower bounds in the following certificate use 192-bit Arb interval arithmetic. Retain the unprojected bound as a check. At $x=1$ the three projected numerators are approximately $1.01370022,1.35626144,.00599483$, respectively. The lower count follows from $I_{.1}/\log(1+U_M)$, rounded up only after checking both adjacent integers. The unrounded real bound applies to the expected count with optional stopping at this single lag. The integers below are lower bounds for a fixed count.
+
+\block{Selected comparison}
+With $M=8192$ rainbow triangles and $x=1$, $U_M\le3.022912\times10^{-8}$ and the full interval in \ttt{palette_cert} gives at least $58{,}148{,}563$ preparations. At $x=M^{-3/4}=.001161335\ldots$, count nonzero bits on $45{,}000$ trials and return the alternative at 1,500 or more alarms. The two alarm probabilities are $.032227026$ and $.034430054$ to the digits shown. To enclose these values sum the trinomial probabilities for net skew zero or one from $M-1$ reference triangles, then condition on the final triangle. The false-alarm and miss probabilities are in $(.094664,.094665)$ and $(.098244,.098245)$, respectively. The resulting preparation ratio exceeds 1,292. This deterministic comparison was selected after the initial grid. It is not a prospective test in a material. A full table at the shorter delay can always reproduce the bit.
+
+\block{Independent paint in the Letter}
+Grant the number $j$ of rainbow triangles and even the aggregate of their tables separately. The other tables have the same conditional law regardless of whether the affected triangle is among them. The conditional chance the exceptional triangle is rainbow is $j/M$, and the distribution of $j$ is $\Bin(M,2/9)$ in both arms. Thus a valid $\chi^2$ upper bound is
+\[
+ \E_j\left[(j/M)^2\min\left\{U_j,\frac{1+2a^2/(1+4a+a^2)}j\right\}\right],
+\]
+with zero at $j=0$ and just the histogram bound for $1\le j<4$. The full-table lower counts at $x=1$ are $2{,}415,51{,}950,889{,}239,58{,}024{,}058$ at $M=64,256,1024,8192$ (\ttt{connected_one}). For example at $M=1024$ the unrounded lower bound on expected count is $889238.2917\ldots$ and a deterministic count must be at least $889239$. Rule F uses $100M$ releases at its shorter delay. This gives no advantage at the smallest size.
+
+\subsection{Checks under the more general clock law}
+For two independent events at a site, declare conflict if both move the site and either one uses a long cycle or the swap partners differ. Their ordered-pair rate is at most $2d_i\ell_i+H_i\le5H_i$ by \eqref{eq:directed}. Summing bounds total conflict pair rate by $5H$. Over 6,951 small clock lists, including directed, simultaneous, and padded examples, direct enumeration in \ttt{palette_conflict} gives a largest ratio of one with zero assigned to $0/0$. This does not establish the best universal factor. For $s=1,D_0=2,8,32,128,512,2048$ the lower witness of Sec.~\ref{p:general} was evaluated at $t=2^j,\ -18\le j\le4$. The largest sampled $D_0\chi^2$ was $2.66667$ rounded. A conservative alternative to U rejects on any alarm with $t=1/(4096D_0)$ and $\lceil64/t\rceil$ trials. Exact formula evaluation in floating point gave maxima $.001302$ and $6.67\times10^{-7}$ or less for the two errors on these six inputs. See \ttt{palette_one_fast} and \ttt{palette_OR}. The shorter guaranteed count in Theorem~\ref{th:U} motivated the subsequent connected-host checks.

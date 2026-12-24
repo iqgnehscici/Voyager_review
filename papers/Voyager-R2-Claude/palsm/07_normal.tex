@@ -1,0 +1,96 @@
+\pstart
+\section{A normal limit at any diverging variance}\label{s:normal}
+
+An ordinary swap process can have arbitrarily many clocks in the interior of a single bin. Neither dividing all fluctuations by the square root of the number of sites nor a central limit theorem for each cell separately resolves the probability of a narrow window for a difference of cells. We give a direct scalar theorem.
+
+\begin{thm}[Linear multicolor readings]\label{th:linear}
+At each site put a deterministic vector $z_i$ of norm at most $U_0$, and specify terminal vectors $d_i$ of norm at most $D_0$. Run independent Poisson swaps with deterministic nonnegative time-dependent rates of finite total integral on each finite system. Let $Z_i(t)$ denote the current vector at site $i$. For $F=\sum_i\langle d_i,Z_i(1)\rangle$ let $Q_1$ be the predictable quadratic variation of its conditional-mean martingale. Then
+\begin{equation}\label{eq:normal}
+ \Var Q_1\le128\,U_0^2D_0^2\,\sigma^2,\qquad \sigma^2=\Var F .
+\end{equation}
+For uniformly bounded $U_0,D_0$ and $\sigma^2\to\infty$, $(F-\E F)/\sigma$ converges in distribution to a standard normal. There is no degree, spatial regularity or mixing assumption.
+\end{thm}
+
+One may take $z_i$ to be the unit vector for the initial class, $d_i$ to carry all origin coefficients of the readout at the current site. The symbol $Z(t)$ in S7--S8 denotes the stack of transported vectors, distinct from the increment table $Z$ elsewhere. Equation~\eqref{eq:normal} concerns the predictable quadratic variation, not the observed sum of squared jumps. A related statement for a single occupation count follows from negative dependence \cite{bbl,vandenberg}. The joint assignment indicators do not have that negative dependence. For two particles, for example, the two events that each remains at its own site are the same nontrivial event.
+
+\subsection{Conditional means and an energy identity}
+
+Use $g$ for a move, $G$ for its permutation acting on the stack, and $r_g(s)$ for its instantaneous rate. Write $P_{t:s}$ for the random product from $s$ to $t$. The deterministic backward vector $d_s=\E P_{1:s}\T d$ obeys $d'_s=-\sum_g r_g(s)(G\T-I)d_s$ and $\|(d_s)_i\|\le D_0$. The conditional mean $X_s=d_s\T Z_s$ has jump $v_g\T Z_{s-}$, with
+\begin{equation}
+ v_g=(G\T-I)d_s,\quad A_s=\sum_g r_g(s)v_gv_g\T,\quad
+ Q_s=\int_0^s Z_{a-}\T A_a Z_{a-}\dd a,\qquad \E Q_1=\sigma^2 .
+\end{equation}
+We suppress left limits under integrals with continuous time measure. Every such integral is finite for each system. If each move is supported on at most $L$ sites, then
+\begin{equation}\label{eq:pointwise}
+ \sigma^2\le L U_0^2\int_0^1\tr A_s\dd s
+ = L U_0^2(\|d\|^2-\|d_0\|^2)
+ \le L U_0^2 D_0^2 N ,
+\end{equation}
+for $N$ sites. The identity follows by differentiating $\|d_s\|^2$ and using orthogonality of each $G$. Here and in the rest of S7 one may take $L=2$.
+
+Let $B_s=\Cov(P_{1:s}\T d)$ with covariance over the future motion only. By the same martingale isometry started from an arbitrary fixed stack at time $s$,
+\[
+ B_s=\int_s^1 \E(P_{a:s}\T A_a P_{a:s})\dd a,\qquad
+ B'_s+\sum_g r_g(s)(G\T B_sG-B_s)=-A_s,\quad B_1=0 .
+\]
+The conditional expectation of $Q_1$ is $Q_s+Z_s\T B_s Z_s$. Its jump at $g$ is $Z_{s-}\T D_g Z_{s-}$, with $D_g=G\T B_sG-B_s$. Expanding $(B_s+D_g)^2$ and using the differential equation gives
+\begin{equation}\label{eq:deriv}
+ \frac{\dd}{\dd s}\E\|B_s Z_s\|^2
+ = \E\sum_g r_g(s)\|D_g Z_s\|^2-2\E\langle B_s Z_s,A_s Z_s\rangle .
+\end{equation}
+The derivatives are almost everywhere if rates are merely integrable. We next control the second term at the scale $\sigma^2$, which can be arbitrarily smaller than the last expression of \eqref{eq:pointwise}.
+
+\subsection{Following particles instead of sites}
+
+Let $I_j(s)$ be the random current site of the particle originally at $j$. Keep its identity even if its vector agrees with another. Then $M_j(s)=(d_s)_{I_j(s)}$ is a vector martingale. Its total predictable variance process $V_j$ is continuous and has density
+\[
+ V'_j(s)=\sum_{g:\,i\in\supp g} r_g(s)\|(v_g)_i\|^2,\qquad i=I_j(s-).
+\]
+At every stopping time $\tau\le1$,
+$\E[V_j(1)-V_j(\tau)\mid\F_\tau]\le D_0^2$,
+by the conditional variance identity and the bounded terminal vector. With $\E_s$ denoting conditioning on the history to $s$, we claim that
+\begin{equation}\label{eq:embed}
+ \E\int_0^1 |\E_s Y|^2\dd V_j(s)\le4D_0^2\E|Y|^2
+\end{equation}
+for any square integrable scalar $Y$. Stop at the first crossing of level $a>0$ by $|\E_sY|$. The expected $V_j$ mass of the level set is at most $D_0^2$ times the probability of a crossing, by continuity of $V_j$. Integrating against $2a\dd a$ and using Doob's square-integrable maximal inequality proves \eqref{eq:embed}.
+
+At $i=I_j(s-)$ define the nonnegative variables
+\begin{align}
+ \Gamma_j&=\int_0^1\sum_{g:\,i\in\supp g}r_g(s)|v_g\T Z_s|^2\dd s,\\
+ H_j&=\int_0^1\sum_{g:\,i\in\supp g}r_g(s)\|(v_g)_i\|\,|v_g\T Z_s|\dd s.
+\end{align}
+Then $\sum_j\Gamma_j\le L Q_1$, with equality for transpositions at $L=2$. For any $Y$ with $\E|Y|^2=1$, condition $Y$ at $s$ inside $\E[H_j Y]$. Cauchy's inequality over moves, paths and time and \eqref{eq:embed} give $|\E[H_jY]|\le 2D_0\sqrt{\E\Gamma_j}$. Hence
+\[
+ \E H_j^2\le4D_0^2\E\Gamma_j .
+\]
+
+There is an exact identity at the present location of particle $j$:
+\[
+ (B_s Z_s)_{I_j(s)}
+    =\Cov_s(M_j(1),F).
+\]
+Indeed the random future vector at $I_j(s)$ is that particle's eventual terminal coefficient. Its inner product with the current stack, summed over sites, is $F$. By the martingale product rule the conditional covariance is the expected remaining predictable cross variation of $M_j$ and $X$. Its norm is at most $\E_s H_j$. Now use the support bound and \eqref{eq:embed} again:
+\begin{align}
+ \E\int_0^1 (B_s Z_s)\T A_s(B_s Z_s)\dd s
+ &\le L\sum_j \E\int_0^1 \|(B_s Z_s)_{I_j(s)}\|^2\dd V_j(s) \notag\\
+ &\le4L D_0^2\sum_j\E H_j^2
+ \le16L^2 D_0^4 \sigma^2 .\label{eq:sharpA}
+\end{align}
+The argument controls the covariance along the moving label. Conditioning it at a fixed site instead would not justify the stopping-time estimate.
+
+\subsection{The transposition step and the limit}
+
+Integrate \eqref{eq:deriv} and use $B_1=0$, Cauchy's inequality in the positive form $A_s$, \eqref{eq:sharpA} and $\E Q_1=\sigma^2$. This gives
+\[
+ \E\int_0^1\sum_g r_g(s)\|D_g Z_s\|^2\dd s \le 8L D_0^2 \sigma^2 .
+\]
+For a transposition $G D_g G=-D_g$. With $z_+=(I+G)z/2,\ z_-=(I-G)z/2$, the quadratic terms in $z_+$ alone and $z_-$ alone vanish. Hence $z\T D_g z=2z_-^\top D_g z$. Since $\|(I-G)Z_s\|^2\le 8U_0^2$, the jump isometry for $\E_s Q_1$ now gives \eqref{eq:normal}. This also covers deterministic $F$ by continuity of the expressions.
+
+For clarity, $Q_1/\sigma^2\to1$ in mean square by \eqref{eq:normal} and the jumps of $X$ have absolute value at most $2 L U_0 D_0$. Stop when $Q$ hits $2\sigma^2$ or at time one. For fixed real $\xi$ apply the compensator formula to
+\[
+ \exp\!\left(i\xi(X_s-X_0)/\sigma+\xi^2 Q_s/(2\sigma^2)\right).
+\]
+The linear part cancels by the martingale property. The quadratic term cancels the derivative of the compensating exponential. The remaining absolute expectation is bounded by $C_\xi(\sup|\Delta X|/\sigma)\E(Q_{\rm stop}/\sigma^2)$, since the real exponential is bounded by $e^{\xi^2}$ up to stopping. This tends to zero. The probability of early stopping tends to zero and the stopped $Q/\sigma^2$ tends to one. The characteristic functions therefore converge to $\exp(-\xi^2/2)$, as claimed. \hfill$\square$
+
+\lead{Use as a small-interval bound}
+For any such scalar with diverging variance, intervals of length $o(\sigma)$ have probability tending to zero uniformly over their centers. This follows from uniform convergence of the centered distribution functions to a continuous distribution. This statement needs neither a density nor a local limit theorem. The lower bound in S4 did require an argument on integer atoms.

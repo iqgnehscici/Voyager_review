@@ -1,0 +1,60 @@
+\section{An exact conversion rate for binary Poisson observations}\label{s:price}
+Write $tA$ for a product of independent Poisson laws whose means on coordinate $j$ are $t u_j$ under 0 and $t v_j$ under 1. We assume $u_j,v_j>0$, their ratios bounded above and below, $\sum_j|v_j-u_j|<\infty$ and only finitely many ratios outside any neighborhood of one. This includes Theorem~\ref{th:limit}. The same conventions describe $B$ with its own coordinates. Equal-mean marks are ancillary. Define
+\begin{align}
+ \Psi_A^\pm(x)&=\sum_j\spos{\pm(v_j-u_j)-xu_j},\qquad x\ge0,\label{eq:hinges}\\
+ I_A&=\big[\inf\{1,v_j/u_j\},\ \sup\{1,v_j/u_j\}\big].
+\end{align}
+The infimum and supremum include every mark. Exposure multiplies the two curves and leaves the interval invariant. For independent sources concatenate the lists. Summing two Poisson channels while erasing their origin can reduce the curves.
+
+\begin{theorem}[Time price]\label{th:price}
+The least $c\ge0$ for which $ctA\succeq tB$ for every $t>0$ is
+\begin{equation}
+ c_{A\to B}=\sup_{\pm,\ x\ge0}\frac{\Psi_B^\pm(x)}{\Psi_A^\pm(x)} .
+ \label{eq:price}
+\end{equation}
+Ignore $0/0$ and take a positive numerator over zero as infinity. A finite price exists if and only if $I_B\subseteq I_A$. If this inclusion fails, $sA$ cannot simulate $tB$ at \emph{any} finite $s$ and positive $t$.
+\end{theorem}
+This is a formulation of binary comparison by convex tests adapted to an infinite list of rare-event intensities. Convex comparisons of jump processes are classical \cite{Berg}. We give the construction to specify exactly what is required for the comparison of whole records.
+
+\begin{proof}
+Under 0 the likelihood ratio has log
+\begin{equation}
+ \log\Lambda_{tA}=\sum_j N_j\log(v_j/u_j)-t\sum_j(v_j-u_j).
+ \label{eq:lik}
+\end{equation}
+The random sum is absolutely integrable. The product formula follows by finite truncation and Poisson coupling of the tails, or directly from a point-process likelihood \cite{Lesk}. For $x>0$,
+\begin{equation}
+ \lim_{t\downarrow0}\frac1t\E_0\spos{\pm(\Lambda_{tA}-1)-x}
+   =\Psi_A^\pm(x).
+ \label{eq:deriv}
+\end{equation}
+For finite lists the zero-event likelihood is close to one, and the first derivative comes only from a single arrival. For the tail, truncation changes the left expectation by at most
+$2\TV(P_{0,\rm tail},P_{1,\rm tail})\le2t\sum_{\rm tail}|v_j-u_j|$.
+For $x=0$ take the limit in the curves after computing \eqref{eq:deriv}. One must keep the order of limits. A garbling replaces the likelihood by a conditional expectation. The positive-part functions are convex, so \eqref{eq:price} is necessary.
+
+For sufficiency treat each sign independently. Absorb $c$ in the input intensities. Let the input baseline be $a_i$ and slopes $r_i=|v_i/u_i-1|>0$. For each output $j$ let $b_j$ be its baseline and $d_j$ its absolute rate difference. Seek transfers $f_{ij}\ge0$ satisfying
+\begin{equation}
+ \sum_j f_{ij}\le a_i,\qquad \sum_i f_{ij}\le b_j,
+ \qquad\sum_i r_i f_{ij}=d_j .
+ \label{eq:plan}
+\end{equation}
+Split each input count with probabilities $f_{ij}/a_i$, discarding leftovers. At each destination add a Poisson variable of common mean $t(b_j-\sum_i f_{ij})$. Poisson splitting gives the required independent laws without the hidden index.
+
+Here is the feasibility argument for \eqref{eq:plan}. For finitely many outputs consider the convex set of demands no greater than the delivered excesses, and budgets no less than the delivered baselines, over all row-feasible transfers. It is closed. The row simplices are compact, the excess sums converge uniformly by $\sum_i a_i r_i<\infty$, and the baseline sums are lower semicontinuous. A strict separation from the desired vector would give nonnegative $\lambda_j,\mu_j$ with
+\[
+ \sum_j(\lambda_j d_j-\mu_j b_j)>
+ \sum_i a_i F(r_i),\qquad
+ F(x)=\max\{0,\max_j(\lambda_j x-\mu_j)\}.
+\]
+For the right supremum one may first use finitely many input rows. The signs of the prices follow by downward closure in demands and upward closure in budgets. This increasing convex piecewise-linear $F$ with $F(0)=0$ is a finite nonnegative combination of the functions $(x-y)_+$ for $y\ge0$. The left side is bounded above by $\sum_j b_j F(d_j/b_j)$, at most the right side by \eqref{eq:hinges}. Hence a transfer exists. Trim any excess proportionally within that column. With infinitely many outputs, use compactness of the product of the entry intervals and the finite intersection property. Every row and baseline upper bound is closed by partial sums, and weighted sums are continuous by the same summability. This proves sufficiency.
+
+If the interval inclusion holds, each needed sign has a largest slope in the input. One such mark can service all demands of its sign after a finite rescaling. Indeed sending $d_j/r_{\max}$ baseline to output $j$ fits under $b_j$, and the sum is finite.
+
+Finally suppose the upper end of $I_B$ exceeds that of $I_A$. For $z>1$,
+\begin{equation}
+ L_z(tA)=\log\E_0\Lambda_{tA}^z
+ =t\sum_j u_j\left[(v_j/u_j)^z-1-z(v_j/u_j-1)\right].
+ \label{eq:renyi}
+\end{equation}
+All terms are nonnegative. For $z\ge2$ the sum is bounded by $\frac12 t z(z-1)(\sup I_A)^{z-2}\sum_j u_j (v_j/u_j-1)^2$. A single larger ratio in $B$ eventually violates the required comparison for any fixed positive exposures. When the lower end fails interchange the two hypotheses. This moment argument is related to the role of R\'enyi divergences in repeated testing \cite{Mu}. Here the comparison uses a finite multiple of the limiting rare-pattern rates and permits countably many distinct jumps. The obstruction applies even at one prescribed exposure. Failure of a finite convex moment comparison implies failure of some bounded binary decision comparison by the hinge representation in Sec.~\ref{s:priors}.
+\end{proof}

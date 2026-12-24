@@ -1,0 +1,106 @@
+{
+ "description": "deterministic, separate model. Every comparison is fair. Rank is one-based in the paper.",
+ "sizes": [
+  {
+   "m": 2,
+   "pairs": 6,
+   "ranks": 16,
+   "D": "1/2",
+   "local_W": "5/8",
+   "common_W": "1",
+   "local_Xi": "5/4",
+   "common_Xi": "2",
+   "factor": "8/5"
+  },
+  {
+   "m": 3,
+   "pairs": 15,
+   "ranks": 36,
+   "D": "3/4",
+   "local_W": "35/36",
+   "common_W": "9/4",
+   "local_Xi": "35/27",
+   "common_Xi": "3",
+   "factor": "81/35"
+  },
+  {
+   "m": 4,
+   "pairs": 28,
+   "ranks": 64,
+   "D": "1",
+   "local_W": "21/16",
+   "common_W": "4",
+   "local_Xi": "21/16",
+   "common_Xi": "4",
+   "factor": "64/21"
+  },
+  {
+   "m": 5,
+   "pairs": 45,
+   "ranks": 100,
+   "D": "5/4",
+   "local_W": "33/20",
+   "common_W": "25/4",
+   "local_Xi": "33/25",
+   "common_Xi": "5",
+   "factor": "125/33"
+  },
+  {
+   "m": 6,
+   "pairs": 66,
+   "ranks": 144,
+   "D": "3/2",
+   "local_W": "143/72",
+   "common_W": "9",
+   "local_Xi": "143/108",
+   "common_Xi": "6",
+   "factor": "648/143"
+  },
+  {
+   "m": 7,
+   "pairs": 91,
+   "ranks": 196,
+   "D": "7/4",
+   "local_W": "65/28",
+   "common_W": "49/4",
+   "local_Xi": "65/49",
+   "common_Xi": "7",
+   "factor": "343/65"
+  },
+  {
+   "m": 8,
+   "pairs": 120,
+   "ranks": 256,
+   "D": "2",
+   "local_W": "85/32",
+   "common_W": "16",
+   "local_Xi": "85/64",
+   "common_Xi": "8",
+   "factor": "512/85"
+  },
+  {
+   "m": 9,
+   "pairs": 153,
+   "ranks": 324,
+   "D": "9/4",
+   "local_W": "323/108",
+   "common_W": "81/4",
+   "local_Xi": "323/243",
+   "common_Xi": "9",
+   "factor": "2187/323"
+  },
+  {
+   "m": 10,
+   "pairs": 190,
+   "ranks": 400,
+   "D": "5/2",
+   "local_W": "133/40",
+   "common_W": "25",
+   "local_Xi": "133/100",
+   "common_Xi": "10",
+   "factor": "1000/133"
+  }
+ ],
+ "count": 714,
+ "entries": 1536
+}

@@ -1,0 +1,76 @@
+\clearpage
+\section{When does the spatial projection need a timer?}\label{sec:structure}
+The lower bounds above allow large networks, hidden couplings and arbitrarily small observable signals. We now control the contact between the observed sector and the degrees of freedom it omits. In this section take the band $[1,2]$, with time measured in units of its inverse lower edge. The observation is the full table of \cref{sec:exchange}. Fix caps $0\le Q\le1$, $\eps\le G\le1$. Write $P=\Pi$, $P'=I-P$, $A=A_2$, $H=H_2$ locally, and set
+\begin{align}
+ S_s&=s(s+A)^{-1},\qquad D_s=s(s+H)^{-1}-S_s,\qquad
+ \sup_{1\le s\le2}\|D_s\|_{\rm op}\le G,\nonumber\\
+ K_s&=P'AP(s+PAP)^{-1}P,\qquad
+ \min\{1,\|K_1\|_F^2/R\}\le Q . \label{eq:caps}
+\end{align}
+The second cap is computable from the reference and the partition, without the hidden dynamics. It measures the squared relative coupling per lost mode. It vanishes exactly when $P$ reduces $A$. In particular this happens when the two nested indicator spaces are invariant under $L$. The first cap bounds how visible the hidden reaction could be to an unrestricted pair measurement. Both caps are promises for the class. One may always set $G=Q=1$. Define
+\[
+ m_Q=1+\log(1+GQ/\eps),\qquad k_Q=\log(2m_Q).
+\]
+This statement was derived after the controls of \cref{sec:menu}. Those controls motivated a question about easy instances and do not validate the following class bounds.
+
+\begin{theorem}[Spatial restriction of the measurement cost]\label{thm:cap}
+For known tracer generator, the release counts of \cref{thm:general} hold on this class with $\ellb=1$ up to constants and $m,k$ replaced by $m_Q,k_Q$. The adaptive counts also hold without supplying the tracer generator. For known generator the same replacement applies to optimal expected serial waiting time if $GQ\ge C_0\eps$ for a sufficiently large absolute $C_0$. If $GQ\le\eps/2$, the optimal waiting time for every timing channel is instead $\Theta(1/\eps)$ when arbitrarily short exposures and free preparations are allowed. This last order places no bound on the number of releases used by its achieving design.
+\end{theorem}
+For clarity, the minimum in \cref{eq:caps} matters when $Q=1$. In the short-wait regime necessarily $Q<1$. The theorem does not interpolate between the two serial regimes, assert a penalty on every individual graph at large $Q$, or optimize a simultaneous budget on waiting and releases.
+
+\subsection{The smaller grid}
+For $s\ge1$, $\|K_s\|_F\le\|K_1\|_F$ by the spectral decomposition on the range of $P$. Since $P+K_s=(s+A)P(s+PAP)^{-1}P$, one has $P'S_sP=-P'S_sK_s$. In particular $\|P'S_sP\|_F^2\le RQ$, also for $Q=1$ by contraction. Let $y=\max_{s\in[1,2]}Y(s)$. For $z=s(1+x)$, $|x|\le1/2$, write $S=S_s$, $D=D_s$, $U=S+D$, $B=(I+xS)^{-1}$, $B_U=(I+xU)^{-1}$. The resolvent identity gives
+\[
+ D_z=(1+x)B_U D B .
+\]
+Both outside inverses have norm at most two. The $P'$ row of $(I+xS)BP=P$ gives $\|P'BP\|_F\le 2\|P'SP\|_F$. Since $D\ge0$,
+\[
+ \|D^{1/2}BP\|_F\le 2\sqrt{Ry}+2\sqrt{GRQ}.
+\]
+The difference identity $B_U=B-xB_U D B$ bounds the same norm with $B_U$ in place of $B$ by at most $1+2|x|G$ times this bound. Complex conjugation gives the estimate for $B_U^*$. The trace Cauchy inequality proves $|Y(z)|\le C(y+GQ)$. On the disk of radius $.75$ about $1.5$ the same bound holds for $Y(z)/z$ up to constants. The ratio of the target half width to this radius is $2/3$. Under the alternative, Taylor degree $C m_Q$ thus gives error at most $y/32$. Under the null the function vanishes identically. The grid in \cref{eq:cos} therefore suffices with $O(m_Q)$ nodes. Only the \emph{difference} has to attain a fraction of $y$ on this grid. Each term can be measured there at absolute precision proportional to $\eps$.
+
+The search proofs in \cref{sec:bands,sec:onestep,sec:two} use the grid size for the number of nodes and the depth of the one-step tree. In the two-step proof use $1/m_Q$ as the mesh floor, enlarging the bounded-design constants if $m_Q$ is bounded. All rounding costs are absorbed since $m_Q=O(m)$. This proves the upper bounds for counts and the ordinary serial budget. At $Q=0$ one can even use a single interior rate. For $F_s=(s+H)^{-1}-(s+A)^{-1}$,
+\[
+ -sF_s'= S_sF_s+F_sS_s+sF_s^2 .
+\]
+Taking the trace with $P$ and using commutation with $S_s$ bounds the three nonnegative traces by $\tr(PF_s)$ each. Therefore $-2\le\partial_{\log s}\log Y\le1$ wherever $Y>0$.
+
+\subsection{A smaller adaptive grid with an unknown tracer}
+The pilot estimates still have to cover the full family of one-particle measures. Use the weights $w_j$ from \cref{sec:adaptivecal} and the original $m$, now with $\gamma=\eps m^{5/8}$. On the included $O(m)$ octaves use $O(m)$ nodes each. At every node in octave $j$ take
+$\lceil C w_j^2\gamma^{-2}\log(2m)\rceil$ independent blind pilot samples. Costs in releases and waiting are $O(\eps^{-2})$ by the two summable weight bounds, including rounding on the low-frequency side. For each fitted measure write $\widehat\gamma$ for the supremum of the weighted \emph{true} error, including unmeasured tails. Bounded observations, a union bound over $O(m^2)$ nodes and integration of the resulting sub-Gaussian tail give $\E\widehat\gamma^2\le C\gamma^2$. Here fitting at the nodes loses at most a factor two plus tolerance and the interpolation estimate of \cref{sec:uniformfit} adds $O(\gamma)$. This estimate does not depend on how many other features use the same releases.
+
+For $\widehat\gamma\le\sqrt\eps$ the quadratic remainder has expected size $O(\gamma m^{-3/4})$ by \cref{lem:gain}. Otherwise bound the quadratic error by $C\widehat\gamma$ using the single integral in \cref{eq:bilinear} at frequencies above one, with $s/(s+\xi)$ absorbing the high-frequency weight. Its tail contribution is $O(\gamma^2/\sqrt\eps)$. Mixed terms obey the same estimate by positivity and polarization of the kernel, or Cauchy--Schwarz. This gives $o(\eps/k_Q)$ even after averaging over the wedges and taking the supremum over the target interval inside each feature. Markov's inequality thus provides the required pilot event. Now apply \cref{eq:linearize} and the fresh queries of \cref{sec:adaptivecal} on the smaller grid with its smaller tree. Full-time, comparison and matched-clock procedures can still use their original uniform estimators. The auxiliary octaves for unequal stages need no smaller approximation range. This proves the adaptive claim. The random rates in this argument depend on the pilot, so this improvement is not asserted here for an unknown reference with a preset schedule.
+
+\subsection{Hard examples satisfying the two caps}
+First consider large $GQ/\eps$ and set $M$ to a power of two comparable to $c_*\log(GQ/\eps)$ with $c_*$ sufficiently small. Use the single scale $d=1$ of \cref{sec:commonhost}, $O(M)$ alternatives and $N=O(M^2)$ sites. Remove pair $J$ and its clique, and raise the internal edge of $I$ by one. Multiply each odd coupling from $I$ to a leaf by $\sqrt Q$. The odd input diagonal is 3, output diagonals 1 and auxiliary diagonals $a_j-1$. The even input vector $b$ has eigenvalue one. For the one-dimensional observable $z=b\wedge a_I$,
+\[
+ \|(I-P)A z\|^2\le \frac{Q}{N^2}
+        \sum_{ij}(c_{ij}/R_i^c)^2\le C QM/N^2 .
+\]
+This gives the cap on $K_1$ (enlarge the graph by a fixed number of pairs if needed). Use $0\le g_i\le G/(8N)$. Inversion and $\|s(s+H)^{-1}\|\le1$ give $\|D_s\|\le6g_i/s\le G$ on the band.
+
+In \cref{eq:rankone} the new $h_i$ equals $\pm\sqrt{N/[3(N-2)]}$ times the unshifted $f_i$ alone. Its numerator gains $\sqrt Q$ and the two subtractions in the input pivot gain $Q$, starting from $s+4$. Both pivots are comparable to $1+s$ at all positive rates. Hence at the largest $g_i$ the center height is at least $cGQN^{-5}e^{-CM}$. It exceeds $\eps$ when $c_*$ is small and $GQ/\eps$ is large. Tune $g_i$ down to equality. The normalized envelopes in \cref{sec:shift} hold with numerical $D$ and without a translated tail. For $t\le1$ a direct swap within $I$ and bounded positive total jump rates from either site into the exterior yield a null probability at least $ct^2$ in every changing entry. In detail, two prescribed tag moves into distinct exterior sites have aggregate rate product bounded below independently of $N$. Moving one outside and swapping the other into the vacated site also has such a product. The probability of no further moves of either tag is bounded below. At $t\ge1$ the complete component supplies the earlier $c/N^2$ bound. Thus the bit denominators and sums of overlaps established in \cref{sec:commonhost} apply unchanged with $m_Q$ in the packing. All polynomial multiples of $\eps$ used for closeness still tend to zero. The proof gives the costs beyond a constant times $\eps^{-2}$ for both objectives.
+
+\block{The base cost at large coupling}
+For the constant term hold the construction at a sufficiently large fixed order and fixed $N$. This is possible whenever $GQ/\eps\ge C_0$ for a numerical $C_0$. The tuned $g$ satisfies $gQ\le C\eps$ by the center formula. At $Q=0$ the observable $z$ is an eigenvector and is perpendicular to the changed face. Perturbing in $\sqrt Q$ gives for $X=A,H$,
+\[
+ |\langle u,e^{-tX}z\rangle|\le C\sqrt Q\,t e^{-ct}.
+\]
+Indeed hold $g$ fixed, set the input couplings to zero and apply Duhamel with their norm $O(\sqrt Q)$ and the uniform positive gaps of both generators on the centered exterior square. A second Duhamel expansion comparing $H$ with $A$ now gives $|Y_t|\le C g Q\,t^3e^{-ct}$. The fixed-age $\chi^2$ divergence for the full table is at most $C\eps^2\min(t,1)$ by \cref{lem:six} and the preceding denominators. Paying for a full age log therefore still requires order $\eps^{-2}$ in either releases or expected waiting by the sequential information bound. This supplies the base price also when the number of effective nodes stays bounded in the large-coupling range.
+
+\block{The base release count for every cap}
+Take $N=3$, all edge weights $1/6$, all sites distinguished and $R=1$. Set $6g=4\eps/(1+2\eps)$. Here $A=1$, $H=1-6g$, $Q=0$ is permissible and $Y(s)=6gs/[(s+1)(s+1-6g)]$ has maximum $\eps$ on $[1,2]$. For $0<t\le1$ each changed permutation has probability at least $ct^2$ under the reference and changes by at most $C\eps t$. At larger $t$ use the bounded-below masses and $Y_t=e^{-(1-6g)t}-e^{-t}$. The full-time per-release divergence is $O(\eps^2)$. This completes the count lower bound, including bounded $GQ/\eps$.
+
+\subsection{A fast channel for elapsed time}
+Call a face direct for this merge if $P u_\triangle\ne0$. Its status depends only on its three cell names since the projected basis is cell constant. A direct face has three distinct names. Under the null there are no direct events. Indeed by analytic continuation and \cref{eq:swap},
+\[
+ \lim_{s\to\infty}sY(s)
+   =\frac6R\sum_\triangle g_\triangle\|Pu_\triangle\|^2 .
+\]
+Restore the pair clocks of only the direct faces to obtain a generator $H_0$ and difference $D_s^0$. Then $0\le D_s^0\le D_s$, $(A-H_0)P=0$ and $D_s^0(P+K_s)=0$. Hence
+\[
+ \frac1R\tr(P D_s^0)=\frac1R\|(D_s^0)^{1/2}K_s\|_F^2\le GQ
+\]
+when $Q<1$. The direct contribution to $Y(s)$ is at most $6\sum_{\rm direct}g_\triangle/s$ by the resolvent identity. Thus if $GQ\le\eps/2$ a detectable alternative contains at least $\eps/12$ total direct rate per orientation.
+
+For known $L$ the sum $W=\sum_{i<j} w_{ij}$ bounds the total event rate under either mechanism. Choose a large exposure rate $s\ge C(W+W^2/\eps+1)$. Announce a detection upon observing a single directed cyclic transfer of the three corresponding cell names of a direct face. Under the null at least two microscopic events would be needed, with probability at most $(W/s)^2$ per release by Poisson domination and exponential averaging. Under the alternative a single direct event with no others has probability at least $(\eps/6)s/(s+W)^2$. With $\lceil C' s/\eps\rceil$ trials, first choose $C'$ large and then $C$ large to make both errors at most $.1$. The expected serial cost is $O(1/\eps)$. For necessity couple the three-site example by common clocks until the first differing event. Given duration $t$ its probability is at most $5gt$. Use identical settings and timing channels until the two observed histories disagree. Summing under the reference along its stopped path bounds total variation by $5g$ times its expected waiting. Testing therefore needs $\Omega(1/\eps)$ even if all ages are logged. Any nonzero reset overhead or high-rate cutoff requires separate accounting.

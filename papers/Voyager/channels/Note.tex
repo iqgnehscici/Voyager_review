@@ -1,0 +1,283 @@
+\documentclass[11pt,a4paper]{article}
+\newcommand{\secmark}{A}
+\newcommand{\headkind}{Independent technical note}
+\newcommand{\runningtitle}{Local rearrangements in a drifting ring}
+\input{../shared/layout}
+\fancyfoot[L]{\footnotesize\sffamily\color{graytext}Voyager \enspace /\enspace 16 December 2026 \enspace /\enspace Research draft}
+\newcommand{\ceil}[1]{\lceil #1\rceil}
+\newcommand{\fl}[1]{\lfloor #1\rfloor}
+\newcommand{\ZZ}{\mathbb Z}
+\begin{document}
+\cover{Observation geometry \enspace / \enspace Technical note}{How much of a transfer table reveals\\a local rearrangement under drift?}{Two ordered images, one fixed spatial code, no velocity fit}
+\noindent
+When particles cannot pass one another on a ring, the origin of their ranks can still drift by many places. Two images may therefore disagree everywhere without a single neighbor exchange. We ask how much information from the second image is enough to refute this explanation, even when the drift is unknown.
+
+\medskip\noindent
+\textbf{Answer.} Suppose a departure from a clean shift can affect any $w$ consecutive ranks among $m>w$. Let $h$ consecutive global shifts be possible. Put $Q=m/\fl{m/w}$. As $w\to\infty$ the least number $d$ of individually read origin--destination channels in a fixed coloring obeys
+\[
+ \boxed{\displaystyle d=(1+o(1))\,Q\min(h,Q).}
+\]
+There is no penalty for another decade of circumference when the ring is already large compared with the defect. There is a large penalty for unknown motion. If $h$ grows from one to $\ceil Q$, the cost goes from linear to quadratic in $w$. With arbitrary aspect ratio the integer $\fl{m/w}$ matters. A single total count of home returns fails completely at $w\ge3$, even with arbitrarily many colors. The full vector of diagonal counts has precisely one exceptional design. Both conclusions allow different colors at the two ends.
+
+\begin{figure}[h]
+\centering
+\figfile{channel_scales}
+\caption{A timing uncertainty and a spatial window. (a) Leading cost on a very large ring. (b) With all shifts allowed the leading occupied fraction of the $m^2$ position pairs is $1/\fl{m/w}^2$ when expressed as the \emph{number of recorded channels} divided by $m^2$. Each channel can stand for multiple pairs. Filled ends select the value at integer aspect ratios. (c) Exactly optimized finite designs, with $h$ in the legend. The irregular small examples should not be fitted to a smooth power.}
+\end{figure}
+
+\noindent\textbf{Scope.} We count separately retained cells of one table. Analog sums, several independent cameras, coding a whole table in one real number, and calibration of real markers are different tasks. The proofs are deterministic. We include exact small cases, a failed code and an offline check on public particle coordinates. The measured records contain no experimental dye assignment.
+
+\clearpage
+\section{A physical question with an adversarial definition}
+Classical single-file studies have confined colloids to circular channels \cite{Wei}. Their question about self-diffusion concerns the way particles move. Here the object is a measurement of relative order. The practical ambiguity arises when two images can be compared but the identities of all particles have not been recorded. The example in \cref{note:data} uses a different physical system, the outer ranks of driven grain clusters \cite{Mitu,MituData}. The photographs motivate a geometry. We impose an explicit mathematical promise to obtain a zero-error guarantee.
+
+Index $m$ occupied angular ranks counterclockwise by $\ZZ/m$. Write $S_k(i)=i+k$. We wish to decide
+\[
+ H_0:\pi=S_k,\qquad
+ H_1:\pi=S_k\sigma,\quad \sigma\ne I,\quad
+ \supp\sigma\subseteq\{j,\ldots,j+w-1\}.
+\]
+The alternative allows a transposition, a rotation or any shuffle of an unknown local window. Here $2\le w<m$ and $k$ lies in a specified interval of $h\le m$ consecutive residues. The two hypotheses can use \emph{different} shifts. By choosing the reference for the destination labels we take $0\le k<h$. The inverse viewpoint with a defect after the drift gives exactly the same classes. The hypotheses are disjoint since a nonzero shift moves every rank. A defect followed by its inverse between images is invisible by definition.
+
+The observer chooses two words $a,b$ before the motion. The first colors the initial occupants and the second specifies groups of destination ranks. A table entry is an integer
+\[
+ T_{uv}(\pi)=\#\{i:a_i=u,\ b_{\pi(i)}=v\}.
+\]
+A design specifies any subset of these entries, including possibly all of them. They are read with no error. A working design separates the two sets of possible readings. Write $d_*(m,w,h)$ for the minimum subset size, optimizing over words. Let $q_*$ denote the least alphabet size (the larger number of distinct symbols in the two words) with full readout. Put
+\[
+ r=\fl{m/w},\qquad Q=m/r,\qquad w\le Q<2w.
+\]
+
+\begin{theorem}[Spatial and temporal costs]\label{note:main}
+Both words need at least $\ceil Q$ colors. The following estimates hold uniformly as $w\to\infty$.
+\begin{align}
+ q_* &= Q+O(\sqrt w) &&(1\le h\le m),\label{note:color}\\
+ d_*(m,w,1)&=\ceil Q-1 &&\text{exactly},\\
+ d_*(m,w,h)&=(1+o(1))Qh &&(1\le h\le\fl Q),\label{note:band}\\
+ d_*(m,w,h)&=(1+o(1))Q^2 &&(\ceil Q\le h\le m). \label{note:full}
+\end{align}
+For all $h$ the order is $Q\min(h,w)$. If $r\to\infty$ the leading equivalent for all $h$ is $w\min(h,w)$.
+\end{theorem}
+The $h=1$ finite equality holds for all allowed $w$. The transition is at $Q$, which can approach $2w$ when the ring is just too short for two disjoint windows. Neither $q_*$ nor $d_*$ is an entropy or a photon budget.
+
+\block{Connecting to elapsed time}
+If a common rotation can advance at most $\nu$ ranks per time unit in a known direction, and every integer displacement up to that bound is admitted, an interval $T$ gives $h=\min(m,1+\fl{\nu T})$. This is a bound on the support of a nuisance parameter. It is not a law of Brownian motion. Under Brownian drift even a short time may give nonzero probability to every shift, so this worst-case zero-error criterion saturates immediately. A tolerable tail error permits a smaller interval, with that error added to the guarantee. Any time dependence of the defect width $w$ must also be supplied.
+
+\section{Local injectivity and a finite-band detector}
+If two sites within a single $w$-window share a source color, transposing them leaves the entire table unchanged. The same reasoning after shifting the window applies at the destination. Thus \emph{each} word is injective on every window and each color appears at most $r$ times. This proves the color lower bound. All origin colors whose rows are entirely unobserved, taken together, must also be $w$-separated. Otherwise one transposition would be invisible. At most $r$ positions can be in that union, and $d$ retained cells can involve at most $dr$ more positions. Hence $d_*\ge\ceil Q-1$.
+
+\block{Construction for $h\le\fl Q$}
+Write $m=rq+a_0$ with $q=\fl Q$ and $0\le a_0<r$. Form $r$ copies of $0,1,\ldots,q-1$ and append the \emph{same} new symbol to each of any $a_0$ copies. Both words are this cyclic word. Equal symbols are at least $q\ge w$ steps apart, and the alphabet has size $\ceil Q$. If $h=1$, retain all but one diagonal entry. A nontrivial redistribution affects at least two differently colored positions. Thus one of the retained counts must fall, proving the finite equality.
+
+For larger $h$ retain every entry used by at least one allowed clean shift. If the readings agree with some clean shift, the retained entries already sum to $m$, so all unobserved entries vanish. If $r\ge2$, at least one occurrence of $0$ is untouched. Its destination color is $k$, since the shift is less than $q$. In any clean table the whole row for $0$ goes to the single color given by the shift. Consequently the clean comparator must have the true shift. When $r=1$, all colors are distinct and any unaffected site gives the same conclusion. At fixed shift the affected source colors are distinct, as are their destination colors, so no nonidentity permutation can preserve the full table.
+
+Each base color has at most $h$ base destinations, since a crossing of the extra symbol shifts a wrapped target back by one. Only the last $h-1$ base colors can also see that extra symbol. Its own row can see at most $h$ destinations. Thus
+\[
+ d_*\le qh+2h,\qquad q_*=\ceil Q\quad(h\le\fl Q).
+\]
+The construction can fail outside its range. At $m=7,w=3$ with the word $0123012$, the clean shift by one and the permutation $5640123$ have identical tables. The latter rotates the first three positions by one and then shifts by four. Splitting just position zero distinguishes this pair. The general all-shift guarantee requires another argument.
+
+\section{The cost of hiding cells}\label{note:squares}
+Call a position pair $(i,j)$ hidden when its color pair is unmonitored. Consider four position pairs
+\[
+ (i,j),\quad (i+t,j),\quad (i,j+t),\quad(i+t,j+t).
+\]
+If $1\le t<w$ and $j-i$ is an admitted shift, they cannot all be hidden. The clean shift by $j-i$ and the same shift following a transposition at $i,i+t$ would then agree on every observed cell. The test therefore excludes a specific four-point pattern, an axis-aligned square of any sufficiently small positive integer side.
+
+\block{All shifts}
+The finite multidimensional Szemer\'edi theorem \cite{FK} applied to the four vertices of the unit square bounds the number of hidden sites in any $w\times w$ position grid by $\eta(w)w^2$, where $\eta(w)\to0$. A translated grid can wrap around the ring. In its unwrapped coordinates every square in it has side less than $w$. Each position pair belongs to exactly $w^2$ translated grids. Thus at least $(1-\eta(w))m^2$ position pairs are observed. One channel covers at most $r^2$ such pairs. This proves the all-shift case of the lower bound in \eqref{note:full}. The density theorem gives a qualitative asymptotic and we use no asserted finite rate of convergence.
+
+\block{A growing band}
+In the strip $0\le (j-i)\bmod m<h\le w$, count translated $s\times s$ grids with $s=\fl{\sqrt h}$ lying wholly inside. The strip has $mh$ entries. Apart from at most $2ms$ entries at its boundaries, every site has all $s^2$ covering grids inside the strip. Each grid has at most $\eta(s)s^2$ hidden sites and there are at most $mh$ grids. Hence the hidden fraction is at most $\eta(s)+2s/h$. For each source site the destinations in the strip have distinct colors. Each channel therefore covers at most $r$ physical pairs within the strip, giving the claimed lower bound when $h\to\infty$.
+
+\block{An elementary bound}
+For a fixed clean shift within an arbitrary $w$-window, let $z$ clean entries be hidden. Each pair of hidden alignments forces at least one of the two cross entries to be observed. Local injectivity makes these charges different for every pair, and disjoint from the $w-z$ monitored clean entries. Thus $d\ge w-z+\binom z2$. If $d\le 2Qh$ and $h$ stays bounded then $z\le 1+\sqrt{2d}=o(w)$. Average over all translated windows. The rest of the argument for the strip now applies. A subsequence with either bounded or diverging $h$ proves uniformity. For all shifts, a single channel hits at most $r$ clean positions as the shift ranges over $m$ values for one fixed window. Thus some shift has $z\ge w-d/Q$. This already implies $d\ge w^2/8$ for $w\ge4$ without the density theorem.
+\input{cap}
+\section{Distinguishing all shifts at almost the minimum alphabet}
+For the leading upper bound the difficult case is a circumference incommensurate with the window width. A periodic word with an incomplete final copy can be locally injective and still confuse a roll of a single window with a different global shift. We give a construction that prevents this alias. Throughout this proof $w\ge256$ suffices. For $r=1$ all labels can be distinct, at the lower bound.
+
+\subsection{A lift of the color indices}
+Choose $1\le l\le r$ and an integer $q\ge m/l$ with $q>w$. Put $\lambda=ql/m$. Give both words the colors
+\[
+ A_i\bmod q,\qquad A_i=\fl{\lambda i}\quad (i\in\ZZ).
+\]
+Since $A_{i+m}=A_i+ql$, this is well defined around the circle. Every window has distinct colors. The lift is strictly increasing, with span at most $\ceil{\lambda(w-1)}\le q-1$ on the window. Some positions will be refined into private colors, from which one can always aggregate back to the base word.
+
+Assume a defect before $k$ gives the clean table of $k'$. A clean shift $k$ has just two possible base color offsets, $\fl{\lambda k}$ and $\fl{\lambda k}+1$ modulo $q$. At least one position is unaffected. Choose an integer $b$ so the two-element interval for $k'$ translated by $bq$ intersects the one for $k$ at the offset of this position in the lift. The union has span at most two. Lift the destination of each slot by adding the unique appropriate offset in the translated interval to $A_i$, calling the result $C_i$. Write $B_i=A_{i+k}$. Then
+\[
+ |C_i-B_i|\le2,\qquad C_i=B_i\ \text{outside the affected window}.
+\]
+Indeed, agreement with the clean table at $k'$ forces its support condition site by site. Outside the window congruence in an interval of length two forces equality.
+
+\block{The only possible alias}
+Unwrap the window into $w$ successive indices. The $C_i$ are strictly increasing there. Consecutive $A_i$ increase by at least one and the offsets differ by at most one, while the destination colors are distinct. The span of $C_i$ is at most $q$ and cannot equal $q$ by distinctness. Hence $B_i$ and $C_i$ list the same residues in cyclic order. Extend the \emph{window list} $B$ in both directions by period $w$ and increment $q$. For some integer $t$ we have $C_i=B_{i+t}$ in this extension. Summation over the original window gives
+\begin{equation}
+ tq=\sum_i(C_i-B_i)=m(\lambda k'+bq-\lambda k).\label{note:sum}
+\end{equation}
+The second equality sums lifted offsets over a whole ring. The clean $k'$ offset is determined by each pair of residue colors, and $\sum_{i=0}^{m-1}(A_{i+k'}-A_i)=qlk'$ by telescoping. Thus the table determines the lifted sum. Since $|t|q\le 2w<2q$, a nonidentity shuffle requires $t=\pm1$.
+
+\subsection{Large numbers of windows}
+If $r\ge\sqrt w$, choose $l=\fl{m/(w+3)}$ and $q=\ceil{m/l}$. Since $m/(w+3)$ is at least of order $\sqrt w$, $q=w+O(\sqrt w)$. The span on the window is at most $\ceil{\lambda(w-1)}\le q-4$. A roll by one place in either direction has to cross a gap of at least four, contradicting the bound of two. No private positions are needed.
+
+\subsection{Small numbers of windows}
+For $2\le r<\sqrt w$ take $l=r$ and $q=\ceil Q+1$. Mark every $\fl{w/32}$th position starting at zero and give each marked site its own private color. This increases the alphabet by at most $O(r)=O(\sqrt w)$.
+
+If $t=1$, every $C_i-B_i$ on the window is strictly positive. A private source row specifies its destination base color, so on any marked $i$ in the window \eqref{note:sum} gives
+\[
+ C_i-B_i=\fl{\lambda(i+k)+q/m}-\fl{\lambda(i+k)}.
+\]
+Thus $\lambda i$ modulo one, over all marked $i$ in the window, must lie in a single circular arc of length $q/m$. For $t=-1$ one subtracts $q/m$ and obtains the same length. In either case this is impossible. Indeed $(\lambda-1)m$ is an integer, including for a window across zero. Consecutive marked positions are separated by at most $w/32$ and
+\[
+ \frac{1}{Q}\le\lambda-1<\frac{2}{Q},\qquad
+ Q<1.5w.
+\]
+The increasing sequence $(\lambda-1)i$ thus has steps at most $1/16$ and span at least $(w-1-2w/32)/(1.5w)>0.61$. If the sequence fits in a circular arc of length $q/m\le1/2+2/m$, its lift either fits in one copy of that arc or takes a step across the complementary gap. Both are excluded. This proves \eqref{note:color}. Reading the whole table gives \eqref{note:full}, and monotonicity in $h$ proves the remaining assertions of \cref{note:main}.
+
+\subsection{A simpler finite construction}
+For $m<5w$ distinct colors suffice. Otherwise divide the ring into five successive arcs differing by at most one in length. Color each position by the arc name and its index within the arc modulo $w$. This takes at most $5w$ colors and is locally injective. In the table aggregated to arc names a row gives the overlap of a translated arc with the stationary arcs. Each row has at most two positive entries. Two fix the starting position uniquely. A single positive entry can be shared by two different shifts only for a short arc entirely inside a longer one.
+
+Between distinct shifts at most two rows can therefore agree. The number is at most the smaller of the counts of short and long arcs, since the short arcs are disjoint and two cannot fit in one long arc. Changing a window of length $w$ can affect at most two rows. It cannot counterfeit a different shift. Local injectivity then rejects the actual change. With nine arcs the minimum row distance is at least five, sufficient to recover the unknown shift even in the presence of a defect. If $2w<m<9w$, use all identities and the strict majority displacement. Recovery of the location of the defect is a separate question.
+
+\section{What is lost in a return count?}\label{note:erasure}
+Here the source and destination words use a common alphabet of unrestricted size. A home return means equality of the two symbols. The vector $D=(T_{uu})_u$ and the count $Z=\sum_u D_u$ are two different compressions of the full readout. We now allow \emph{all} shifts.
+
+\begin{theorem}[Sharp erasure boundary]
+For $3\le w<m$, the single count $Z$ always fails. Even if the drift is subsequently revealed to the decoder, at most $\fl{m/3}$ shifts can be protected against every local three-slot perturbation by any given words. The diagonal vector $D$ works exactly for $w=3$ with $3\mid m$ and two repeats of the same three distinct symbols in opposite cyclic orders, up to phase and labeling.
+\end{theorem}
+\begin{proof}
+A repeat in either word within a window permits an invisible swap at every drift, by choosing the window location. Otherwise examine a source triple and the three destinations under a clean shift. The $3\times3$ matrix of possible equalities of symbols is a partial matching. If the number of common symbols is $s$, the number of local assignments with each possible match count is
+\[
+\begin{array}{c|rrrr}
+ &0&1&2&3\\\hline
+ s=0&6&0&0&0\\
+ s=1&4&2&0&0\\
+ s=2&3&2&1&0\\
+ s=3&2&3&0&1
+\end{array}
+\]
+This follows by placing the $s$ possible matches along the diagonal and enumerating the six bijections. The clean local count must be unique to detect all changes, requiring at least two matches. Any two such shifts share a matched position in this fixed triple, so the shifts are separated by at least three ranks. This proves the bound for $Z$. It is attained for $w=3$, $m\ge6$ divisible by three with the same period-three word at both endpoints and the aligned shifts. Those shifts have $Z=m$, and a local change on a triple gives neither $m$ nor the other clean value zero.
+
+For $D$, every clean triple must have at least one match. Otherwise it has one of at least two assignments with zero matches, leaving $D$ unchanged. Averaging over $k$ gives at most $3\fl{m/w}/m$ matches for a fixed triple. Consequently $w=3$, $3\mid m$ and equality must hold throughout. Each symbol in the source triple must occupy $m/3$ positions of the target. The two words therefore use precisely the same three symbols. The no-repeat rule forces period three, and exactly one match per triple for all shifts forces opposite orientations.
+
+Conversely, under opposite orientations all matches have one common symbol at each shift, with $m/3$ copies. There is one match on each triple. The matching of a given single specified symbol, with neither of the other two matched, determines the other two assignments uniquely. A local change must alter $D$. At least $m/3-1\ge1$ matches of the original symbol survive outside the triple, so a clean vector based on another symbol cannot be mimicked.
+\end{proof}
+
+Thus the diagonal vector has one exceptional survivor even though the total fails. This distinction assumes separate integer readings. A single sum with unlimited precision and geometric weights of base $m+1$ could encode $D$ losslessly. We make no analog bit-capacity claim.
+\section{One neighboring exchange}\label{note:word}
+The value $w=2$ has a particularly economical solution. Every allowed perturbation is just one adjacent transposition superposed on an unknown shift. We give the exact minimum pigment count, including one small exception.
+
+\begin{theorem}[A single neighboring transposition]\label{note:adj}
+With all shifts allowed, $q_*(m,2,m)=2$ for even $m\ge4$, equals $4$ for $m=5$, and equals $3$ for every other odd $m\ge3$. The upper bounds use the same word at both ends.
+\end{theorem}
+
+\block{Checkerboards}
+Both words must separate adjacent slots. The clean table at $k$ is $N(k)$. A swap at $i,i+1$ changes it by
+\[
+ (e_{a_i}-e_{a_{i+1}})(e_{b_{i+1+k}}-e_{b_{i+k}})^\top .
+\]
+Thus a sufficient condition is that no two clean tables differ by such a signed unit rectangle. This condition admits exact verification. Even rings allow alternating $01$ with each clean table supported on the diagonal or antidiagonal. A single defect makes all four entries positive. Odd rings require at least three colors. A proper three-coloring of a pentagon is $01012$ up to rotation and relabeling, because the counts must be $2,2,1$. Independent rotations of either word only reindex the hypotheses. On this word a shift by two following a swap at $0,1$ gives the clean table at shift four. The word $01203$ has clean tables separated in entrywise $\ell^1$ distance by at least six, and a swap costs four.
+
+\block{Odd rings with three colors}
+The following words work. Parentheses denote concatenation by repetition.
+\[
+ \begin{array}{c|l}
+  m & a=b\\\hline
+ 4j+3,\ j\ge0 & (0102)^j012\\
+ 9 &010121202\\
+ 13 &0101021201212\\
+ 4j+13,\ j\ge1 &(0102)^j0101210202102
+ \end{array}
+\]
+The separate $m=13$ line is necessary for this construction. The originally proposed last word at $j=0$ failed on 10 of 169 shift--swap pairs. That outcome and the replacement are retained in \ttt{wind_small.csv}. The measured groups have sizes seven and eight and were unaffected.
+
+\subsection{Finite proof for all word lengths}
+We supply enough information to reproduce the integer certificate in \ttt{slot_certificate.py}. All finite sizes $3\le m\le69$ were checked directly by comparing every shift and every adjacent transposition with the clean set. In the five-site lower test we checked the $5\times5$ ordered pairs of words fixing first two distinct symbols at $0,1$. To cover the infinite tail, consider a suffix of length $l=3$ or $13$, put $m=4j+l$, and take $j=J+y$, $J=14$, $y\ge0$. Keep the upper-left $2\times2$ block of a table, since its margins determine the rest. Use $N(-k)=N(k)^\top$ to reduce to $0\le 2k\le m-1$.
+
+Let $B(k)$ denote the table for the four-site periodic word $0102$ at offset $k$. For $k<l$ take $k_0=k$, $x=0$. Otherwise $k=k_0+4x$ for $l\le k_0<l+4$, $x\ge0$. The affine formula is
+\[
+ N_j(k)= N_J(k_0)+ y B(k_0)
+             +x\{B(k_0-l)-B(k_0)\}.
+\]
+For $k\ge l$ the bulk-to-bulk portion has $4j-k$ nonwrapping origins and $k-l$ wrapping origins. Their offsets modulo four are $k$ and $k-l$. Both suffix crossings have length $l$ and are unchanged by steps of four in $k$. For $k<l$ the suffix-to-suffix portion is also constant in $j$. This proves the formula by counting.
+
+For each pair of affine cases, including transposes, subtract the tables and set the difference equal to each of the 18 signed corner blocks of unit rectangles. These come from the three choices of a pair of row symbols, three choices of column pair and two signs. Each system has variables $x,x',y$ and includes nonnegativity and both upper bounds on the shift. Encode equalities as pairs of inequalities. An inactive variable can be fixed to zero or left free with its upper bound, since zero is feasible for that bound. To eliminate a variable, retain the rows with its coefficient zero and combine every pair of opposite coefficients $a>0>b$ with multipliers $-b,a$. For integral variables divide each row by the positive gcd of its left coefficients and round the right side down. Every step is necessary for feasibility. A negative right side with all left coefficients zero is a contradiction.
+
+The two suffixes give $14^2+34^2$ ordered pairs of cases and 24,336 systems. Contradictions occur before elimination in 10,284 cases, then in $5,600$, $3,712$, $4,740$ cases after one, two, three eliminations. No inference from a bounded word-length search is required. This completes the proof of \cref{note:adj}.
+
+\section{Reproduction and independent numerical checks}
+\block{Exact channel minima}
+The fixed tests in \ttt{protocol/CHANNEL.md} are synthetic. For each pair of words, form every pair of one clean and one dirty permutation. Record the set of cells on which their integer tables differ. Valid measurements are precisely hitting sets of these differences. A zero difference disables the pair of words. Enumerate words up to label renaming and one simultaneous cyclic rotation of the sites. The source and destination need not be equal. Local injectivity is necessary, so only proper words on all $w$-windows enter the search.
+
+The exact solver in \ttt{channel_cover.cpp} branches on a still unhit constraint. At least one member must be chosen. Earlier choices from that same constraint can then be excluded to partition the search. A collection of disjoint constraints gives a lower bound on further choices. Supersets of other constraints are redundant. The algorithm drops a branch only if no improvement is possible. For $m\le5$ a second search explicitly visits all subsets below the current incumbent and compares their constraints directly. The original slow enumeration was replaced before completing the grid. Both procedures agree at all 144 small word pairs tested.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Exact numbers of retained cells. Entries show the minima for $h=1,w,m$, respectively. All 33 instances finished, comprising 13,821 word pairs across the grid.}
+\begin{tabular}{clll}\toprule
+$m$ & $w=2$ & $w=3$ & $w=4$\\\midrule
+4& $1,1,1$ & $3,5,6$ & outside the promise\\
+5& $2,2,5$ & $4,7,10$ & $4,9,10$\\
+6& $1,1,1$ & $2,3,3$ & $5,12,15$\\
+7& $2,2,3$ & $3,5,10$ & $6,15,22$\\\bottomrule
+\end{tabular}
+\end{table}
+
+For instance at $m=7,w=3,h=7$, a minimizing pair is $0120134$ and $0120314$ with mask \ttt{0x120e0d5}. Bit $uK_b+v$ from the least significant end reads $(u,v)$, where $K_b$ is the number of target symbols. We directly verified each optimal mask on position pairs, including the absence of a forbidden hidden square. See \ttt{channel_small.csv} and \ttt{channel_improvements.csv}. These exact finite costs can be well below the asymptotic expressions.
+
+\block{Construction checks}
+\ttt{channel_scale.py} verifies local injectivity, the shift-revealing row and the retained cell count in 109,462 bands on 3,081 pairs $(m,w)$ through $m=80$. The large construction is checked via deterministic inequalities, avoiding an $m^2$ allocation. The 368 pairs in \ttt{channel_lift.csv} include 32 distinct-label cases, 103 gap constructions and 233 private-color constructions. In the latter, the minimum computed separation between the lower bound on required arc length and the allowed arc length was $0.12528$. The finite-band illustration first compared two identical words under different descriptions. The attempted separation failed outside the band. The file \ttt{channel_alias.csv} records this collision explicitly.
+
+\block{A further counting check}
+The new intermediate-band argument was checked separately after the initial construction tests. We minimized the number of cells used by clean shifts, before selecting channels. For each $m\le16$, $r\ge2$ and $w<h\le\fl Q$, enumerate source partitions into cyclically separated sets. For any candidate destination group $D$, its cost is the number of source groups whose $h$-step unions intersect $D$. The minimum over ways to partition remaining sites $U$ obeys the recursion
+\[
+ f(U)=\min_{D\subseteq U,\,\min U\in D}\{\mathrm{cost}(D)+f(U\setminus D)\},\qquad f(\varnothing)=0 ,
+\]
+where $D$ must have cyclic spacing at least $w$ and the full remaining set is allowed. Skip a source partition if the number of rows times $w$ already meets or exceeds the best known value. Of the 13 cases, ten attained $\ceil{Qh}$, and three exceeded it. For instance, $(11,4,5)$ needs 32 cells in the union against a lower bound of 28. Another 4,752 constructed pairs of words checked (i)--(iii) and the bound, with 1,108 using $F>B'$. See \ttt{channel_union.py}, \ttt{channel_fast.cpp}, \ttt{channel_union.csv} and \ttt{channel_dual.csv}. None of these finite checks supplies the asymptotic density theorem.
+
+\block{Alternative defects}
+At seven and eight sites the designed full tables detected $49/49$ and $64/64$ single adjacent swaps with all possible shifts. Contiguous three-cell sectors detected $9/49$ and $9/64$. Under all transpositions, including distant ones, the designed tables gave $90/147$ and $128/224$. For two disjoint adjacent swaps the results were $58/98$ and $160/160$. At eight positions the alternating table misses \emph{every} individual transposition of even distance. All reported denominators are finite enumerations, with no sampling error. \ttt{wind_stress.csv} includes the best and worst shifts and defect locations. \ttt{wind_alias.csv} gives the collisions. Cyclic relabeling of the origin does not affect the all-shift guarantee.
+
+\section{What can be seen on measured trajectories?}\label{note:data}
+\block{Question}
+If a clean cyclic shift is a plausible description of the outer shell in a grain cluster, can a table refute that description without resolving all particle names? This test concerns a digital reduction of the endpoints. No motion model is fitted. The previously examined coordinates provide a stress set where both order-preserving and order-changing rank records occur.
+
+\block{Inputs}
+Use \ttt{data1.xlsx} and \ttt{data2.xlsx} from the public repository associated with the measurements of Mitu and coauthors \cite{Mitu,MituData}. Verify file and Git blob identifiers with \ttt{plasma_io.py}. Follow the paired position columns after the numeric header. Use six groups A--F starting at columns $9,18,27,36,46,56$ (zero based) with $9,9,9,10,10,10$ positions and the first $362,1424,1001,1336,1129,967$ complete frames. The grouping and persistent column identities are assumptions about the archive. The groups need not be independent experiments.
+
+At each frame subtract the centroid. Follow the original outer $m=N-2$ columns determined by radius in frame zero, even if a column later changes shell. The reference ray is the original inner-pair axis, whose angle is lifted as one half the unwrapped phase of the square of the joining vector. For a pair of frames, give this axis the same uniform random angular offset at both ends. Sort counterclockwise from the ray. The tracked column links the earlier and later ranks and supplies the reference permutation. Compute the law exactly for the tabulated angles by splitting the offset into intervals at all endpoint angles. Within each interval both rank lists are constant. All starts at each lag $15,30,60,120$ have equal weight. Frame indices, angles and detector colors are part of this reconstruction. There is no evidence that an optical instrument used these markers.
+
+\block{Prior screening}
+The same groups had already been inspected. The earlier screen required persistent shell shape, small phase steps, no duplicates and small adjacent track displacements. A, B, D and E passed and their rank supports were known to be cyclic. C and F failed the screen. We keep both as stresses, with the same wiring of columns and the same lags. In C and F the two innermost columns change from the frame-zero set in $29.7\%$ and $40.6\%$ of frames respectively. A rank defect can result from a shell excursion, tracking ambiguity or axis selection. It cannot, on these data, identify the history of physical collisions.
+
+\begin{figure}[htbp]
+\centering\figfile{channel_views}
+\caption{Offline replay on stress groups C and F. The pale bar gives the mass of all permutations outside the shifts, with its darker subset exactly one adjacent transposition from a shift. Symbols show the certifiable lower bound using a single table under each design. The same endpoint permutations were used for all four. The number of physical films is unchanged by averaging over many ray angles.}
+\end{figure}
+
+\block{A sharp range without a promise}
+For an observed table $T$ with row and column sizes $u_i,v_j$, the number of consistent permutations is
+\[
+ |\mathcal P(T)|=\frac{\prod_i u_i!\prod_j v_j!}{\prod_{ij} T_{ij}!}.
+\]
+First split each source group by destination, then assign the individual destination slots. Any permutation table with a repeated source label has an indistinguishable alternative obtained by swapping those two sources. In particular no clean shift is certified as such against unrestricted permutations by that table. For example word $0102012$ gives 24 consistent permutations at shift zero and 576 at shift three. If instead the table is absent from the list of all clean tables, the departure is certain.
+
+For any table distribution, sum the masses with \emph{no} compatible shift for the lower bound on the non-shift probability, and sum the masses admitting \emph{some} non-shift for the upper bound. These bounds are sharp if the unknown ensemble may choose freely inside each table fiber. They need not be sharp under one common trajectory model. All upper bounds in this comparison are one.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Equal-weight averages of the four lag-specific probabilities in the inner-pair frame. The design column gives the lower bound from $0102012$ or $01010101$. Arcs use $0001122$ or $00011122$. Split uses $0012121$ or $00012121$. Binary uses marks at $\{0,1,3\}$ or $\{0,4\}$, with the other ranks unmarked.}
+\begin{tabular}{lrrrrrr}\toprule
+Group & Outside & One defect & Design & Arcs & Split & Binary\\\midrule
+A,B,D,E (each) &0&0&0&0&0&0\\
+C &.17655&.11478&.15069&.07575&.15209&.08956\\
+F &.23811&.14832&.23811&.07721&.17593&.09244\\\bottomrule
+\end{tabular}
+\end{table}
+The design catches all of the one-defect mass in C and F, as required by construction. It need not win on other defects. The split word does slightly better overall in C. In the four ordered groups there are no positive examples. The performance guarantee there is a counterfactual test using inserted defects. These results do not establish a probability of passing in a single-file liquid.
+
+\block{Reproduction}
+Run the stages \ttt{measured} then \ttt{ranks} using the provided reproduction driver or use the archived summaries. \ttt{WIND.md} was fixed after the rank observations and before the defect benchmark. \ttt{slot_defect.py} enumerates the full $m!$ small state spaces and checks the analytic fiber sizes. \ttt{slot_winding.py} measures the primary and two control axes. All $6\times4\times3\times4$ group, lag, axis and design outcomes are in \ttt{wind_views.csv}. The extra axes are fixed in the laboratory and the lifted outer harmonic. \ttt{slot_plots.py} draws the two figures. For geometric calibration, the earlier scripts \ttt{slot_rank.py}, \ttt{rank_score.py} and \ttt{slot_run.py} are retained. Arithmetic certificates were reviewed by AI systems. Independent human verification is pending.
+
+\bibliographystyle{apsrev4-2}
+\bibliography{../shared/references}
+\end{document}

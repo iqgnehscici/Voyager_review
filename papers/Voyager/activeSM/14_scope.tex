@@ -1,0 +1,35 @@
+\section{Scope of the inference and reproducibility}\label{a:limits}
+
+\subsection{What the test changes}
+A persistent ambiguity in interpreting particle motion is that a slow tracer, a long permutation of occupants and an elementary collective event refer to different observables. Ringlike rearrangements and vacancy-mediated motion are among the interpretations of particle trajectories in interacting materials~\cite{Meer,Defect}. In glassy dynamics measurements of overlap fluctuations and correlations of mobility are established techniques~\cite{Glass,Block}. The quantity $J_2$ includes returns of \emph{distinct} particles to their own origin cells. The distinct-index restriction matters when comparing orders, since powers of an ordinary sum also include repeated factors.
+
+We do not claim a new projection identity, a new general theory of signed permutations, a new efficiency correction, or an experimental detection of a cyclic rate. The question addressed here is which overlap correlations first discriminate two specified many-body mechanisms when the entire single-tracer law is fixed. The signal can disappear identically at some resolutions. At others, even the \emph{order} of the dependence of acquisition cost on efficiency changes. A comparison of two-point structure factors alone does not exclude the alternative in Table~\ref{a:tab}. At a fixed order the transfer test is constructive on irregular networks and requires no spectral power law.
+
+\subsection{Limitations that affect experimental design}
+\begin{enumerate}
+\item A real test of the mechanism would require independent calibration of the tracer rates, a means of preparing the same pattern repeatedly, a way to change the fraction of collective events without changing single-tracer transport, and measurements at specified stopping times. One could first compare two known programmed dynamics in a particle or site simulator and vary only the resolution and readout contrast. That would be a controlled test of the observation protocol. Inference in a material would also have to rule out competing generators.
+\item Exact calibration matters. Errors in $w$, in false hits or the preparation can create a lower-order signal. The four-site analysis covers a specified split of one bond. It does not guarantee robustness to generic unknown nuisance parameters. Correlated readout noise changes the polynomial channel. Long-range simultaneous events can change the live-time exponent even when their rates are known.
+\item The positive generator identity and nonnegative diversions prevent cancellation at exponential ages. Neither a signed change between two unknown collective models nor a deterministic lag follows merely by substituting into the argument. A count with small $q$ need not be cheaper over an experimentally accessible efficiency range.
+\item Coarse-graining and elimination have separate roles. Nested grouping orders the visibility tests. Projected propagation can carry memory. No homogeneous graph limit or thermodynamic scaling of these constants is established. Even at nine sites the implied sample numbers can be prohibitive.
+\item The ground truth in Sec.~\ref{a:data} uses tracking from the same positions. It is conditional on column identities, geometry, tolerances, and coverage. The code comparison concerns endpoint features in archived trajectories. It supplies no independent readout record from which the error law \eqref{a:obs} could be tested.
+\end{enumerate}
+
+\begin{table}[ht]
+\centering\small
+\begin{tabularx}{\linewidth}{@{}lXl@{}}
+\toprule
+Sections & Claim & Evidence\\\midrule
+S1--S3&Projection, monotone order, order-two test and elimination&Finite algebra\\
+S4--S5&Preparation and serial cost including adaptive converse&Model theorem\\
+S6--S8&Order sequence, extra clocks and symmetry crossover&Model theorems\\
+S9--S10&Catalogue, exact rational laws, time series expansion&Enumeration and solves\\
+S10--S12&Risk, detector checks and finite rate maxima&Numerics with limits\\
+S13&Universal probe lower bounds and geometry-specific masks&Combinatorics\\
+S13&Performance at registered positions&Retrospective analysis\\
+S14&Prospective use on a physical system&Open\\\bottomrule
+\end{tabularx}
+\caption{Each result has a different scope. The tests on synthetic hosts do not establish exchange kinetics in the material.}
+\end{table}
+
+\block{Reproduction}
+All computation paths in these sections are relative to the supplied study root. In the recorded Python environment, run \texttt{python\ replay.py} in a fresh destination with the source workbooks available. The measurement, active, orders, parity, ranks and figure calculations are part of that complete run. Tables under \ttt{results/} include all grid rows and flags. \ttt{code/active_plots.py} reads stored tables without parameter optimization. Analytic claims can be followed without access to the tracked data. The release manifest distinguishes independent numerical paths, original analyses, reuses and the external data dependencies.

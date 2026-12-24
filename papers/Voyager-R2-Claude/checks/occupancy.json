@@ -1,0 +1,7 @@
+{
+  "checked_partitions": 451453,
+  "max_k": 44,
+  "random_seed": 620469,
+  "total_float_cases": 53760,
+  "max_error_relative_to_upper": 0.3759542695371009
+}

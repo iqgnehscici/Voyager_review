@@ -1,0 +1,27 @@
+\section{Checks for larger permutations and clock interference}\label{a:par}
+
+\subsection{First-contact arithmetic}
+For \ttt{protocol/PARITY.md} use total shuffler rate one. \ttt{parity_check.py} generates the terms that can survive the projection at degree $k$ in the generator, then sums signed classes for each $q\le r-1+k$. For $r=3,4$ two more calculations retain all paths to that degree, first in complete words and then in the partial representation, scaling the generator by $r!/2$ to clear denominators. The signed arrays including zero classes agree with the restricted calculation. For $r=5$ only the restricted computation was used. In the 57 rows for $r=3,4,5$ all 45 predicted zeros are exact, as are all 12 positive squared norms. At $r=5,k=4$ there are 9,600 signed classes with magnitude 24. The coefficient per unit $\eta$ is $16/68139225$ at $t^9$. For $r=3$ the conversion from rate one to a unit triangle multiplies the coefficient by three. See \ttt{par_contractions.csv}.
+
+\subsection{A separate count formula on an isolated face}
+For a permutation $\pi$ on $r$ differently labeled sites let $m(\pi)$ count its nonfixed sites. Put
+\[
+ u_j=\frac1{r!}\sum_\pi\one_{\{m(\pi)=j\}},\qquad
+ v_j=\frac1{r!}\sum_\pi\sgn(\pi)\one_{\{m(\pi)=j\}}.
+\]
+The jump distribution is constant on the two parity cosets. Multiplication of two independent uniform draws from given cosets gives a uniform draw from the product coset. The parity mean after Poisson time $t$ is $e^{-2\nu(1-\eta)t}$ and the no-event probability is $e^{-\nu t}$. Thus the unconditional mover law at exponential age is
+\begin{equation}
+ F_j(s)=a\one_{\{j=0\}}+(1-a)u_j+(c-a)v_j,\quad
+ a=\frac{s}{s+\nu},\quad c=\frac{s}{s+2\nu(1-\eta)}.
+\end{equation}
+For $r=3,4,5,6$ use $\nu=s=1$ and compare $\eta=0$ to $1/2$. At $b=0,1/8$ and $\alpha=b+(1-b)2^{-j}$ with $j$ increasing by four from zero to 32, the 72 entries in \ttt{par_yield.csv} have endpoint relative errors below $4.1\times10^{-9}$ against \eqref{a:light} and \eqref{a:fog}. In these examples the change in the first $r-2$ factorial coefficients vanishes because partial words with fewer than $r-1$ specified sites leave two exchangeable wildcards.
+
+\subsection{A shared age is essential}
+For the independent disjoint rotor in Sec.~\ref{a:clocks}, put $l=3+d_+$ and $\lambda_j=1-\cos(2\pi j/l)$, $j=0,\ldots,l-1$. Fourier diagonalization gives return probability $l^{-1}\sum_j e^{-\lambda_j t}$. A nonreturn moves all $l$ distinct colors. With $F$ the isolated triangle mover law at $\nu=3$, $\eta=g$, the joint mass of $i$ triangle movers and rotor return is
+\begin{equation}
+ B_i=\frac1l\sum_{j=0}^{l-1}\frac{s}{s+\lambda_j} F_i(s+\lambda_j).
+\end{equation}
+Place $B_i$ in bin $i$ and $F_i(s)-B_i$ in bin $i+l$, adding coincident contributions. Replacing $F_i(s+\lambda_j)$ by $F_i(s)$ integrates over two independent ages. At $s=1$ this error costs $0.086$ to $0.100$ in total variation over the five nontrivial rotor sizes and both parameter choices. All 30 nontrivial rotor checks over $s=1,3,32$ exceed $10^{-6}$. An independent solve on every phase and permutation, including the shufflers above and a no-rotor control at $g$ or $\eta=0,1/2$, agrees with the shared-age formula to absolute error below $1.3\times10^{-15}$ in 60 checks. See \ttt{par_inverse.csv}.
+
+\block{High-rate check}
+For $\alpha=1$ let $x$ denote either $g$ or $\eta$ and take $x=2^{-j}$ for $j=1,4,8,12,16,20,24,28,32,40$. Use $b=0,1/16,1/4,x,x^{1/2},x^{1/3},x^{1/5}$ and $s=2^i$ for $-4\le i\le52$. \ttt{parity_channel.py} uses 112 digits. The maximum of $sH^2$ is compared with $x^2/(x+b^{d_+})$ at each design. On all four isolated faces the maximizing rate is a grid endpoint for all 280 searches. Among six rotor settings including no rotor, 267 of 420 optima are also boundary choices. The predicted orders do not specify uniform numerical prefactors. In particular the smallest shuffler ratio to the order prediction is $1.2\times10^{-9}$. At $j=40$, the no-rotor to rotor peak ratios are $1.06\times10^{12}$ for $b=0,d_+=0$ and $1.26\times10^{12}$ for $b=1/4,d_+=1$. Both exceed the specified $10^5$ contrast. These are deliberately extreme synthetic examples. The order claim rests on Proposition~\ref{a:fake}. Tables \ttt{par_rates}, \ttt{par_peaks}, \ttt{par_pairs} record all rates, optima and two specified comparisons.

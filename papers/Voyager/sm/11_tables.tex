@@ -1,0 +1,27 @@
+\subsection{Counting the entries of a stored table}\label{sec:tabledata}
+We evaluated Proposition~\ref{prop:fixedtable} for eight prespecified settings in \ttt{protocol/TABLES.md}. The benchmark is the true equal-prior error computed from the discrete distributions. All settings use common reference weights, distinct colors and a fresh uniform initial state. We determined probabilities by summation, with floating-point rounding and no Monte Carlo uncertainty.
+
+First, multiply the six-state transition matrices with a color projection after each step, retaining every visible word up to 12 increments. Independently, keep the last color and the nine adjacent counts. On adding an increment $d$ propagate an unnormalized two-vector for the probability and the parity-weighted probability times $f$, by
+\[
+ \begin{pmatrix}p_d&d\\-bd&D_d\end{pmatrix}.
+\]
+Sum identical states after each update. The initial color can be fixed by symmetry when the table determines it. For singleton counts average over cyclic rotations of the starting color. The two independent summations agreed within $4\times10^{-16}$ in error for all common cells. We continued the second through 24 increments. Every error satisfied the expected nesting under further compression within $10^{-8}$. In a separate deterministic test of \cref{eq:boundary}, all 265,716 strings of 2 to 11 colors were recovered from singles and pair tables out to half length, rounding down.
+
+Next, for the row stochastic six-state matrix $P_*$ and the uniform stationary projector $\Pi_*$, sum the covariances of centered edge indicators over positive lags using $(\Id-P_*+\Pi_*)^{-1}-\Pi_*$. For indicators $F,G$ on edges, sandwich that matrix between the conditional mean of $F$ given the end and of $G$ given the start in the stationary inner product. Add the transpose for negative lags and the direct same-edge covariance. With $s$ the nine-vector of cyclic signed changes, the covariance difference predicted by \cref{eq:circulation} is $(V_0-V_1)ss^\top/36$, since $\|s\|^2=6$. The largest absolute entry error was $5.2\times10^{-14}$ or less against the $10^{-9}$ criterion.
+
+Finally we computed the distribution of $\sum d_i$ by Fourier inversion. Multiply each transfer above by $\exp(\mathrm i\theta d)$ and sum over $d$. Take the top-left entry of its $n$th power at $2\cdot 2^{17}+1$ roots of unity for $n=2^3,\ldots,2^{17}$. This exceeds the support width, so there is no aliasing. The largest absolute mass discrepancy was below $2\times10^{-15}$ and the total negative roundoff below $1.1\times10^{-10}$ per distribution. At eight increments the discrepancy against the direct sum was below $10^{-8}$. At the last length all eight signed-displacement errors were within $.003$ of \cref{eq:Verror} as required. The largest discrepancy was below $.000030$. This last check pertains to a scalar substatistic. It does not numerically optimize the nine-count table at that length.
+
+\begin{table}[htbp]\centering\small
+\caption{Errors at fixed alternatives. Left columns give the four dimensionless parameters. The full record and adjacent table have 12 increments. The last two columns give the net-displacement error at 131,072 increments and the common limiting error of net displacement and adjacent table.}\label{tab:storage}
+\begin{tabular}{rrrrrrrr}\toprule
+$e$&$\eta$&$\rho$&$t$&Full&Adjacent&Net&Limit\\\midrule
+.25&.50&.125&.04&.499892&.499892&.499552&.499552\\
+.25&.50&.125&.15&.499500&.499569&.499710&.499710\\
+.75&.25&.45&.04&.495832&.495834&.443147&.443137\\
+.75&.25&.45&.15&.472025&.474580&.464093&.464091\\
+.90&.10&.19&.04&.497356&.497357&.423920&.423890\\
+.90&.10&.19&.15&.479376&.481011&.451882&.451881\\
+0&.25&.45&.04&.500000&.500000&.500000&.500000\\
+0&.25&.45&.15&.500000&.500000&.500000&.500000\\\bottomrule
+\end{tabular}
+\end{table}

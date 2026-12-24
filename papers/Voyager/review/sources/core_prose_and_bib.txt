@@ -1,0 +1,203 @@
+@article{Aldous,author={P. Caputo and T. M. Liggett and T. Richthammer},title={Proof of {Aldous'} spectral gap conjecture},journal={J. Am. Math. Soc.},volume={23},pages={831--851},year={2010},doi={10.1090/S0894-0347-10-00659-4}}
+
+@article{Bieri,author={S. Bieri and M. Serbyn and T. Senthil and P. A. Lee},title={Paired chiral spin liquid with a {Fermi} surface in {$S=1$} model on the triangular lattice},journal={Phys. Rev. B},volume={86},pages={224409},year={2012},doi={10.1103/PhysRevB.86.224409}}
+
+@article{Block,author={S. Chakrabarty and I. Tah and S. Karmakar and C. Dasgupta},title={Block analysis for the calculation of dynamic and static length scales in glass-forming liquids},journal={Phys. Rev. Lett.},volume={119},pages={205502},year={2017},doi={10.1103/PhysRevLett.119.205502}}
+
+@article{Bzdak,author={A. Bzdak and V. Koch},title={Local efficiency corrections to higher order cumulants},journal={Phys. Rev. C},volume={91},pages={027901},year={2015},doi={10.1103/PhysRevC.91.027901}}
+
+@article{CK,author={S.-S. Choi and J. H. Kim},title={Optimal query complexity bounds for finding graphs},journal={Artificial Intelligence},volume={174},pages={551--569},year={2010},doi={10.1016/j.artint.2010.02.003}}
+
+@article{Carron,author={J. Carron},title={Information escaping the correlation hierarchy of the convergence field in the study of cosmological parameters},journal={Phys. Rev. Lett.},volume={108},pages={071301},year={2012},doi={10.1103/PhysRevLett.108.071301}}
+
+@article{DIRECT,author={I. Whiteley and C. Song and G. A. Howe and T. Kn{\"o}pfel and C. J. Rowlands},title={{DIRECT}, a low-cost system for high-speed, low-noise imaging of fluorescent bio-samples},journal={Biomed. Opt. Express},volume={14},pages={2565--2575},year={2023},doi={10.1364/BOE.486507}}
+
+@article{Defect,author={B. {van der Meer} and W. Qi and J. Sprakel and L. Filion and M. Dijkstra},title={Dynamical heterogeneities and defects in two-dimensional soft colloidal crystals},journal={Soft Matter},volume={11},pages={9385--9392},year={2015},doi={10.1039/C5SM01520K}}
+
+@book{Ethier,author={S. N. Ethier and T. G. Kurtz},title={Markov Processes: Characterization and Convergence},publisher={Wiley},address={New York},year={1986},doi={10.1002/9780470316658}}
+
+@article{EventCam,author={D. Mahecic and W. L. Stepp and C. Zhang and J. Griffi{\'e} and M. Weigert and S. Manley},title={Event-driven acquisition for content-enriched microscopy},journal={Nat. Methods},volume={19},pages={1262--1267},year={2022},doi={10.1038/s41592-022-01589-x}}
+
+@article{FHL,
+ author={Ferr{\'e}, D{\'e}borah and Herv{\'e}, Lo{\"i}c and Ledoux, James},
+ title={Limit theorems for stationary {Markov} processes with {$L^2$}-spectral gap},
+ journal={Ann. Inst. Henri Poincar{\'e} Probab. Stat.},volume={48},pages={396--423},
+ year={2012},doi={10.1214/11-AIHP413}}
+
+@article{Fan,
+ author={Fan, Wai-Tong Louis and Legried, Brandon and Roch, Sebastien},
+ title={An impossibility result for phylogeny reconstruction from {$k$}-mer counts},
+ journal={Ann. Appl. Probab.},volume={32},pages={4893--4913},
+ year={2022},doi={10.1214/22-AAP1805}}
+
+@article{Glass,author={D. Chandler and J. P. Garrahan and R. L. Jack and L. Maibaum and A. C. Pan},title={Lengthscale dependence of dynamic four-point susceptibilities in glass formers},journal={Phys. Rev. E},volume={74},pages={051501},year={2006},doi={10.1103/PhysRevE.74.051501}}
+
+@book{HallHeyde,author={P. Hall and C. C. Heyde},title={Martingale Limit Theory and Its Application},publisher={Academic Press},address={New York},year={1980},doi={10.1016/C2013-0-10818-5}}
+
+@article{Heuer,author={A. Heuer},title={Information content of multitime correlation functions for the interpretation of structural relaxation in glass-forming systems},journal={Phys. Rev. E},volume={56},pages={730},year={1997},doi={10.1103/PhysRevE.56.730}}
+
+@article{Jiang,author={X. Jiang and L.-H. Lim and Y. Yao and Y. Ye},title={Statistical ranking and combinatorial {Hodge} theory},journal={Math. Program.},volume={127},pages={203--244},year={2011},doi={10.1007/s10107-010-0419-x}}
+
+@article{Katona,author={G. Katona},title={On separating systems of a finite set},journal={J. Combin. Theory},volume={1},pages={174--194},year={1966},doi={10.1016/S0021-9800(66)80024-8}}
+
+@article{Kovchegov,author={Y. Kovchegov},title={Exclusion processes with multiple interactions},journal={Stochastic Process. Appl.},volume={115},pages={1233--1256},year={2005},doi={10.1016/j.spa.2005.03.003}}
+
+@article{Kron,author={F. D\"orfler and F. Bullo},title={Kron reduction of graphs with applications to electrical networks},journal={IEEE Trans. Circuits Syst. I},volume={60},pages={150--163},year={2013},doi={10.1109/TCSI.2012.2215780}}
+
+@misc{Kunisky,author={D. Kunisky},title={Low coordinate degree algorithms {I}: Universality of computational thresholds for hypothesis testing},year={2024},eprint={2403.07862},archivePrefix={arXiv},url={https://arxiv.org/abs/2403.07862}}
+
+@article{LRG,author={P. Villegas and T. Gili and G. Caldarelli and A. Gabrielli},title={Laplacian renormalization group for heterogeneous networks},journal={Nat. Phys.},volume={19},pages={445--450},year={2023},doi={10.1038/s41567-022-01866-8}}
+
+@book{LastPenrose,author={G. Last and M. Penrose},title={Lectures on the {Poisson} Process},publisher={Cambridge University Press},address={Cambridge},year={2017},doi={10.1017/9781316104477}}
+
+@article{Marcus,author={C. Phelps and B. Israels and M. C. Marsh and P. H. {von Hippel} and A. H. Marcus},title={Using multiorder time-correlation functions ({TCFs}) to elucidate biomolecular reaction pathways from microsecond single-molecule fluorescence experiments},journal={J. Phys. Chem. B},volume={120},pages={13003--13016},year={2016},doi={10.1021/acs.jpcb.6b08449}}
+
+@article{Markov,author={S. Nitinawarat and V. V. Veeravalli},title={Controlled sensing for sequential multihypothesis testing with controlled {Markovian} observations and non-uniform control cost},journal={Sequential Anal.},volume={34},pages={1--24},year={2015},doi={10.1080/07474946.2014.961864}}
+
+@article{Meer,author={B. {van der Meer} and W. Qi and R. G. Fokkink and J. {van der Gucht} and M. Dijkstra and J. Sprakel},title={Highly cooperative stress relaxation in two-dimensional soft colloidal crystals},journal={Proc. Natl. Acad. Sci. U.S.A.},volume={111},pages={15356--15361},year={2014},doi={10.1073/pnas.1411215111}}
+
+@article{Mitu,author={M. L. Mitu and D. Tico{\c s} and N. Udrea and A. Scurtu and C. M. Tico{\c s}},title={Machine learning-based prediction of microparticle dynamics in externally driven strongly-coupled dusty plasmas},journal={Mach. Learn.: Sci. Technol.},volume={6},pages={045009},year={2025},doi={10.1088/2632-2153/ae0c54}}
+
+@misc{MituData,author={{mmitu-ml}},title={Repository-MLST-103847. Position workbooks data1.xlsx and data2.xlsx},url={https://github.com/mmitu-ml/Repository-MLST-103847},note={See the reproduction manifest for hashes}}
+
+@article{Mori,author={H. Mori},title={Transport, collective motion, and {Brownian} motion},journal={Prog. Theor. Phys.},volume={33},pages={423--455},year={1965},doi={10.1143/PTP.33.423}}
+
+@article{Orbit,author={A. S. Bandeira and B. Blum-Smith and J. Kileel and A. Perry and J. Niles-Weed and A. S. Wein},title={Estimation under group actions: Recovering orbits from invariants},journal={Appl. Comput. Harmon. Anal.},volume={66},pages={236--319},year={2023},doi={10.1016/j.acha.2023.06.001}}
+
+@article{Projection,author={S. Chan and M. Ghosh},title={Orthogonal projections and the geometry of estimating functions},journal={J. Stat. Plann. Inference},volume={67},pages={227--245},year={1998},doi={10.1016/S0378-3758(97)00118-3}}
+
+@article{Sensing,author={S. Nitinawarat and G. K. Atia and V. V. Veeravalli},title={Controlled sensing for multihypothesis testing},journal={IEEE Trans. Autom. Control},volume={58},pages={2451--2464},year={2013},doi={10.1109/TAC.2013.2261188}}
+
+@misc{Switching,author={N. K. Vaidhiyan and R. Sundaresan},title={Active search with a cost for switching actions},year={2015},eprint={1505.02358},archivePrefix={arXiv},url={https://arxiv.org/abs/1505.02358}}
+
+@article{Tele,author={R. Z. Khasminskii and Y. A. Kutoyants},title={On parameter estimation of hidden telegraph process},journal={Bernoulli},volume={24},pages={2064--2090},year={2018},doi={10.3150/16-BEJ920}}
+
+@article{Tzeng,author={W.-G. Tzeng},title={A polynomial-time algorithm for the equivalence of probabilistic automata},journal={SIAM J. Comput.},volume={21},pages={216--227},year={1992},doi={10.1137/0221017}}
+
+@article{Vovch,author={V. Vovchenko and V. Koch},title={Efficiency corrections for factorial moments and cumulants of overlapping sets of particles},journal={Nucl. Phys. A},volume={1010},pages={122179},year={2021},doi={10.1016/j.nuclphysa.2021.122179}}
+
+@article{Wonham,author={W. M. Wonham},title={Some applications of stochastic differential equations to optimal nonlinear filtering},journal={J. Soc. Ind. Appl. Math. Ser. A Control},volume={2},pages={347--369},year={1964},doi={10.1137/0302028}}
+
+
+letter/Letter.tex L25  Meer
+A ring of particles has changed places between two frames. Was it a single collective event or a succession of pair swaps? In two-dimensional colloidal crystals such rearrangements help relax local stress \cite{Meer}. The endpoints allow either history. Can many repetitions distinguish the mechanisms?
+
+letter/Letter.tex L27  Carron Heuer Kovchegov Marcus
+Multitime correlations can separate mechanisms with the same two-time relaxation \cite{Heuer,Marcus}. If four times identify a mechanism, what could one gain by correlating forty? Information can escape a moment hierarchy \cite{Carron}. We find that this happens even with six hidden states, noiseless marks and an exact four-time rate formula. We study a stochastic exchange model \cite{Kovchegov}. Testing these clocks in a material remains open.
+
+letter/Letter.tex L32  Bieri
+With two passive colors the entire movies have identical laws. When a triple has a minority color, it reaches the same two destinations at the same rates [Fig.~\ref{fig:cells}(a)]. This local cancellation is familiar in spin exchange \cite{Bieri}. It exhausts the ambiguity against constant, state-independent Poisson permutations if every initial binary configuration is admitted and all sites are seen. Longer or disjoint cycles could change four bits at once. Varying bit $k$ while fixing unlike bits $i,j$ forces equal orientation rates on $ijk$ by comparing flips of $i,j$ \smref.
+
+letter/Letter.tex L41  Tzeng
+Use a reachability construction \cite{Tzeng} starting with the span of constants. At each round multiply the preceding space by all indicators of one reading and close the resulting span under $Q$. If $j$ is the first round on which $D$ acts nontrivially, the first distinguishable joint law requires exactly
+
+letter/Letter.tex L66  Jiang
+Here $p$ is the probability that three distinct sites carry three different colors and $g$ is the tracer return minus $1/N$ for $N$ sites. It can be read from the color covariance. The determinant follows by conditioning on the two middle frames. An alternating pair propagates under swaps by the exterior square of the one-particle propagator. The matched rotations subtract $6g_\Delta$ times the projector along each oriented unit triangle boundary from the pair decay operator. In the Hodge decomposition on pairs of sites, the change acts on circulation and annihilates gradients \cite{Jiang,Supplement}. Tracers therefore cannot sense it.
+
+letter/Letter.tex L107  Kunisky Projection
+Use arbitrary functions of up to $K$ readings spanning at most $m$ gaps, with all translations allowed. Maximize squared mean slope divided by variance over their linear span and normalize by full-movie information. This fraction $f_{K,m}$ is a squared projection of the score onto low coordinate degree \cite{Projection,Kunisky}. With unknown rates project out the rate scores in both experiments. At fixed $K,m$, $f_{K,m}$ governs \emph{every} decoder of the corresponding tuple counts pooled over all valid starts without wrapping.
+
+sm/01_model.tex L30  Kovchegov
+$e_i$ denotes a site basis vector. An alternative initially allows every permutation at a nonnegative, constant, configuration-independent rate, with no reversibility requirement. This is the permutation-process setting of generalized exclusion \cite{Kovchegov}. Independent increments imply the Markov property also for the fully resolved color word. A passive preparation has the same distribution in the two experiments. A single specimen has fixed counts. To speak about every binary preparation we may instead draw the initial color word with full support, retaining the first frame.
+
+sm/01_model.tex L65  Bieri
+The normalized signed sum over the six local permutations is a self-adjoint idempotent by group multiplication. It vanishes on words with repeated colors in the triple and extracts the alternating part on a rainbow triple. This familiar three-site cancellation also occurs in spin exchange \cite{Bieri}. The rate classification in \cref{thm:cone} uses positivity beyond this identity. Both matched generators are symmetric. The reference has a positive gap for this fixed graph. For sufficiently small $r$ the alternative does too. We never require a lower bound uniform over all graphs for the stationary timing result.
+
+sm/02_depth.tex L10  Tzeng
+Observation words and reachability spaces are standard in equivalence tests for probabilistic automata \cite{Tzeng}. Here stationarity, reversibility and the \emph{sign} of the generator difference determine how many readings suffice.
+
+sm/03_time.tex L43  LastPenrose
+The two-point Mecke identity \cite{LastPenrose}, or enumeration of two marked points in the Poisson series, converts the double integral to an expectation over actual ordered pairs of the two required swap types. Each qualifying pair must be consecutive in the stream touching this triangle. Its weight before the rate factor $1/2$ is $1/(v_{ij}v_f d)$, with $f$ the other edge. Here $d$ is measured \emph{after both events are removed}. Subtract one for the unchanged term in each orientation. Conditional on $m\ge2$ touching events, their types and order, this restored length spans three adjacent spacings among $m+1$ uniform spacings. For $m=2$ it is one. Otherwise the beta law gives $\E[d^{-2}\mid m]=m(m-1)/2$. Thus even bounding the number of terms by $O(m^2)$ gives a finite uniform second moment, since $m$ has bounded Poisson mean. A construction allowing only one time ordering need not control this second moment.
+
+sm/04_port.tex L20  Jiang
+This is an explicit connection to graph Hodge decomposition \cite{Jiang}. An antisymmetric array has zero divergence when its row sums vanish. These arrays form $\wedge^2 V_0$ on the complete graph of possible pairs. An array of potential differences is orthogonal to every oriented triangle. The change of generator is supported on triangle boundaries. The semigroup can mix these with other divergence-free modes. Neither its coefficients nor the observable order are determined by a Betti number. The complete graph indexes pairs of positions and can be larger than the jump graph.
+
+sm/06_tangent.tex L53  HallHeyde
+Use local changes of size $O(n^{-1/2})$ in $a,b$ and $O((b\sqrt n)^{-1})$ in $y,\rho$. Then $b\sqrt n\to\infty$, so the changes shrink, $b$ stays positive, and each predictive probability change has a uniform first-order remainder $O(1/(nb))=o(n^{-1/2})$. The log-likelihood expansion is particularly simple with predictive probability ratios. Each ratio minus one has conditional mean zero. The sum of its linearization errors is $o_{\Prb}(1)$ by the martingale isometry. The sum of squares converges to the score variance, and the sum of cubic remainders is $O(n^{-1/2})$. To justify the variance convergence, truncate the differentiated filters at a finite past. The finite-state hidden permutation chain has uniform exponential mixing near these fixed parameters, so empirical conditional second moments of bounded finite windows have vanishing variance. Then let the past grow using geometric derivative tails. Initial edges have vanishing weight. The martingale central limit theorem \cite{HallHeyde} gives the Gaussian shift. This direct argument keeps the weakly identified coordinate $y$.
+
+sm/07_order.tex L4  Kunisky Projection
+A correlator of order $K$ uses an arbitrary function of at most $K$ predetermined readings. The times need not be adjacent, equally spaced within a correlator, or the same for different terms. In the weak local experiment take the linear span of all such functions, allowing the full covariance between them. This is low coordinate degree in the \emph{colors} \cite{Kunisky}. An increment or a waiting time is not a single color reading. We measure local squared sensitivity, the squared slope of the mean divided by the variance. It is the squared projection of the score for the best linear estimating function \cite{Projection}. We state exactly which limit is used.
+
+sm/08_tables.tex L21  FHL Fan
+A central limit theorem for a fixed contrast would not justify this statement. Fine lattice structure or a nonlinear function of the fluctuations could in principle improve the test. We prove the needed local limit directly. Spectral methods for additive functionals are classical (compare the nonlattice setting in Ref.~\cite{FHL}). A related use of multivariate local limits to prove inconsistency of pooled string counts appears in phylogeny estimation \cite{Fan}.
+
+sm/09_transition.tex L126  Ethier Tele Wonham
+The observation filter is of Wonham type \cite{Wonham,Tele}. The additional noise $B$ records fluctuations in the number of skipped frames. For compact containment, sum the even powers of the response variables and a sufficiently large multiple of $\cosh(m\ell)$ with $m$ larger than all forcing exponents for the chosen powers. Its drift is bounded above by $C\delta$. Stop at the first exit and use the stationary initial moment bound. On compact sets the drift and conditional quadratic variations over an interval of scaled length $s$ are $O(s+\delta)$, while the conditional fourth moment of a step is $O(\delta^2)$. The same bounds hold from any bounded stopping time. Conditional Chebyshev applied to the stopped martingale part gives a vanishing increment probability as first $\delta$ and then $s$ decrease. The union bound over $O(1/\delta)$ steps with the fourth moment estimate gives vanishing maximum jump. This stopping-time criterion gives tightness of the stopped chains and continuous limiting paths \cite{Ethier}. Taylor's formula on smooth compactly supported tests identifies the limiting martingale problem \cite{Ethier}. Local smoothness and the confining scalar drift followed by linear responses ensure uniqueness and nonexplosion.
+
+activeLetter/Letter.tex L21  Block Glass
+When a dense assembly rearranges, some particles remain in their original regions. Fluctuations of this number are used to study correlations of mobility \cite{Glass,Block}. What can we conclude if a change of the microscopic mechanism leaves the variance untouched? Is the change invisible to the chosen regions, or is the signature still there in higher correlations?
+
+activeLetter/Letter.tex L27  Aldous Kovchegov
+\sect{Measurement}Consider random interchange on a finite connected graph of $N$ sites \cite{Kovchegov,Aldous}. An independent Poisson clock swaps the occupants of each bond $e$ at known rate $w_e$. On a triangle $f$, divert rate $g_f$ from each bond and assign rate $g_f$ to \emph{each} of the two cyclic moves. Several diversions can coexist if residual bond rates are nonnegative. On every triangle a tracer retains its rate to each neighbor. The same local argument as on the isolated triangle preserves the entire binary movie.
+
+activeLetter/Letter.tex L45  Bieri
+Use a basis vector for each word restricted to $q$ sites, with wildcards elsewhere. Write $x_q$ for the sum of the basis vectors for all such restrictions of $z$. In the permutation representation $U$ the positive swap generator is $A_q=\sum_e w_e(I-U_e)$. With diversions it becomes $H_q=A_q-C_q$. The local sign identity \cite{Bieri} gives
+
+activeLetter/Letter.tex L90  Bzdak Vovch
+Indeed at a fixed rate in $[1,2]$ outside finitely many exceptions Eq.~\eqref{eq:id} gives a lower bound on the excess proportional to the sum of visible diversions. Coupling gives a matching upper bound on the table change. Replace each hit indicator $I$ by $(I-b)/(\alpha-b)$ and average products over $q_*$ sites. This symmetric polynomial, computable from $K$, has the desired clean mean and second moment $O(\kappa^{-q_*})$ \cite{Bzdak,Vovch}. Averaging independent trials proves sufficiency.
+
+activeLetter/Letter.tex L97  Orbit
+All terms below $q_*$ agree. For efficiency below a fixed cutoff less than one, the null probability at $K=l$ is at least $c\alpha^l$ since the diagonal of the symmetric heat kernel dominates the equilibrium mass of the initial word at every age. Squaring the residuals and dividing by this lower bound gives a relative entropy at most $C\eps^2\kappa^{q_*}$ per trial. Choose the cutoff above the maximum false-hit probability. At higher efficiency a turn can be reproduced by two swaps. A shortest sequence of $l$ permitted jumps therefore needs at most $2l$ reference jumps. Its probability change at short ages is $O(\eps t^l)$ against a reference probability at least $c t^{2l}$. Together with finite-state mixing at long ages this gives the required uniform bound. The chain rule covers adaptive stopping \cite{OrderSup}. Related dependencies on moment order arise in orbit recovery \cite{Orbit}. Here spatial resolution chooses that order.
+
+activeLetter/Letter.tex L112  Mitu MituData
+\sect{What can be measured now?}An even number of changes with two colors always admits a pairing into exchanges if geometry imposes no restrictions. In a separate digital readout of archived dusty-plasma positions, a geometric constraint can make even a binary count diagnostic of an endpoint cycle \cite{Mitu,MituData,OrderSup}. That retrospective calculation uses a count per candidate alignment and cannot identify the elementary jumps or test Eq.~\eqref{eq:price}. A test of Eq.~\eqref{eq:price} requires calibrated repeated preparations. Within this setting, a null variance can call for a higher-order measurement, and a single merge can conceal the change at every order.
+
+activeSM/01_exchange.tex L18  Aldous Kovchegov
+This is a constrained alternative to random interchange~\cite{Aldous}, in the broader setting of permutation processes~\cite{Kovchegov}. We give the binary reduction explicitly. For a permutation $p$, write $U(p)$ for its orthogonal action on configurations, with the column convention $U(p)e_x=e_{px}$. The operator
+
+activeSM/01_exchange.tex L27  Bieri
+Both generators are symmetric positive semidefinite since each permutation and its inverse have the same rate. On any coloring with fewer than three distinct symbols on a triangle, one transposition fixes the word, so the signed average annihilates its basis vector. With only two colors, $\Hh=\Aa$ identically for the \emph{entire} spatial movie. The same signed identity occurs in other permutation representations~\cite{Bieri}. This algebra alone gives no quantitative price for a coarse measurement with three or more colors.
+
+activeSM/03_merge.tex L23  Jiang
+Here is an explicit link to combinatorial Hodge theory~\cite{Jiang}. Assemble the columns $a_f$ in $B$. The correction on the exterior square is $6B\diag(g_f)B^{\mathsf T}$. Every column has zero divergence. The reference operator $A$ is the additive action of a site generator and generally differs from a Hodge Laplacian. No homology change is needed to suppress a response. Sections~\ref{a:ladder} and \ref{a:cat} give networks where even complete order-two information misses the change.
+
+activeSM/03_merge.tex L36  Kron Mori
+The inner inverse is on the discarded space. Solving the two block rows of the resolvent equation proves the formula. Eliminating nested spaces in stages or at once gives the same response by uniqueness of the solve. Dependence on $s$ encodes the retarded term $PMQ e^{-tQMQ} QMP$ in a retained evolution equation, as in projection methods~\cite{Mori,Kron}. For an initial vector $x$ with a discarded component the retained source also changes, to $Px-PMQ(sQ+QMQ)^{-1}Qx$.
+
+activeSM/03_merge.tex L38  LRG
+Identifying \emph{color names} on the word space is equivariant under site permutations, so the associated function subspace actually reduces the generators. For this projection the coupling in \eqref{a:schur} is zero. In contrast, projection onto a count table or onto cell-constant tracer profiles generally does not commute and can require full frequency dependence. The integer hierarchy concerns discarding tests. Memory arises from eliminating dynamical degrees of freedom. Both are finite operations. No spatial dilation, spectral dimension, flow to a fixed point or new universal dynamical exponent is assumed. Spectral renormalization using global diffusion time~\cite{LRG} asks a complementary question.
+
+activeSM/04_price.tex L27  Bzdak Orbit Vovch
+averages $\prod_{i\in S}\xi_i$ over $|S|=q$. Conditional independence gives mean $J_q$ and second moment at most $(C/\kdet)^q$ by Jensen. Factorial-moment corrections for finite efficiency are standard~\cite{Bzdak,Vovch}. What selects the order here is the action of the signed exchange on the calibrated dynamics. Similar links between the first distinguishing degree and sample size occur in orbit recovery with different noise and observations~\cite{Orbit}.
+
+activeSM/13_tracks.tex L23  CK
+A binary count is a cut query on the multigraph with edges $\{i,\pi(i)\}$ and loops removed. Long cycles give simple edges and swaps give double edges. Singleton queries give all degrees, after which subtraction of the cut and division by two give every induced-edge count. This connects the upper bound to sparse graph recovery by additive measurements~\cite{CK}. We give a self-contained existence argument for the exact alphabet and degree restriction here.
+
+activeSM/13_tracks.tex L54  Mitu MituData
+Mitu and coauthors studied driven strongly coupled dusty plasma~\cite{Mitu,MituData}. The public position sheets \ttt{data1.xlsx} and \ttt{data2.xlsx} are interpreted as the two coordinates. Identical column indices within one sequence stand for persistent particle identities. We did not independently verify the tracking. No material was colored. The marks are digital assignments using the tracked positions. A frame difference denotes a row difference. There is no conversion to seconds or identification of $\bg$.
+
+activeSM/14_scope.tex L4  Block Defect Glass Meer
+A persistent ambiguity in interpreting particle motion is that a slow tracer, a long permutation of occupants and an elementary collective event refer to different observables. Ringlike rearrangements and vacancy-mediated motion are among the interpretations of particle trajectories in interacting materials~\cite{Meer,Defect}. In glassy dynamics measurements of overlap fluctuations and correlations of mobility are established techniques~\cite{Glass,Block}. The quantity $J_2$ includes returns of \emph{distinct} particles to their own origin cells. The distinct-index restriction matters when comparing orders, since powers of an ordinary sum also include repeated factors.
+
+switchLetter/Letter.tex L25  Meer
+In two-dimensional colloidal crystals, particle loops contribute to stress relaxation. Cooperative motion and the closure of an open string can both produce a loop \cite{Meer}. Suppose two frames show three particles that have cycled through each other's sites [Fig.~\ref{fig:loop}(a)]. Even perfect particle identification leaves the intervening history ambiguous. Can a sequence of \emph{coarser} frames determine how often loops occur in one step?
+
+switchLetter/Letter.tex L27  DIRECT EventCam Markov Sensing Switching
+Patterned illumination can direct the signal from one selected region to a detector \cite{DIRECT}. Event-driven microscopy can change acquisition when a transient occurs \cite{EventCam}. We ask where and when to look in an ideal version of this experiment. The instrument can change its field of view without perturbing the particle rates, but has a limited number of changes. One can plan them in advance or save some to react to the specimen. In controlled sensing, observations and the cost of selecting them enter the same decision problem \cite{Sensing,Markov,Switching}. Here the specimen evolves autonomously. The benefit of reacting comes from revisiting a region before unseen swaps erase the evidence.
+
+switchLetter/Letter.tex L35  Kovchegov
+Place one particle at each of $N$ sites. Independent Poisson clocks exchange pairs $ij$ at unknown rates $w_{ij}$ on a connected graph \cite{Kovchegov}. In a competing model, a triangle $f$ rotates at rate $r_f/2$ in each direction. Reduce its three swap rates by $r_f/2$, summing deductions over incident triangles. All rates remain nonnegative. We test pure swaps against a specified small total rotation rate $r=\sum_f r_f>0$.
+
+switchLetter/Letter.tex L37  Bieri
+This replacement preserves every tracer's path law. It even preserves the full trajectory of a binary coloring. A mixed triple has a minority particle whose two possible destinations have unchanged rates. This cancellation is related to a three-spin identity \cite{Bieri}. Within state-independent permutation clocks, the balanced replacements exhaust the ambiguity against swaps when all initial binary words are admitted \smref. For a suitable coloring a longer cycle or disjoint cycles would alter at least four sites at once. Equality of the rates for changing just two sites, as a third site's color is varied, then forces equal rotation rates in opposite directions.
+
+switchLetter/Letter.tex L60  Katona
+Equation~\eqref{eq:four} gives separating systems \cite{Katona} a kinetic meaning. With unrestricted shapes, $\lceil\log_2 N\rceil$ settings suffice and are necessary. One can even give each setting $\lfloor N/2\rfloor$ sites by using complementary pairs of addresses. Intervals in a prescribed spatial order require $\lceil N/2\rceil$ settings. Scanning from outside one end to outside the other, $m$ intervals can change membership at most $2m$ times and must return to the initial address. Consecutive translates of a half-size interval attain the bound. The first penalty relative to unrestricted shapes occurs at $N=7$ \smref. The site order here restricts the optics alone.
+
+switchSM/01_setup.tex L42  Bieri
+Here and below the inner product on a finite configuration space uses the uniform probability. The signed average over the six permutations of the triple is a self-adjoint idempotent by the group law. Its range changes sign under every transposition. This cancellation is elementary and related identities occur in spin exchange \cite{Bieri}. Both generators are self-adjoint. For functions of just a single tracer their difference is zero. Thus each particle has the same full Markov law in the two processes.
+
+switchSM/01_setup.tex L45  Kovchegov
+The matched family has the following maximality property among independent, configuration-independent permutation clocks \cite{Kovchegov}. In this paragraph all sites can be watched. A binary preparation with full support means that every initial two-color assignment has positive probability and its value is recorded.
+
+switchSM/02_signature.tex L34  Jiang
+An antisymmetric pair array $x$ can be regarded as a current, with divergence $\sum_j x_{ij}$. The arrays of zero divergence are precisely $\wedge^2 V_0$. They are orthogonal to potential differences, the other summand of the graph Hodge decomposition \cite{Jiang}. The change of generator lives on the span of the active triangular boundaries. These are coordinates on the complete graph of \emph{possible pairs}, even if the jump graph has missing edges. Further splitting the currents into boundaries and a harmonic complement depends on which faces are filled. The common generator may mix the two. The observable is not a Betti number.
+
+switchSM/03_words.tex L27  Katona
+Separating families are classical \cite{Katona}. Their use here rests on an implication for a dynamical statistical experiment, proved in \cref{sec:price,sec:program,sec:feedback}. The following elementary counts isolate what is combinatorial.
+
+switchSM/11_limits.tex L24  DIRECT EventCam Meer
+The experiment idealizes optical patterning \cite{DIRECT} and rapid event-based acquisition \cite{EventCam}. In particular a region is read instantaneously, without photon fluctuations, registration errors, bleaching, occupancy vacancies or exposure integration. There is no charge for retaining or decoding frames, no restriction on how many disconnected patches a non-interval mask has and no minimum dwell time other than the frame grid. A fixed positive latency can cap the gain even if the detector records very quickly. Beyond the five-frame example, noise that can by itself cause a false trigger calls for a new calculation. The closed rearrangements reported for colloids \cite{Meer} motivate competing histories. They do not supply our kinetic assumptions. A test on a material would need an independently tracked microscopic event stream at finer cadence than the regions, a verified single-occupancy map, independent identification of the reference and challenge rates, a model for the readout errors and a schedule applied with its actual feedback delay.
+
+switchSM/11_limits.tex L26  Markov Sensing Switching
+The controller observes a changing hidden process without controlling it. Results for conditionally independent controlled samples \cite{Sensing}, state-dependent control \cite{Markov} and switching costs \cite{Switching} motivate the comparison. Our result concerns a joint weak-rate, frame and switching limit at a fixed error. Its nontrivial lower bound exploits the unobserved order of a particle pair. The upper bound uses the physical distinction between one rotation and two swaps. Neither bound identifies a particular observed closed loop as a rotation.

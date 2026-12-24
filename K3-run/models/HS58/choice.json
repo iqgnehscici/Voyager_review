@@ -1,0 +1,12 @@
+{
+ "created": "2026-12-23T21:15:05+00:00",
+ "tag": "HS58",
+ "name": "long",
+ "seed": 1,
+ "loss": 0.36719709634780884,
+ "sha256": "80ef7181a3b0cba86cc23fff2a3a139bbe7cc227f00c115a12034775fdd52aee",
+ "precision_sha": "de097ea86ca1e8e0095cd9ee0dff0438c5442c91d70e47777441a6d767b016b2",
+ "cage_sha": "70400b226fb4b814e48956b877b68ec380bd29cef1f19126032f7834604fa400",
+ "scores_sha": "045bc577d450e23bb0eb89f4bf9cb396bd7e2aee6bd5c45da8b94015393f1d7a",
+ "lock_sha": "320c13362634a49813e17ec3fd4d9f8a67e66c4108cee63a7f85c051f3604353"
+}

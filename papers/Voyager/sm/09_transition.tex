@@ -1,0 +1,142 @@
+\section{When the imbalance competes with memory}\label{sec:joint}
+The order law takes the weak local tangent first. To see why that restriction matters, we calculate the full-record information in another limit. Throughout this section the Fisher information rate is evaluated at $\rho=0$ after taking the stationary long-record limit for each fixed set of positive rates. The limiting result concerns the total information, without an order constraint. It does not supply a simultaneous-limit version of \cref{eq:limit}.
+
+\subsection{Exact compression of unchanged frames}
+Continue with \cref{eq:params,eq:parityfilter} at finite $e$. Put
+\begin{equation}
+ P=p_+,\qquad A_0=D_0/(1-2P),\qquad U_0=D_+/P,\qquad
+ b'=b/P^2,\qquad m=x/P .
+\end{equation}
+The time to a change is geometric with success probability $2P$ independent of the past. For $k$ unchanged frames before the next change, multiply $m$ by $A_0^k$ to obtain $M$. Draw the new sign with probabilities $(1+dM)/2$ and update
+\begin{equation}
+ m'=\frac{U_0M-b'd}{1+dM}.
+\end{equation}
+This is a run length representation of the same movie. No intervening absence data have been discarded. Let $\mathcal J$ be the information per change in the coordinates $(P,b',A_0,U_0)$. The geometric score contributes a separate $1/[P^2(1-2P)]$ for $P$. The other coordinates contribute the mean of $\nabla M\,\nabla M^\top/(1-M^2)$ from the conditional sign experiment. Orthogonality follows by conditioning on the gap. The terminal censored gap contributes zero per unit time in the long-record limit. The expected changes per unit $w$-time are $2P/t$.
+
+Near a positive asymmetric reference, the pure pair null is the hypersurface
+\begin{equation}
+ g_*=(1-2P)A_0+(1-P)U_0+P b'=\frac{z-ay+3b}{3P}=0,\qquad
+ \partial_\rho g_*=\frac{tz}{P}=:v_* .
+ \label{eq:hyper}
+\end{equation}
+The map is locally invertible by \cref{eq:returns} and the symmetric logarithm. Projection of the parameter score off all tangent directions of this hypersurface gives
+\begin{equation}
+ \mathcal I_{\rm eff}=\frac{2P}{t}\,
+ \frac{v_*^2}{\nabla g_*^\top \mathcal J^{-1}\nabla g_*}.
+ \label{eq:exacteff}
+\end{equation}
+This follows by minimizing $\dot\theta^\top\mathcal J\dot\theta$ under the single constraint $\dot\theta^\top\nabla g_*=v_*$. For calibrated rates use the direction $(0,0,tz/(1-2P),v_*)$. These finite-imbalance information rates include the factor $e^4$ divided out in \cref{eq:info}.
+
+\subsection{A filter with two independent noises}
+Take $t,\eta\downarrow0$, $\delta=\eta+t$ and $e^2/\delta\to\xi\in(0,\infty)$. Write
+\begin{equation}
+ \xi_\delta=b'/\delta,\quad G=k\frac{2P}{1-2P},\quad
+ \alpha=-\frac{1-2P}{2P}\log A_0,\quad
+ \beta=-\log(-U_0).
+\end{equation}
+By the centered matrix exponential, $P=t+O(t^2)$, $\xi_\delta\to\xi$, $\alpha=\eta+O(\delta^2)$ and $\beta=t+O(t\delta)$. For example, the centered dimensionless Laplacian has diagonal $3,1+2\eta$ and off-diagonal $-\sqrt3 e$. Its exponential has diagonal corrections $O(e^2 t^2)$ and $f=e t[1+O(t)]$. At the null $U_0=-y-b/P$, $A_0=(y(a+2)-3b)/(1+2a)$. At $e=0$ the logarithm of the latter is $-2\eta t+O(t^3)$. These bounds remain valid if $t/\delta$ approaches zero. The gap variable $G$ has mean one, variance $1/(1-2P)$ and uniformly bounded moments of every fixed order.
+
+Flip the sign convention on successive changes. Write $X$ for the alternating version of $m/\sqrt\delta$, and $\sigma$ for the correspondingly signed change in the pre-update convention. Below, $M$ is rescaled and signed in the same way as $X$, so the original prediction equals $\pm\sqrt\delta\,M$. Conditional on $G$ and the past,
+\begin{equation}
+ M=e^{-\alpha G}X,\quad
+ \E[\sigma\mid G,\text{past}]=\sqrt\delta\,M,\qquad
+ X'=\frac{e^{-\beta}M+\sqrt\delta\,\xi_\delta\sigma}{1+\sqrt\delta\,M\sigma}.
+ \label{eq:alt}
+\end{equation}
+Use $\ell=\atanh(X/\sqrt{\xi_\delta})$. Set
+\begin{equation}
+ S(\ell)=\sinh\ell\cosh\ell,\qquad C_*(\ell)=\cosh(2\ell),\qquad
+ \mathcal L=\tfrac{\xi}{2}\partial_\ell^2+
+                  (-S+\xi\tanh\ell)\partial_\ell.
+\end{equation}
+Time in the limiting filter is $\delta$ times the number of color changes. Consider the even stationary probability density
+$\pi(\ell)\propto\cosh^2\ell\,\exp[-\sinh^2\ell/\xi]$ on the line. The three scalar resolvent equations below use the stationary, square-integrable solutions:
+\begin{align}
+ (C_*-\mathcal L)m_*&=-S,\quad
+ (2C_*-\mathcal L)V_*=-2S m_*,\quad
+ (2C_*-\mathcal L)U_*=S^2. \label{eq:ODE}
+\end{align}
+
+\begin{theorem}[Competing scales in the full information]\label{thm:critical}
+For any fixed positive finite $\xi$ in the limit above, the exact per-$w$-time rates satisfy
+\begin{align}
+ \frac{\mathcal I_{\rm eff}}{e^4/(2\delta^2)}
+   &\longrightarrow \frac4{\xi}\int \sech^4\ell\,U_*\,\dt\pi,\qquad
+ \frac{\mathcal I_{\rm cal}}{e^4/(8\delta^3)}
+   \longrightarrow \frac4{\xi}\int \sech^4\ell\,V_*\,\dt\pi .
+ \label{eq:ODElaw}
+\end{align}
+\end{theorem}
+
+\begin{proof}
+We give details of the stationary approximation since a finite-time diffusion approximation alone would not justify an information rate.
+
+\emph{Step 1. A contracting log-odds representation.}
+Let $F_a(l)=\atanh(e^{-a}\tanh l)$ for $a\ge0$, $E=\sqrt{\delta\xi_\delta}$, $q=e^{-\beta}$. For small $\delta$ choose the smaller positive $c<1$ solving $c/(1+c^2)=E/(1+q)$. Let $d=\atanh c$ and $e^{-\gamma}=(q-c^2)/(1-qc^2)$. Multiplying the two-by-two matrices with diagonals 1 and off-diagonals $\sigma c$ on either side of $\diag(1,e^{-\gamma})$ gives a positive scalar multiple of the matrix with diagonal $1,q$ and off-diagonals $\sigma E$. Hence
+\begin{equation}
+ \ell'=\sigma d+F_\gamma(\sigma d+F_{\alpha G}(\ell)).
+ \label{eq:log}
+\end{equation}
+Here $2d=E+O(\delta^{3/2})$, $\gamma=\beta+O(\delta^2)$, $\partial_\beta\gamma=1+O(\delta)$, $\partial_{\xi_\delta}\gamma=O(\delta^2)$, $\partial_\beta d=O(\sqrt\delta)$ and $\partial_{\xi_\delta}d=\sqrt\delta/(4\sqrt{\xi_\delta})+O(\delta^{3/2})$. Direct differentiation gives $0\le F_a'\le e^{-a}$, $|F_a''|\le2$ and $\partial_a F_a=-S(F_a)$. Higher mixed derivatives of fixed order are bounded by $C\exp(C|l|)$ uniformly for $a\ge0$, by differentiating this relation and the explicit fraction. The Jacobian in \cref{eq:log} lies in $[0,e^{-\gamma-\alpha G}]$. For fixed small parameters the state is bounded after one step and initialization is forgotten. A stationary version follows by iterating the filter with the stationary observation history from the remote past. Alternating signs do not affect stationarity in law since the original model is invariant under color reflection.
+
+\emph{Step 2. Uniform stationary tails.}
+For each positive $m$, expand \cref{eq:log} in $d$ conditionally on $\ell,G$. The linear correction has mean $O(\delta)$ since $|\E \sigma|\le E$. Using the derivative bounds for $\cosh$ on shifts of size $2d$ gives
+\[
+ \E[\cosh(m\ell')\mid \ell,G]\le (1+C_m\delta)
+ \cosh\{m F_{\gamma+\alpha G}(\ell)\}.
+\]
+With probability bounded below, $\gamma+\alpha G\ge c_0\delta$ uniformly. This follows from $\alpha+\gamma\sim\delta$ and the geometric law. Along $u\mapsto F_u$, the logarithmic derivative of this hyperbolic cosine is
+$-m\tanh(mF_u(\ell))S(F_u(\ell))$.
+For a sufficiently large fixed $\ell_0$, then all sufficiently small $\delta$, its magnitude on $|\ell|\ge\ell_0$ and $0\le u\le c_0\delta$ exceeds any specified fixed constant, by monotonicity in $|\ell|$. Off this event there is no increase under $F$. Integrating yields a drift at most $-\delta\cosh(m\ell)+C'_m\delta$. This proves uniform exponential moments of every fixed order.
+
+\emph{Step 3. Derivatives along three directions.}
+Differentiate on the same sign and gap record, holding $\delta$ fixed as a normalization and $P$ fixed. Let
+\[
+ Y=\delta\partial_\beta\ell,\qquad
+ Z=\sqrt\delta(\partial_\beta-\partial_\alpha)\ell,\qquad
+ R=\partial_{\xi_\delta}\ell .
+\]
+They obey recursions $V'=a_* V+b_V$ with $a_*$ the common Jacobian above. A Taylor expansion of \cref{eq:log} gives on bounded states
+\begin{align*}
+ \ell'-\ell&=-(\beta+\alpha G)S+\sqrt{\delta\xi_\delta}\,\sigma
+                       +O_{L^p}(\delta^{3/2}),\\
+ a_*&=1-(\beta+\alpha G)C_*+O_{L^p}(\delta^{3/2}),\\
+ b_Y&=-\delta S+O_{L^p}(\delta^{3/2}),\\
+ b_Z&=\sqrt\delta(G-1)S+O_{L^p}(\delta),\qquad
+ b_R=\sqrt\delta\,\sigma/(2\sqrt{\xi_\delta})+O_{L^p}(\delta^{3/2}) .
+\end{align*}
+In $b_Z$ the terms of order $\delta$ are linear in $\sigma$ with coefficients of at most polynomial growth in $G$, from differentiating the translations or evaluating $S$ at a translated argument. Their conditional mean is $O(\delta^{3/2})$. These expansions follow from $\partial_u F_u$ above, with remainders bounded by a constant times $\exp(C|\ell|)$ times a polynomial in $G$ times the stated order. The signs have unit square and $\E[(G-1)\sigma\mid\ell]=O(\sqrt\delta)$. Thus the two noises decouple.
+
+For completeness, $\E[a_*^p\mid\ell]\le1-c_p\delta$ for each even $p\ge2$. The preceding bounds give $\E(|b_V|^p\mid\ell)\le C_p\delta^{p/2}\exp(C_p|\ell|)$ and $|\E(a_*^{p-1}b_V\mid\ell)|\le C_p\delta\exp(C_p|\ell|)$. For the latter bound, no factorization of the expectation is needed. In fact $0\le a_*\le 1$ and
+\[
+ 1-F_u'(x)=1-\frac{e^{-u}}{1+(1-e^{-2u})\sinh^2 x}
+       \le u(1+2\sinh^2 x).
+\]
+Thus $|1-a_*^{p-1}|\le C_p\delta(1+G)\exp(2|\ell|)$ even outside compact sets, since the translated input differs in magnitude by at most $|d|$ from the contracted input. Multiply by $|b_V|$, use conditional Cauchy--Schwarz, and invoke the bound on $\E[b_V\mid\ell]$. This last mean is $O(\delta\exp(C|\ell|))$ because $\E(G-1)=0$ and $|\E[\sigma\mid\ell,G]|\le E$. Expand $|V'|^p$ and absorb mixed terms by Young's inequality into half the leading negative drift plus $C\delta\exp(C|\ell|)$. This gives uniform stationary polynomial moments of all three derivatives. For each fixed positive step these moments exist by contraction and the gap moments.
+
+\emph{Step 4. Stationary diffusion limit.}
+The first two conditional moments divided by $\delta$ now converge on compact sets and the scaled third absolute moments vanish there. With independent standard Brownian motions $W,B$ and $\dt O=\sqrt\xi\tanh\ell\,\dt s+\dt W$, the resulting system is
+\begin{align}
+ \dt\ell&=-S\,\dt s+\sqrt\xi\,\dt O,\nonumber\\
+ \dt Y&=-(C_*Y+S)\,\dt s,\qquad
+ \dt Z=-C_*Z\,\dt s+S\,\dt B,\qquad
+ \dt R=-C_*R\,\dt s+\dt O/(2\sqrt\xi).
+ \label{eq:SDE}
+\end{align}
+The observation filter is of Wonham type \cite{Wonham,Tele}. The additional noise $B$ records fluctuations in the number of skipped frames. For compact containment, sum the even powers of the response variables and a sufficiently large multiple of $\cosh(m\ell)$ with $m$ larger than all forcing exponents for the chosen powers. Its drift is bounded above by $C\delta$. Stop at the first exit and use the stationary initial moment bound. On compact sets the drift and conditional quadratic variations over an interval of scaled length $s$ are $O(s+\delta)$, while the conditional fourth moment of a step is $O(\delta^2)$. The same bounds hold from any bounded stopping time. Conditional Chebyshev applied to the stopped martingale part gives a vanishing increment probability as first $\delta$ and then $s$ decrease. The union bound over $O(1/\delta)$ steps with the fourth moment estimate gives vanishing maximum jump. This stopping-time criterion gives tightness of the stopped chains and continuous limiting paths \cite{Ethier}. Taylor's formula on smooth compactly supported tests identifies the limiting martingale problem \cite{Ethier}. Local smoothness and the confining scalar drift followed by linear responses ensure uniqueness and nonexplosion.
+
+We have taken limits of the stationary path laws on $D([0,T],\mathbb R^4)$ at every fixed scaled horizon $T$, including their finite-dimensional marginal invariance. This avoids inferring stationarity from infinitesimal invariance alone for a degenerate diffusion. Stationary subsequential limits are stationary solutions. The scalar equation has unique invariant density $\pi$, obtained by zero probability flux, and is reversible. Conditional on its past, each response is a stable convolution from the remote past since $C_*\ge1$. This gives unique joint stationarity and convergence of the entire family. The uniform moment estimates give convergence of all second moments needed below.
+
+\emph{Step 5. Information geometry.}
+The sign-information rows in these three directions, divided by $\sqrt\delta$, tend to the random variables
+\[
+ Y_x=\sqrt\xi\sech^2\ell\,Y,\qquad
+ Z_x=\sqrt\xi\sech^2\ell\,Z,\qquad
+ R_x=\sqrt\xi\sech^2\ell\,R+\frac{\tanh\ell}{2\sqrt\xi}.
+\]
+The raw Bernoulli score includes a common innovation of variance tending to one. Indeed the unscaled pre-sign prediction has absolute value at most $E$, so its Bernoulli variance denominator gives a factor $1+O(\delta)$ uniformly. Differentiating $e^{-\alpha G}X$ in the newest gap gives a direct term of magnitude $\sqrt\delta\,G e^{-\alpha G}|X|$ in $Z_x$, vanishing in $L^2$. The second component is orthogonal to the other two, by the centered $B$ integral given the past of $W$. The conditional variance of $Z$ is the integral over the past of $S^2$ times the strictly positive squared propagator of $-C_*$. It is positive almost surely because $\ell$ has nonzero quadratic variation on every interval. Also $\sqrt\xi\sech^2\ell>0$. The first and third are linearly independent. Indeed It\^o's formula gives the common homogeneous part $-(1+\xi-X^2)V\dt s-2XV\dt W$ for their equations in $X=\sqrt\xi\tanh\ell$, with respective forcings $-X\dt s$ and $\dt W$. A vanishing stationary linear combination would force both coefficients to vanish by its quadratic variation and drift. The limiting Gram is therefore nonsingular.
+
+Treat the fourth direction as $P$ varying with the raw $A_0,U_0,b'$ fixed. Its geometric information is separate. In the $(Y,Z,R)$ directions the derivatives of $g_*$ are $O(\delta),\sqrt\delta(1+o(1)),O(P\delta)$. The geometric contribution to the inverse-information quadratic form is $O(P^2)$. More explicitly, $(\partial_\beta-\partial_\alpha)g_*=(1-P)(-U_0)+2P A_0$ tends to one. In this basis the sign information is $\delta$ times the limiting Gram plus $o(\delta)$. Its inverse quadratic form against the gradient is therefore $1/\E[Z_x^2]+o(1)$, with no convergence rate assumed. As $v_*\to1$ and $2P/t\to2$, \cref{eq:exacteff} gives $\mathcal I_{\rm eff}\to2\E Z_x^2$. Under calibrated rates $\partial_\rho\alpha=-tz/(2P A_0)\to-1/2$ and $\partial_\rho\beta=-tz/(P U_0)\to1$. Hence $\delta\mathcal I_{\rm cal}\to\E Y_x^2/2$.
+
+Finally the conditional moments $\E[Y\mid\ell]$, $\E[Y^2\mid\ell]$, $\E[Z^2\mid\ell]$ solve \cref{eq:ODE}. Apply stationarity to each product with a smooth test function of $\ell$ and use reversibility; $Y$ has finite variation, and $Z$ has zero covariation with $\ell$. The equations have unique square-integrable form solutions by positivity of $C_*$ and the diffusion Dirichlet form, equivalently the killed semigroup integrals with decay at least $e^{-s}$. Substitution gives \cref{eq:ODElaw}.
+\end{proof}

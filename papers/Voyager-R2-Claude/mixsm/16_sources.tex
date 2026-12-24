@@ -1,0 +1,66 @@
+\pstart
+\section{Reproduction map and references}\label{sec:reproduce}
+
+\subsection{Letter to supplement}
+\begin{center}
+\begin{tabularx}{\linewidth}{@{}p{.32\linewidth}Xl@{}}
+\toprule
+Letter claim & Proof or limitation & Computation\\\midrule
+Every preassigned binary movie agrees & Eq.~\eqref{eq:two} and S1 observation definition & T19\\
+Calibrated pulse and Fig.~1 & S2 tile probabilities and tie, S3 local limit & T19\\
+Steady contrast and sufficient clock & Theorems~\ref{thm:CLT}, \ref{thm:orient}, \ref{thm:cov} and Corollary~\ref{cor:auto} & T21\\
+Unknown swap reference & Theorems~\ref{thm:oneshot}, \ref{thm:twoshot} & T23A,B\\
+Finite rule and Fig.~2(a) & S8, Eq.~\eqref{eq:evalue} and Proposition~\ref{prop:student} & T23C\\
+Local optimal power & Theorem~\ref{thm:weak} with matched likelihood upper bound & T19C, T23D\\
+Detector transfer and Fig.~2(b) & Eqs.~\eqref{eq:conditionalarea}, \eqref{eq:channel} & T20\\
+First visible order and full cost & S10--S12, Eqs.~\eqref{eq:first}, \eqref{eq:rank} & T24, T25\\
+Repeated crossings and Fig.~2(c) & S12 exact mode and S13 product likelihood & T20, T22\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\subsection{Code and data}
+The post-review exact spectral check is \code{spectrum_check.py} in the same environment and uses the T20 integer kernel.
+Use the accompanying \code{REPRODUCE.md} for the environment, run order, resource estimates, integrity checks and optional experiments. No experimental file or credential is required for the present paper. The directories \code{results/channels}, \code{results/mixclock}, \code{results/flow}, \code{results/repeats} and \code{results/singular} contain machine-readable tables. Run the following components from the package root. All script names refer to \code{code/}. Each numerical program runs in its own process. A C++17 shared library accelerates T20 and T22.
+
+\begin{center}\small
+\begin{tabularx}{\linewidth}{@{}lX@{}}
+\toprule
+Component & Files and principal outputs\\\midrule
+Pulse & \code{tricolor.py} gives common probability functions. \code{gridlaw.py} makes \code{corner.csv}. \code{finite_bath.py} gives permutation and integer checks. \code{pulse_mc.py}, \code{sparse_score.py}, \code{mixed_four.py} and \code{rebin4.py} generate detector, sparse and merger checks.\\
+Clock & \code{clock_mixing.py} checks matrix identities. \code{heterogeneous.py} supplies exact moments and characteristic-function estimates.\\
+Releases & \code{pivot.py}, \code{pivot_extra.py}, \code{restarts.py}, \code{adaptive.py} give the donor budgets, repeatability, local-power and likelihood tables.\\
+Crossings & \code{restore_exact.py}, \code{restore_kernel.cpp}, \code{restore_fft.py}, \code{restore_mc.py}, \code{restore_modes.py} and \code{mark_exact.py} give integer and Fourier calculations, projected scores and spectrum checks.\\
+Singular detector & \code{singular_test.py} writes \code{all.csv} and \code{check.json}. \code{keep_one.py} writes \code{keep.csv} and \code{keep.json}.\\
+Graphics & \code{mixing_figures.py} reads the result tables for the Letter. \code{assay_figures.py} generates Figs.~\ref{fig:assays} and \ref{fig:readout} from the same archived outputs.\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\lead{Randomness}The generators use NumPy PCG64 with indexed seed sequences. Prefixes 53104--53108 designate the four-cell redraw, event simulation, detector corruption, sparse scores and changed apertures respectively. Prefixes 53201--53203 designate directed rates, frozen schedules and release noise. The repeatability sequences are 53231--53236 for routes, two releases, the finite product test, weak alternatives, pilot likelihoods and sparse studentization. The indices include size and, as applicable, architecture, channel, pulse, repetition count and arm. Exact lists and the order of draws are in the locked specifications and source. A second run over the same seeds checks implementation repeatability, not the probability of replication on new data.
+
+\lead{Scope of references}The following sources identify the tools and adjoining literature. Descriptions of prior work motivate the comparison. All arguments specific to the three-cell model have been given above.
+
+\begingroup\small
+\begin{thebibliography}{30}
+\bibitem{meer} B. van der Meer \emph{et al.}, \href{https://doi.org/10.1073/pnas.1411215111}{Proc. Natl. Acad. Sci. USA \textbf{111}, 15356 (2014)}.
+\bibitem{rgb} A. A\"{\i}t Aissa, C. Duchesne, and D. Rodrigue, \href{https://doi.org/10.1016/j.ces.2010.03.007}{Chem. Eng. Sci. \textbf{65}, 3729 (2010)}.
+\bibitem{martin} W. J. Martin and B. E. Sagan, \href{https://doi.org/10.1112/S0024610705022441}{J. London Math. Soc. \textbf{73}, 1 (2006)}.
+\bibitem{kov} Y. Kovchegov, \href{https://doi.org/10.1016/j.spa.2005.03.003}{Stochastic Process. Appl. \textbf{115}, 1233 (2005)}.
+\bibitem{cosets} P. Diaconis, A. Ram, and M. Simper, \href{https://doi.org/10.1017/fms.2022.106}{Forum Math. Sigma \textbf{11}, e2 (2023)}.
+\bibitem{simper} M. Simper, \href{https://arxiv.org/abs/2208.10700}{arXiv:2208.10700}.
+\bibitem{oliveira} R. I. Oliveira, \href{https://doi.org/10.1214/11-AOP714}{Ann. Probab. \textbf{41}, 871 (2013)}.
+\bibitem{connor} S. B. Connor and R. Pymar, \href{https://arxiv.org/abs/1606.02703}{arXiv:1606.02703}.
+\bibitem{hermon} J. Hermon and R. Pymar, \href{https://arxiv.org/abs/2105.13486}{arXiv:2105.13486}.
+\bibitem{hodge} X. Jiang, L.-H. Lim, Y. Yao, and Y. Ye, \href{https://doi.org/10.1007/s10107-010-0419-x}{Math. Program. \textbf{127}, 203 (2011)}.
+\bibitem{aldous} P. Caputo, T. M. Liggett, and T. Richthammer, \href{https://doi.org/10.1090/S0894-0347-10-00659-4}{J. Am. Math. Soc. \textbf{23}, 831 (2010)}.
+\bibitem{bbl} J. Borcea, P. Br\"and\'en, and T. M. Liggett, \href{https://arxiv.org/abs/0707.2340}{J. Am. Math. Soc. \textbf{22}, 521 (2009)}.
+\bibitem{sagan} B. E. Sagan, \href{https://doi.org/10.1007/978-1-4757-6804-6}{\emph{The Symmetric Group}}, 2nd ed. (Springer, New York, 2001).
+\bibitem{ellis} D. Ellis, Y. Filmus and E. Friedgut, Low-degree Boolean functions on $S_n$, with an application to isoperimetry, \href{https://arxiv.org/abs/1511.08694}{arXiv:1511.08694}.
+\bibitem{alon} G. Alon, Spectral comparison on Specht modules and mixing of the interchange process, \href{https://arxiv.org/abs/2610.22151}{arXiv:2610.22151}.
+\bibitem{akp} G. Alon, G. Kozma and D. Puder, On the Aldous--Caputo spectral gap conjecture for hypergraphs, \href{https://arxiv.org/abs/2311.02505}{arXiv:2311.02505}.
+\bibitem{liggett} T. M. Liggett, Distributional limits for the symmetric exclusion process, \href{https://arxiv.org/abs/0710.3606}{arXiv:0710.3606}.
+\bibitem{multispecies} F. Casini, C. Giardin\`{a} and F. Redig, Density fluctuations for the multi-species stirring process, \href{https://arxiv.org/abs/2307.05111}{arXiv:2307.05111}.
+\end{thebibliography}
+\endgroup
+

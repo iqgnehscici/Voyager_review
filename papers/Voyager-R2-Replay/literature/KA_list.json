@@ -1,0 +1,14 @@
+{
+  "prefixes": [
+    "glassy_dynamics_checkpoints/",
+    "private_dataset/",
+    "public_dataset/"
+  ],
+  "items": [
+    {
+      "name": "public_dataset_$folder$",
+      "size": "6",
+      "md5Hash": "hRFItP2P1650vZEAxcDImA=="
+    }
+  ]
+}

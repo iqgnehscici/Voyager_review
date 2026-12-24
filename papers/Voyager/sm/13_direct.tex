@@ -1,0 +1,70 @@
+\section{Reading the time scale from the sign sequence}\label{sec:direct}
+The 6,656-movie comparison of \cref{sec:tuningtests} exposed a limitation. Increasing the calibration lag improved the estimated weight, but a preset still won on classification. The examples used $\eta=.5$. We now ask whether estimating memory from the same correlations that enter the decision works better when the hidden rate is small. This follow-up was developed after that comparison. Its synthetic evaluation was fixed separately before the new draws.
+
+\subsection{An inverse formula with one extra running sum}
+Use the finite-$e$ parameters of \cref{eq:params}. In this section put
+\[
+ A=\left(\frac{a+2}{1+2a},-1,-1\right),\qquad
+ R=\|A\|_p^2=\frac{2+2a-a^2}{1+2a},\qquad
+ u=D\cdot A=\frac{2(1+a)y-az}{1+2a}.
+\]
+This $A$ is a three-component weight. Under every pure-swap null, $u=Ry+3ab/(1+2a)$. Choose a scalar $v$ with $\|vA\|_\infty<1$, and substitute $vA$ for $W$ in \cref{eq:R}. If $b>0$ we have the exact identities
+\begin{align}
+ X&=H(vA)=-\frac{4b}{1-vu},&Y&=\partial_v H(vA)=-\frac{4bu}{(1-vu)^2},\nonumber\\
+ u&=\frac{Y}{X+vY},&b&=-X(1-vu)/4,\qquad
+ y_{\rm null}=\frac{u-3ab/(1+2a)}{R}.
+ \label{eq:direct}
+\end{align}
+A second accumulation as in \cref{eq:stream}, with insertion $A$ instead of $B$, provides $Y$. Use $y_{\rm null}$ to set the weight on a replay. Under an alternative it is the extrapolation obtained by imposing the null relation on the measured $u,b$, so in general it differs from $y$. The initial weight $v=a^{1/3}$ is stable for $0<a<1$, since with $s=a^{1/3}$,
+\[
+ (1+2s^3)-s(s^3+2)=(1-s)^3(1+s)>0 .
+\]
+As symmetry is approached both $X$ and $Y$ vanish. Finite-record guards are essential.
+
+\subsection{Cost of estimating the hidden rate}
+At the interior null use $\eta$ recovered by the two-dimensional matrix logarithm, with $t$ inferred from the same map. First take the asymptotic variance for $n\to\infty$ at fixed $e\ne0$, then $e\to0$ at fixed $t,\eta>0$, and only then $t,\eta\to0$. Consider the unguarded local delta-method coefficient (or a bounded regularization which agrees near the population). The scalar derivative in the leading direction is $\partial\eta/\partial y=-1/(2ty)$ in the symmetric limit. Holding $v$ fixed, the singular part of the differential is
+\[
+ \mathrm du=-\frac{(1-vu)^2}{4b}\left[(1-vu)\mathrm dY-u\mathrm dX\right].
+\]
+Differentiating the population formulas shows the effects of estimating $a$, adjusting $v$ through $a$, and subtracting the $b$ correction in $y_{\rm null}$ have bounded derivatives at fixed $t,\eta$ as $e\to0$. They disappear after the weak normalization. The variance limit of $(X,Y)$ follows by the geometric truncation and mixing argument in \cref{sec:tangent}.
+
+At symmetry, for intervals with $L$ interior symbols the orthogonal endpoint tensors carry variance $4P^2R^L$. Their coefficient in the bracket is $(1-vu)Lv^{L-1}-u v^L$, with zero first term at $L=0$. Squaring, summing and using $\sum L^2 x^L=x(1+x)/(1-x)^3$ gives
+\begin{equation}
+ \lim_{e\to0} e^4t\,\operatorname{avar}(\sqrt n\,\widehat\eta)
+ =\frac{P^2(1-vu)^4\{R(1-vu)^2+(vR-u)^2\}}
+ {16t\, k^4 y^2R^2(1-v^2R)^3},\qquad u=Ry .
+ \label{eq:directcost}
+\end{equation}
+Here $k=\lim f/e$ from \cref{sec:tangent}. The coefficient concerns calibration on the null. The local score for testing is a different quantity.
+
+For $v=y$ the numerator simplifies, giving $P^2(1-H)^3/(16t k^4y^2R)\sim4\delta^3$. This benchmark uses the true weak-limit weight. For $v=a^{1/3}$ we have
+$1-v^2R\sim4t^2$, $1-vu\sim2t(\delta+t)$ and $vR-u\sim2t\eta$. With $\theta=t/\delta$ bounded away from zero, \cref{eq:directcost} divided by $\delta^3$ is asymptotic to
+\begin{equation}
+ \frac{(1+\theta)^4(1+\theta^2)}{8\theta^3}.
+\end{equation}
+Thus at $t=\eta$ the coefficient is $405/64$, versus $4$ for matched weighting. The cost relative to the matched procedure diverges when $t/\delta\to0$. This estimate can fail as a finite-precision or finite-record prescription even when the formal sums converge. In particular $e^2/\delta$ held positive lies outside this iterated result.
+
+\subsection{Paired finite-record comparison}
+The design \ttt{protocol/SMALL_CLOCK.md} uses $w=1$, $e=\sqrt{\delta/4}$, $\rho=\eta/2$, and alternative hidden reference $\eta_1=\eta-\rho/2$ except for design 8 which keeps $\eta_1=\eta$. A common horizon for all methods in a row is the first multiple of 48 above or equal to $4 z_{.1}^2/(e^4\rho^2 I_{\rm eff})$ with the per-increment coefficient of \cref{sec:tangent}. The benchmark risk .1 comes from a different order of limits. Each null and alternative path uses its own stream with integer seed $20261215+834000+10000i+2000j+k$ for design $i$, class $j=0,1$ and zero-based replicate $k$. Gaps between nonzero signs are geometric at probability $2P$. Within a zero run one propagates the signed hidden state by $D_0/p_0$ per step in the exact filter. Sign emissions then use \cref{eq:parityfilter}. The implementation compresses a run of unchanged readings by powers and their derivatives, without dropping that duration from the likelihood. We checked the statistics and likelihood against direct iteration on short words. See \ttt{code/small_clock.py}.
+
+The first and second reads of each stored movie give $X,Y$ and the final decision statistic. Use the estimated $a$ and $v=a^{1/3}$. If $X\ge0$, $X+vY\ge0$, or the result is nonfinite, retain $v$. Otherwise clamp $y_{\rm null}$ to $[a,v]$. For an interior fit hold the fitted scalar fixed in the correction for estimation of $a$. At a clamp or fallback use the derivative of the corresponding endpoint. Always correct for $a$ in the $A,B$ weights. Use the batch standardization of \cref{sec:tuningtests} and threshold $z_{.1}$. The alternative filters use $v=a$, $v=a^{1/3}$, the spaced-return estimate or the design value $a^{(1+2\eta)/3}$. The four-reading comparator chooses a stride by the single-stride tangent at the design $\eta$, with effective gap at most 2. The informed simple likelihood knows both laws and uses threshold zero. The methods have different side information and threshold criteria.
+
+\begin{table}[htbp]\centering\small
+\caption{All eight designs. $R_0$ is the number of independent movies per class. Errors are equal-prior averages. The four-reading column uses one prescribed stride. Base denotes $v=a^{1/3}$. Parentheses in the direct column give one Monte Carlo standard error in the last digits. LR uses the true simple likelihood.}
+\label{tab:direct}
+\setlength{\tabcolsep}{3.4pt}
+\begin{tabular}{crrrrrrrrrr}\toprule
+$i$&$t$&$\eta$&$R_0$&Four&Preset&Spaced&Base&Nominal&Direct&LR\\\midrule
+1&1/16&1/16&256&.473&.377&.275&.205&.137&.143(15)&.092\\
+2&1/32&1/32&256&.494&.449&.389&.191&.135&.135(15)&.119\\
+3&1/64&1/64&256&.492&.484&.410&.215&.145&.143(15)&.131\\
+4&1/64&1/16&512&.502&.420&.373&.358&.161&.163(12)&.144\\
+5&1/32&1/8&512&.496&.335&.313&.330&.141&.156(11)&.119\\
+6&3/32&1/32&256&.480&.389&.252&.156&.150&.150(16)&.064\\
+7&.04&.5&256&.480&.158&.184&.473&.141&.314(19)&.098\\
+8&1/32&1/32&256&.486&.406&.346&.207&.150&.150(15)&.010\\\bottomrule
+\end{tabular}
+\end{table}
+Use the differences of error indicators on the same movies, with sample variance divided by class count and multiplied by the squared class and design weights. In designs 1--3 with equal weight, direct minus spaced was $-.2181\pm.0119$, upper endpoint after two standard errors $-.1944$ (target below $-.05$). Direct false-positive rate was $.0977$. For design 4, direct minus base was $-.1953\pm.0145$ with upper endpoint $-.1663$ (target below $-.04$), false-positive rate $.1172$. Both passed the predeclared $.15$ false-positive cap. The two-standard-error checks do not give simultaneous coverage of all comparisons.
+
+The direct rule had no fallbacks in designs 1--4. In design 7 there were 166 in 512 movies and 45 additional lower clamps. Its $.314$ risk exceeds both preset and spaced. Across designs 1--3 its difference from nominal was $+.0013\pm.0016$, which does not establish superiority. The largest individual budget, design 3, used 255,136,032 increments per movie. This tests a large-sample numerical construction in a known family, not the feasibility of a present-day instrument or a finite-sample lower bound on all four-reading rules. The \ttt{small_clock_*.csv} tables retain the 5,120 path summaries, guards, paired errors and the per-class miss rates.

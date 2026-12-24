@@ -1,0 +1,78 @@
+\section{Compatibility of several responses on one hidden network}
+Suppose no network, masses or features are supplied. We are given the exact $k$-by-$k$ equilibrium covariance curves of the \emph{same} centered real features in each of $b$ settings. Whiten once using the common invertible covariance at time zero. A structural hypothesis is that each setting is obtained by weakening some or all conductances of its predecessor, at unchanged equilibrium. A feature in this section may take any real values. Requiring a literal partition or knowing the original graph would add constraints.
+
+\begin{theorem}[Common realization]\label{th:real}
+Consider convergence uniform on every finite time interval including zero. The closure of the covariance families just described consists exactly of
+\begin{equation}\label{eq:R}
+ C_j(t)=\int_{[0,\infty)} e^{-tx}\,\dt\Sigma_j(x),\qquad
+ R_j(s):=\int\frac{s}{s+x}\,\dt\Sigma_j(x)\preceq R_{j+1}(s)\quad(s>0).
+\end{equation}
+The measures are positive semidefinite real matrix measures of mass $I_k$. One common finite complete graph with equal masses and a strict decrease at every edge in each step suffices at each accuracy. For finite strictly positive rate supports a finite \emph{exact} realization of that strict type exists if and only if all these inequalities are strict in positive definite order and
+\begin{equation}
+ \int x\,\dt(\Sigma_j-\Sigma_{j+1})\succ0,\qquad
+ \int x^{-1}\,\dt(\Sigma_{j+1}-\Sigma_j)\succ0 .
+\end{equation}
+\end{theorem}
+
+The scalar contraction used below is the quadratic Hilbert interpolation problem in Ameur's Theorem 2.2 \cite{AmeurK}. Related transitions expressible by ordered matrices and the role of operator monotonicity appear in the point-game literature, for example Secs.~3.2--3.5 and Lemma 31 of Ref.~\cite{EBM}. We give the simultaneous matrix construction and a realization by graph rates explicitly. This is an existence result. No assertion of priority in operator interpolation is required.
+
+\begin{proof}
+Necessity follows by the spectral theorem, decreasing conductances and inverse order at $s>0$. Strict weakening on every edge gives a positive definite difference on the centered space, hence also the two strict endpoint tests by direct and inverse order there. For the closure, compactify the rates by adjoining infinity and take subsequences of measures. Tightness away from infinity follows by continuity at time zero of the limiting normalized trace. In fact a mass above $R$ depresses that trace at time $1/R$ by at least $1-e^{-1}$ times its mass. Polarization identifies all entries.
+
+\block{The finite contraction}
+Factor every atom as $V_i^\top V_i$, stack the $V_i$ and repeat its corresponding rate along the diagonal according to its number of rows. For two adjacent measures we get isometries $X,Y$ and positive diagonal matrices $A,B$ of possibly different sizes. Their responses are $X^\top e^{-tA}X$ and $Y^\top e^{-tB}Y$. We claim there is a single real matrix $T$ with
+\[
+ TX=Y,\qquad T^\top T\preceq I,\qquad T^\top B T\preceq A .
+\]
+If there were none, separate $(I,A)$ strictly from the set of pairs dominating $(T^\top T,T^\top BT)$ as $TX=Y$. This set is nonempty, convex by matrix convexity of squared norms, and closed since the first coordinate bounds $T$. The separating matrices $P,Q$ are positive semidefinite by upward closure. They can be made positive definite by adding small positive multiples of the identity. This only raises the infimum, whereas the objective at $(I,A)$ changes by an arbitrarily small amount. Thus we would have
+\[
+ \inf_{TX=Y}\tr(PT^\top T+QT^\top BT)>\tr(P+QA).
+\]
+For each row $y_i$ of $Y$ minimize its separate quadratic cost. Lagrange multipliers give the infimum on the left as $\sum_i y_i\Phi(b_i)y_i^\top$, where
+\[
+ \Phi(r)=\big[X^\top(P+rQ)^{-1}X\big]^{-1}
+ =C+rD-\sum_j v_jv_j^\top/(r+s_j),\qquad s_j>0,\quad D\succ0.
+\]
+Indeed this is the Schur complement of the block on $X^\perp$. Diagonalize that block pencil by congruence. Each subtracted term is then $(p_j+r q_j)(p_j+r q_j)^\top/(r+s_j)$ before division. Its residue is positive semidefinite and the residual linear coefficient of $\Phi$ is the Schur complement of $Q$. By the test inequalities, including the first moment obtained at $s\to\infty$, the infimum is at most $\sum_i x_i\Phi(a_i)x_i^\top$ for the rows of $X$. This in turn is at most $\tr(P+QA)$, by using each coordinate row in the minimization with right-hand side $x_i$. The contradiction proves the claim.
+
+For strict data the matrix $(1+s)^2(R_{j+1}-R_j)/s$ extends continuously with positive definite limits at both ends by the hypotheses. Replacing $A$ by $A-\delta I$ changes it by uniformly $O(\delta)$ on this compactified axis. Thus $T^\top BT\preceq A-\delta I$ is possible for some $\delta>0$.
+
+\block{A simultaneous dilation}
+Work backwards from the last setting. Suppose the already constructed tail is a strictly ordered positive definite chain $G_l$ whose fastest member is $\diag(B,M_0 I)$, with common feature matrix $W=(Y^\top,0)^\top$. The auxiliary block may be empty. Append zero rows to $T$ to get $T_0$ with $T_0X=W$. Stack $T_0^\top$ above $(I-T_0T_0^\top)^{1/2}$ to form an isometry $V$. Write $X_+=(X^\top,0)^\top$. Then $V^\top X_+=W$ and $VV^\top X_+=X_+$ by equality of column norms. Lift the constructed chain to
+\[
+ VG_l V^\top+\epsilon_l(I-VV^\top)
+\]
+with $\delta>\epsilon_{\rm first}>\cdots>\epsilon_b>0$. Responses in $X_+$ are unchanged and all differences remain strict. The next faster matrix $\diag(A,M I)$ dominates these strictly for sufficiently large $M$. The top-left block of its difference from the fastest lifted member is at least $(\delta-\epsilon_{\rm first})I$ and the other diagonal block can grow without bound. Apply the Schur complement. Iteration produces one finite chain with the required common features.
+
+\block{An exact graph representation}
+Let $D$ range over the positive definite increments of this chain, including the final matrix as its last increment. We realize them simultaneously on a single invariant frame. In dimension one this is a two-vertex graph. In dimension $d\ge2$, partition the sphere of radius $\sqrt d$ with its uniform law into $N$ equal-probability cells of maximum diameter tending to zero. One construction maps dyadic grids on $[0,1]^{d-1}$ by the inverse distribution functions of the standard spherical polar angles with sine-power densities and the uniform azimuth. These maps are continuous on the closed intervals and seams have measure zero. No good bound on the required $N$ is implied. Let $Z$ have rows equal to the conditional cell means divided by $\sqrt N$. Then $Z^\top\one=0$, $Z^\top Z\to I$. Write $U=Z(Z^\top Z)^{-1/2}$.
+
+For each increment choose $0<\gamma<\lambda_{\min}(D)$ and write $D-\gamma I=\sum_v d_vvv^\top$ with unit vectors and positive coefficients. Reflect a point by $I-2vv^\top$. The matrix $M_v$ of destination cell probabilities starting uniformly in each cell is stochastic and symmetric, because the transformation preserves uniform measure and is its own inverse. Thus
+\[
+ G=\gamma(I-\one\one^\top/N)+\tfrac12\sum_v d_v(I-M_v)
+\]
+is a Laplacian with off-diagonal entries at most $-\gamma/N$. Since cell means differ uniformly from cell members by at most the diameter, the rows of $E=UD-GU$ are $o(1/\sqrt N)$. Whitening affects them by that order as well. We have $E^\top\one=0$ and $U^\top E$ symmetric. Therefore
+\[
+ \Delta=EU^\top+UE^\top-U(U^\top E)U^\top
+\]
+is symmetric, kills constants and satisfies $\Delta U=E$. All its entries are $o(1/N)$, since the rows of $U$ are $O(1/\sqrt N)$. For sets of sufficiently small diameter every $G+\Delta$ is a strictly positive-weight complete graph Laplacian and acts exactly by its prescribed $D$ on $U$. Sum these increments from slow to fast. The physical features are $\sqrt N$ times the common feature frame embedded by $U$.
+
+\block{Approximation of weak inequalities}
+First send all measures through $\phi_R(x)=R^{-1}+Rx/(R+x)$. This confines their supports to a common compact positive interval. For each $s>0$, $s/(s+\phi_R(x))$ is a nonnegative combination of a constant and $s'/(s'+x)$ with $s'=R(s+1/R)/(s+R+1/R)<R$, preserving order. Mix a fraction $\eta$ of distinct decreasing scalar atoms $c_1>\cdots>c_b>0$ times $I$ into the respective measures. This creates strict inequalities including both endpoints. Rounding to a sufficiently fine common positive mesh preserves them. Indeed the derivative of $s/(s+x)$ in $x$ after multiplication by $(1+s)^2/s$ is uniformly bounded on the compact support. This argument also handles intermediate settings, which cannot be rounded in both directions at once. Apply the finite result and take a diagonal limit as $R$ grows, $\eta$ vanishes and mesh sizes shrink. The measured curves converge uniformly on compact time intervals by tightness and bounded convergence on compact rate sets.
+\end{proof}
+
+\subsection{Why the cross-correlations matter}
+Use any two orthonormal centered contrasts $v,w$ and put $A=I-\one\one^\top/N$, $H=.8 A+.3(vw^\top+wv^\top)$. This gives valid graph Laplacians for the disjoint four-site pair $v=(1,-1,0,0)^\top/\sqrt2$, $w=(0,0,1,-1)^\top/\sqrt2$. The individual diagonal changes under the exponential lag of mean $y>0$ are
+\[
+ \frac{.2y+.25y^2}{(1+.5y)(1+1.1y)(1+y)}>0 .
+\]
+The response change along $(v+w)/\sqrt2$ is $-.1y/[(1+1.1y)(1+y)]<0$. At unit mean they equal $1/14$ and $-1/42$ respectively. The joint observations exclude pure weakening even on a completely unspecified host. The same equations work on three sites with $v=(1,-1,0)^\top/\sqrt2$, $w=(1,1,-2)^\top/\sqrt6$, since the largest off-diagonal change from the cross term is $.3/\sqrt3<.8/3$. This is the smallest possible centered dimension for the effect. Use the formulas at very long delays, since numerical projections onto exact nulls can mask tiny signals.
+
+\subsection{Worst timing error as an approximation problem}
+For a real continuous function $F$ on $[0,\infty]$ let $\mathcal K$ be the uniform closure of arbitrary constants plus finite nonnegative sums of $s/(s+x)$, $s>0$. Then
+\begin{equation}
+ \sup_{\rm allowed\ pairs}\IP z{(F(A)-F(H))z}=2\dist_\infty(F,\mathcal K).
+\end{equation}
+The upper bound follows by order and the triangle inequality. For the reverse, if the distance is positive, Hahn--Banach separation and the measure representation of the dual of continuous functions give a polar signed measure of norm one attaining this distance. Its mass is zero because both signs of constants are allowed. Twice its positive and negative parts are probabilities satisfying every resolvent inequality in the specified order. Even if these have mass at infinity, the compactification and approximation steps above preserve the tests and converge for continuous $F$ on this compact space. Apply the finite construction. For $F=e^{-x}$ this recovers the sharp one-pole result. At zero distance the supremum is zero by taking equal generators.
+
+For $F(x)=\E e^{-Tx}$, $T\ge0$ finite, membership in $\mathcal K$ means a scale mixture of exponential delays and an optional atom at zero. To see the converse to the easy direction, in the approximating functions the constants converge to $F(\infty)$ and the total positive masses to $F(0)-F(\infty)$. Take a weak limit on the compactified $s$ axis. For $x>0$ a rate escaping to zero contributes nothing and a rate escaping to infinity contributes a constant. Continuity at both endpoints excludes both escaped masses. Uniqueness of Laplace transforms finishes the proof. The separate particle theorem needs an additional physical construction for its restricted family of admissible generators.

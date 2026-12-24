@@ -1,0 +1,167 @@
+\documentclass[aps,prl,reprint,amsmath,amssymb,balancelastpage]{revtex4-2}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,graphicx,bm,xcolor,booktabs}
+\definecolor{sea}{HTML}{006674}
+\usepackage[colorlinks=true,allcolors=sea]{hyperref}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\norm}[1]{\left\lVert#1\right\rVert}
+\newcommand{\sect}[1]{\par\emph{#1.}\enspace}
+\DeclareMathOperator{\Var}{Var}
+\DeclareMathOperator{\Cov}{Cov}
+\begin{document}
+\title{Spatial Correlations Beyond a Common Monotone Relaxation Clock}
+\author{Voyager-R2 research draft}
+\noaffiliation
+\date{20 December 2026}
+\begin{abstract}
+When two runs of a supercooled liquid start at identical positions, is one simply further along in relaxation? Opposite changes in regional returns bound the net covariance that survives every clock ordering the conditional regional means. In two disjoint sets of simulated launches at fixed starting structures, this contribution exceeds 14.3\% and 15.9\% of the residual regional variance at some tested resolution. A further cold simulation places the lower limit above 35.99\% on one prespecified grid. We also ask when the global count history and separately measured tracer laws can hide a growing regional signal. With extensive individual fluctuations and no dominant cell, the dividing order of joint tracer statistics is the square root of the population of a typical particle's cell. This second result concerns exact laws of constructed exchange systems.
+\end{abstract}
+\maketitle
+
+Two runs started at the same particle positions. At a fixed delay, 1704 of 4096 particles in the first run and 1882 in the second were within $0.30\sigma_{AA}$ of their respective starting positions. The first run has the smaller self overlap, a customary sign of further relaxation. Yet in three of eight equal cubes \emph{more} particles returned in the first run [Fig.~\ref{fig:regions}(a)]. Random motion can produce such disagreements. How much disagreement would force us to retain spatial correlations even if we knew the progress of each run exactly?
+
+Repeated launches from a single configuration separate the influence of the initial structure from fluctuations within it \cite{widmer,jack,mahajan}. The fluctuations themselves have spatial structure. Both individual motion and correlations enter the variance of the total overlap \cite{pandit}, and its dependence on observation volume has been used to infer dynamic lengths \cite{blocks}. A fluctuating overall speed could correlate many particles. We ask how much of the correlation \emph{must remain} after allowing any such variation consistent with a common ranking of regional progress. This question concerns repeats at one elapsed time. Comparisons of mean clocks across algorithms \cite{ghimenti,pica} and theories allowing different clocks at different positions \cite{avila} address other aspects of relaxation.
+
+\begin{figure*}[t]
+\includegraphics[width=\textwidth]{../figures/regions.pdf}
+\caption{\label{fig:regions}The same region can gain returns while the sample loses them. (a) The first pair of launches from the first structure in G2. Entries are differences in self-return counts in the two layers of a $2^3$ grid. (b) Ratios of sums over all pairs within structures. Circles and squares denote two disjoint simulation sets. Independent displacements (diamonds) and a coherent wave (triangles) have identical one-particle distributions. Sites denote singleton cells. Only the three interior partitions enter the test. (c) The curves cross 380 at lower limits on the population maximum, converted here to net covariance shares of residual variance. The cutoff controls family error across 19 procedures.}
+\end{figure*}
+
+\sect{What a common clock can absorb}
+For start $s$, write $h_i=1$ if particle $i$ is in its own initial neighborhood at the specified delay, zero otherwise. A return requires no prior exit. In a partition $\Pi$, assign each of $k$ particles to a named cell by its \emph{initial} position. Write $Y_b=\sum_{i\in b} h_i$. Compare two independent launches, with primes denoting the second. Put
+\begin{align}
+ x_b&=Y_b-Y'_b,\qquad S=\sum_i(h_i-h_i')^2,\nonumber\\
+ D_\Pi&=\min\!\left\{\sum_b (x_b^+)^2,\sum_b (x_b^-)^2\right\}.
+ \label{eq:d}
+\end{align}
+Here $x^\pm=\max(\pm x,0)$. In the opening pair the two sums are 1089 and 14049. The smaller one gives $D_\Pi=1089$ against $S=1816$ individual disagreements. Dividing into 64 cells gives $D_\Pi=2062$ on the same pair. Our inference uses all the launches.
+
+Average at each fixed structure and sum over structures. Define
+\begin{equation}
+ I=\sum_{s,i}\Var_s(h_i)>0,\quad
+ \delta_\Pi=\frac{\sum_s\E_s D_\Pi}{2I},\quad
+ \delta=\max_{\Pi\in\mathcal P}\delta_\Pi .
+ \label{eq:delta}
+\end{equation}
+The denominator $2I=\sum_s\E_s S$ is measurable. The family $\mathcal P$ is fixed in advance. These are ratios of expectations.
+
+Allow a latent variable $U_s$ in each run. Call it a common monotone clock if the conditional mean vectors $\E_s[Y\mid U_s]$ are totally ordered componentwise. In any comparison all means move in the same direction or stay put. The responses can be nonlinear and differ by cell and start. A scalar that drives cells in opposite directions need not obey this condition. We impose no conditional independence across particles.
+
+Take a partition $\Pi_*$ maximizing the population ratio. At this one partition, for \emph{every} such clock, let
+\begin{align*}
+ V&=\sum_{s,b}\E_s\Var_s(Y_b\mid U_s),\\
+ H&=\sum_{s,i}\E_s\Var_s(h_i\mid U_s),\qquad C=V-H .
+\end{align*}
+Then $C$ sums all within-cell conditional covariances of distinct particles, averaged over the clock, counting both directions and retaining negative terms. We find
+\begin{equation}
+ V\ge\delta I,\qquad C\ge(\delta-1)I,\qquad
+ \frac{C}{V}\ge 1-\frac1\delta \quad(\delta>1).
+ \label{eq:share}
+\end{equation}
+
+Indeed, $D_\Pi$ is the squared distance from $x$ to the union of the two orthants of constant sign. The true difference of conditional mean vectors belongs to this union. Evaluating at that difference and averaging the two independent residuals gives $\sum_s\E_s D_\Pi\le 2V$ at $\Pi_*$. Total variance gives $H\le I$. These bounds can be tight together. In a two-region construction a rare large first-region change determines the direction of the comparison. The second region fluctuates strongly only in that rare state. This attains the share in Eq.~\eqref{eq:share} in the limit for every fixed $\delta>1$ over binary records \cite{sup}.
+
+Consider two cells of $n$ particles each. If all indicators equal the same fair bit, the total has variance $n^2$, yet the bit explains every change. If one cell uses the opposite bit, the total stays at $n$. The bit changes with probability $1/2$, giving $\E D_\Pi=n^2/2$, $\E S=n$ and $\delta_\Pi=n/2$. A single input driving opposite responses can force a large residual in every ordered account.
+
+One total gives $D_\Pi=0$. One cell per particle gives $D_\Pi\le S/2$. At any scale,
+\begin{equation}
+ 2D_\Pi=\sum_b x_b^2-\left|\sum_b x_b |x_b|\right|.
+ \label{eq:remove}
+\end{equation}
+Large coherent changes can increase both terms without leaving much disagreement. A full record with particle identities can always be regrouped. The distinction is in the statistics retained.
+
+\sect{A test on the same initial structures}
+We used public starting positions from the Kob--Andersen mixture studied by Bapst \emph{et al.} \cite{bapst}. Each of two disjoint sets, G2 and G4, comprised 16 structures. For each, 24 fresh independent velocity draws initialized energy-conserving dynamics at kinetic temperature 0.50. We fixed the delay at 10.8 and radius at 0.30 in reduced units. The three spatial partitions have $2^3,4^3,8^3$ cubes. These are 768 new simulated launches, conditional on 32 specified starts.
+
+To control uncertainty without treating particles as replicas, pair launches disjointly at each start. For $u\ge1$ and $0\le\lambda\le1$, form nonnegative factors
+\begin{equation}
+ F=1+\lambda(D_\Pi/u-S)/k .
+\end{equation}
+Under $\delta\le u$, the $J$ nonnegative start-specific means $a_s=\E_s F$ average to at most one. With $p$ pairs at every start and independent launches across starts,
+\begin{equation}
+ \E\prod F=\left(\prod_s a_s\right)^p
+ \le\left(J^{-1}\sum_s a_s\right)^{Jp}\le1 .
+ \label{eq:e}
+\end{equation}
+Equal replication and common $k$ matter here. Average products over prespecified matchings within each start, multiply across starts and then mix partitions and $\lambda$ \cite{sup}. At $u_0=\max(1,\delta)$ the resulting nonincreasing curve is an e-value \cite{vovk}. Its chance to reach 380 at $u_0$ is at most $1/380$. Inverting controls family error at 0.05 over 19 procedures, with no independence required between procedures.
+
+\begin{figure*}[t]
+\includegraphics[width=\textwidth]{../figures/ladder.pdf}
+\caption{\label{fig:ladder}Information lost when regional names are removed. (a) Draw one of three rows uniformly. The tail and head of each arrow specify the return probabilities of the first and second halves. A double arrow chooses either direction with equal probability. (b) The global distributions coincide. The variance of the count divided by $2n$ is 24.1796875 for $n=2048$ per half. (c) Binomial convolution gives very different regional ratios, 0.137 and 3.138 at the circled size. Panels (b,c) use the vertical stage alone, with identical laws of every one- and two-tag trajectory. The connected construction and its growing-order version are proved in the Supplemental Material \cite{sup}.}
+\end{figure*}
+
+\begin{table}[b]
+\caption{\label{tab:val}Fixed-delay measurements. Middle columns give ratios of sums for all pairs, labeled by number of cells. The last two columns are simultaneous lower limits at an unspecified population maximizing partition.}
+\begin{ruledtabular}
+\begin{tabular}{lccccc}
+Set & 8 & 64 & 512 & $\delta$ & $C/V$\\
+G2 & 1.243 & 1.290 & 0.768 & 1.167392 & 14.3\%\\
+G4 & 1.370 & 1.321 & 0.777 & 1.189917 & 15.9\%\\
+\end{tabular}
+\end{ruledtabular}
+\end{table}
+
+The lower limits in Table~\ref{tab:val} require net covariance exceeding 16.7\% and 18.9\% of the respective single-particle variance sums $I$. The fractions of \emph{residual regional variance} are different [Fig.~\ref{fig:regions}(c)]. Neither fraction counts particles or measures the covariance share of the global total. We derived the pooled interpretation of Eq.~\eqref{eq:e} after opening the outcomes. The original locally recorded procedures tested a cap on conditional correlation. The factors, data, mixtures, cutoffs and inversion are unchanged \cite{sup}. The nine additional fixed-scale checks bring the joint cutoff to 560 and reduce the limits to 13.9\% and 15.5\%. This inversion does not identify $\Pi_*$ or a characteristic length.
+
+\sect{A prespecified region size}
+In a separate five-test family we fixed the 64-cell grid before new launches on 16 other structures per state. At temperature $.4685$ and time $73.2$ the return fraction was $.512$ and the observed ratio was $1.675$. At $.56$ and time $1.65$ they were $.453$ and $.915$. We selected these settings after pilots. Each had 384 new velocity draws. Applying the same lower curve at cutoff 100 to the colder setting gives $\delta_\Pi>1.562438$, hence $C/V>35.99\%$ on this grid. All five tests passed with family error bounded by $.05$ \cite{sup}. They include a difference in population return fractions below $.10$ in magnitude and a difference exceeding $.15$ in the probabilities of $D_\Pi>S$. The upper test at the warmer setting concerned a capped numerator. Temperature and elapsed time both changed. The entire pattern can occur on groups of fixed size \cite{sup}.
+
+\sect{A control for the initialization}
+Every launch has zero total momentum and fixed kinetic energy. Suppose those constraints supply the only coupling beyond the clock. Given the clock, keep the uniform law on that velocity sphere and allow each particle an arbitrary response to its own velocity, the clock, the initial structure and independent private noise. For $k=4096$, the correlation spectrum of this sphere \cite{cgl} gives $V\le1.00041 H$ \cite{sup}. The lower limits exclude this account. Conditioning on a clock inferred from velocities can alter that spectrum. Coupling through interactions or collective conservation modes remains possible.
+
+\sect{What a tracer record misses}
+Even exact two-particle statistics leave a specific term undetermined. Each $\E x_b^2$ in Eq.~\eqref{eq:remove} equals $2\Var Y_b$, which they fix, as they do $I$. They need not fix the mean \emph{absolute imbalance} in the second term. How many identities must a measurement couple to rule out a large hidden discrepancy?
+
+Suppose we know the joint trajectory law of every set of at most $r\ge1$ named particles. Separate launches give the law of the entire total-count movie.
+
+For a single start with cell sizes $n_b$, define
+\begin{equation}
+ m_\Pi=\frac{\sum_b n_b^2}{k}.
+\end{equation}
+This is the mean size of a uniformly chosen particle's cell, about 512, 64 and 8 for the three liquid grids. Merging cells of populations $a,b$ adds $2ab/k$. Let $\E S\ge c k$ with fixed $c>0$. If laws P and Q agree on every $r$-tag marginal, then for \emph{any} partition
+\begin{equation}
+ \sqrt{\delta_{\Pi,\mathrm{P}}}
+ \le\sqrt{2\delta_{\Pi,\mathrm{Q}}}+C_c\frac{\sqrt{m_\Pi}}{r}.
+ \label{eq:upper}
+\end{equation}
+Neither the graph nor the global count enters this upper bound.
+
+To see why, divide $x$ by $L=(\sum_b n_b^2)^{1/2}$ to obtain $z$. The matrix $M=z_+\otimes z_-/\|z\|$, set to zero at the origin, has squared norm $AB/(A+B)$ for $A=\|z_+\|^2$, $B=\|z_-\|^2$. This lies between half and all of $D_\Pi/L^2$. A polynomial approximation to $|t|$ that vanishes at zero gives a matrix polynomial of degree at most $r/2$ with uniform Frobenius error $O(1/r)$ independent of the number of cells \cite{sup}. Its squared norm has the same expectation under the two laws by moment matching \cite{cai,williamson}. Comparing root mean squares gives Eq.~\eqref{eq:upper}.
+
+Conversely suppose $k\ge4$ and $\max_b n_b^2\le(1-\gamma)L^2$ for fixed $\gamma>0$. For these cell sizes there exist two conservative exchange experiments with $\E S=k/2$ matching the laws of both observations, including the tagged \emph{paths}. One admits ordered means with a uniformly bounded conditional correlation matrix norm. The other has
+\begin{equation}
+ \delta_\Pi\asymp m_\Pi/r^2\qquad
+ \text{along } r=o(\sqrt{m_\Pi}).
+ \label{eq:lower}
+\end{equation}
+
+Place the marked particles along the top of a circular ladder, each with a private partner below. Assign two groups of rungs adjacent return probabilities from a list of increasing levels. One experiment alternates the orientation with the level. The other redraws it at each launch [Fig.~\ref{fig:ladder}(a)]. Each rung mixes two positive swap rates. Any $r$ paths then depend polynomially on the two assigned probabilities. A positive trigonometric weight cancels every orientation-sensitive term through degree $r$, while keeping order-one probability on a level with gap of order $1/r$. Independent horizontal swaps complete a connected union of active bonds. Reflection preserves the global count law. Named regions still see the orientation change.
+
+The elementary illustration in Fig.~\ref{fig:ladder} uses a fixed small order. Concentrating weight on interior levels is needed for the sharp rate \cite{sup}. Thus $\sqrt{m_\Pi}$ sets the order of joint statistics required to rule out a bounded-versus-diverging ambiguity. This worst-case theorem gives no finite-sample prescription. It concerns exact laws acquired separately. Synchronizing even one tag with the total can help \cite{sup}. Our molecular measurements test Eq.~\eqref{eq:share}, not saturation of Eq.~\eqref{eq:lower}.
+
+\sect{Origin of the correlations}
+Ordinary swaps already correlate particles. With fixed independent swap clocks and independent readout determined by destination, the covariance of two self returns equals that of the two reciprocal transfers \cite{sup}. The count variance per probe, 2.602 and 2.668, far exceeded the estimated single-particle plus reciprocal allowances near 0.223 in both sets. This tests a narrower model.
+
+Thirteen of the 19 procedures rejected their respective nulls. All six using fresh colors in place of identities were inconclusive. Reusing colors across a pair measures a different transfer contrast. These results leave the best color protocol open. Table S1 \cite{sup} includes a selected-time archive check, a marginal rank-two result conditional on the swap variance allowance, and a minimization control. Multiple tests on the same launches do not add replications.
+
+A smooth displacement wave without any exchanges produced a 64-cell ratio of 1.979, against 0.415 for independent displacements with identical one-site distributions. Subtracting mean neighbor motion in an exploratory check left liquid ratios of 1.331 and 1.345. Every probe in the smooth wave then returned, leaving its ratio undefined. Other elastic fields remain possible. A small half-step diagnostic changed the absolute variance appreciably \cite{sup}. Our limits concern the stated numerical dynamics. To apply the test, keep the names of the regions across repeats and count individual disagreements before discarding the identities.
+
+\begin{thebibliography}{20}
+\bibitem{widmer} A. Widmer-Cooper, P. Harrowell, and H. Fynewever, \href{https://doi.org/10.1103/PhysRevLett.93.135701}{Phys. Rev. Lett. \textbf{93}, 135701 (2004)}.
+\bibitem{jack} L. Berthier and R. L. Jack, \href{https://doi.org/10.1103/PhysRevE.76.041509}{Phys. Rev. E \textbf{76}, 041509 (2007)}.
+\bibitem{mahajan} S. Mahajan, P. Harrowell, and M. Pica Ciamarra, \href{https://arxiv.org/abs/2610.38375}{arXiv:2610.38375 (2026)}.
+\bibitem{pandit} R. K. Pandit, E. Flenner, and H. E. Castillo, \href{https://doi.org/10.1103/PhysRevE.105.014605}{Phys. Rev. E \textbf{105}, 014605 (2022)}.
+\bibitem{blocks} S. Chakrabarty, I. Tah, S. Karmakar, and C. Dasgupta, \href{https://doi.org/10.1103/PhysRevLett.119.205502}{Phys. Rev. Lett. \textbf{119}, 205502 (2017)}.
+\bibitem{ghimenti} F. Ghimenti, L. Berthier, J. Kurchan, and F. van Wijland, \href{https://doi.org/10.1073/pnas.2520818123}{Proc. Natl. Acad. Sci. USA \textbf{123}, e2520818123 (2026)}.
+\bibitem{pica} M. Pica Ciamarra, \href{https://arxiv.org/abs/2610.16168}{arXiv:2610.16168 (2026)}.
+\bibitem{avila} K. E. Avila, H. E. Castillo, and A. Parsaeian, \href{https://doi.org/10.1103/PhysRevLett.107.265702}{Phys. Rev. Lett. \textbf{107}, 265702 (2011)}.
+\bibitem{sup} See the accompanying Supplemental Material for proofs, the complete tests, simulation and archive methods, numerical checks and reproduction instructions.
+\bibitem{bapst} V. Bapst \emph{et al.}, \href{https://doi.org/10.1038/s41567-020-0842-8}{Nat. Phys. \textbf{16}, 448 (2020)}.
+\bibitem{vovk} V. Vovk and R. Wang, \href{https://doi.org/10.1214/20-AOS2020}{Ann. Stat. \textbf{49}, 1736 (2021)}.
+\bibitem{cgl} E. A. Carlen, J. S. Geronimo, and M. Loss, \href{https://arxiv.org/abs/0705.3729}{arXiv:0705.3729}, Secs.~5, 7, and 8.
+\bibitem{cai} T. T. Cai and M. G. Low, \href{https://doi.org/10.1214/10-AOS849}{Ann. Stat. \textbf{39}, 1012 (2011)}.
+\bibitem{williamson} C. Williamson, \href{https://arxiv.org/abs/2103.07842}{arXiv:2103.07842 (2021)}.
+\end{thebibliography}
+\end{document}
+

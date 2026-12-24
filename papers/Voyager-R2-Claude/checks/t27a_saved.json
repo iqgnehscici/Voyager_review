@@ -1,0 +1,34 @@
+{
+ "n60": [
+  {
+   "g": 0.5,
+   "ratio": 68.33502634439142,
+   "gain_pass": true,
+   "rel": [
+    0.1696993282295216,
+    0.008505014720156634
+   ],
+   "stable": true,
+   "accepted": [
+    false,
+    true
+   ]
+  },
+  {
+   "g": 1.0,
+   "ratio": 10.871443583283154,
+   "gain_pass": true,
+   "rel": [
+    0.08274305868159693,
+    0.008941149512721847
+   ],
+   "stable": true,
+   "accepted": [
+    true,
+    true
+   ]
+  }
+ ],
+ "launches": 48,
+ "max_diagnostic": 1.0490116890079199e-08
+}

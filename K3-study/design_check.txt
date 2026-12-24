@@ -1,0 +1,21 @@
+one-per-cell ceilings: raw 2.64, grouped 2.15. Largest attainable grouped ratio 7.96
+
+Xi, mean over 6 geometries   raw   cage  grouped
+private                      0.68   0.75   0.68
+waves 1                      4.47   0.71   0.67
+waves 4                      3.45   0.73   0.68
+waves 16                     1.51   0.67   0.67
+vector-L 2.5                 2.82   2.05   0.92
+vector-L 4                   7.42   4.25   1.31
+length-L 2.5                 7.26   7.17   1.48
+length-L 4                  15.77  15.10   2.31
+hops 2.5                     3.72   6.10   1.35
+hops 4                       8.07  11.36   2.03
+
+Grouped lower 99% limit, mock studies of 80 starts resampled from 24 geometries
+synthetic motion   median of 5   studies above 1   above one-per-cell ceiling
+private                 0.65              0/20                   0/20
+waves 1                 0.65              0/20                   0/20
+hops 2.5                1.37             20/20                   0/20
+length-L 2.5            1.45             20/20                   0/20
+hops 4                  2.02             20/20                   0/20

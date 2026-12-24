@@ -1,0 +1,69 @@
+{
+  "compiler": [
+    "Apple clang version 17.0.0 (clang-1700.6.3.2)",
+    "Target: arm64-apple-darwin24.6.0"
+  ],
+  "libraries": {
+    "ka_verlet": {
+      "command": [
+        "c++",
+        "-std=c++17",
+        "-O3",
+        "-dynamiclib",
+        "code/ka_verlet.cpp",
+        "-o",
+        "build/libka.dylib"
+      ],
+      "sha256": "7b04cf4d2522dfc88677e3134f28426cd53e034c0631257e79b81208caebcb89"
+    },
+    "ka_local": {
+      "command": [
+        "c++",
+        "-std=c++17",
+        "-O3",
+        "-ffp-contract=off",
+        "-dynamiclib",
+        "code/ka_local.cpp",
+        "-o",
+        "build/liblocal.dylib"
+      ],
+      "sha256": "d6db470d407b49a2a8d51ec459272ec3695ca619a2379de03dfffd766eae4e63"
+    },
+    "ka_quench": {
+      "command": [
+        "c++",
+        "-std=c++17",
+        "-O3",
+        "-dynamiclib",
+        "code/ka_quench.cpp",
+        "-o",
+        "build/libquench.dylib"
+      ],
+      "sha256": "231f13509bf9cdcb4053933b656e2b5d12f364575464958e6002a31bd2e58b4a"
+    },
+    "ka_shells": {
+      "command": [
+        "c++",
+        "-std=c++17",
+        "-O3",
+        "-dynamiclib",
+        "code/ka_shells.cpp",
+        "-o",
+        "build/libshells.dylib"
+      ],
+      "sha256": "1470308fe93d66530784eda54b22d30581cba045a1ae044bb8969a441bf2da0b"
+    },
+    "local_energy": {
+      "command": [
+        "c++",
+        "-std=c++17",
+        "-O3",
+        "-dynamiclib",
+        "code/local_energy.cpp",
+        "-o",
+        "build/libdiff.dylib"
+      ],
+      "sha256": "b9730dbe5f2b2bd56587b1c820c91f94a2ac795cfef40b9c0430457a44be08c6"
+    }
+  }
+}

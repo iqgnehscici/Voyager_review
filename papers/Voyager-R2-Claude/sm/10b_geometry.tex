@@ -1,0 +1,104 @@
+\pstart
+\section{What energy and momentum constraints can do to ranks}\label{sec:rankkac}
+
+The independent-input theorem does not immediately apply to the simulation. Even before interactions, the initial velocities have prescribed total energy and zero total momentum. Equation~\eqref{eq:kac} handled the unranked case. Here the observations themselves involve two velocities at a time and the scores are sorted. We derive a separate finite bound.
+
+\begin{prop}[Velocity constraints with overlapping additional inputs]\label{prop:joint}
+Let $k\ge6$ with equal masses in three dimensions. Conditional on $\mathcal G$, draw the velocity vector uniformly from the sphere in Sec.~\ref{sec:kac} and draw independent inputs independently of the vector. Let the pre-ranking score at site $i$ depend arbitrarily on $\mathcal G$, on $v_i$ and on a specified subset of the inputs. Incidences are fixed given $\mathcal G$, and each independent input enters at most $a$ scores. Allow strictly increasing transformations as in Theorem~\ref{thm:star}. Put
+\begin{align}
+ K_j &=1+\max\left\{\frac1{j-1},\,\frac{5j-3}{3(j-1)^2}\right\},
+ & A&=\frac{K_k}{1-1/(k-1)},\\
+ Q&=2K_{k-1}\max_{s,b}\sum_\alpha\frac{p_{\alpha b}}{\lambda_\alpha},
+ & a_*&=\max\{a,A+Q\}.
+ \label{eq:a-velocity}
+\end{align}
+As elsewhere, omit species observed in a single cell. Theorem~\ref{thm:star} holds with $a_*$ in place of $a$. In particular, an ordered vector of conditional rank means implies $\Xi\le a_*$.
+\end{prop}
+
+\begin{proof}
+Fix the conditioning information. First hold the \emph{entire} velocity vector fixed. The star proof bounds the expected trace variance over the remaining inputs, with coefficient $a$. Now average the comparisons over those inputs. Their expectations are functions of the two individual velocities on the edge, since other velocities do not enter either score and the input laws are independent of the velocities. We must bound the variance of the linear combination of these functions over the sphere. We give the argument even for arbitrary square-integrable pair functions.
+
+Write $X_e$ for a centered function of $(v_i,v_j)$ on the oriented edge $e=ij$, suppressing $\mathcal G$. Set $w_e=\lambda_\alpha/n_\alpha$. Project in $L^2$ onto sums of two centered single-velocity functions:
+\begin{equation}
+ X_e=g_{ei}(v_i)+g_{ej}(v_j)+r_e,\qquad
+ \E[r_e\mid v_i]=\E[r_e\mid v_j]=0 .
+\end{equation}
+The operator norm on centered functions of the two-coordinate correlation operator is $1/(k-1)$ by Sec.~\ref{sec:kac} and Ref.~\cite{cgl}. In particular
+\[
+ \Big(1-\frac1{k-1}\Big)(\E g_{ei}^2+\E g_{ej}^2)
+ \le \E (g_{ei}+g_{ej})^2=\E X_e^2-\E r_e^2 .
+\]
+The lower bound on sums proves closedness of this sum of subspaces, justifying the projection. Set $J_r=\sum_e w_e\E r_e^2$ and $J_g=\sum_e w_e(\E X_e^2-\E r_e^2)$.
+
+Consider $\sum_e u_e X_e/n_\alpha$ where the weight in the sum always uses the edge's species. Let $Y_g,Y_r$ denote its two components. At a fixed vertex $i$ the star operator sends the list of $\sqrt{w_e}\,g_{ei}$ to a vector of at most the same norm. Sum the vectors over $i$. They are functions of single velocities and Eq.~\eqref{eq:kac} with all $k$ sites bounds each output coordinate. Thus $\E\|Y_g\|^2\le A J_g$.
+
+For the residual, write the component in cell $b$ as $\sum_{i\in b}R_i$, where
+\[
+ R_i=\frac1{n_\alpha}\sum_{j:\,ij\ {\rm eligible}}\!\!\pm r_{ij}
+\]
+uses the sign in the incidence column. Conditional on $v_i$, all remaining velocities shifted by $v_i/(k-1)$ have zero sum and fixed total squared magnitude. Except on a set of measure zero this energy is positive. Rotational invariance on the linear space of the remaining degrees of freedom gives the uniform sphere after rescaling. For each fixed $v_i$ the summands are centered functions of the individual remaining velocities. Equation~\eqref{eq:kac} for $k-1$ sites therefore gives
+\[
+ \E R_i^2\le K_{k-1} n_\alpha^{-2}\sum_{j:\,ij\ {\rm eligible}}\E r_{ij}^2 .
+\]
+By weighted Cauchy--Schwarz,
+\[
+ \Big(\sum_{i\in b}R_i\Big)^2\le
+ \Big(\sum_{\alpha} p_{\alpha b}/\lambda_\alpha\Big)
+ \sum_{i\in b}n_{\alpha(i)}\lambda_{\alpha(i)}R_i^2 .
+\]
+Each unordered pair enters at both endpoints. Hence $\E\|Y_r\|^2\le Q J_r$. We need no orthogonality \emph{across} different edges:
+\[
+ \E\|Y_g+Y_r\|^2\le(\sqrt{A J_g}+\sqrt{Q J_r})^2
+ \le(A+Q)(J_g+J_r).
+\]
+Adding the two stages of total variance, for fixed velocities and for the conditional mean given velocities, costs the \emph{larger} coefficient, since the corresponding input variance budgets add as well. Average over $\mathcal G$ and the starts. The unconditional Gram used for $M$ is unchanged.
+\end{proof}
+
+\begin{table}[ht]
+\centering\small
+\caption{\label{tab:geo}Conservative upper bounds calculated from the initial geometry before any G6 displacement analysis. Each row uses the most demanding of the sixteen starts for each column. $M$ uses the diagonal bound and $A+Q$ covers arbitrary responses to each site's own velocity on the constrained sphere. Rounded upward.}
+\begin{tabular}{crrrr}
+\toprule
+Preparation $T$ & Cubes & $\max\lambda_\alpha$ & $M$ & $A+Q$\\
+\midrule
+0.4685&8&1.024850&531.884956&1.551750\\
+&64&1.010564&75.719710&1.081444\\
+&512&1.001629&13.983204&1.017728\\
+0.56&8&1.027594&528.962225&1.538030\\
+&64&1.010557&74.709146&1.090348\\
+&512&1.001677&13.982868&1.019556\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\lead{Interpretation}For these geometries, retaining the exact preparation leaves the coefficient for $a=2$ unchanged. The bound does not assume identical single-particle responses, private velocity components or weak disorder. It does require the stated conditional velocity law, no information from other velocities except through a comparison and no velocity dependence in the generation of the input variables. A variable revealed from the velocities themselves need not leave the sphere law uniform. A collision followed by a second collision can spread one input to a third site. Such a process is outside the assumed direct dependence, even for a pair potential. This is the distinction between the number of sites reached by a source and the number of arguments of a force.
+
+\pstart
+\section{Edge comparisons, Hodge decomposition and spatial merging}\label{sec:edgeHodge}
+
+Consider one species and a fixed partition into $B\ge2$ occupied cells. Write $H$ for the oriented vertex-by-edge incidence of the complete multipartite comparison graph, with a $+1$ at the smaller ID. For a pair of launches put $d_e=Z_e-Z'_e$, $v=Hd$ and $K=\|d\|^2$. Recall that $d$ describes relative-order changes. It is not a microscopic material flux. Write $Y_{\alpha b}$ for the contribution to cell $b$ of this species only. Summing divergence within a cell cancels all internal comparisons, so
+$\sum_{i\in b} v_i=n\Delta Y_{\alpha b}$, with $\Delta$ first minus second. The least-squares gradient component and the divergence-free component are
+\[
+ d_\nabla=H^t(HH^t)^+v,\qquad d_{\rm cyc}=d-d_\nabla .
+\]
+This is the usual comparison-flow projection \cite{hodge}. Its role here is to locate the energy charged for changes in relative order.
+
+Let $\bar v_b=n\Delta Y_{\alpha b}/n_b$. The multipartite Laplacian $HH^t$ acts by $n$ on centered cell-constant vectors and by $n-n_b$ on zero-sum vectors supported in cell $b$. This follows by summing differences over all neighbors outside the cell. These spaces, together with the constants, exhaust the vertex space. Consequently
+\begin{equation}
+ \frac{K}{n}
+ =
+ \underbrace{\sum_b\frac{(\Delta Y_{\alpha b})^2}{n_b}}_{\text{between cells}}
+ +\underbrace{\sum_b\frac{\sum_{i\in b}(v_i-\bar v_b)^2}{n(n-n_b)}}_{\text{inside cells}}
+ +\underbrace{\frac{\|d_{\rm cyc}\|^2}{n}}_{\text{circulation}} .
+ \label{eq:Hodge}
+\end{equation}
+The first two terms split the \emph{same} gradient energy. They are not the three topological sectors of a Hodge decomposition. When triangles are filled, let $\partial_2$ map oriented triangles to their oriented boundaries. Then
+\[
+ d=d_\nabla+d_{\partial_2}+d_{\rm harm},\qquad
+ d_{\partial_2}\in{\rm im}\,\partial_2,\quad
+ d_{\rm harm}\in\ker H\cap\ker\partial_2^t .
+\]
+The last two terms are orthogonal and sum to $d_{\rm cyc}$. Any chord cuts a cycle into shorter ones. The only chordless cycles of a complete multipartite graph are triangles and alternating squares between two parts. Indeed a vertex in a cycle of length at least five would have to be in the same part as two consecutive nonneighbors. If there is a third occupied part, a vertex in that part cones a square to four filled triangles. Thus the harmonic term vanishes for $B\ge3$. With only two parts there are no triangles and all $(n_1-1)(n_2-1)$ independent cycles are harmonic. With triangles omitted the entire cycle space would be harmonic at any $B$.
+
+\lead{Exact scale dependence}Use the \emph{same} full graph of comparisons, including within-cell pairs, for every nested partition. Its divergence $v^{\rm all}$ has the same cell sums as $v$. In Eq.~\eqref{eq:Hodge} the between-cell term is $\|P_\Pi v^{\rm all}\|^2/n^2$, with $P_\Pi$ orthogonal projection onto cell constants. For a coarsening $\Pi'$ it loses exactly $\|(P_\Pi-P_{\Pi'})v^{\rm all}\|^2/n^2$. This identity composes over any number of nested mergers and uses no spectral dimension. Neither $W$, which pools species before squaring without inverse cell weights, nor the ratio $\Xi$ has this monotonicity guarantee. There is no claim of a scale-invariant dynamical fixed point.
+

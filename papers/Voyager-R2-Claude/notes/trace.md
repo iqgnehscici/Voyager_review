@@ -1,0 +1,20 @@
+# A sharp local detector without estimating any bath rates
+
+First derivation GPT while Neon was independently working on R418. Need audit and prior-art search. No modification of R1.
+
+Let D be marked k sites, the rest indistinguishable, arbitrary symmetric interchange on N, k≤N. Take a partition of D, possibly two groups, and record the parity of the induced permutation of those k identities only if the tagged set returns. Let A be the expected signed set return, F the signed return with the added constraint that the k tags of each group return to that group. Positive W=A−F is an excess of even permutations on the returned set which change groups. Unlike the closed-system W, this raw statistic can be positive even for homogeneous pure swaps when a bath is present. Five-site example: D=4|23, t=1/6, swaps 01:15,02:3,04:1,13:5,23:28. Certify with rational uniformization.
+
+## Collision trace lemma
+
+Let G be the positive sum of k independent tracer Laplacians on all ordered tuples with counting measure. Let J be zero extension of distinct tuples. Let L be the ordered k-tag positive generator for symmetric Poisson transpositions on the same graph. Then as quadratic forms on **all** ordered tuples,
+$$G\succeq J L J^\top.$$
+For every swap updating one tagged site and one empty site, the independent generator has the identical distinct-to-distinct edge. A swap of two tagged labels at i,j with conductance w exchanges two distinct tuples x,x'. In the independent product graph they are connected via two length-two paths through the two possible duplicate configurations y,y'. Each path has conductance w on both edges, costing at least w(f(x)−f(x'))²/2. None of those four edges is reused by a different exchange: a distinct-to-duplicate move determines a unique colliding pair and swapped tuple. Duplicate **vertices** may be shared. Remaining edges contribute nonnegative energy. This also identifies equality directions. If a PSD swap generator is reduced by balanced rotations, the difference is a sum of 6g orthogonal projections (not mutually orthogonal) onto the respective alternating representations of each S3. Hence the same form comparison with L_g holds.
+
+For s>0 inverse order gives
+$$J^\top(s+G)^{-1}J\preceq(s+L)^{-1}.$$
+For any mixture of exponential waits, with possible atom at zero, the inequality persists after weighting by s and averaging. Set z to be the normalized product of within-group antisymmetrizations of the k initial slots. On interchange z gives F. On independent trajectories z gives ∏_j det S_{D_j D_j}(t), S=e^{-tL_tr}. This is ≥ det S_DD(t) by Hadamard–Fischer for positive definite S. The latter equals A for passive swaps by the exterior identity for all times. Therefore for an exponential wait or any independent scale mixture
+$$ \mathbb E F \ \ge\ \mathbb E\prod_j \det S_{D_jD_j}\ \ge\ \mathbb E A . $$
+Any positive signed change falsifies the entire passive class under these assumptions. No bath degree, boundary rates, state count, graph, spectral dimension or fitted calibration needed. This criterion in an open patch need not imply local visible majority. It is not a power bound. The endpoints use a local permutation sign and membership comparison; errors in membership, sign bias correlated with delay and failure of clock independence must be screened. The operator comparison applies more generally to matrix elements of Gram-type tests. It does not give an order for the exponential semigroup itself.
+
+At a fixed lag and with a symmetric signed return F, A has mean generator d=2O_D+E and residual σ² from escape. The alternative leakage allowance in parity.md gives a lower bound on *net local excess* using only boundary rates. If E is the whole crossing rate, an alternative exact upper bound on A−exp(−dt) is probability of a set return minus exp(−Et), by separating the no-escape and leak-and-return trajectories. For swaps plus balanced turns the latter unsigned return is exactly the binary exclusion model. The second moment σ²≤∑cross w² may be tiny even if E is large. The two experiments and conclusions differ.
+

@@ -1,0 +1,27 @@
+
+\subsection{How much regional variance is carried by disjoint comparisons?}\label{sec:fourdata}
+
+After seeing G6, we derived Eq.~\eqref{eq:share4}. It maps the existing lower confidence limit on $\Xi$ to an additional interpretation. It creates no new confidence event. Different claims would result from testing the measured split directly. We separate these uses.
+
+\begin{center}
+\small
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Original smooth comparison on 64 cells & Cold & Warm\\
+\midrule
+Total $\widehat{\Xi}$ &4.03125&1.84764\\
+Overlapping part, $\sum Q/\sum D_{\rm ord}$ & .62158 & .63920\\
+Disjoint part, $\sum R/\sum D_{\rm ord}$ &3.40967&1.20844\\
+\midrule
+Identical or touching, fraction of $\sum W$ &.15419&.34596\\
+Same-species disjoint, fraction of $\sum W$ &.57680&.44450\\
+Cross-species, fraction of $\sum W$ &.26901&.20955\\
+\bottomrule
+\end{tabular}
+\end{center}
+These entries use every pair of the 24 main launches per starting structure, as ratios of sums. They are descriptive. The overlapping part changes little in these units, while the net disjoint part changes considerably. The latter includes ordinary correlations in the displacements of two particles if the scores of two more particles serve as references. Distinct names therefore specify a measurement, with no requirement that all four interact directly.
+
+The maximum cold constant is $428000000/411638409<1.039748$, from species B at start 144, with 819 particles and two largest occupancies 20 and 19. Thus, on the existing event $\Xi>3.748213$, more than $72.26\%$ of the \emph{uncapped population} variance is carried by disjoint products. The wider sensitivity calculation at 940 gives more than $71.56\%$. No claim of this type is made from the G6 warm point estimate alone. A capped lower limit transfers since $\E W\ge\E U$. Expanding the cap itself into four-particle terms would be invalid.
+
+\lead{Checks}
+The T47 code recomputes $K$ from marginal outcomes of every eligible comparison over launches. The contribution of a site in each destination cell is a count of lower-ranked members of that cell. For any vector array $x_l$ the paired sum of squared differences over $l<l'$ is $b\sum_l\|x_l\|^2-\|\sum_lx_l\|^2$ for $b$ launches. Apply this separately to the whole vectors, the two energies of Theorem~\ref{thm:Q}, and the species-wise vectors before taking cross terms. Summations use integer arithmetic with a switch to arbitrary precision before an unsafe product. The first attempt stopped at an intentionally conservative overflow guard. All descriptive measurements were recomputed. Over 152,794 pairs of orders and cell partitions of sizes two to six with the first order fixed, direct sums agree with the two-energy identity. There are both exact zeros of $Q$ with $K>0$ and negative disjoint parts. All 16 sign draws of Proposition~\ref{prop:four} were enumerated at $r=1,2,3,4,8,16,32$. Every raw triple was compared at the four smallest sizes. See \code{results/disjoint/}.

@@ -1,0 +1,131 @@
+\section{What two tracer measurements say about the sign}\label{flow:closure}
+\subsection{A consequence of hidden one-particle memory}
+Suppose the delay $t>0$ cannot be randomized. A negative excess can still be bounded by measuring the mean transition of a single particle at two earlier times. We give the result for the total excess and for the loss in one merge. This proof only uses $0\preceq H\preceq A$ until the reduction to tracer coordinates.
+
+Write $D$ for a nonzero orthogonal projection in the centered pair space, $r=\rank D$ and $V_D$ for compression of $V$ to its range. Put
+\begin{align}
+ Y_D(t)&=\left[r^{-1}\tr D(e^{-tA}-e^{-tH})\right]_+,\nonumber\\
+ d_D(s)&=\tfrac1r\tr\{(e^{-2sA})_D-[(e^{-sA})_D]^2\}
+       =\tfrac1r\|(I-D)e^{-sA}D\|_F^2.\label{fl:delta}
+\end{align}
+Take $D$ to be the centered part of $\Pi_B$ or the difference of nested centered projections. Then $Y_D$ is the suppressed part of the response or of its loss, per measured or discarded pair mode. The reciprocal normalization matters. A signed suppression is a comparison of two variances, each nonnegative.
+
+\begin{theorem}[Timing of a tracer check]\label{fl:closure}
+For every fixed $q>0$ the largest possible $Y_D(t)$ under $d_D(qt)\le\delta$ has order, as $\delta\downarrow0$,
+\[
+ \begin{cases}
+ \delta, &q<1/2,\\
+ [\delta\log(e/\delta)]^{1/(2q)},&q\ge1/2 .
+ \end{cases}
+\]
+Constants may depend on $q$. In particular $Y_D(3s)\le 2d_D(s)$. The upper bounds hold on all ordered positive matrix pairs. The lower orders are attained on four sites with one triangle, three connected cells, and a reference arbitrarily close in relative rates to a uniform clique. They allow the lag or overall rate scale to vary.
+\end{theorem}
+
+Let $U$ be an orthonormal basis of the centered cell directions for $k\ge3$ cells. For the full centered measurement $D=\wedge^2(UU^\top)$, $r=\binom{k-1}{2}$ and $M(s)=U^\top e^{-sL}U$. By functoriality of the exterior square,
+\begin{equation}
+ r d_D(s)=e_2(M(2s))-e_2(M(s)^2)
+ \le (k-2)\tr[M(2s)-M(s)^2].\label{fl:markov}
+\end{equation}
+Indeed $0\preceq M(s)^2\preceq M(2s)\preceq I$. On the segment joining the first two, the gradient $(\tr M)I-M$ of $e_2$ has eigenvalues in $[0,k-2]$. The two times at $q=1/3$ are strictly earlier than $t$. For $q\ge1/2$ the second time is at or beyond the response. The threshold concerns the quality of the bound, independent of the temporal thinning experiment of S6--S9.
+
+Vanishing of $d_D(s)$ even at one $s>0$ says that $\wedge^2 e^{-sL}$ preserves the centered visible pair space. For independent $v,w$ in the span of $U$, their images remain independent. A nonzero decomposable pair in the visible exterior square has both factors visible, as is seen by contracting with the two dual linear forms. Thus $e^{-sL}$ preserves the span of $U$. Its symmetric logarithm does too. Together with the constant this is exactly $(I-BB^\top)LBB^\top=0$. The rates from every site in one cell to each other cell are then independent of which site was used. The visible tracer is Markov, with transitions measured by launching uniformly in a cell and changing basis by the square roots of cell masses. Conversely this closure makes $d_D=0$. Equivalently the full visible semigroup law implies \eqref{fl:markov} vanishes. A positive defect alone cannot imply reversal. With two cells there is no centered pair and the excess vanishes. For a general projection, zero defect is equivalent to commutation with $A$.
+
+\block{A local alternative if the generator itself is known}
+For $f(x)=\E e^{-Tx}$ the suppressed trace is at most $\tr D f(A)-\tr f(A_D)$. Apply scalar Jensen to each eigenvector of $H_D$ and use ordered eigenvalues of $H_D\preceq A_D$. If $\E T^2$ is finite, a Taylor expansion on the eigenvectors of $A_D$ bounds this last gap by $\E T^2\|(I-D)AD\|_F^2/2$. The two finite exposures in \eqref{fl:markov} require no differentiation at zero.
+
+\subsection{Proof of the upper envelope}
+For $a,x\ge0$ define
+\[
+ r_a(x)=e^{-a}\left[1-(x-a)+\frac{(x-a)^2}{x+2}\right]
+       =e^{-a}\left[-1-a+\frac{(a+2)^2}{x+2}\right].
+\]
+This is operator decreasing. It lies below $e^{-x}$ by Taylor for $x\le a$ and by $e^{-w}\ge(2-w)/(2+w)$ at $w=x-a\ge0$ otherwise. The latter follows by differentiating the log ratio up to $w=2$, then by its sign. Use a unit eigenvector of $(e^{-qtA})_D$ and write $X$ for the spectral variable of $tA$ in this vector. Set $b=\E e^{-qX}=e^{-qa}$ and $v=\var e^{-qX}$. The signed suppression in this direction is at most $\E[e^{-X}-r_a(X)]$, by scalar functional calculus on $H$ followed by resolvent order. The mean of $v$ over the chosen basis is $d_D(qt)$.
+
+For $x\ge a$ the gap is bounded by $e^{-a}\min((x-a)^2/2,a+2)$, using Taylor at $a$ and the horizontal asymptote. For $x\le a$ it is at most $e^{-x}\min((x-a)^2/2,1)$. For $y\ge0$, $1-e^{-qy}\ge(1-e^{-q})\min(y,1)$. Hence the gap divided by $(e^{-qx}-b)^2$ is bounded by
+\[
+ (1-e^{-q})^{-2}\begin{cases}
+ (a+2)e^{(2q-1)a}, &x\ge a,\\
+ e^{(2q-1)x}, &x\le a .
+ \end{cases}
+\]
+For $q<1/2$ this is bounded uniformly. For $q\ge1/2$ the directional bound becomes $C_q(1+a)e^{(2q-1)a}v$. Also the signed suppression cannot exceed $\E e^{-X}\le(v+b^2)^{1/(2q)}$ by concavity. Use the latter if $b^2\le v\log(e/v)$, the former otherwise, where $a\le\log(1/v)/(2q)$. Both give $C_q[v\log(e/v)]^{1/(2q)}$. Take zero by continuity and average by concavity.
+
+\block{The constant two}
+For $q=1/3$ it suffices to show
+\[
+       2(e^{-x/3}-e^{-a/3})^2-e^{-x}+r_a(x)\ge0.
+\]
+Write $R_j=1-2(2/3)^j+(1/3)^j$. When $x\ge a$ multiply by $(x+2)e^x$, put $w=x-a$, $b_0=2+a$ and expand in $w^j/j!$. The first two coefficients vanish. The rest are
+\[
+ 2e^{a/3}(b_0 R_j+j R_{j-1})-(j-1)b_0+j.
+\]
+For $j\ge7$, $R_{j-1}\ge4/5$ and $(8/5)e^{a/3}\ge1+a$ suffice (minimize the difference). For $2\le j\le6$ substitute $1+a/3+a^2/18$ for the exponential. For $j=2,3$ the respective lower polynomials times 81 are $2a^3+16a^2-21a+72$ and $4a^3+38a^2-6a+171$. Both quadratic parts are positive. All coefficients are positive for $j=4,5,6$.
+
+When $x<a$ multiply instead by $e^a$ and put $w=a-x$. Starting at $j=2$, the coefficients are $2e^{x/3}R_j-1+2\one_{\{j=2\}}/(x+2)$. For $j=2$ the same quadratic test applies after multiplication by $x+2$. For $j\ge4$ use $R_j\ge50/81$. At $j=3$ the coefficient is nonnegative if $x\ge3/8$ by $e^{x/3}\ge1+x/3$. Below that cutoff the second coefficient is at least $1/4$. The terms of degrees two through four therefore sum to at least
+$w^2/8-w^3/54+19w^4/(81\cdot24)\ge0$.
+This proves the explicit bound in the Letter.
+
+\subsection{Sharpness on a four-site model}
+On the centered subspace of four sites take
+\[
+ w=(e_1-e_2)/\sqrt2,\quad p=(e_1+e_2-2e_3)/\sqrt6,\quad
+ u=(e_1+e_2+e_3-3e_4)/\sqrt{12}.
+\]
+An orientation identifies its exterior square with this three-dimensional space. The sole centered detector for $12|3|4$ is $w$ up to sign, the normal to its visible plane. The face $123$ is represented by $u$. The pair generator becomes $(\tr L)I-L$ on the centered space. Put $h=(u+p)/\sqrt2$, $b=(u-p)/\sqrt2$, $b_\epsilon=b\cos\epsilon+w\sin\epsilon$ and, on the same space, take
+\[
+ H=2I+\beta(-hh^\top+4b_\epsilon b_\epsilon^\top),\quad
+ A=H+4\beta uu^\top,\quad L=(\tr A)I/2-A .
+\]
+Extend $L$ by zero on constants. With fixed sufficiently small $\beta>0$ this is a perturbation of the clique of edge rate $1/4$, uniformly in $\epsilon$. All rates are positive and the single diversion $g=2\beta/3$ is admissible.
+
+At zero angle $(A-2I)/\beta$ in the basis $w,h,b$ has blocks $0$ and $K=\left(\begin{smallmatrix}1&2\\2&6\end{smallmatrix}\right)\succ0$. For small $\epsilon$ the upper left entry is $4\epsilon^2+O(\epsilon^4)$, the cross entries are $\epsilon(0,4)+O(\epsilon^3)$, and the lower block changes by $O(\epsilon^2)$. Eliminating that block gives the least eigenvalue $-4\epsilon^2+O(\epsilon^4)$ and squared overlap $1-20\epsilon^2+O(\epsilon^4)$ with $w$, since $K^{-1}(0,4)^\top=(-4,2)^\top$. Terms are even by reflection. Meanwhile
+\[
+ w^\top e^{-tH}w=e^{-2t}(\cos^2\epsilon+e^{-4\beta t}\sin^2\epsilon).
+\]
+At $\beta t=6$ the suppression is at least $e^{-2t}(4\epsilon^2+O(\epsilon^4))$. Here $d_D(qt)=\Theta_q(\epsilon^2)$ because the two faster levels are separated from the lowest. At $\beta t=1/\epsilon^2$ those levels give exponentially small relative corrections and
+\[
+ Y_D(t)\sim(e^4-1)e^{-2t},\qquad
+ d_D(qt)\sim20\epsilon^2 e^{8q} e^{-4qt}.
+\]
+The logarithm supplies a factor of order $\epsilon^{-2}$. Continuity in $\epsilon$ gives every sufficiently small positive defect. The same construction works for the loss to two cells. This completes the lower bound. Long-delay sharpness concerns extremely small signals.
+
+\block{Checks}
+The registered designs in \ttt{protocol/CLOSURE.md} follow the six-site examples. The two rates of decay are tested at $\beta=1/128$, $\epsilon=2^{-k}$ for $2\le k\le18$, $q=1/4,1/3,1/2,2/3,1$, with the common exponential removed (\ttt{closure_sharp.csv}). In \ttt{closure_connected.csv} we enumerated the connected unit hosts on six labeled vertices containing $01,23,45$ and the edges of $012$. Of 1,020 hosts, eight gave negative values at $t=.8$, four admitting an opposite symmetric reading within the search. This is a restricted finite enumeration with sign tolerance $10^{-10}$. One example is the Split graph in S12 with $45$ added at rate one. All cells in both views are then connected. The two exact-arithmetic Taylor checks in \ttt{gain_exact.csv} give $-.00012058548\ldots$ and $+.00532092698\ldots$ with remainder less than $10^{-25}$ before display rounding.
+\subsection{Nonuniform gain and a failure of raw counting}
+For a positive semidefinite normalized weight $\rho$ of trace one on centered pairs replace $D/r$ in $Y_D$ by $\rho$. Write $S=e^{-sA}$ and use eigenvalues $p_i$ and an eigenbasis of $\rho$. The same upper bounds hold with
+\[
+ d_\rho(s)=\frac12\sum_{p_i+p_j>0}
+      \frac{(p_i-p_j)^2}{p_i+p_j}|S_{ij}|^2 .
+\]
+This is one quarter of the symmetric-logarithmic-derivative Fisher information for a unitary orbit. The following ensemble construction uses the variance identity proposed in \cite{TothRoof} and proved in \cite{YuRoof}. We only use the matrix identity for real matrices.
+
+On the support set $Z_{ij}=2\sqrt{p_ip_j}S_{ij}/(p_i+p_j)$. For orthonormal eigenvectors $f_j$ of $Z$, decompose $\rho$ as a mixture of the projectors on $v_j=\sqrt\rho f_j/\sqrt{w_j}$ with weights $w_j=f_j^\top\rho f_j$. Since $\sqrt\rho S\sqrt\rho=(\rho Z+Z\rho)/2$, $v_j^\top S v_j$ equals the corresponding eigenvalue of $Z$. Thus the mean variance is $\tr \rho S^2-\tr\rho Z^2=d_\rho$. Averaging the previous rank-one bounds proves the assertion. Normalized projectors give \eqref{fl:delta} exactly. With $P$ the support projection, the two parts of $d_\rho$ are leakage $\tr \rho S(I-P)S$ and the terms with both eigenvalues positive. The latter measure mixing of unequal gains entirely inside the visible space. Both parts use only compressions of $S,S^2$. The internal part can be positive even for exact Markov closure.
+
+For nonnegative gains $a_i$, the observable $\tr\diag(a)F$ has a variance change tested by the exterior square of $B\diag(a)B^\top$ compressed to centered pairs. This follows by expanding the square exactly as in S1. Normalize that positive test matrix by its trace, unless zero, in which case the excess vanishes. For three cells there is at most one centered pair, so positive gains cannot reverse the sign for the same view. For more cells, even a closed tracer can yield negative excess with gains. A merge requires positivity of the \emph{difference} of test matrices to use the same bound.
+
+As a check, on five vertices numbered from zero take rates
+\[
+ w_{01}=2,\quad w_{02}=w_{03}=w_{23}=w_{24}=w_{34}=1,\qquad
+ w_{12}=w_{13}=30,
+\]
+all others zero. Divert one unit on each of $012$ and $013$. At $t=1/8$ the view $0|1|23|4$ is Markov closed by equality of the external rates from 2 and 3. The sum of fractions gives $+5.03747\,10^{-5}$, whereas gains $(1,1,2,1)$ give $-6.68282\,10^{-5}$, a reversal in the raw count. The search in \ttt{gain_search.py} preceded verification. \ttt{gain_cert.py} contracts exact integer powers for all ten rows in \ttt{gain_exact.csv}, bounding each tail before rounding by $10^{-25}$. For integer generator norm bound $b$ and unnormalized positive test matrix $W$, a sufficient remainder is $2\tr(W)(tb)^{k+1}/(k+1)!$. Common denominators clear the entries of $W$. The separate numerical checks in \ttt{closure_gains.csv} cover leakage and internal mixing on 6,144 weighted settings.
+
+\subsection{A sharper scalar bound when the entire tracer curve is known}
+For a fixed unit direction $z$ let $\mu$ be its spectral measure for $A$, absorbing the delay into both generators. Among all $0\preceq H\preceq A$ the exact maximum of $z^\top(e^{-A}-e^{-H})z$ is zero if $\mu=\delta_0$, and otherwise
+\begin{align}
+ &\min_{a>0}\int g_a(x)\,\dt\mu(x),\qquad
+ g_a(x)=e^{-x}-1+k(a)x/(x+h(a)),\nonumber\\
+ & h(a)=a^2/(e^a-1-a),\qquad k(a)=(1-e^{-a})(1+h(a)/a).
+\end{align}
+Indeed $h$ decreases from two to zero by its reciprocal power series. The derivative of $(1-e^{-x})(x+s)/x$ has the sign of $h(x)-s$. Hence $g_a\ge0$ and operator order of $x/(x+s)$ proves the upper bound at $s=h(a)$. To attain it take $y=A(A+sI)^{-1}z$. With $A^+$ the pseudoinverse,
+\[
+ m(s)=\|y\|^2/(y^\top A^+y)
+   =\frac{\int x^2/(x+s)^2\,\dt\mu}{\int x/(x+s)^2\,\dt\mu}.
+\]
+It is nondecreasing in $s$ since the ratios of the weights $x/(x+s)^2$ for increasing $s$ are increasing in $x$. It lies between the smallest and largest positive atoms. Thus $m(h(a))=a$ has a unique positive solution. At this value $H=ayy^\top/\|y\|^2\preceq A$ by Cauchy--Schwarz. Since $H(A+sI)^{-1}z=y$, both resolvents agree on $z$, and the scalar minorant touches at the two eigenvalues $0,a$ of $H$ (a missing eigenvalue causes no problem). This proves equality. The required integrals are obtainable by exponential averages and derivatives of the tracer curve. The optimized $H$ need not arise from legal exchanges.
+
+For $q<1/2$ the exact best linear coefficient over \emph{ordered matrix pairs} is consequently
+\[
+ \sup_{a,x>0,\ a\ne x} \frac{g_a(x)}{(e^{-qx}-e^{-qa})^2}.
+\]
+Use $e^{-qa}=\int e^{-qx}\,\dt\mu$ for sufficiency, extending to $x=0$ by continuity. Conversely take $(1-\epsilon)\delta_a+\epsilon\delta_x$. The optimizing argument tends to $a$, so the numerator at the optimum is at least $\epsilon(g_a(x)+o(1))$. The variance is $\epsilon(1-\epsilon)(e^{-qx}-e^{-qa})^2$. For a higher-rank detector use the eigenbasis of the compressed propagator as above. This optimization gives no sharp physical exchange constant.

@@ -1,0 +1,57 @@
+\documentclass[11pt,a4paper]{article}
+\input{Style}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\T}{^{\mathsf T}}
+\newcommand{\U}{\mathsf U}
+\newcommand{\Down}{\mathsf D}
+\newcommand{\Both}{\mathsf B}
+\newcommand{\Swap}{\mathsf S}
+\newcommand{\I}{\mathsf I}
+\newcommand{\F}{\mathcal F}
+\newcommand{\VV}{\mathcal V}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Varop}{\operatorname{Var}}
+\newcommand{\TV}{d_{\rm TV}}
+\newcommand{\triple}{\mathcal T}
+\newcommand{\mean}[1]{\left\langle #1\right\rangle}
+\newcommand{\Ltwo}{L^2}
+\newcommand{\floor}[1]{\lfloor #1\rfloor}
+\newcommand{\rr}{\mathrm r}
+\newcommand{\Pois}{\operatorname{Pois}}
+\newcommand{\Op}{O_{\mathbb P}}
+\newcommand{\op}{o_{\mathbb P}}
+\newcommand{\rulehead}[1]{\medskip\noindent{\sffamily\color{ink}\bfseries #1}\par}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\Bin}{Bin}
+\newtheorem{lem}{Lemma}
+\newtheorem{cor}{Corollary}
+\begin{document}
+{\sffamily\color{sea}\large COLLECTIVE TRANSPORT \enspace / \enspace PROTOCOLS AND LIMITS\par}
+{\sffamily\bfseries\color{ink}\LARGE What one photograph can rule out\par}
+{\sffamily\color{sea}\large Randomized returns and the role of overlapping exchanges\par}
+\smallskip
+\callout{\textbf{Two distinct experiments.} If the pair rates can vary arbitrarily during a launch, we use a controlled replay with fresh randomness to test a swap prediction. With steady rates the observer can dispense with replay. A single transfer table then suffices against arbitrary ordinary swaps precisely in a specified regime of strong collective motion with relatively few contacts between different active triples.}
+\begingroup\setlength{\parskip}{0pt}
+\tableofcontents\endgroup
+
+\lead{Scope}
+Full occupancy, known bin registration and passive color labels are common to both experiments. An alarm concerns a model of independent prescribed exchanges. Its interpretation changes if the apparatus adapts to its own rings, if it has vacancies, or if its registration depends on the displacements. No claim about a particular measured material follows from these controlled numerical tests. The mathematical review was AI-assisted.
+\input{01_return}
+\input{02_renewal}
+\input{03_steady}
+\input{04_necessity}
+\input{05_defects}
+\input{06_experiments}
+\input{../palsm/07_normal}
+\input{../palsm/08_groups}
+\begin{thebibliography}{9}\small
+\bibitem{pin} M. Birkner and R. Sun, Annealed vs quenched critical points for a random walk pinning model, \href{https://doi.org/10.1214/09-AIHP319}{Ann. Inst. Henri Poincar\'e Probab. Stat. \textbf{46}, 414 (2010)}.
+\bibitem{bbl} J. Borcea, P. Br\"and\'en, and T. M. Liggett, \href{https://arxiv.org/abs/0707.2340}{J. Am. Math. Soc. \textbf{22}, 521 (2009)}.
+\bibitem{vandenberg} A. Vandenberg-Rodes, A limit theorem for particle current in the symmetric exclusion process, \href{https://arxiv.org/abs/1002.4148}{arXiv:1002.4148}.
+\end{thebibliography}
+\end{document}
+

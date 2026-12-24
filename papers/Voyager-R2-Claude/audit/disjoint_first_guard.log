@@ -1,0 +1,13 @@
+{'n': 6, 'colorings': 203, 'trials': 146160, 'nontrivial': 144322, 'zero_Q_nontrivial': 973, 'negative_R': 63345, 'equal_upper': 469, 'v_margin': 0, 'h_margin': 0, 'Q_min': 0, 'upper_margin': 0, 'R_min': -48}
+50 parity rows
+Traceback (most recent call last):
+  File "/LOCAL_USER/Documents/Voyager/Voyager-R2/code/disjoint.py", line 191, in <module>
+    if __name__=='__main__':main()
+                            ^^^^^^
+  File "/LOCAL_USER/Documents/Voyager/Voyager-R2/code/disjoint.py", line 188, in main
+    final=glass()
+          ^^^^^^^
+  File "/LOCAL_USER/Documents/Voyager/Voyager-R2/code/disjoint.py", line 164, in glass
+    assert int(np.max(np.abs(y)))**2*m*m*64<2**63
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError

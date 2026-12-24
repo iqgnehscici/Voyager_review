@@ -1,0 +1,114 @@
+\documentclass[aps,prl,reprint,amsmath,amssymb,balancelastpage]{revtex4-2}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,graphicx,bm,xcolor}
+\definecolor{teal}{HTML}{006B70}
+\usepackage[colorlinks=true,linkcolor=teal,citecolor=teal,urlcolor=teal]{hyperref}
+\newcommand{\E}{\mathbb E}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\sect}[1]{\par\emph{#1.}\enspace}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\Alt}{Alt}
+\DeclareMathOperator{\TV}{TV}
+\begin{document}
+\title{Spatial Resolution Selects the Correlation Order Needed to See Cyclic Exchange}
+\author{Voyager Research Draft}
+\noaffiliation
+\date{16 December 2026}
+\begin{abstract}
+Two kinds of motion can have the same tracer paths in law and the same fluctuations of a return count through third order. We ask which correlation first detects the change from pair exchange to cyclic motion. For exchanges on arbitrary finite networks a scalar measurement at random delays answers this question for an entire hierarchy of spatial marginals. For each possible cyclic move, merging cells can only raise the first distinguishing order or leave it unchanged. This order fixes the power of inverse detector efficiency in the minimum number of preparations. On a single nine-site graph successive mergers select orders two, three, four and finally complete blindness. With ideal reporting, one specified comparison goes from about $7{,}500$ to $18$ million trials. We determine when very short exposures can save observation time.
+\end{abstract}
+\maketitle
+When a dense assembly rearranges, some particles remain in their original regions. Fluctuations of this number are used to study correlations of mobility \cite{Glass,Block}. What can we conclude if a change of the microscopic mechanism leaves the variance untouched? Is the change invisible to the chosen regions, or is the signature still there in higher correlations?
+
+Imagine a triangle with a particle at each vertex. In one system each pair of neighbors swaps at unit rate. In another the entire triangle turns at unit rate in each direction. An exceptional red particle among blue ones has the same two destinations and rates in both. Nothing in the two-color movie reveals the difference. With three distinct colors a turn changes three positions in a single event. A larger graph poses a subtler problem. Even when the three sites begin with indistinguishable particles, excursions into surrounding cells may bring distinct labels to the triangle.
+
+We show that spatial resolution determines how many returns must be considered jointly. This integer has an operational meaning. If a detector misses particles independently, each extra order costs one more power of inverse efficiency in the limit of poor detection. We derive the bound for all decisions made from repeated measurements of one noisy total. The experiment requires reinitialization and a calibrated reference motion.
+
+\sect{Measurement}Consider random interchange on a finite connected graph of $N$ sites \cite{Kovchegov,Aldous}. An independent Poisson clock swaps the occupants of each bond $e$ at known rate $w_e$. On a triangle $f$, divert rate $g_f$ from each bond and assign rate $g_f$ to \emph{each} of the two cyclic moves. Several diversions can coexist if residual bond rates are nonnegative. On every triangle a tracer retains its rate to each neighbor. The same local argument as on the isolated triangle preserves the entire binary movie. A related two-flavor identity occurs in spin exchange \cite{Bieri}.
+
+Partition the sites into cells. Initially each particle bears the name of its cell, forming the word $z$. At an independent exponential age of rate $s$, let $D$ record how many particles of each origin are in each cell. Its trace $Z$ counts returns, allowing excursions. The observer receives only
+\begin{equation}
+ K\mid Z\sim{\rm Bin}(Z,\alpha)+{\rm Bin}(N-Z,b).
+ \label{eq:chan}
+\end{equation}
+The two counts are conditionally independent with known $0\le b<\alpha\le1$. Each trial is a fresh release. We charge one preparation, or in serial operation a setup time $\tau$ plus the realized age, with $s\le\sigma$.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{../figures/active_response.pdf}
+\caption{(a) The same exchange on the same nine sites. Each vertex has a particle. Equal letters define a cell. The reference rate is one on each bond. We divert $g$ on the central triangle. Below each diagram we give the first distinguishing moment order and the leading term of its excess at short time. Merging the last two leaf colors conceals the change at every age. (b) Excess at $g=1/2$ from uniformization (points) and the predicted leading terms (dashes). Solid lines join computed points.}
+\label{fig:lad}
+\end{figure*}
+
+\sect{One curve tests an entire order}The clean factorial overlap $J_q=\binom Zq/\binom Nq$ is the fraction of sets of $q$ sites on which all labels agree with their initial values. Mean return is unchanged. Thus an excess of $J_2$ measures a change of variance up to normalization.
+
+Use a basis vector for each word restricted to $q$ sites, with wildcards elsewhere. Write $x_q$ for the sum of the basis vectors for all such restrictions of $z$. In the permutation representation $U$ the positive swap generator is $A_q=\sum_e w_e(I-U_e)$. With diversions it becomes $H_q=A_q-C_q$. Expanding the signed sum over the six local permutations gives
+\begin{equation}
+ C_q=6\sum_f g_f\Alt_f,\qquad
+ \Alt_f=\tfrac16\sum_{p\in S_f}\mathrm{sgn}(p)U_p ,
+\end{equation}
+where $S_f$ permutes the three sites. The orthogonal projector $\Alt_f$ kills any word with repeated entries there.
+
+Each common restriction contributes one to the inner product of the initial and terminal sums. With $R_H=(sI+H_q)^{-1}$ and similarly $R_A$, averaging the evolution gives
+\begin{align}
+ \Delta\E_s J_q &= s\,x_q^{\mathsf T}(R_H-R_A)x_q\big/\tbinom Nq,\label{eq:gap}\\
+ R_H-R_A &= R_A C_q R_A+R_A C_q R_H C_q R_A.\label{eq:id}
+\end{align}
+We subtract the swap reference. Both terms in Eq.~\eqref{eq:id} are positive semidefinite. If the change vanishes over a rate interval, $\Alt_f R_A x_q=0$ for every active face. Rationality then gives
+\begin{equation}
+ \Alt_f A_q^j x_q=0\quad\text{for every }j\ge0.\label{eq:zero}
+\end{equation}
+Conversely, these zeros imply equality of all powers of $H_q$ and $A_q$ applied to $x_q$. Restrictions commute with permutations. The components of the evolved vector give all $q$-site marginals, even at fixed age. Hence a null scalar curve is equivalent to equality of every such marginal. It is also equivalent to agreement of all expectations of table polynomials through degree $q$ at every age, since these use only such marginals and include $J_q$. A zero at an isolated rate is insufficient. These marginals describe separate endpoints. Their equality need not extend to joint observations at several times.
+\sect{Merging labels}Let $q_f$ be the first order at which Eq.~\eqref{eq:zero} fails for face $f$, with infinity for blindness. The first failing power at a given $q$ gives the depth $j(q,f)$. Merging labels commutes with permutations and maps each restricted word to its relabeled word. It preserves every zero in Eq.~\eqref{eq:zero}. Thus neither $q_f$ nor depth at a fixed order can decrease. This argument does not require that the finer scalar count determine the coarser one. Summing over erasures of one mark maps $x_{q+1}$ to a multiple of $x_q$, so visibility persists at higher orders. It suffices to test up to $N$ minus the largest cell size, since specifying all the other labels fixes the terminal word \cite{OrderSup}.
+
+At order two the antisymmetric sector tests the oriented area spanned by the three cell profiles propagated by tracer diffusion. Zero area need not mean complete blindness. Let $j$ be the least finite depth among active faces at a fixed order $q$. The first contribution to a fixed-age return needs $j$ applications of $A_q$ on either side of $C_q$. Taylor expansion yields
+\begin{equation}
+ \Delta \E J_q(t)\sim
+ \frac{6\sum_f g_f\|\Alt_f A_q^j x_q\|^2}
+ {(2j+1)!\,\binom Nq}\,t^{2j+1}.
+ \label{eq:age}
+\end{equation}
+
+Figure~\ref{fig:lad} adds two leaves to each corner of a triangle. After all center labels have merged, a nonzero sign needs at least two marked centers. With at most one marked leaf we can interchange two arms with unmarked leaves while fixing the selected pattern away from the centers. This symmetry cancels the sign at every power. Two marked leaves suffice. Move $B$ and $C$ into the center from different arms and read the two vacated leaves and the two corresponding centers. Both orders of the swaps contribute with the same sign. The fourth moment is the first to respond, with a fifth-power onset. A census of 70\,349 graph, partition and face choices on three to six sites encountered no fourth-order instance and 666 at order three. Whether an order above four occurs for swaps versus triangles is open. Our extension to arbitrarily high orders changes the reference moves to collective permutations \cite{OrderSup}.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{../figures/active_release.pdf}
+\caption{A finite test at $s=1$, $g=1/2$, $b=0$. (a) Squared Hellinger distance of the single-count laws and its leading term at low yield. (b) Thick segments bracket the number of independent trials for equal-prior error $0.1$ under likelihood decoding. They use simultaneous sampling bounds and are small on the logarithmic scale. Symbols locate geometric midpoints. These fixed-setting, fixed-strength tests are distinct from the small-change minimax result.}
+\label{fig:price}
+\end{figure*}
+
+\sect{What does it cost to see the difference?}For a single specified visible face test zero diversion against $g\ge\eps$. More generally, test equality to the clean reference table laws against a total variation change of at least $\eps$ at some rate in $[1,2]$. For the latter test take $q_*$ to be the largest finite $q_f$ among allowed faces. For the former take its own order. The visible set must be nonempty. If a merge renders a hardest face blind, the maximum over the remaining visible faces can fall.
+
+Allow adaptive rates $0<s\le\sigma$, $\sigma\ge2$, and bound both errors by a fixed target below $1/2$. With $b$ bounded away from one and $\eps$ sufficiently small, the minimum worst expected number of preparations satisfies
+\begin{equation}
+ \mathcal N\asymp \eps^{-2}\kappa^{-q_*},\qquad
+ \kappa=(\alpha-b)^2/\alpha.\label{eq:price}
+\end{equation}
+The order holds also with logged ages. Constants depend on the calibrated graph and partition.
+
+Indeed at a fixed rate in $[1,2]$ outside finitely many exceptions Eq.~\eqref{eq:id} gives a lower bound on the excess proportional to the sum of visible diversions. Coupling gives a matching upper bound on the table change. Factorial moments admit efficiency corrections \cite{Bzdak,Vovch}. Here replace each hit indicator $I$ by $(I-b)/(\alpha-b)$ and average products over $q_*$ sites. This symmetric polynomial, computable from $K$, has the desired clean mean and second moment $O(\kappa^{-q_*})$ \cite{OrderSup}. Averaging independent trials proves sufficiency.
+
+Why can no decision exploit the full likelihood to do better? Activate one hardest face at strength of order $\eps$. At every fixed age
+\begin{equation}
+ \E u^K=\sum_{j=0}^N \E\tbinom Zj
+ (\alpha-b)^j(u-1)^j[1+b(u-1)]^{N-j}.
+\end{equation}
+All terms below $q_*$ agree. For efficiency below a fixed cutoff less than one, the null probability at $K=l$ is at least $c\alpha^l$ since the diagonal of the symmetric heat kernel dominates the equilibrium mass of the initial word at every age. Squaring the residuals and dividing by this lower bound gives a relative entropy at most $C\eps^2\kappa^{q_*}$ per trial. Choose the cutoff above the maximum false-hit probability. At higher efficiency a turn can be reproduced by two swaps. A shortest sequence of $l$ permitted jumps therefore needs at most $2l$ reference jumps. Its probability change at short ages is $O(\eps t^l)$ against a reference probability at least $c t^{2l}$. Together with finite-state mixing at long ages this gives the required uniform bound. The chain rule covers adaptive stopping \cite{OrderSup}. Related dependencies on moment order arise in orbit recovery \cite{Orbit}. Here spatial resolution chooses that order.
+
+If a trial costs its age plus $\tau$, the optimal total expected cost has the additional factor $1+\tau$ if any visible face starts with a repeated label. When all visible faces start with three different labels the factor is $\eps+1-\alpha+\tau+1/\sigma$. A single turn then produces three changes. The swap process needs two events, or a missed return to imitate this count. A corrected third factorial of misses exploits the separation at short ages. A first turn on a face with repeated labels can always be matched by at most one swap.
+\sect{Finite tests}An exact recurrence on 882 symmetry orbits of 10\,080 words gives the laws in Fig.~\ref{fig:price}. The maximum probability discrepancy from an independent full solve was below $2.9\times10^{-14}$. For squared Hellinger distance $H^2=1-\sum_k\sqrt{P_0(k)P_1(k)}$, write $M_i=\E_i\binom Zq$ at the first distinguishing order. For $b=0$, the event $K=q$ gives
+\begin{equation}
+ H^2\sim\tfrac12(\sqrt{M_1}-\sqrt{M_0})^2\alpha^q.
+\end{equation}
+This asymptote and the distinct prediction for $b>0$ agree within $1.4$ parts per million at 24 low-contrast endpoints. At full efficiency the prediction in Fig.~\ref{fig:price}(a) underestimates the separation by factors of 25 to 42 to the nearest integer.
+
+With perfect reporting the sample brackets for error $0.1$ at the three resolutions are $(7188,7787]$, $(1\,047\,913,1\,135\,239]$ and $(17\,320\,823,18\,764\,225]$. At one-quarter efficiency the last rises to 78--85 billion. Across 36 settings we used tilted multinomial draws with simultaneous 99\% coverage at 66 endpoints and Berry--Esseen bounds at six, excluding roundoff. A direct simulation of 1.6 million paths checked the probability calculation but could not resolve the fourth-order shift.
+
+\sect{When the order misleads}At unit efficiency a different order-two example requires over $291{,}000$ trials, whereas an order-three example needs at most $182{,}100$ \cite{OrderSup}. Even visibility can change when a single bond breaks a symmetry. On a four-site network the maximum signal from the newly visible face vanishes quadratically in the bond perturbation. The signal can fall below a given experimental tolerance before the order becomes infinite.
+
+In a calibrated test the order also gives an opportunity to stop early. At one fixed rate the same count yields the corrected statistics for every order. Accumulating votes from disjoint batches of fixed size at each lower order while reserving a final test at $q_*$ attains the faster expected sample bound when enough low-order signal is present \cite{OrderSup}. For small graph prefactors even calibration error well below $\eps$ can compete with the measured gap. Correlated reporting can break the correction even when the single-site efficiencies are exact.
+
+\sect{What can be measured now?}An even number of changes with two colors always admits a pairing into exchanges if geometry imposes no restrictions. In a separate digital readout of archived dusty-plasma positions, a geometric constraint can make even a binary count diagnostic of an endpoint cycle \cite{Mitu,MituData,OrderSup}. That retrospective calculation uses a count per candidate alignment and cannot identify the elementary jumps or test Eq.~\eqref{eq:price}. A test of Eq.~\eqref{eq:price} requires calibrated repeated preparations. Within this setting, a null variance can call for a higher-order measurement, and a single merge can conceal the change at every order.
+\bibliography{../shared/references}
+\end{document}

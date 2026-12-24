@@ -1,0 +1,126 @@
+\pstart
+\section{How many names must be followed at once?}\label{sec:mask}
+
+\subsection{An additional observation problem}
+
+Four-score marginal laws identify the uncapped fluctuation. How many repeat measurements does that require when only a few names are visible at once? We give a separate finite result for one species. The resource is a number of independent releases, not elapsed time on one path. The data are raw scores of named sites, not the ranks assigned after observing the whole system. The target is the uncapped fluctuation, not a test of the source bound.
+
+Fix $N$ sites and a partition into nonempty cells of sizes $n_b$. Write
+\begin{equation}\label{eq:geometry}
+ p_b=n_b/N,\quad P=\diag p-pp^t,\quad
+ r_b=N p_b(1-p_b),\quad h=\sum_b r_b^2/N,\quad H=N\tr(P^2).
+\end{equation}
+Here $P$ is the covariance of the cell indicator of a uniformly sampled particle. It is also proportional to the output Gram in Eq.~\eqref{eq:Mstar}. Each row of $P$ has off-diagonal entries of one sign with absolute sum equal to its diagonal. Squaring gives $h\le H\le2h$. No graph distance or transport exponent occurs.
+
+Let $Y$ be the vector of cell sums of smooth ranks, $y=Y-Y'$ and $W=\|y\|^2$ for two independent launches of arbitrary, identically distributed real score vectors. Site names resolve ties. The target is $w=\E W/N$. Each launch permits up to $q$ raw reads. The uniform instrument sees a uniformly random subset of $q$ names on both members of a pair, sampled independently for each pair. The addressable instrument can choose names, including sequential choices based on previous observations. Both know the partition.
+
+\begin{thm}[Cost of a partially visible fluctuation]\label{thm:mask}
+For $H\ge8$, $4\le q\le N$, $0<\delta\le .02$, let $K_U,K_A$ be the least numbers of pairs needed to estimate $w$ within $\delta$ with probability at least $.9$, uniformly over laws with $w\le1$, with the uniform and addressable instruments respectively. Then
+\begin{equation}\label{eq:mask}
+ K_U\asymp \frac{H}{\delta^2}\left(1+\frac{N}{q^2}\right),
+ \qquad
+ K_A\asymp \frac{H}{\delta^2}\left(1+\frac{H}{q^2}\right)
+\end{equation}
+with absolute constants. A nonadaptive design suffices for $K_A$. No bound for a particular molecular ensemble is asserted. For $q\le3$ even identifiability can fail.
+\end{thm}
+
+In $d$ equal cells with $m=N/d$ sites each, $H=m(1-1/d)$. At small apertures the ratio of the two costs is of order $d$. The contribution of limited spatial sampling reaches the order of the residual cost at $q\asymp\sqrt{N}$ for uniform sampling and $q\asymp\sqrt H$ for chosen locations. The residual cost is a property of a worst-case class that allows rare events. Section~\ref{sec:intermittent} shows how that conclusion changes.
+
+\pstart
+\subsection{Two estimators and the cost of the observation}\label{sec:upperMask}
+
+Only comparisons to sites outside a cell contribute to $y_b$. Hence $|y_b|\le n_b(N-n_b)/N=r_b$, giving $W\le Nh$ and $\Var(W/N)\le hw$. Hold both full launches fixed until taking the final expectation. Write $d_{ij}$ for their signed difference of order indicators, with $d_{ii}=0$.
+
+\lead{Uniform instrument}
+For two independent, uniformly drawn names $i,j$, form
+\[
+ X=\frac N2(e_{b(i)}-e_{b(j)})d_{ij}.
+\]
+Then $\E X=y$ by the comparison identity. Its covariance $\Sigma\preceq N^2P/2$ by $d_{ij}^2\le1$. Thus $\tr\Sigma^2\le N^3 H/4$ by eigenvalue monotonicity and $\|\Sigma\|\le N\sqrt{NH}/2$. Form two independent sample means $\bar X_1,\bar X_2$ using $s=\lfloor q/4\rfloor$ pairs each. Their dot product estimates $W$. The two terms linear in the centered means and the bilinear term are uncorrelated, so
+\begin{equation}
+ \Var\big(\bar X_1^t\bar X_2/N\mid \text{both launches}\big)
+ =\frac{2y^t\Sigma y}{sN^2}+\frac{\tr\Sigma^2}{s^2N^2}
+ \le\frac{W\sqrt{NH}}{Ns}+\frac{NH}{4s^2}.
+ \label{eq:uniform-risk}
+\end{equation}
+Upon averaging and adding the intrinsic variance, use $w\le1$ and $2\sqrt{NH}/s\le1+NH/s^2$. This gives order $H+NH/q^2$.
+
+It is possible to implement the draws with replacement using just the uniform subset. Draw the equality pattern of $4s$ independent names from $N$ and assign the distinct symbols in that pattern uniformly without replacement from the visible subset. There are at most $q$ of them. Averaged over the subset, every assignment of that pattern to distinct original names is equally likely. This recovers exactly the required joint sampling law. Independence of draws is asserted conditional on the full launches and \emph{before} conditioning on the sampled subset.
+
+\lead{Addressable instrument}
+Pick one focal cell with probability $\pi_b=r_b^2/(Nh)$. Draw $i$ uniformly inside and $j$ independently outside. For $X=r_b d_{ij}$ the mean is $y_b$ and the variance is at most $r_b^2$. The estimator $\bar X_1\bar X_2/(N\pi_b)$ again uses two batches of $s$ such pairs. Average its conditional second moment over the choice of cell to get
+\[
+ \sum_b\frac{y_b^4+2y_b^2r_b^2/s+r_b^4/s^2}{N^2\pi_b}
+ \le h W/N+2h W/(Ns)+h^2/s^2 .
+\]
+Averaging over releases gives order $H+H^2/q^2$. At most $4s$ names are needed, including external references. For either design, average independent pairs and use Chebyshev's inequality. This proves both upper bounds.
+
+\pstart
+\subsection{Exact alternatives for arbitrary partitions}\label{sec:maskAlternative}
+
+To lower-bound the cost, we need laws far apart in $w$ yet close on the observations. Select disjoint groups of sites $A_g$. Give each group an independent fair sign $S_g$ at each launch. Independently conditional on these signs, draw bits $X_i\in\{-1,1\}$ with mean $\sqrt{\rho}\,S_g$ for group members and zero otherwise. Use the bits plus independent uniform jitter in $[0,1/4]$ as scores. Denote by $\mathcal C$ the ordered pairs of distinct sites in the same group, and by $\mathcal C_0$ those also in the same cell. Set $f_i=e_{b(i)}-p$. Then
+\begin{align}
+ w_0&=(1-\|p\|^2)(1+1/N)/6,\nonumber\\
+ \frac{w_\rho-w_0}{\rho}
+ &=\frac{1}{8N}\sum_{(i,j)\in\mathcal C} f_i^t f_j
+ +\frac{(3N+2)|\mathcal C|-(N+2)|\mathcal C_0|-2\sum_{(i,j)\in\mathcal C}n_{b(i)}}{24N^3}.
+ \label{eq:maskSlope}
+\end{align}
+
+To derive this formula, the unconditional rank means remain centered by sign symmetry. Conditional on all bits, the departure of the cell rank sums from their means is, in expectation, $\sum_i X_i f_i/4$. For example a positive bit sees all the negative bits below and half the other positive bits below on average. Twice the variance of this conditional mean divided by $N$ gives the first change, since $\E X_iX_j$ increases by $\rho$ just on $\mathcal C$. In each sign class the order is a uniform permutation. For $M$ consecutive ranks, the variance of the sum of $l$ drawn without replacement is $l(M-l)(M+1)/12$. Thus twice the remaining conditional trace variance divided by $N$ is
+\[
+ \frac{1}{6N^3}\sum_{\sigma=\pm1}(M_\sigma+1)
+        \left(M_\sigma^2-\sum_b M_{b\sigma}^2\right),
+\]
+where $M_{b\sigma}=(n_b+\sigma\sum_{i\in b}X_i)/2$ and $M_\sigma=\sum_bM_{b\sigma}$. Substitute these counts. With $S=\sum_iX_i$ and $S_b'=\sum_{i\in b}X_i$, the varying numerator is
+$\big[(3N+2)S^2-(N+2)\sum_b(S_b')^2-2S\sum_b n_b S_b'\big]/4$.
+This yields the second change in Eq.~\eqref{eq:maskSlope}. Setting $\rho=0$ gives the uniform permutation result. For cells of equal size $m$ with one sign per cell the slope reduces to $(1-1/d)(m-1)(1/8+1/(12N))$. Reading at most one site in each cell per release makes the bits and scores indistinguishable from the null.
+
+\pstart
+\subsection{A large cell and the information in the observations}
+
+We select the groups to guarantee
+\begin{equation}
+  \frac{H}{64}\le\frac{w_\rho-w_0}{\rho}\le .15 H,\qquad
+  |\mathcal C|\le4NH .
+  \label{eq:separation}
+\end{equation}
+The last term of Eq.~\eqref{eq:maskSlope} is between zero and $1/6$ by inspection of the individual ordered pairs. The first sum is $\sum_g\|\sum_{i\in A_g} f_i\|^2$ less a diagonal of at most $N(1-\|p\|^2)\le N$.
+\begin{itemize}[leftmargin=*,itemsep=3pt]
+\item When $\max p_b\le1/2$, take one sign per cell. The positive sum is $NH$ from the columns of $P$. Moreover $|\mathcal C|\le N^2\sum_b p_b^2\le4Nh$.
+\item When a cell has share $a>1/2$, put one common sign on its entire complement and leave the large cell independent. Let $u$ be the vector of other shares and $r=1-a$. The positive sum is $N^2a^2(r^2+\|u\|^2)$, just the squared norm contributed by the large-cell column. It is at least $NH/4$, because
+\[
+ H/N=a^2 r^2+2a^2\|u\|^2+\tr(\diag u-uu^t)^2
+ \le a^2r^2+(2a^2+1)\|u\|^2
+ \le 4a^2(r^2+\|u\|^2).
+\]
+The first inequality uses the positive order below $\diag u$ and the second uses $\|u\|^2\le r^2$. Also $|\mathcal C|\le N^2r^2\le4NH$.
+\end{itemize}
+These estimates give Eq.~\eqref{eq:separation} for $H\ge8$. Putting a sign on the largest cell instead could make the signal too easy to observe.
+
+\lead{Uniform sampling}
+Compare $\rho=0$ and $\rho=144\delta/H\le .36$. Their targets are separated by at least $2.25\delta$ and both are below one. For one release and a fixed subset with $k_g$ members of group $g$, the second moment of that group's likelihood ratio under the null is
+\[
+ \frac{(1+\rho)^{k_g}+(1-\rho)^{k_g}}{2}
+ \le\exp\left(\rho^2\binom{k_g}{2}\right).
+\]
+Expand in even powers and use $\binom{k}{2j}\le\binom{k}{2}^j/j!$. The groups are independent. The Kullback--Leibler divergence from the alternative to the null is at most the log of the second moment under the null by Jensen's inequality. For uniform subsets, the expected sum of the binomial coefficients is $\binom q2|\mathcal C|/[N(N-1)]$. Doubling for the two releases gives divergence at most $4\rho^2 q^2 H/N$ per pair. This proves the lower order $NH/(q^2\delta^2)$ by the testing argument below.
+
+\pstart
+\subsection{Even an adaptive observer pays for missing names}
+
+\lead{Adaptive sampling}
+The strategy can use past launches, the current observations and private random bits. Condition on the latter. Repeated reads of the same name add nothing. The realized transcript likelihood factors into the densities of the distinct readings at the chosen names, since the strategy's choices are prescribed along that branch. Under the alternative, independent hidden signs remain conditionally independent given the transcript. Let $a_g$ be the current posterior mean of one sign on one launch. A new group member is a bit of predictive mean $\sqrt\rho\,a_g$ plus uninformative jitter. Its divergence from a null read is at most $\rho a_g^2$ by the chi-square bound. On observing bit $x$, Bayes' rule gives
+\[
+ a_g^{\rm new}=\frac{a_g+\sqrt\rho\,x}{1+\sqrt\rho\,x a_g},\qquad
+ \E[(a_g^{\rm new}-a_g)^2\mid\mathcal H]
+   =\frac{\rho(1-a_g^2)^2}{1-\rho a_g^2}\le\rho .
+\]
+Other posterior means do not change. For any launch $\ell$ the sum of the squared posterior means there, less $\rho$ times the number of readings in $\ell$, is a supermartingale in the full observation history. Stop at the $j$th reading in that launch or at the end, whichever comes first. This is a bounded stopping time, since there are at most $2Kq$ reads. The expected sum of squares is at most $j\rho$. Even when readings of other launches intervene, the posterior on $\ell$ does not change until it is probed again. The expected divergence charged to its $(j+1)$st read, assigning zero if skipped, is at most $j\rho^2$. By the chain rule, total divergence is at most $K q(q-1)\rho^2$. Thus $K$ must be at least of order $H^2/(q^2\delta^2)$.
+
+\lead{Even full observation has a cost}
+Use an independent switch on each launch. With probability $\gamma$ draw the $\rho=1$ law above, otherwise the independent null. Both have the same mean vector of cell rank sums. Consequently the change in $w$ is exactly $\gamma(w_1-w_0)$. Compare $\gamma=1/H$ and $(1+144\delta)/H$. Both belong to $w\le1$ and their gap is at least $2.25\delta$. Even the entire raw release has divergence at most that of its switch, bounded by the Bernoulli chi-square divergence $(144\delta)^2/(H-1)$. This yields the common term $H/\delta^2$.
+
+\lead{Testing argument}
+A uniformly successful estimator would distinguish the two alternatives by their midpoint with both error probabilities at most $.1$. The transcript distributions must have total variation at least $.8$, so their divergence must be at least $2(.8)^2$ by Pinsker's inequality using natural logs. This applies to each pair of alternatives. The larger of two nonnegative bounds is at least half their sum. The rate assertions of Theorem~\ref{thm:mask} follow.
+

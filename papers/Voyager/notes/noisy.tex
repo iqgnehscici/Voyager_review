@@ -1,0 +1,49 @@
+\section{How much measurement control is needed?}\label{sec:noise}
+Return to discrete pulses. The bit is reported with a known independent symmetric flip probability $0<\eta<1/2$. Every read costs one unit as does every pulse. A \emph{hold} permits several nondisturbing reads of a fixed bit with all motion paused. The mean and covariance corrections for passive and endpoint upper bounds are the usual division of centered differences by $1-2\eta$ and covariances by $(1-2\eta)^2$, respectively. The extra noise in the passive mean contributes $O_\eta(1/T)$. Lower bounds under perfect readings persist by simulation of the noisy channel.
+
+\begin{proposition}\label{th:hold}
+In Theorem~\ref{th:clocks} the feedback order remains attainable if sufficiently long holds are available, even charging for all reads. With fixed $\tau$ a maximum of $C_{\eta,p,\alpha,q,\varepsilon,\tau}\log n$ reads per dynamical epoch suffices. If at most a fixed $b$ reads are allowed per epoch, the minimax feedback order at fixed $\tau$ is $\max(n^2,n^{2/p})$, taking $n^{2/p}=1$ at infinity. This worst case has no upper rate restriction. A bound on a local inverse moment does not provide such a restriction.
+\end{proposition}
+
+\subsection{An asymmetric test with a paid stopping time}
+Let $\rho=(1-\eta)/\eta$, $\sigma=1-1/\rho$. For a desired alternative bit, add one on each vote for it and subtract one otherwise. Start at zero and stop at $-1$ (reject) or $L$ (accept). Given the other bit, a false acceptance has probability at most $\rho^{-L}$ and the mean length is at most $1/(1-2\eta)$. With the desired bit, acceptance has probability at least $\sigma$ and mean length at most $L/(1-2\eta)$. The hitting probabilities follow by the two absorbing boundaries of a biased simple walk and the means by drift up to the stopping time. A timeout at $\lceil 2L/[(1-2\eta)\sigma]\rceil$ with rejection still leaves power at least $\sigma/2$ by Markov's inequality, and can only reduce false positives. Use $\sigma_0=\sigma/2$ below.
+
+At each of the $T+1$ epochs of a sweep test whether the bit is wrong for the sweep target. On rejection leave it untouched and resume stirring. On acceptance pause stirring, apply at least one $H$, and after \emph{each} such pulse test for a correct bit until confirmation. Credit a single net conversion. Intermediate flips in the sequence of contacts do not count. Analyze a comparison procedure vetoing all false acceptances and couple until the first veto. Under this comparison every identity changes net state at most once per sweep. The chance of an observed true confirmation per contact, conditional on the past, is at least $\sigma_0\alpha\min(q,1-q)$.
+
+Couple wrong-bit detections to independent flags of probability $\sigma_0$ at every stirring epoch. This can be done by a fresh uniform variate for each conditional acceptance event, even at epochs with an already correct bit. Flags are independent of the stirring sequence and ensure correction of any wrong identity at the port. In an infinite sequence of flags consecutive selected times differ by independent positive geometric intervals. The sampled one-tag kernel is
+\[
+ P'=\sigma_0 P[I-(1-\sigma_0)P]^{-1}.
+\]
+For an initially uniform identity its site at the first selected time is uniform. This follows after summing over all initial positions and applies to every sweep. In the common eigenbasis $0\preceq P'\preceq P\preceq I$, so inverse moments of $I-P'$ cannot be larger than those of $I-P$. Use the cover argument of Sec.~\ref{sec:moments} for the first $\lfloor\sigma_0(T+1)/2\rfloor$ selected epochs. The probability that these do not fit in the sweep is exponentially small in $\sigma_0 T$. We never condition the geometric intervals on this event. Thus a fixed multiple of the original stirring budget still suffices.
+
+There are exactly $T+1$ epoch tests per sweep. The expected number encountering an actual wrong bit is at most $M/\sigma_0$, because each succeeds with probability at least $\sigma_0$ and at most $M$ corrections can be made. The expected number of extra contact tests is at most $M/[\sigma_0\alpha\min(q,1-q)]$. The expected combined cost is therefore $O(T+ML)$. Take
+\[
+ L=\left\lceil\log\big(C(T+M+1)/\varepsilon\big)/\log\rho\right\rceil
+\]
+with $M$ replaced by the known upper bound $n+1$. The expected number of false acceptances before the first veto is bounded by a small error allocation using the expected test count times $\rho^{-L}$. As $T\gtrsim n\log n$, $n\log(T+n+1)=O(T)$ uniformly for $T$ at least this large. Cap the total at a larger constant multiple of $T$ and charge the abort probability by Markov's inequality.
+
+For the known-contact model at finite $\theta$ the same order $n\log n$ also holds with sufficiently long holds. Estimate the initial bit with $O(\log n)$ votes. During a repeated run of a fixed gate ask for the target opposite to the last confirmed bit. Missing an intermediate transition and its reversal cannot change the gate's conserved index. Before the first false acceptance, at each attempt the conditional probability to confirm is at least $\sigma_0$ times the active probability for the target. The geometric waiting estimates of Sec.~\ref{sec:capacity} apply with this extra factor. Use a stall cap $C n/\sigma_0$ for a stirring run. There are at most $4M+O(1)$ net confirmations before completion or false declaration, hence $O(M)$ true-positive tests in expectation. Pulse and read budgets and error allocations follow as above.
+
+\subsection{Why a short hold can remove the advantage}
+Consider the product model with $\tau$ fixed. After an initial state or pulse permit an adaptive burst of at most $b\ge1$ independent noisy reads, with no more until another pulse or restart. The observer can stop a burst early. Put $a=\alpha\min(q,1-q)>0$. Whenever
+\[
+ n\rho^{-2b}\ge C\log n ,
+\]
+we show that feedback requires $\Omega(n^2\rho^{-2b})$ in worst-case budget. In particular $b=o(\log n)$ cannot give a polynomial improvement over $n^2$. The example is a complete exchanger with retention $\ell\le\min(e^{-1},a\rho^{-2b}/8)$. Its inverse visible gap is at most one. This permits a growing rate when $b$ grows. Already a fixed sufficiently fast rate works for fixed $b$.
+
+Work under the smaller model first. Divide a trial into maximal nonempty runs of stirring, separated by contacts. Write $S$ for the number of spectator ones. At the beginning of a run, condition on the previous completed runs (including their latent endpoints for analysis), the current $S$, and the history of noisy observations up to the decision to start. Do not condition on the actual current port bit. The last contact has reset chance $\alpha$ independently of the spectators. Before its reads either value has probability at least $a$, also true at a fresh start. Any burst including its stopping decisions can multiply odds by at most $\rho^b$. Hence both starting bit probabilities are at least $a\rho^{-b}$.
+
+In a run $J=S+f_{\rm start}$ is fixed. Even granting $J$ and the previous true bit in the analysis, after a single new stirring pulse and its reads the posterior probability of a one is at most
+\[
+ \rho^b(\ell+J/n)\le a\rho^{-b}/8+\rho^b J/n.
+\]
+The bound holds conditional on each observation history on which the run ends, before seeing any later readings, and hence at its adaptively selected last pulse. For $D=\lfloor a n\rho^{-2b}/32\rfloor$ and $S\le2D$ at its start, this is at most $a\rho^{-b}/4$ for sufficiently large $D$. Since $\Delta S=f_{\rm start}-f_{\rm end}$,
+\[
+ \Prb(\Delta S=1)\ge3a\rho^{-b}/4,\qquad
+ \Prb(\Delta S=-1)\le a\rho^{-b}/4
+\]
+conditional on the starting information. These bounds are unconditional with respect to whether another run will follow in this trial. One must not condition on continuation.
+
+The supermartingale $2^{-S}$ for successive runs inside $[D,2D]$, killed to zero at exit from the trial, bounds the chance of reaching $D$ on a downward excursion started at $2D$ by $2^{-D}$. Contacts do not change $S$. The same argument applies to spectator holes by complementing the bits. Reveal the equilibrium spectator count lazily at the first stirring step in each trial. Earlier contacts and their noisy outcomes are independent of these spectators, so no union bound is needed for trials with no stirring. Binomial equilibrium concentration and a union bound over $O(n^2)$ paid starts and runs make the chance of any run starting outside the safe interval $[D,n-1-D]$ tend to zero when $C$ is large. Fresh trials with no paid reads and no pulses carry no observations. Within a run $J$ remains fixed.
+
+Only now augment the noisy policy's likelihood comparison by latent bits and activation marks, and the initial pair $k,k+\xi$ of Sec.~\ref{sec:lower}. The policy itself retains only its noisy history. Stop this larger experiment if the common smaller-size count coordinate exits safety at a run start. Its probability under the smaller law is controlled by the preceding argument for the \emph{original} policy. Each active stirring step now contributes at most $C'/(nD)$ divergence. All contacts, observations conditional on bits and activation marks have common laws. The stopped Pinsker bound and the smaller-law exit estimate give TV at most $O(\sqrt{T/(nD)})+o(1)$ with budget $T\le O(n^2)$. This proves the claimed lower bound. For fixed $b$ add the satellite obstruction and use the passive upper bound with one read per epoch. The proof yields orders for a class of instruments. It does not license a prediction for every apparatus with finite bandwidth.

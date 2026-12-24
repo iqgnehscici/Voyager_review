@@ -1,0 +1,67 @@
+\section{The movie and its exact ambiguity}\label{sec:model}
+
+A camera sees marks attached to occupants of sites. We specify what is given to the camera before discussing what it can infer. Exchange is a classical continuous-time Markov process. Every site is occupied. A move instantaneously permutes a finite set of occupants. Tracking a material trajectory between sites, resolving motion during a jump or changing the dynamics with a dye would change the experiment.
+
+\begin{center}\small
+\begin{tabularx}{\linewidth}{@{}lX@{}}\toprule
+Symbol & Meaning and units\\\midrule
+$N,V,n_a$ & Number of sites, set of sites, number of occupants of color $a$.\\
+$w_{ij},L$ & Reference swap rates and their positive, unnormalized graph Laplacian. All rates have units of inverse time.\\
+$\Delta,g_\Delta,r$ & A triangle, rate of each oriented rotation, gross rotation rate $2\sum_\Delta g_\Delta$.\\
+$Q,Q+rD$ & Reference and alternative generators on functions of the color word. These are negative semidefinite for a matched pair.\\
+$\mathcal P,h,T$ & Partition observed by counts, frame spacing and length of the movie.\\
+$j,K$ & Number of readings on either side of a mirrored word, and total order of an arbitrary moment. One reading includes every cell observed at that time.\\
+$A,H$ & Positive generators for alternating pairs in the two models. In S5--S8 the scalars $H(W)$ and $H$ denote a contrast and a contraction.\\
+$w,e,\eta,\rho,t$ & In the trimer, mean incident rate, signed fractional imbalance, hidden bond and gross rotation in units of $w$, frame spacing $wh$.\\
+$\delta,\xi$ & $\eta+t$, and $e^2/\delta$ when these scales compete.\\
+$m,f_{K,m}$ & Maximum span in frame gaps and information fraction at order $K$ within that span.\\
+$f_K,\kappa$ & Retained local information fraction at order $K$, and asymptotic frequency-switch cost in the continuum projection.\\\bottomrule
+\end{tabularx}
+\end{center}
+
+\subsection{Independent stirring clocks}
+
+For a permutation $\pi$ of $V$ let $(\pi x)_i=x_{\pi^{-1}i}$ and $P_\pi f(x)=f(\pi x)$. We pool repeated clock types and drop idle events. In the reference
+\begin{equation}
+ Q=\sum_{i<j}w_{ij}(P_{ij}-\Id),\qquad
+ L=\sum_{i<j}w_{ij}(e_i-e_j)(e_i-e_j)^\top,\qquad
+ M(u)=e^{-uL}.
+\end{equation}
+$e_i$ denotes a site basis vector. An alternative initially allows every permutation at a nonnegative, constant, configuration-independent rate, with no reversibility requirement. This is the permutation-process setting of generalized exclusion \cite{Kovchegov}. Independent increments imply the Markov property also for the fully resolved color word. A passive preparation has the same distribution in the two experiments. A single specimen has fixed counts. To speak about every binary preparation we may instead draw the initial color word with full support, retaining the first frame.
+
+\begin{theorem}[All binary alternatives]\label{thm:cone}
+With all positions visible, equal continuous movies in law from full-support binary preparations are equivalent to the following construction. Put a nonnegative rate $g_\Delta$ on \emph{each} orientation of every triangle $\Delta$ of positive edges and leave the pair clocks at
+\begin{equation}
+ w'_{ij}=w_{ij}-\sum_{\Delta\supset ij}g_\Delta\ \ge 0. \label{eq:packing}
+\end{equation}
+All other nonidentity rates vanish. For a connected reference, the conclusion already follows from equality started at one binary configuration with both colors present at least twice.
+\end{theorem}
+
+\begin{proof}
+Full support gives equality of all short-time transition derivatives. Connected transpositions generate the full permutation group, so a fixed binary configuration reaches its entire count sector at every positive time. In the second assertion the derivatives therefore agree on that sector.
+
+If a permutation has two disjoint nontrivial cycles, mark one site in each red and its successor blue. On a cycle of length at least four, mark its first four sites alternately. Either choice forces at least four color changes. The four assignments can be completed in any sector containing at least two marks of each color. Such a transition has zero reference rate. Nonnegativity rules out \emph{each} offending permutation. Only transpositions and single three-cycles remain.
+
+Write $s_{ij}$ for the remaining swap rate and $c_{ijk}$ for the rate of $i\to j\to k\to i$. A red $i$ and blue $j$ appear to swap at rate
+\begin{equation}
+ s_{ij}+\sum_{k\ne i,j}c_{ijk}
+   +\sum_{k\ne i,j:\ x_k=\mathrm{red}} (c_{ikj}-c_{ijk}).
+\end{equation}
+The expression must equal $w_{ij}$. With full support we can vary one mark. With $m$ red particles fixed in $[2,N-2]$, all sums over $m-1$ of the $N-2$ coefficients must agree. Exchanging one index proves the coefficient $d(i,j,k)=c_{ikj}-c_{ijk}$ is constant in $k$. It is totally alternating. Using a distinct fourth site $l$,
+$d(i,j,k)=d(i,j,l)=-d(i,l,j)=-d(i,l,k)=d(i,k,l)=d(i,k,j)=-d(i,j,k)$.
+This gives \cref{eq:packing}. Conversely each monochrome triple is unchanged. With two colors present, the minority particle jumps at the same rates under the three removed swaps as under the two added rotations. Hence the binary generators coincide.
+\end{proof}
+
+With a single minority color, a four-site clock that exchanges $(12)$ and $(34)$ simultaneously has the same one-tracer generator as two separate swaps at the same rate. Adding identical background swap clocks on both sides keeps the example connected. The interior-sector qualification matters. Observing independent replicas in which only one color is read at a time does not provide a joint three-color observation.
+
+\subsection{The positive difference on a three-color sector}
+
+Let $\Omega$ be the finite set of words with given counts. Use the uniform inner product on $\Omega$. We assume connected positive reference support, three positive counts and a uniform stationary initial word from here on, except where specified. For more colors the sector arguments below still apply when they use only three distinct colors. Write $r=2\sum g_\Delta$, $\lambda_\Delta=2g_\Delta/r$ for $r>0$. The generator on the matched alternative is
+\begin{align}
+ Q_r&=Q+rD,\qquad D=\sum_\Delta\lambda_\Delta D_\Delta,\\
+ D_\Delta&=\tfrac12(\Id-P_{ij}-P_{jk}-P_{ik}+P_{ijk}+P_{ikj})
+             =3\Pi_{\mathrm{alt},\Delta}\succeq0. \label{eq:sign}
+\end{align}
+The normalized signed sum over the six local permutations is a self-adjoint idempotent by group multiplication. It vanishes on words with repeated colors in the triple and extracts the alternating part on a rainbow triple. This familiar three-site cancellation also occurs in spin exchange \cite{Bieri}. The rate classification in \cref{thm:cone} uses positivity beyond this identity. Both matched generators are symmetric. The reference has a positive gap for this fixed graph. For sufficiently small $r$ the alternative does too. We never require a lower bound uniform over all graphs for the stationary timing result.
+
+If the three colors are visible at every site, the entry mapping an ordered rainbow triple to one of its rotations has rate $g_\Delta$. Every feasible triple has positive probability of this preparation. The full joint law at a known positive single lag $h$ gives $e^{hQ_r}$ because the stationary probabilities are nonzero. Its symmetric logarithm divided by $h$ recovers $Q_r$. This is a population identification result. At saturation, some sectors can split into invariant classes. A single movie need not recover the full transition law.

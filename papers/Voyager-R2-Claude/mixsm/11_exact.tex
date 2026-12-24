@@ -1,0 +1,127 @@
+\pstart
+\section{The fourth-order signal and its sign}\label{sec:quartic}
+
+\subsection{The initial amplitude}
+For a binary-invisible signed table measure $\mu$ use the notation $\mu[F]=\sum_K\mu(K)F(Z(K))$. Put $G=Z^\top Z$ and
+\begin{equation}
+ D(Z)=2-\tr G+\det G,\qquad
+ d_4(\mu)=\mu[D]=\mu[d^2].
+ \label{eq:quartic}
+\end{equation}
+Indeed $\tr G$ is a sum of single-row functions. Let $\Delta$ be the substituted minus swap-only pulse at equal $q$. Write $\delta=e^{-6(w-g)T}-q^2=(1-q^2)\rho$. We have
+\begin{equation}
+ d_4(\Delta)=6(1-1/n)A^2\rho^2+\frac{27q^2\delta}{n}
+ \quad\stackrel{q=q_*}{=}\quad
+ 6\{\rho^2+(\rho-\rho^2)/n\}.
+ \label{eq:dstart}
+\end{equation}
+This is positive for the alternative in Theorem~\ref{thm:four}.
+
+For details, write $Z=n^{-1/2}\sum_l Y_l$ with centered tiles $Y_l=\sqrt3 R_s(P-qI_2)$ on the contrast plane. Here $P$ is the tile action before the offset and $R_s$ the offset rotation. For the increment of tile probabilities, each rotation gains $\delta/6$ and each reflection loses $\delta/6$. The average of $d(P-qI_2)^2$ over rotations is $(1+q^2)^2+2q^2$, using cosines $1,-1/2,-1/2$. Over reflections it is $(1-q^2)^2$. Thus $\Delta\E d(Y_l)^2=27 q^2\delta$. The tile covariance increment is $A\rho\mathcal R$ by the two equilateral triples. In the reference, $\tr(\mathcal R\Sigma_l)=0$ for the centered tile covariance $\Sigma_l$, by \eqref{eq:wedge}. For a centered Gaussian with covariance $\Sigma$ the Wick contribution to $\E d^2$ is
+\[
+ \tfrac14(\tr\mathcal R\Sigma)^2+\tfrac12\tr(\mathcal R\Sigma\mathcal R\Sigma).
+\]
+Thus both for a single tile's Gaussian contribution and for the full Gaussian contribution the change is $6A^2\rho^2$. Fourth cumulants add over independent tiles and scale by $1/n^2$. Removing the single-tile Wick contributions and adding their actual fourth moments gives \eqref{eq:dstart}.
+
+\subsection{Transfer through an arbitrary realizable crossing}
+Write $\operatorname{cof}B$ for the matrix of derivatives of $\det B$, not its transpose. Let $\pp_M$ denote the conditional operation \eqref{eq:alloc}. Define $z_j=(\operatorname{cof} B)u_j$.
+\begin{prop}[Exact transfer]\label{prop:kappa}
+For any binary-invisible signed input,
+\begin{align}
+ d_4(\mu\pp_M)&=\kappa_n(M)d_4(\mu),\nonumber\\
+ \kappa_n(M)
+ &=(\det B)^2-\frac{\sum_j z_j^\top C_j z_j}{n-1}
+   +\frac{\sum_{j<l}(\tr C_j\tr C_l-\tr(C_j C_l))}{3(n-1)^2}.
+ \label{eq:kappa}
+\end{align}
+\end{prop}
+\begin{proof}
+Conditional moments of any order $r$ of the allocated counts are polynomials in the old row entries of degree at most $r$. For one row, a factorial monomial with exponents $d_{ia}$ has expectation
+\[
+ \frac{\prod_i(s_i)_{d_{i+}}\prod_a(r_a)_{d_{+a}}}{(n)_{\sum_{ia}d_{ia}}}
+\]
+when its total degree is at most $n$, and vanishes otherwise. Here $d_{i+},d_{+a}$ denote the margin sums. Consequently the conditional expectation of $d(Z')^2$ is a polynomial of degree at most four, symmetric in the input columns. All terms of degree below four disappear in signed integration by the cancellation in S10.
+
+We retain the homogeneous fourth-order part. Write $Z'=BZ+\eta$, with $\eta$ conditionally centered. The deterministic part contributes $(\det B)^2 d(Z)^2$. The highest quadratic part of the conditional covariance in old cell $j$ is
+$-C_j\otimes x_j x_j^\top/(n-1)$ by \eqref{eq:covM}. Contracting with the two first derivatives of the determinant gives the second term of \eqref{eq:kappa}, since
+\[
+ \operatorname{cof}(BZ)x_j=(\operatorname{cof} B)(\operatorname{cof} Z)Z^\top u_j=d(Z)z_j.
+\]
+The cross term of the deterministic determinant and $\E d(\eta)$ vanishes identically.
+
+For clarity about the third and fourth cumulants, expand a product of $r$ entries from one old cell as a sum over carrier indices. If some indices coincide, the sum of the corresponding tensor powers of $t_l$ is linear in the row counts. Such a grouping has degree at most the number of distinct indices. For distinct indices the assignment coefficient depends only on the ordered output components, by exchangeability. Removing distinctness changes only lower degrees. Thus the top input tensor in a single-cell cumulant of order $r$ has $r$ copies of $x_j$. Specifically in output-by-input order the leading cumulant is $T^{(r)}_{i_1\ldots i_r}(x_j)_{a_1}\cdots (x_j)_{a_r}$ on indices $(i_1,a_1),\ldots,(i_r,a_r)$. Here $T^{(r)}$ depends on assignment probabilities and size alone. This reasoning is valid even if $r>n$ by taking the all-distinct coefficient zero. In any contraction of three or four such copies in the product of two determinants, two copies meet the same alternating tensor and give zero. Cumulants of independent cells add. The only remaining terms are pairings between two distinct row covariances in $\E d(\eta)^2$. For two independent output vectors with covariance factors $C_j,C_l$, the mean squared area is $\tr C_j\tr C_l-\tr(C_j C_l)$. The squared input area is
+$\det(x_j,x_l)^2=d(Z)^2\det(u_j,u_l)^2=d(Z)^2/3$.
+There is one such area for each \emph{unordered} pair in the determinant of the sum, since $\det(v_j x_j^\top+v_l x_l^\top)=\det(v_j,v_l)\det(x_j,x_l)$. This gives precisely the factor $1/3$ in the last term. This calculation is polynomial in the covariance entries, so the two minus signs from the leading parts produce a plus even though the leading parts alone need not be covariances.
+\end{proof}
+
+\subsection{Why exact erasure is arithmetically impossible at singular overlaps}
+If $B=0$ then $M=J_3/3$ with $J_3$ the all-ones matrix and
+\begin{equation}
+ \kappa_n=\ell_n=\frac{2}{9(n-1)^2}>0.
+ \label{eq:ell}
+\end{equation}
+For rank one write $M=J_3/3+sab^\top$ with centered unit triples $a,b$ and $0<s\le1$. Define $A_3=\sum_i a_i^3$, $B_3=\sum_i b_i^3$. Then
+\begin{equation}
+ (n-1)^2\kappa_n=\frac29-\frac{2n-1}{6}s^2-(n-\tfrac23)s^3 A_3B_3.
+ \label{eq:k1}
+\end{equation}
+To verify it, choose orthogonal unit complements $a_\perp,b_\perp$ inside the centered plane. Their squared coordinates are $2/3-a_i^2,2/3-b_j^2$. Thus
+$\sum_j z_j^\top C_j z_j=s^2(1/3+sA_3B_3)$.
+Also $\det C_j=3\prod_i M_{ij}$ by expansion on the centered plane, so
+$\sum_j\det C_j=1/3-s^2/2+s^3 A_3B_3$, using $\sum a_i^3=3a_1a_2a_3$. The numerator of the last term of \eqref{eq:kappa} is $\det\sum C_j-\sum\det C_j$, with $\det\sum C_j=1-s^2$. This yields \eqref{eq:k1}. Keeping one cell intact and splitting the other two evenly gives $\kappa_n=-1/[2(n-1)]$, the opposite sign to \eqref{eq:ell}.
+
+The continuous expression has a zero at a scale $s\sim\sqrt{2/(3n)}$. For the following argument exact integer sizes matter. Extremizing the cubic on centered unit triples gives $|A_3|,|B_3|\le1/\sqrt6$, since at an extremum two coordinates coincide. If \eqref{eq:k1} vanished, then
+\[
+ \frac29\ge\frac{s^2}{6}(n-1/3),\qquad
+ m=n^2s^2\le\frac{4n^2}{3n-1}\le\frac{3n}{2}.
+\]
+Choose a primitive integer generator of the column line of $nM-nJ_3/3$. A primitive integer vector has an integer linear combination of its entries equal to one, hence the coefficients of the columns along it are integers. Write the nonzero matrix as $p r^\top$ with $p,r$ centered integer triples. Then $m=\|p\|^2\|r\|^2$ is divisible by four. Put $e=(\sum p_i^3)(\sum r_j^3)$, so $6|e|\le m^{3/2}$ and $s^3 A_3B_3=e/n^3$. With $d_0=2n-3m$, a multiple of six, the zero equation becomes
+\begin{equation}
+ n[(2n-1)d_0+2n]=6(3n-2)e.
+\end{equation}
+After multiplication by nine and reduction modulo $3n-2$, this implies $(3n-2)\mid 2(d_0+4)$. For $n\ge18$,
+\[
+ |d_0+4|\le4+\frac{(3-2/n)(3n/2)^{3/2}+2n}{2n-1}
+ \le4+4\sqrt n<(3n-2)/2 .
+\]
+Thus $d_0=-4$, impossible. For $3\le n<18$ we have $m<27$. If $e\ne0$, neither triple has a zero coordinate, so each has squared norm at least six, giving $m\ge36$. Hence $e=0$, which would imply $(2n-1)\mid 4n^2$ and therefore $(2n-1)\mid4$, again impossible. This proves the nonvanishing required in S10.
+
+\subsection{What one fixed crossing costs}\label{sec:rankone}
+Let $L_\epsilon$ be the minimal number of independent released tables needed to reach fixed equal-prior error at most $\epsilon\in(0,1/2)$ between the calibrated arms. Here $M$ is a \emph{fixed} rational overlap along compatible sizes and $\rho>0$ is fixed. For one crossing only,
+\begin{equation}
+ \begin{array}{c|ccc}
+ \rank M_c&2&1&0\\\hline
+ \text{smallest informative sample}&2&4&4\\
+ L_\epsilon&\Theta(1)&\Theta(n^2)&\Theta(n^4)
+ \end{array}
+ \label{eq:rank}
+\end{equation}
+The sample size in the first row is per release. The second row assumes complete terminal tables. Rank two follows from \eqref{eq:conditionalarea} and bounded second moments of the determinant, by thresholding a fixed number of averages. Rank zero is proved in S12. For rank one, $n\kappa_n\to-s^2(1/3+sA_3B_3)\ne0$, so fourth-moment testing suffices in $O(n^2)$ releases by the uniform eighth-moment bound. We prove necessity from probabilities.
+
+Assign each of the three output slots $j$ of a tile independently to a new destination with probabilities $m_j$. Condition on the assignment totals equaling the columns of $nM$. This implements \eqref{eq:alloc} exactly. The vector of sums before conditioning consists of four free final counts and $\sum_j(|\operatorname{supp}m_j|-1)$ free assignment counts. Group the three offset types. These variables have full difference lattice, including under pure turns. To see this, change one destination assignment while the arriving color is the omitted third color. Such a change gives the assignment unit difference without affecting the four recorded counts. Subtract this change from its counterpart for color zero or one. The result moves that color between any two destinations in the support of one column, without changing assignments. If this support graph is connected, its paths span all needed differences. If disconnected, each bipartite support component has equally many old and new cells by double stochasticity. At rank one this forces a deterministic match and a flat two-cell block up to relabeling. Omit one output in that two-cell block. Let both randomized slots choose that output. Varying the cyclic tile outcome changes the deterministic slot to any color without changing other recorded counts. This supplies the two missing generators. Each cyclic outcome has positive probability at calibration in both arms.
+
+Apply Lemma~\ref{lem:tilt} at the mean assignment totals and divide by their probability, common to both arms. The number of free assignment coordinates is at most six, so Stirling's formula bounds this central probability below by $c_M n^{-3}$ even for disconnected support. The conditional leading Gaussian has covariance $I_4$ by \eqref{eq:channel} and $\det B=0$. Uniformly for $\|y\|\le C\sqrt{\log n}$ the two terminal masses have the form
+\begin{equation}
+ v_n\phi(y)
+ \big[1+n^{-1/2}P_1(y)+n^{-1}P_2(y)+O(n^{-3/2}\operatorname{poly}(\|y\|))\big].
+ \label{eq:rankexp}
+\end{equation}
+The polynomials here may initially differ between the two arms. The first has odd degrees at most three. The second has even degrees at most six and its degree-six term equals half the square of the homogeneous cubic of $P_1$. This follows by expanding the exponential of the rate function with the assignment displacement set to zero. The first-order bracket at the tilted mean vanishes by oddness in Lemma~\ref{lem:tilt}. Dividing by the central assignment probability affects no top-degree term. For any fixed polynomial $Q$ the sum of $v_n\phi Q$ over the unrestricted shifted lattice differs from $\int\phi Q$ by $O(e^{-c n})$. Indeed Poisson summation gives polynomial times Gaussian Fourier coefficients at reciprocal lattice vectors of shortest nonzero length comparable to $\sqrt n$. The fixed shifts only change phases. Removing the infeasible part costs an exponentially small Gaussian tail. This controls discretization even after multiplication by $n$. Exact moments through degree three coincide, as proved in S10. Multiplying their differences by $\sqrt n$ and summing \eqref{eq:rankexp} shows $\Delta P_1$ is orthogonal to all degrees through three in Gaussian measure, so is zero. Tails cost any fixed inverse power by the bounded-event concentration or the independent expansion followed by conditioning on an event of polynomial probability. The degree-six terms thus cancel. Repeating at order $n$ gives $F_M=\Delta P_2$ orthogonal to degrees below four. In particular
+\[
+ \langle F_M,D\rangle_\phi=-6\rho^2s^2(1/3+s A_3B_3)\ne0.
+\]
+Here we used \eqref{eq:dstart} and \eqref{eq:k1}. Consequently the single-release squared Hellinger distance is $\|F_M\|_{L^2(\phi)}^2/(8n^2)+o(n^{-2})$ by the square-root expansion on the central window and the same tail bounds. This proves necessity. For $L/n^2\to t$, \eqref{eq:lan} gives limiting error $\Phi(-\|F_M\|_{L^2(\phi)}\sqrt t/2)$. Absolute continuity holds since the reference has all the tile outcomes used by the alternative.
+
+For two identical columns of $M$, the input symmetry includes a reflection. Indeed any reflection of the three old output cells combined with an input reflection preserves the initial pulse law. Take the old reflection interchanging those identical columns. Input cyclic shifts alone are always symmetries. On degree four, cyclic symmetry already gives rotation symmetry of the two input coordinates. In complex coordinates an invariant monomial with $p$ unbarred and $q'$ conjugated factors must have $p+q'=4$ and $3\mid p-q'$, so $p=q'=2$. Adding the reflection gives full orthogonal symmetry at that degree. The invariant fourth moments are then combinations of the six products of the entries of $yy^\top$ in pairs, since rotation-invariant dot products and paired alternating products reduce to Gram entries. The identity $\sum_{j=1}^3 z_j^4=(\sum_j z_j^2)^2/2$ for centered triples and the equal single-column laws give
+$\Delta\E(a^\top Z'Z'^\top a)^2=0$ for every $a$. The five coefficients leave only one independent difference. Its Gaussian polynomial representative orthogonal to lower degrees is $D$ (see S12), so
+\[
+ F_M=-\tfrac12\rho^2s^2(1/3+sA_3B_3)D .
+\]
+In particular at $M=\diag(1,J_2/2)$, $F_M=-\rho^2 D/4$ and
+\begin{equation}
+ n\,\dTV\to\frac{\rho^2\sqrt{\pi/2}}{2e},\qquad
+ P_e\to\Phi(-\sqrt3\,\rho^2\sqrt t/4)\quad(L/n^2\to t).
+ \label{eq:keep}
+\end{equation}
+A general rank-one geometry may also have terms odd under input reflection. We use only the nonzero projection onto $D$ there. The conclusion does not interpolate uniformly through nearly singular matrices depending on $n$.
+

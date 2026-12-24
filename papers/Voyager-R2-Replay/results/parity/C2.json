@@ -1,0 +1,63 @@
+{
+  "order": [
+    0.1,
+    0.4,
+    0.9
+  ],
+  "controls": {
+    "test": [
+      0.012375320011447359,
+      0.0014219403025809152,
+      -0.00551465498486281
+    ],
+    "swap": [
+      -0.1995893908313608,
+      -0.14806218775437968,
+      -0.03395370949651749
+    ],
+    "turn": [
+      0.17278785287885476,
+      0.46587052539186535,
+      0.6218629915068334
+    ]
+  },
+  "seed_success": 20,
+  "total": 20,
+  "goal": 18,
+  "passed": true,
+  "invalid_raw": 14,
+  "constrained_fit": "NNLS linearized rates",
+  "both": {
+    "summaries": "arithmetic averages by lag; coverage at 95% marginal for differences"
+  },
+  "0.1": {
+    "pred": 0.012511207996194217,
+    "measured": 0.01230205,
+    "constrained": 0.012463473178467369,
+    "se_pred": 0.00042348018751999617,
+    "se": 0.0005310153215642094,
+    "correct_pred": 1.0,
+    "correct_read": 1.0,
+    "covered_diff": 1.0
+  },
+  "0.4": {
+    "pred": 0.001614253924426558,
+    "measured": 0.0009810624999999989,
+    "constrained": 0.0015689227308401037,
+    "se_pred": 0.0006224161178256503,
+    "se": 0.0008509286345061507,
+    "correct_pred": 0.75,
+    "correct_read": 0.2,
+    "covered_diff": 0.95
+  },
+  "0.9": {
+    "pred": -0.0054222039423229606,
+    "measured": -0.0056909500000000045,
+    "constrained": -0.005429031814113364,
+    "se_pred": 0.0002686682596137488,
+    "se": 0.0008085983163745557,
+    "correct_pred": 1.0,
+    "correct_read": 1.0,
+    "covered_diff": 0.9
+  }
+}

@@ -1,0 +1,55 @@
+\section{A local symmetry fixes both prices}\label{s:module}
+Allow the internal rates on $012$ to be different. Every exterior vertex $x$ attaches to all three sites with the same weight $w_x\ge0$, with at least one $w_x>0$. All other edges outside this triangle are arbitrary subject to connectivity. The remaining swaps connect all sites even at full diversion on the weakest edge. Let $L$ be the one-tracer Laplacian and $T=\E\exp(-D L)$ the one-step tracer kernel. Its two eigenvalues on contrasts supported on the face, with zero sum there, are
+$r_a=\E\exp(-D\lambda_a)$ for $a=1,2$. Define
+\begin{equation}
+ h=1+\frac{r_1}{1-r_1}+\frac{r_2}{1-r_2},\qquad
+ s_i=\E\exp[-D(\lambda_1+\lambda_2-6g_i)],\quad (g_0,g_1)=(0,g).
+ \label{eq:modes}
+\end{equation}
+No common rate scale is required for the exterior. All statements hold for fixed weights and $N$.
+
+\begin{theorem}[What a coincidence label buys]\label{th:triangle}
+For the pinned experiment of Sec.~\ref{s:exchange}, $q=2,\ Q=4$. The experiment of the late frames satisfies
+\begin{equation}
+ p\eta\exr\ \preceq\ \exs\ \preceq\ p h\exr .
+ \label{eq:order}
+\end{equation}
+The left coefficient is maximal and the right coefficient minimal even at a fixed positive scale. For a fixed total scaled cost $\theta a+b=t>0$, a larger $a$ is at least as useful for every decision when $\theta\le1/(ph)$. A smaller $a$ is at least as useful for every decision when $\theta\ge1/(p\eta)$. Between these values any two distinct allocations are incomparable. The upper boundary is infinite when $\eta=0$.
+\end{theorem}
+\begin{proof}
+\emph{Where the changed propagation lives.}
+Consider the positions of two named particles. The difference of positive generators is $6g$ times the sign projector on the face, reference minus modified. This follows by expanding
+$6\Pi=I-(01)-(02)-(12)+(012)+(021)$.
+There is one sign vector on the six ordered pairs inside the face, with entries $\pm1/\sqrt6$. A pair involving any exterior site has a stabilizer containing a transposition, hence no sign component. Internal swaps preserve this line. The sum of all external terms commutes with face permutations by the equal external weights. Each inner edge contributes twice its weight on this line and the exterior contributes $2\sum_x w_x$. The sum is $\lambda_1+\lambda_2$, as follows by tracing $L$ on the two face contrasts. Thus the difference of the two propagators, modified minus reference after $k$ steps, is $(s_1^k-s_0^k)\Pi$ on any such pair space. By irreducibility $s_0<s_1<1$.
+
+\emph{Positive decomposition of the two-hit functions.}
+We claim
+\begin{equation}
+ W_m=c_m X+R_m,\qquad R_m\ge0,\qquad (P_1^k-P_0^k)R_m=0,\qquad
+ c_m=\begin{cases}a_m(01)&\text{simultaneous},\\
+ r_1^\ell+r_2^\ell&\text{split by $\ell$}.\end{cases}
+ \label{eq:decomp}
+\end{equation}
+For a simultaneous symbol, all other terms involve an exterior target and have zero sign projection. For a split pair write $J=T^\ell$ and expand $ZP^\ell Z$ into terms $I_a J_{\sigma(b),b}$. Repeated particles give one-body functions. A constraint on an exterior position or a target $b$ off the face gives no sign component, since the column for an exterior target is constant over the face. In the term $(a,b)=(0,1)$ subtract $(J_{11}-J_{21})X$. When particle 0 is home the remaining value no longer distinguishes the two allowed face sites for particle 1. For $(1,0)$ subtract $(J_{00}-J_{20})X$ in the same way. Their sum is the trace of $J$ on the two contrasts, since its three face row sums over the face agree and $J$ is symmetric. At $X=1$ the subtraction is at most $J_{11}+J_{00}$. Elsewhere nothing is subtracted. This gives pointwise positivity without any individual diagonal comparison. The residual vanishes identically just for exclusive symbols. In particular all split pairs have a nonzero residual. Summing the $c_m$ gives $h$.
+
+\emph{Simulation in both directions.}
+From the diagonal value $1/6$ of the pair sign projector, with $\delta_k=(s_1^k-s_0^k)/6$,
+\begin{align}
+ u_1-u_0&=c_m\delta_k,\qquad v_1-v_0=p\,c_j c_m\delta_k,\\
+ v_i(m,k,j)&=p\,c_j u_i(m,k)+\langle R_j,P_i^k W_m\rangle .
+ \label{eq:base}
+\end{align}
+The last term is common by self-adjointness and \eqref{eq:decomp}. It is strictly positive unless $j$ is exclusive. Thus $p h\exr$ simulates $\exs$ by assigning each input independently to a left end $j$ with probability $c_j/h$ and adding the common background. The other direction is \eqref{eq:palm}. Positivity of some increments gives the claimed thresholds in Lemma~\ref{lem:thresholds}.
+
+\emph{Sharpness.}
+All increments are nonnegative, and $D_{\exs}=phD_{\exr}$. The essential infimum in Sec.~\ref{s:priors} makes the upper comparison sharp. When $\eta=0$ every informative stationary ratio is strictly below the corresponding prepared ratio by the background in \eqref{eq:base}. Since a maximum above one is attained, Theorem~\ref{th:price} precludes any finite conversion from $\exs$ to $\exr$. When $\eta>0$, the largest prepared ratios occur only at exclusive symbols. Indeed the common positive residual in $u_i$ lowers every other ratio at the same $k$. A stationary maximizer must then have two exclusive symbols. The total baseline on those maxima is exactly $p\eta$ times that of the prepared maxima. The large-power test in \eqref{eq:renyi} forces the stated coefficient. At fixed total cost, common exposure can be retained in the simulations. For necessity the tests by $D$ and $L_z$ add over both channels, so the common exposure cancels from the necessary inequalities. Their strict disagreement in the middle forces opposing optimal decisions at different priors.
+\end{proof}
+
+\block{Breaking the symmetry}
+For fixed $N$, cadence, code and strictly positive one-step kernels, the sharp cost $1/(p\eta)$, including infinity, of paying with time persists on an open neighborhood relative to the feasible rates. With $\eta=0$ there is a strict gap of the largest ratios. With $\eta>0$ the maxima have strict gaps to every nonexclusive competitor. The spectral argument is no longer needed after establishing these margins. Uniform mixing near the given matrices makes all tails uniformly small, so finite-coordinate continuity preserves the margins. Equation~\eqref{eq:palm} is exact on that neighborhood. Maximizing gaps may change, but on two-exclusive marks the baseline relation still holds. This conclusion does not extend $ph$ to perturbed weights. Other modes can produce both signs of increments.
+\begin{figure}[htbp]
+\centering
+\figfile{tag_order}
+\caption{A preparation and a spontaneous return. (a) Only one type of left end is drawn in the stationary pattern. A flag on the indicated pair of reports identifies a state conditioned on the two pinned particles at leading order. The matching pair on the right can have any code, and may also be split in time. (b) The exact order in Theorem~\ref{th:triangle} for $N=4$, $r_1=r_2=1/8$. The lower boundary is $28/3$, and the upper curve is $12/\eta$. Their interpretation is comparison for every decision in the limiting experiment.}
+\label{fig:order}
+\end{figure}

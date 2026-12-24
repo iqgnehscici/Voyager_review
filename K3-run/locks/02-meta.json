@@ -1,0 +1,16 @@
+{
+ "utc": "2026-12-23T09:09:31+00:00",
+ "sha256": {
+  "locks\\02-development.md": "f400ff8e6b59b879a2cdd2f7634c442a1e342b5b04dadcd55cf03ce44c68a14b",
+  "src\\hs.cpp": "c1bec39b46cff6097a82cbe21e98096745a8acb2de2f8e4b2807b4dd194b8bcd",
+  "src\\hard.py": "dbae445958b4145403189e4dd78791df1cbd83f55dadc700439d9c1da5438cd5",
+  "src\\prepare.py": "6b952577658dc3dd6b80761a852af0c8efc7abf5b28ed1588813bafb5d90e5e0",
+  "src\\grow.c": "e10ed50c040cfac5de7f322f6d5f0828e177288468b52b702a22239142f6f9c8",
+  "env\\grow.exe": "db9ea4c8d9d879ded8938900db7cef3108de69339b87fd1befd79a69d3150f7b",
+  "env\\hs.dll": "375ac993236049f2006113027bcdf834b74d48f84a0da4cc59e0bad68aadaca8",
+  "src\\measure.py": "9837ccd89f6464b6acefb26bd25502bebd4d4a1275d9240dc62f8b9031a26c88",
+  "src\\order.cpp": "63e35a9f8752fc40247578868a0dc9cb9dc701d36b95eadbb682e9a676a9a725",
+  "src\\pilot.py": "7f545ff298668744681a9ffff5c30f99c654804e24ec31d8df66e43836e2eae9",
+  "results\\G8\\044\\contrast.csv": "6eeb044f96c8d2bc976951aa8916dab9a8e9f5edd8d627e6cf4b348144c07c4e"
+ }
+}

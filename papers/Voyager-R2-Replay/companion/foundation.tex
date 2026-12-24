@@ -1,0 +1,39 @@
+\section{The same tracers, different permutations}
+\label{sec:foundation}
+Let $e_i$ be the basis of $\R^N$. The permutation matrix $P(t)$ sends a source label $i$ to its destination at $t$, with $P(0)=I$. Events act on the left. In the reference, edge $ij$ swaps at Poisson rate $w_{ij}=w_{ji}\ge0$, independently. The tracer mean is $S(t)=\E P(t)=e^{-tL}$ where
+\[
+ L=\sum_{i<j}w_{ij}(e_i-e_j)(e_i-e_j)\T .
+\]
+For every candidate triple $f$ subtract $g_f$ from each of its three swaps and add $g_f$ to \emph{each} orientation of the three-cycle. All $g_f\ge0$ and $\sum_{f\supset ij}g_f\le w_{ij}$. On a triple, a binary pattern either has no minority or has exactly one minority position. In the second case each of the two moves of this position has the same rate before and after substitution. All binary site processes therefore have the same law, including their entire paths on a given coloring. This includes $S$, and by choosing any initial pair as occupied also every unordered-pair transition. The joint law of different colorings on one and the same permutation is not specified by this argument.
+
+\subsection{The component that carries the response}
+For a partition into nonempty cells let $C$ have columns $\1_b/\sqrt{n_b}$ and $Y=C\T P C$. Its trace $R$ sums the fractions returning to their own cells. Throughout the first three sections the response is
+\[
+ X(t)=\Var_g R(t)-\Var_0 R(t).
+\]
+A negative response is a reduction of variance. Random delays are drawn independently of the process and held to the same law in both arms. Equality of conditional means makes the change in unconditional variance exactly $\E_T X(T)$.
+For a matrix $P$, $\wedge^2P$ acts on $x\wedge y$ by $Px\wedge Py$. Its matrix entries in the orthonormal increasing-pair basis are minors of order two. By comparison, the additive lift $A=L^{[2]}$ acts by $Lx\wedge y+x\wedge Ly$. Define
+\[
+ u_{ijk}=\frac{(e_i-e_k)\wedge(e_j-e_k)}{\sqrt3},
+ \qquad H=A-\sum_f\gamma_f u_f u_f\T,\qquad \gamma_f=6g_f.
+\]
+Changing orientation only changes a sign on $u_f$. The unit vectors need not be independent or orthogonal.
+\begin{proposition}[Area identity]\label{th:id}
+$\E_g\wedge^2P(t)=e^{-tH}$, $0\preceq H\preceq A$. For three cells there is a single unit area $z$ such that
+\begin{equation}\label{eq:area}
+ X(t)=z\T(e^{-tH}-e^{-tA})z=\E_g\det Y-\E_0\det Y.
+\end{equation}
+Here $z=\sqrt{n_1 n_2 n_3/N}\,(\1_1/n_1-\1_3/n_3)\wedge(\1_2/n_2-\1_3/n_3)$. Subscripts on indicators in this formula denote cells.
+\end{proposition}
+\begin{proof}
+For a swap $P_e$, $P_e-I$ has rank one. In the multiplicative lift the term with two such increments vanishes, so its infinitesimal generator equals the additive lift. This proves $\E_0\wedge^2P=\wedge^2 S$, including for deterministic inhomogeneous rates by uniqueness of a linear initial-value problem. An equivalent constant-generator statement is the usual hook representation of the interchange process \cite{interchange}. For a substituted triple the label space splits as the centered two-plane and its fixed complement. Products involving at most one moving coordinate have equal generators. The plane area is multiplied by $-1$ by a swap and $+1$ by a turn. Removing three swap rates lowers the positive generator on that line by $6g_f$. Add the contributions. The new generator remains positive semidefinite, since permutations are orthogonal and inverse pairs have equal rates.
+
+The first moment of $R$ is fixed. The expectations of $Y_{ii}^2$ and of $Y_{ii}Y_{jj}+Y_{ij}Y_{ji}$ are fixed as well, by the unordered two-label law and the one-label diagonal. Expanding $R^2$ leaves exactly the change in the sum of principal two-minors of $Y$. The compressed matrix fixes the normalized constant from both sides. Thus only areas wholly in the centered cell subspace contribute to this change. In dimension three there is one, represented by $z$. The corresponding entry equals $\det Y$. For more cells, sum \eqref{eq:area} over an orthonormal basis of centered areas.
+\end{proof}
+
+\paragraph{Relation to geometry.}
+On a chosen simplicial complex $C^1=\operatorname{im}\partial_1^\top\oplus\operatorname{im}\partial_2\oplus\mathcal H^1$ in the ordinary Euclidean metric. With the \emph{complete} pair space as edges and the proposed triangles as faces, $u_f$ is a normalized boundary. The centered area lies in $\ker\partial_1$, orthogonal to gradients. Its decomposition into boundaries and harmonic cycles depends on the chosen triangles. Filling all faces kills the harmonic space, whereas selecting a subset can leave one. A weighted generator may move a vector between these two parts. Neither a harmonic projection nor the number of holes determines the sign. Interchange and the tracer lift, rather than a Hodge propagation postulate, give \eqref{eq:area}.
+
+\paragraph{Scope of the inference.}
+A single tracer contains \emph{no} evidence for the value or even the presence of $g$. Its use is conditional. Suppose an intervention of a specified class is possible. One asks which views would report opposite changes for every nonzero allowed strength. If $g$ itself must be estimated, a collective statistic is needed. A statistical conclusion about an uncontrolled material would additionally require a case for this class of interventions.
+

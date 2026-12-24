@@ -1,0 +1,79 @@
+\pstart
+\section{When binary mixing suffices for macroscopic tables}\label{sec:steady}
+
+\subsection{Removing a spurious dimension factor}
+Applying Eq.~\eqref{eq:contracts} directly to $uv^\top$ and scaling a covariance by $N$ costs a factor $N$. That estimate need not vanish when $\mathcal D\to\infty$ slowly. The next argument avoids this loss.
+
+Let $u,v,x,y$ be centered unit or shorter vectors with coordinates bounded by $B/\sqrt N$. Put $C_I(u,v)=\Cov(P_Iu,P_Iv)$, using the convention $\Cov(X,Y)=\E[(X-\E X)(Y-\E Y)^\top]$. Define its anisotropic part by
+\[
+ E_I(u,v)=C_I(u,v)-Q\tr C_I(u,v)/(N-1).
+\]
+From \eqref{eq:linear}, $\|C_I(u,v)\|_{\op}\le aB^2/N$ and
+\begin{equation}
+ \|E_I(u,v)\|\le\|C_I(u,v)\|
+ \le \sqrt{a}B\|v\|/\sqrt N .
+\end{equation}
+For the last bound, apply Cauchy--Schwarz to the covariance of each coordinate of $P_Iv$ with a unit projection of $P_Iu$ and sum squared column bounds. For successive intervals $1,2$, conditional covariance and invariance of $Q$ give the exact recursion
+\begin{equation}
+ E_{12}(u,v)={\cal F}_2 E_1(u,v)+E_2(S_1u,S_1v).
+ \label{eq:Erec}
+\end{equation}
+
+Choose any partition with total weight $d$. Coalesce successive intervals into groups by closing a group as soon as its weight sum reaches one. Every completed group has weight in $[1,3/2]$ and there may be a final shorter group. In the term contributed by one group in Eq.~\eqref{eq:Erec}, a prefix of weight $p$ has contracted $v$ by $e^{-p}$ and preserved the sup bound for $u$. A suffix of weight $f$ contracts the trace-free covariance by $e^{-cf}$. Since $p+f\ge d-3/2$, summing the resulting geometric progression gives
+\begin{equation}
+ \|E_I(u,v)\|
+ \le \frac{\sqrt a B}{\sqrt N}
+ \frac{e^{3c/2}}{1-e^{-(1-c)}} e^{-cd}.
+ \label{eq:Edecay}
+\end{equation}
+The weights used in this calculation belong to the original partition, with no assertion of additivity of $w$.
+
+\begin{thm}[Equilibrium covariance on the fluctuation scale]\label{thm:cov}
+For $F(x,u)=\sqrt N x^\top P_I u$,
+\begin{equation}
+ \left|\Cov(F(x,u),F(y,v))-
+ \frac{N}{N-1}\langle u,v\rangle\langle x,y\rangle\right|
+ \le C(a,B)e^{-c\mathcal D(I)} .
+ \label{eq:covestimate}
+\end{equation}
+\end{thm}
+\begin{proof}
+Cut the partition into two segments with weights $d_1,d_2$ within $1/2$ of $d/2$. A cut can be at an endpoint. Use the transpose program for the second segment, marking its covariance by a prime. The covariance of two inner products of independent families, scaled by $N$, equals
+\begin{align*}
+ &N\langle C_1(u,v),C'_2(x,y)\rangle_F\\
+ &\quad+N(S_1u)^\top C'_2(x,y)S_1v
+      +N(S_2^\top x)^\top C_1(u,v)S_2^\top y .
+\end{align*}
+The last two terms cost $O(e^{-2d_1}+e^{-2d_2})$ by \eqref{eq:linear}. In the first term the trace-free parts contribute $O(e^{-cd})$ by \eqref{eq:Edecay} on \emph{both} segments. The trace parts contribute $N\tr(C_1)\tr(C'_2)/(N-1)$. Here $\tr(C_1)=\langle u,v\rangle-\langle S_1u,S_1v\rangle$ and similarly for $C'_2$. This yields the estimate for each $d$, then for the supremum. The equilibrium expression also follows directly by sampling a uniform permutation.
+\end{proof}
+
+\subsection{Means, the autonomous implication and smoothing}
+Consider a fixed number of input colors and output regions, with proportions converging to positive limits as $N\to\infty$. Write $\mu_{ai}=|B_a||A_i|/N$. Each $(K_{ai}-\mu_{ai})/\sqrt N$ is $F(x,u)$ with $x=Q\ind_{B_a}/\sqrt N$, $u=Q\ind_{A_i}/\sqrt N$. If $\mathcal D\to\infty$ and the means of these $F$ tend to zero, Theorems~\ref{thm:CLT} and \ref{thm:cov} give the same Gaussian limit as a uniform permutation. The uniform law itself is covered by the limit of long connected swap programs. The limiting covariance for proportions $p_i$ and $b_a$ is
+\[
+ (p_i\delta_{ij}-p_i p_j)(b_a\delta_{ac}-b_a b_c)
+ \quad\text{for entries }(a,i),(c,j).
+\]
+The clock alone suffices for the means if $\mathcal D-(\log N)/2\to+\infty$, since $|\E F|\le\sqrt N e^{-\mathcal D}$. A centered bipartition taking the values $\pm1/\sqrt N$ on equal halves of a complete graph gives $\E F=\sqrt N e^{-\lambda t}$ against itself. One cannot drop the mean condition in general.
+
+\begin{cor}[Autonomous binary closure]\label{cor:auto}
+Suppose the autonomous matched reference is connected and the supremum, over all initial binary subsets, of the TV distance from the uniform subset of the same size tends to zero at times $t_N$. Then all the preceding centered-at-uniform macroscopic tables converge weakly to their equilibrium fluctuation law.
+\end{cor}
+\begin{proof}
+Normalize a site gap eigenvector to sup norm one and start at a point of maximal magnitude. The singleton TV is at least $e^{-\lambda t_N}/2$. Hence $\mathcal D=\lambda t_N\to\infty$. Painting each $A_i$ by itself gives convergence in TV of each column to its equilibrium marginal. In particular all standardized entries are tight. Their centered variances are bounded by Eq.~\eqref{eq:linear}, so their means are bounded as well, by Chebyshev and tightness. Bounded second moments imply uniform integrability and therefore convergence of means to zero. Apply the preceding paragraph.
+\end{proof}
+
+Adding independent noise with any fixed integrable probability density on the standardized table space gives convergence in TV. For example, couple weakly convergent finite-dimensional variables to converge almost surely. Translation is continuous in $L^1$ for any density, so the result follows by integrating the translated density difference and dominated convergence. One may use free coordinates if the noise is recorded on the fixed-margin subspace.
+
+Another detector retains each particle independently with probability $\eta\in(0,1)$. Here TV convergence holds for the entire retained count table on its integer lattice. To see this, condition on all $K_{ai}\ge\varepsilon N$ for a fixed sufficiently small $\varepsilon>0$. This event has probability tending to one. On it the conditional characteristic function in all $d$ table entries has modulus bounded by
+\[
+ \prod_{ai}|1-\eta+\eta e^{i\theta_{ai}}|^{K_{ai}}
+ \le e^{-c_{\eta,\varepsilon}N\|\theta\|^2},
+ \qquad \theta\in[-\pi,\pi]^d.
+\]
+At $\theta=\xi/\sqrt N$, after centering at $\eta\mu$, expansion at fixed $\xi$ gives the limiting Gaussian characteristic function. Its covariance is $\eta^2$ times the unthinned covariance plus $\eta(1-\eta)\diag(p_i b_a)$, positive definite. Gaussian domination gives a local limit by Fourier inversion, uniform up to absolute error $o(N^{-d/2})$ per lattice point. Summing on fixed multiples of the $\sqrt N$ scale and using tightness proves the claim. The conditioning may be removed in TV. Conditioning first avoids multiplying the bad-event probability by an expanding Fourier volume.
+
+\subsection{What fails for the crossing}
+Within a row, tile or column stage there is an invariant count of marks in a proper component. Consequently $r=1$ on any interval inside a stage. At most two intervals of any partition can straddle stage changes, so $\mathcal D\le1$ even in the shuffle limit. The one-particle transfer of the whole program is nevertheless exactly uniform. For the ideal calibrated crossing the binary endpoint criterion holds, while Eq.~\eqref{eq:covestimate} cannot force covariance equilibration because its exponent stays bounded. This does not imply that small $\mathcal D$ always produces collective memory. Even the swap-only crossing mixes in the limit. The diagnostic is sufficient together with a mean check. No converse is claimed.
+
+The autonomous conclusion is about delocalized fluctuation laws. It does not assert a TV bound for an unsmoothed table, for microscopic permutations, or for an increasing number of vanishing-volume probes. The all-binary comparison is with equilibrium at one time. A binary movie can retain start-up transients while its endpoint has equilibrated.
+

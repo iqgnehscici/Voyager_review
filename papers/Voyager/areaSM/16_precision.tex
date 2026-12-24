@@ -1,0 +1,52 @@
+\section{A finite lower bound and an explicit one-bit upper bound}\label{sec:precision}
+The next calculations are deterministic extensions of test C. We decided to certify the separation after seeing the floating-point results. This is legitimate as a finite inequality for a specified model. It is not a new blind prediction. We use $n=64,m=r=13,c=1/2$ throughout this section.
+
+\subsection{A directed calculation}
+Use 256-bit ball arithmetic \cite{Arb} for the exponentials of the integer 24-state local generators, multiplying by the exact rational lag. Sum the 81 equally likely colorings at the local level. For the reference and each alternative propagate positive mass separately, with every input rounded down on a grid of unit $1/M$, $M=2^{104}$. Keep the first 82 Poisson weights at the bath stage, also rounded downward. At each step discard fractional units in operations on nonnegative probabilities, including division by the number of unordered pairs in the bath. No renormalization is made. Thus the final masses $\underline p_i,\underline q_i$ in orbit $i$ are lower bounds. The total missing probability includes the series tail, every downward rounding and any discarded zero entries. The test suite compares the integer products and square roots to arbitrary-precision integer arithmetic on 20,064 boundary and random cases with seed 1616113.
+
+Let $a=\sum_i M\underline p_i$, $b_*=\sum_i M\underline q_i$, $g=\sum_i\lfloor\sqrt{(M\underline p_i)(M\underline q_i)}\rfloor$ and $k$ be the number of orbits. The square-root distance of the lower-mass vectors, divided by $\sqrt2$, lies between
+\[
+ l_*=\sqrt{\frac{a+b_*-2(g+k)}{2M}},\qquad
+ u_*=\sqrt{\frac{a+b_*-2g}{2M}} .
+\]
+The lower radicand is positive in all applications here. Since $(\sqrt z-\sqrt y)^2\le z-y$ for $0\le y\le z$, the triangle inequality gives
+\[
+   l_*-\omega\le d_{\rm H}\le u_*+\omega,\quad
+   \omega=\sqrt{(M-a)/(2M)}+\sqrt{(M-b_*)/(2M)} .
+\]
+Each orbit has constant probability density on its constituent tables, so its grouped affinity is exact. Substitute the largest possible squared distance for necessity and the smallest for sufficiency in \eqref{eq:aff}, rounding the resulting bounds outward. For example the squared distance for II at $1/4$ lies in $[1.51840083,1.51840590]\times10^{-11}$. The individual missing masses are below $6\times10^{-24}$. All integer numerators are in \ttt{area_interval.csv}.
+
+\begin{table}[htbp]\centering
+\caption{Enclosures for a specified location in the 64-site network. Necessary and sufficient columns use the full-table affinity. The final column is a constructive upper bound from a simpler statistic and applies to the respective row. The decision problem in each row has both errors at most $0.10$.}
+\small
+\begin{tabular}{llrrr}\toprule
+Lag&Face& Necessary & Sufficient & Constructive\\\midrule
+$1/4$&O&22,146&99,825&58,000\\
+&I&7,486,360,400&33,745,388,148&17,610,000,000\\
+&II&33,642,231,304&151,645,404,588&79,990,000,000\\
+&III&9,478,551,232&42,725,361,361&22,070,000,000\\\midrule
+$1/64$&O&2,715&12,238&4,700\\
+&I&5,997&27,028&10,200\\
+&II&6,362&28,674&10,850\\
+&III&5,890&26,548&10,000\\\bottomrule
+\end{tabular}\label{tab:certificate}
+\end{table}
+The two original checks at $n=64$ asked for a separation above $10^3$ between III and O at lag $1/4$ and a spread below 30 among the four costs at $1/64$. Using just the affinity bounds gives more than 94,951 and less than 10.57 respectively. Adding the constructive bounds gives more than 580,038 for II versus O at $1/4$. Also II costs more than $1.52$ times III there. The exponential suppression of III eventually dominates the algebraic suppression of II. The finite ordering illustrates how far this graph still is from that limit.
+
+\subsection{Constructive bounds}
+Accumulate integer histograms of $|J|$ during the propagation. The total masses and rounded affinity sums must match the preceding calculation. For the long lag use $X=J^2$. For a threshold $t$ strictly between the two expectations $\mu_i$, standard deviations $\sigma_i$ and third absolute standardized moments $\beta_i$, either one-sided error of the sample-mean rule is bounded on its own side by
+\begin{equation}
+  \Phi\!\left(-\frac{\sqrt R\,|t-\mu_i|}{\sigma_i}\right)
+          +\frac{\beta_i}{\sqrt R}.
+ \label{eq:berry}
+\end{equation}
+This uses the independent identically distributed Berry--Esseen inequality with a conservative constant one \cite{Berry}. The continuous normal cdf bounds strict and non-strict tails by the same expression. Enclose expectations of nonnegative quantities by charging the missing mass its largest possible contribution on $|J|\le21$. Verify the rounded threshold with denominator $10^{13}$ from a balanced normal calculation. Increase $R$ in multiples of 100 for O and $10^7$ for the other cells, using doubling then bisection. For $1/64$ use just $\ind_{\{J\ne0\}}$ and binomial tails on a search grid of 50 preparations. The final inequality is checked by interval summation of the lower tail starting at the probability of zero and multiplying successive terms by $(R-j)p/[(j+1)(1-p)]$. The floating-point search only proposes candidates. Thresholds and final bounds are given in \ttt{area_counter.csv}.
+
+\subsection{One decision for every unknown location}
+Let $p$ be the reference probability of $J\ne0$ and $q_{i,f}$ that in cell type $i$ at internal triangle $f$. By \eqref{eq:collinear} and linearity through the remaining cells and bath,
+\[
+ q_{i,f}=p+\frac{\Delta^{\rm loc}_{i,f}}{\Delta^{\rm loc}_{i,123}}(q_{i,123}-p).
+\]
+We evaluate these ratios by six-dimensional ball exponentials. All four choices in each of three exceptional cells and all four in each of 13 ordinary cells are included. At $1/64$ this gives $p<.023779$ and every $q_{i,f}>.027704$. The binomial calculation uses the unrounded probability bounds. In 10,850 independent repetitions report a diversion if at least 279 bits are set. The false-alarm probability is below $.099302$ and every miss probability below $.096979$. The 52 ordinary locations remain indistinguishable by symmetry.
+
+The II lower bound at $1/4$ applies even for a known face. Thus for the same unknown-location detection problem the long to short deterministic repetition ratio is at least $33\,642\,231\,304/10\,850>3\,100\,666$. The short rule uses a binary \emph{summary} of a three-color reading. Two input colors would be blind at both lags. The bound supplies no guarantee about the corresponding ratio of optimized mean stopping costs with freely varying lags.

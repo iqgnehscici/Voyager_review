@@ -1,0 +1,63 @@
+\section{Two implementable alternatives and their limitations}\label{sec:construct}
+
+The previous existence proof can require an enormous number of summary coordinates. The following two constructions illuminate different parts of that proof. The first needs just two interrogation spacings when the response is fast. The second needs a richer set of masks in general and permits a pilot.
+
+\subsection{Two scales for the same temporal word}
+Use the unnormalized count masks in \cref{sec:feedback}. On separate slots on the same specimen, perform a search at spacing $s$ or $2s$, with the same number $J_0$ of allowed comparisons in each. Write $\overline U_s$ for the empirical average of the first coordinate of \cref{eq:weighted} at spacing $s$. Define
+\begin{equation}
+ \widehat a=\frac{2\overline U_s-\overline U_{2s}}{\HH_{J_0}}.
+ \label{eq:two-speed}
+\end{equation}
+Every term in $\overline U_{2s}$ has denominator $2js$. The two schedules use separate slots. Simply thinning a record that switched to the wrong mask at an intermediate frame would not implement the second one.
+
+\begin{lemma}[Short-time cancellation]\label{lem:short}
+For $j\ge1$, $js\le1$, uniformly over the finite model class,
+\begin{equation}
+ \frac{q_j(s)}{s}=a_*+b_j s+O((js)^2),\qquad |b_j|\le C j .
+ \label{eq:taylor}
+\end{equation}
+The coefficients can depend on the graph and on the rate population. At $2J_0s\le1$, the bias of \cref{eq:two-speed} relative to $a_*$ is at most $C(J_0s)^2/\HH_{J_0}$.
+\end{lemma}
+\begin{proof}
+Uniformize the clocks, padding with null rings to constant total rate $\lambda$. Conditional on $k$ rings in the potential window of length $(j+2)s$, the ordered positions have the law of sorted uniform points. The labels of the clocks are independent of the points. The conditional expectation $A_{jk}$ of $Y_j$ is independent of $s$ and at most $C\min(1,k/(j+2))$, since at least one ring must fall in the trigger bin. For one ring it is exactly $a_*/[\lambda(j+2)]$. With $z=\lambda(j+2)s$ the terms for $k\ge3$ contribute at most
+\[
+ \frac{C e^{-z}}{j+2}\sum_{k\ge3} k\frac{z^k}{k!}\le C' s (js)^2.
+\]
+Expanding the remaining terms $e^{-z}(z A_{j1}+z^2 A_{j2}/2)$ gives \cref{eq:taylor}. The same $b_j$ occurs on both schedules. The combination $2 q_j(s)/s-q_j(2s)/(2s)$ cancels the linear contamination and keeps $a_*$. Sum with weights $1/j$.
+\end{proof}
+
+There is a simple transformation behind this subtraction. At a fixed bin index, the population function $F_j(s)=q_j(s)/s$ goes to $F_j(bs)$ under time dilation by $b$. Its constant coefficient $a_*$ survives and the first correction multiplies by $b$. The combination at $b=2$ removes this correction. The underlying Markov transition composes exactly as $M(bs)=M(s)^b$ at integer $b$. A compressed no-change transition generally fails to compose this way, since a path can leave and return to the same histogram between two retained frames. The short-time expansion accounts for these paths. This is an extrapolation in temporal resolution, with no assumption of a scale-invariant fixed point.
+
+\subsection{When two speeds attain the optimal order}
+Suppose $\ell\le C_1 r$, $h\le\ell$, and $G$ is sufficiently large. Take $s$ a grid multiple with $s\ge\ell$ and $c_1 r\le s\le C_2 r$, e.g.\ round $\ell+r$ upwards. Put
+\begin{equation}
+ J_0=\left\lfloor\frac{c_2\min(D,\sqrt r)}{s}\right\rfloor,\qquad 0<c_2\le1/8 .
+\end{equation}
+For $D\le\sqrt r$, $\HH_{J_0}=G+O(1)$. For $D>\sqrt r$, it is $\tfrac12\log(1/r)+O(1)$, between fixed positive multiples of $G$ in the stated regime. The large-$G$ assumption guarantees $J_0\ge2$. The bias in \cref{eq:two-speed} is $O(r/G)$. The variance proof of \cref{eq:rareevent} uses only $r=O(s)$, so the variance of $\widehat a$ is $O(1/(M G))$ for $M$ slot pairs spaced as before. At sufficiently large $G$ the bias is less than $e_*r/4$. Comparing $\widehat a$ to the \emph{known} threshold $e_* r/2$ gives the time order in \cref{eq:price} using $C/(r^2 G)$ pairs. The unknown coefficient $b_j$ never needs to be estimated. The error guarantee is asymptotic. It does not set a safe numerical value of $s$ on an arbitrary finite host.
+
+More generally, when $\ell+r=O(r^\gamma)$ for some $0<\gamma\le1$, choose any fixed integer $p_0>1/\gamma$. Replace the two spacings by $i s$, $i=1,\ldots,p_0$, with $s\asymp \ell+r$, and use weights $(-1)^{i-1}\binom{p_0}{i}$ on $\overline U_{is}$. The same Poisson argument with the sum starting at $k=p_0+1$ gives a Taylor remainder $O((js)^{p_0})$ after division by $s$. The weights preserve the constant and annihilate powers 1 through $p_0-1$ by finite differences. With $J_0=\lfloor c_2\min(D,r^{1/p_0})/s\rfloor$, reducing $c_2$ for the larger maximum spacing, $\HH_{J_0}\asymp G$ by $\gamma>1/p_0$. This keeps the same order, with constants depending on $p_0$ and $\gamma$. At fixed $\ell>0$ this argument cannot be used to infer a diverging gain.
+
+\subsection{Pilot for a linearly spanning menu}\label{sec:basis}
+A different construction is convenient if the available centered masks span $V_0$. All singleton masks suffice, as do all masks of one fixed size $k$ for every $1\le k<N$. Differences of the latter include every $e_i-e_j$. Simple address separation can require far fewer settings.
+
+Select a basis of centered masks. At two distinct times in each pilot slot read basis members $b,c$ chosen in advance, cycling all ordered pairs. The gap is $t=h\lceil1/h\rceil$. Each slot is long enough for both readings and at most two changes, of duration comparable to $1+D$ with constants depending on $h_0$. The equilibrium mean of the first-channel product divided by $c_F$ is $b^\top M(t)c$ under either law. This uses \emph{cross} covariances, including different masks. A positive fraction of the deadline gives order $T/(1+D)$ slots. Recover $M(t)$ in the known basis with constant mode restored, symmetrize, clip eigenvalues to $[\exp(-2(N-1)b_{\max}(1+h_0)),1]$ with $b_{\max}$ the weight cap, and take $-\log M(t)/t$. Project to a closest admissible reference if required. The error in the estimated $L$ is
+\begin{equation}
+ O_{\Prb}\left(\sqrt{(1+D)/T}\right). \label{eq:pilot}
+\end{equation}
+Indeed each product is bounded, and \cref{eq:slot} controls the variance. Projection to a compact admissible set costs at most a factor two in distance to the truth. For positive matrices bounded below by $\alpha\Id$, the resolvent integral of the logarithm gives Lipschitz constant $1/\alpha$ by integrating $(\alpha+x)^{-2}$ on $[0,\infty)$. Constants are sensitive to $N$.
+
+Here are the associated tests. In each case estimate the pure prediction using this pilot, allowing for the stated margin. Variances refer to the actual test data, before any plug-in subtraction. A union bound controls their deviation and the pilot deviation, so the two portions need not be independent.
+\begin{enumerate}
+ \item If $G$ is bounded and $h+r$ or $D$ is bounded below, subsample to compact positive equal gaps. Use \cref{eq:signal} with a fixed fraction of its known minimum excess as threshold offset. With a restricted spanning menu one can synthesize the four-linear determinant product by expressing each of its four spatial vectors in the basis, sampling one term with known positive probability and dividing its coefficient by that probability. This uses one real mask per frame and at most four changes. At fixed $N$ the weights are bounded. The baseline is uniformly Lipschitz in $L$ on compact gaps and the margin is order $r$. Order $r^{-2}$ slots spaced at order $1+D$ suffice, including \cref{eq:pilot}.
+ \item For bounded $G$ and small $\Delta\asymp\max(h+r,D)$, rounded to the grid, use actual repeated settings with $s=\Delta$ and $Y$. The pure mean is $O(\Delta^2)$ because one jump cannot contribute, with Lipschitz constant $O(\Delta^2)$ in the rates by the path series. The one-rotation contribution under the alternative is $\ge e_* r\Delta$ to first order. The difference of higher terms is $O(r\Delta^2)$ by differentiating the same finite-rate series along the matched direction. With $C/r^2$ slots spaced at order $\Delta$, the plug-in prediction error is $O_{\Prb}(r\Delta^{3/2}/\sqrt C)$, and the sampling error $O_{\Prb}(r\Delta/\sqrt C)$.
+ \item For large $G$, use $s=h$ in the search, returning after $\ell$ rather than $h$. Use weights $1/(r+jh+\ell)$ on $Y_j$, with $J_0 h\asymp L_0=c_0\min(1,D)$ and $\ell+r\ll L_0$. The single rotation gives $a_* h$ in bin $j$ before its weight. The remainder in the \emph{excess} is $O(r h(jh+\ell))$. This follows by the proof of \cref{lem:short}, using probability at most $kh/[(j+1)h+\ell]$ of a relevant bin under $k$ rings and a derivative bound $C k$ on the sum of absolute derivatives of the joint probabilities of the clock types. For the latter, differentiate the $k$ factors in turn. A differentiated categorical law has bounded $\ell^1$ norm, even for a newly activated rate at zero, and every undifferentiated factor has norm one. The same argument bounds the rate derivative of the pure expectation in that bin by $O(h(jh+\ell))$. Thus the signal is $\gtrsim r G$ for small $c_0$, the pure Lipschitz constant is $O(L_0)$ and the per-slot second moment is $O(G)$ by \cref{eq:rareevent} with the new return. For $T=C D/(r^2 G)$ the pilot error on this mean is $O_{\Prb}(r L_0\sqrt{(1+D)G/(C D)})=O_{\Prb}(r\sqrt{G/C})$. This leaves the order $rG$ margin attainable.
+\end{enumerate}
+The number of slots in \cref{eq:pilot} diverges uniformly in the relevant limit. In all constructions multiply durations by sufficiently large fixed constants to pay for both the pilot and the test.
+
+\subsection{An increment pilot when area can vary}
+The independent simulation in \cref{sec:tests} holds each singleton and pair mask for a block of frames. Instead of cross covariances, use
+\begin{equation}
+ \frac{\E[(F_{b,0}(h)-F_{b,0}(0))^2]}{2c_F}
+   =b^\top(\Id-M(h))b.
+\end{equation}
+Taking the pair value minus both singleton values and dividing by two recovers each off-diagonal entry. The constant mode disappears. Given the state at the start, each squared increment has conditional first and second moments $O(h)$. In a block of physical duration $T_p$, \cref{eq:slot} at spacing $h$ gives empirical error $O_{\Prb}(h/\sqrt{T_p})$. The inverse $-\log M(h)/h$ costs $O(1/h)$ with a bounded spectral margin at fixed $N$. The rate error is $O_{\Prb}(T_p^{-1/2})$ on both hypotheses. This plan pays a number of changes bounded by a constant times $N^2$. That cost fits since $T/D$ diverges at least as fast as a constant times $1/(r^2 G)$. It does use two mask sizes, unlike the theorem on a minimal fixed menu.

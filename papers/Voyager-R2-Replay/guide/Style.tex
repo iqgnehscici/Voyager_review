@@ -1,0 +1,57 @@
+\documentclass[UTF8,11pt,a4paper,fontset=fandol,scheme=chinese]{ctexart}
+\usepackage[left=21mm,right=21mm,top=21mm,bottom=21mm,headheight=17pt,headsep=5mm,footskip=11mm]{geometry}
+\usepackage{amsmath,amssymb,mathtools,bm,booktabs,longtable,tabularx,array,graphicx}
+\usepackage[table]{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc,shapes.geometric}
+\usepackage[most]{tcolorbox}
+\usepackage{fancyhdr,caption,enumitem,xurl}
+\definecolor{navy}{HTML}{122F43}
+\definecolor{ink}{HTML}{183043}
+\definecolor{pearl}{HTML}{EDF5F3}
+\definecolor{teal}{HTML}{006F73}
+\definecolor{clay}{HTML}{AA4529}
+\definecolor{haze}{HTML}{576E80}
+\usepackage[bookmarksnumbered,colorlinks,linkcolor=teal,urlcolor=teal,citecolor=teal,pdftitle={Voyager-R2 · 什么样的观测能看见集体运动}]{hyperref}
+\renewcommand*\familydefault{\rmdefault}
+\ctexset{section={format=\raggedright\Large\bfseries\color{navy},name={第,章},number=\arabic{section},beforeskip=7pt,afterskip=12pt},
+subsection={format=\raggedright\large\bfseries\color{teal},beforeskip=12pt,afterskip=5pt},
+subsubsection={format=\raggedright\normalsize\bfseries\color{navy},beforeskip=9pt,afterskip=2pt}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{teal}\textbf{VOYAGER}\enspace / \enspace R2 · 集体运动的可见性}
+\fancyhead[R]{\small\color{haze}\nouppercase{\leftmark}}
+\fancyfoot[L]{\footnotesize\color{haze}观测、混合与玻璃动力学\enspace ·\enspace 研究讲义}
+\fancyfoot[R]{\sffamily\bfseries\color{teal}\thepage}
+\renewcommand\sectionmark[1]{\markboth{第\thesection 章\quad #1}{}}
+\renewcommand{\headrulewidth}{.25pt}
+\linespread{1.11}
+\setlength\parskip{2.15pt plus .6pt}
+\raggedbottom
+\setlength\emergencystretch{3em}
+\setlength{\tabcolsep}{5pt}
+\setcounter{tocdepth}{1}
+\setlist{itemsep=3pt,topsep=4pt,leftmargin=1.85em}
+\allowdisplaybreaks[1]
+\renewcommand{\arraystretch}{1.22}
+\captionsetup{hypcap=false,font=small,labelfont=bf,labelsep=quad}
+\numberwithin{equation}{section}
+\newtcolorbox{focus}[1]{enhanced,breakable,colback=pearl,colframe=teal,arc=1pt,boxrule=0pt,borderline west={2.1pt}{0pt}{teal},top=5pt,bottom=6pt,right=8pt,left=8pt,colbacktitle=pearl,coltitle=teal,fonttitle=\bfseries,title={#1},before skip=9pt,after skip=8pt,toptitle=6pt}
+\newtcolorbox{care}[1]{enhanced,breakable,colback=clay!5,colframe=clay,arc=1pt,boxrule=0pt,borderline west={2.1pt}{0pt}{clay},top=4pt,bottom=6pt,right=8pt,left=8pt,colbacktitle=clay!5,coltitle=clay,fonttitle=\bfseries,title={#1},before skip=9pt,after skip=8pt,toptitle=6pt}
+\newcommand{\bk}[1]{\par\medskip\noindent{\color{navy}\bfseries #1}\par\nobreak}
+\newcommand{\start}[2]{\clearpage\section{#1}\noindent{\color{haze}\small #2}\par\medskip}
+\newcommand{\src}[1]{\par\smallskip\noindent{\small\color{haze}核对位置\enspace #1}\par}
+\newcommand{\file}[1]{\nolinkurl{#1}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Pp}{\mathbb P}
+\newcommand{\R}{\mathbb R}
+\newcommand{\one}{\mathbf1}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\dd}{\mathrm d}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\Var}{Var}
+\DeclareMathOperator{\Cov}{Cov}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\sgn}{sgn}
+\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\TV}{TV}
+\DeclareMathOperator{\Exp}{Exp}

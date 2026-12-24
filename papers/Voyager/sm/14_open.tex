@@ -1,0 +1,70 @@
+\section{A three-site region embedded in a larger network}\label{sec:open}
+Which time scale limits sign memory when particles can leave? We give a construction on a connected weighted network. It requires auxiliary information about membership of the observed region. We then remove or weaken parts of this assumption. Conclusions for the conditional instrument cannot be used as lower bounds for the full exterior movie.
+
+\subsection{Exact visits}
+The triangle of \cref{sec:filter} is the only site of a possible collective event. Outside it, and across its cut, all events are ordinary swaps. A flag is monitored continuously. At the beginning of each visit (flag up) record the color at the observed site. Continue at interval $h$ until the flag goes down. Count a new visit only at a new entry. Use an independent uniform permutation of the three color names each visit, discarding the key. Keep the ordered frames within visits and their lengths, discarding the exterior history, physical waiting times between visits and identity of the exit. Stop after a specified number of complete visits. Consider two flags.
+\begin{enumerate}
+\item Three uniquely marked particles and no other visible marks. The flag is up when all three are inside. Every cut swap ends the visit, at total rate $\lambda=\sum_{ij}W_{ij}$ for cut weights $W_{ij}$, $i$ inside, $j$ outside. The stationary duty fraction is $d_{\rm on}=1/\binom N3$.
+\item Three colors with arbitrary fixed positive counts $n_c$. The flag is up when the triangle contains one of each. The duty fraction is $d_{\rm on}=6n_0n_1n_2/[N(N-1)(N-2)]$. For cut weights $W_{ij}=q_j$ independent of the internal site, the hazard is $\lambda=2\sum_j q_j$, since exactly one internal site matches each outside color. At balanced counts the duty fraction tends to $2/9$. A single shared outside neighbor is sufficient.
+\end{enumerate}
+The duty fractions use stationary uniform coloring. The first is useful for an arbitrary cut but can be very small. Positive interior swap rates ensure repeated visits in the weak perturbation regime.
+
+\begin{proposition}[Statewise constant escape]\label{prop:escape}
+In the second construction assume at least two distinct colors occur outside during a full visit. The hazard is constant on all full states exactly when $W_{ij}=\alpha_i+\beta_j$ and either all three $n_c$ agree or all $\alpha_i$ agree. If only one color occurs outside, equality of the three row sums is necessary and sufficient.
+\end{proposition}
+\begin{proof}
+The silent rate is the sum of $W_{ij}$ over equal-color pairs. Exchanging two different exterior colors at arbitrary positions and varying the interior order forces all mixed two-by-two differences of $W$ to vanish. This is precisely the additive representation. With interior color $c_i$ at site $i$, the silent sum is $\sum_j\beta_j+\sum_i\alpha_i(n_{c_i}-1)$. Its invariance under all assignments gives the second condition by transposing colors. With just one exterior color it equals one row sum. For an empty exterior there is no exit and the closed model applies.
+\end{proof}
+
+Under constant hazard, the generator of paths killed on exit, applied to functions of the three internal colors, is exactly $Q_{\rm in}-\lambda I$. Swapping equal-color particles across the cut has no effect on such a function. Exponentiating gives an independent exponential termination time of rate $\lambda$ and the uninterrupted interior law, from every hidden starting state. At entry, fresh random naming sends any order to a uniform one. The strong Markov property therefore makes the retained visits independent and identically distributed. Their numbers $N_v$ of complete increments obey
+\[
+ \Prb\{N_v\ge n\}=\pi^n,\qquad \pi=e^{-\lambda h},\qquad
+ \E N_v=\pi/(1-\pi).
+\]
+Independence would not follow merely from a stationary average exit rate. The continuous flag also excludes missed exits and reentries.
+
+\subsection{Information from a finite lifetime}\label{sec:killrate}
+In a visit, an interval with $L$ interior increments has $(N_v-L-1)_+$ origins. Dividing its expectation by $\E N_v$ weights the Gram contribution per retained increment by $\pi^{L+1}$. The score of the first even nuisance retains its one-step normalization. All other nuisance projections in \cref{sec:tangent} still hold at each length. In particular the optimal tuning of the streaming statistic remains $C$, with the states reset to zero at entry. Normalize its sums by total increments. For example $H(W)$ on visits becomes $-4b\pi/(1-\pi D\cdot W)$ and the null identity for $\mathcal R$ persists because both terms acquire the same numerator factor $\pi^2$.
+
+Let $I_\parallel=I_{\rm cal}-I_{\rm eff}$. Summing $L H^{L-1}$ and $L^2 H^{L-1}$ weighted by $\pi^{L+1}$ gives, per retained increment,
+\begin{align}
+ \frac{I_{\rm eff}^{\rm visit}}{I_{\rm eff}}
+     &=\pi^2\left(\frac{1-H}{1-\pi H}\right)^2,\nonumber\\
+ \frac{I_\parallel^{\rm visit}}{I_\parallel}
+     &=\pi^2\,\frac{1+\pi H}{1+H}
+              \left(\frac{1-H}{1-\pi H}\right)^3 . \label{eq:openloss}
+\end{align}
+The second formula specifies the component even when it vanishes, by multiplication. The unrestricted-span fraction for the efficient score up to $m$ gaps is the formula in \cref{eq:span} with $H$ replaced by $\pi H$. The limiting local experiment for $J_v$ visits uses $n=J_v\E N_v$ in place of the closed length. This follows directly by expanding each independent finite-word likelihood. At fixed positive $\lambda h$ the geometric tail makes polynomial bounds on derivatives integrable. Derivatives of the log likelihood have at most polynomial growth in word length in a contractive parameter neighborhood, by the bounded recursion of \cref{sec:tangent}. The score variance sums as above, giving the independent triangular-array normal limit with the same local nuisance scaling. In laboratory time the visit intensity is $\lambda d_{\rm on}$, by balancing exits and entries. Multiply per-increment information by $\lambda d_{\rm on}\pi/(1-\pi)$, or by $d_{\rm on}\lambda h\pi/(1-\pi)$ relative to a full grid at the same $h$.
+
+\block{Storage boundaries}
+For one pooled table include all counts and available origins for each pattern. An average at span $d$ has total exposure $\sum_v (N_v-d+1)_+$. Shorter spans cannot use the same exposure denominator. At each fixed $(K,m)$ the vector of visit totals, one per visit before pooling, has finite exponential moments, common support at positive rates and a fixed difference lattice. Choose coordinates in the group generated by its support differences, subtracting the contribution of a fixed base point. The resulting lattice has unit span in these coordinates. The Fourier transform has modulus strictly less than one off the origin on the torus and full covariance on the chosen coordinates. Inversion with independent steps, as in \cref{sec:tables}, gives the Gaussian shift after adding reversible cell jitter. This applies to one \emph{sum} of visit tables. Keeping every visit table separately may reveal changing variances under fixed alternatives.
+
+For an upper bound on the available local information, reveal all interval origins that are wholly within one visit, and apply the endpoint-space projections of \cref{sec:order} separately with the surviving factors $\pi^{L+1}$. A matching lower construction at order $K-2$ pads any omitted boundary readings by constant functions, summing over those colors in a table which includes the endpoints. This centers and translates all the projected terms within the same valid origins at a cost of at most two extra indices. Thus in the growing-order limit the two endpoint conventions agree. For fixed low order a strided four-reading statistic can keep its own two endpoints. Its factor of valid origins is $\pi^{3d}$ for stride $d$, which tends to one for $td=O(1)$ and $\lambda/w\to0$. Finite-order identity of the padded and unpadded optimizations is not assumed.
+\subsection{An exact temporal coarse graining}
+At symmetry and zero rotation, the increment distribution is independent of the previous sign. Given the increment $d_i$, the conditional mean of the parity multiplier $\sigma_i\sigma_{i-1}$ equals $C_t(d_i)=D_{d_i}/p_{d_i}$ by \cref{eq:parity}. The joint law of increment and multiplier is the same in either entering parity. Over disjoint steps these pairs are independent. If the camera keeps only every $b_0$th frame, the surviving change is $d_*=\sum_i d_i$ modulo three. The multiplier between frames is the product. Conditional expectation therefore gives
+\begin{align}
+ C_{b_0t}(d_*)&=\E\left[\prod_{i=1}^{b_0} C_t(d_i)\ \middle|\ d_*\right],\nonumber\\
+ H(t)^{b_0}-H(b_0t)&=\E\var\left(\prod_{i=1}^{b_0} C_t(d_i)\ \middle|\ d_*\right)\ge0 .
+ \label{eq:blockpar}
+\end{align}
+For successive groupings the relative retention $R_b(t)=H(bt)/H(t)^b$ satisfies $R_{ab}(t)=R_a(bt)R_b(t)^a$. The same formula holds for $\pi H$ since the survival probability multiplies. This is an exact projection law for pure memory, not an identity equating its norm ratio with a Fisher information ratio. The conditional variance is the extra memory lost by forgetting intermediate changes.
+
+\begin{proposition}[Grouping the information profile]\label{prop:scaleopen}
+After taking the local weak limit, put
+\[
+ D_*=\eta+t+\lambda/(4w),\quad
+ D_b=\eta+b_0t+\lambda/(4w),\quad
+ D_b/D_*\to y_*\in[1,\infty).
+\]
+Take $D_*\downarrow0$, $K D_*\to x$ and $m b_0 t D_*\to u$ with $x,u$ in the extended nonnegative reals. The fraction of the fine unrestricted information rate retained by the grouped $(K,m)$ observation tends to
+\begin{equation}
+ y_*^{-j} F_j\!\left(4y_*\min(x/\kappa,u)\right),\qquad
+ j=2\ \text{for unknown rates},\quad j=3\ \text{for calibrated rates}.
+ \label{eq:scalemovie}
+\end{equation}
+Here exposure is measured at the stationary throughput of complete visits, or on the closed trimer for $\lambda=0$. The comparison gives no credit for extra information in exterior waiting times or marks discarded by the protocol.
+\end{proposition}
+\begin{proof}
+The leading expansion $1-\pi H=4tD_*[1+o(1)]$ follows from $\pi=e^{-\lambda t/w}$ and \cref{eq:scaling}. The efficient coefficient per dimensionless physical time and divided by $e^4$ is $d_{\rm on}/(2D_*^2)$ to leading order. The calibrated parallel coefficient is $d_{\rm on}/(8D_*^3)$ to leading order, by \cref{eq:openloss} and $\lambda h\pi/(1-\pi)\to1$. The two-component sum is dominated by the parallel term for calibrated rates. In the closed case take $d_{\rm on}=1$. The normalized tensor $C/\sqrt H$ and the normalized orthogonal insertion are unchanged by geometric survival. The length-$L$ entries in the Gram simply pick up $\pi^{L+1}$. Thus the length distribution still tends to shape two or three on the scale $4tD_*L$. The typical frequency-switch cost at length $L$ remains $\kappa tL$ by the projection argument of S8, since the one-slot bases have the same $t$ and the limiting sign-weight vector does not involve $\eta$. The proof by independent long blocks holds with arbitrary lengths tending to infinity in physical units, as occurs at positive scaled separation. Restriction by $K,m$ gives the same two thresholds with $D_*$ in place of $\delta$, up to the negligible two boundary positions. In the coarse camera $b_0 t\le D_b\to0$. Substitute $D_b$ in these two thresholds, then divide by the fine unrestricted rate. This proves \cref{eq:scalemovie}, using monotonicity at zero and infinite cutoffs.
+\end{proof}
+For fixed physical separations measured by $s=D_* L t$, the unnormalized leading information density changes by the factor $\exp[-4(y_*-1)s]$. Indeed the normalized shape is proportional to $y_*^j s^{j-1}e^{-4y_*s}$ and the total price cancels $y_*^j$. Blocking first suppresses long contributions to the evidence. This is a quantitative cost of losing the intermediate observations even though the microscopic clocks and the duration do not change. If $t$ is much smaller than $\eta+\lambda/(4w)$, a nontrivial change of scale requires a growing block factor. For a prescribed finite grouping $y_*$ then tends to one. The calculation concerns histories of a finite hidden process. It does not assert a critical point of the host network.

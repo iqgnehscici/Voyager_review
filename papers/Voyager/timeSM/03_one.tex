@@ -1,0 +1,40 @@
+\section{One exponential step and the cost of a rare event}\label{sec:onestep}
+A survival flag at one exponential step supplies a shifted transform. For $x>0$ and $y=x+\lambda$,
+\begin{equation}
+ \E_x[(1-\widetilde Z)F/x]=f(x)-f(y).
+ \label{eq:onestep}
+\end{equation}
+The probability of completion is $\lambda/(x+\lambda)$. The second moment of a corrected completion indicator is this probability plus $e(1-e)/(1-2e)^2$. Hence for $x\in[1,2]$ and $\lambda\le2$, the variance of the left side is at most $C(\lambda+e)$. When $y-x<\slo x$, use a common third point $z=y+2\slo$ and subtract independent estimates of $f(x)-f(z)$ and $f(y)-f(z)$. This costs two releases and has variance at most $C(y-x+v)$. The two timer ratios obey the limits. The common reference at $z$ cancels identically. This observation also holds when $z$ is outside the target octave.
+
+\subsection{A telescoping tree}
+Use the nested cosine grids in \cref{eq:cos}, ending with $M=2^J\asymp m$. At level zero use both endpoints. At level $j=1,\ldots,J$, connect every new odd point to its immediate left neighbor, already present at the preceding level. Each node value is the sum of a base value and at most one edge contrast per level. At level $j$ there are at most $C2^j$ estimates with variance per query at most $C\sigma_j^2=C(2^{-j}+v)$. The node spacing need not be uniform. This is a multilevel allocation problem \cite{Giles} with an additional search over positions. Put $C_j=2^j\sigma_j^2=1+2^jv$.
+
+In a preset block allocate $\lceil n\,2^{-j}\sqrt{C_j}/\sum_i\sqrt{C_i}\rceil$ independent queries to each contrast at level $j$, including the base. The total is $O(n+m)$. The variance of any node sum is at most
+\[
+ Cn^{-1}\left(\sum_{j=0}^J\sqrt{C_j}\right)^2
+ \le C'n^{-1}(k^2+mv).
+\]
+Take $n=C''\eps^{-2}(k^2+mv)$, and use $O(\log(2m\ellb))$ independent blocks for all the nodes on all octaves. No independence between the resulting node estimates within a block is required.
+
+\subsection{Adaptive detection at the critical allocation}
+An adaptive construction avoids the last logarithm. We give details because adapting only the set of octaves leaves a spurious search factor within an octave. Write $D_j$ for the maximum absolute value of the reference-subtracted contrast at level $j$, including the endpoint values at zero. Under the null all are zero. By the grid result a promised octave has $\sum_j D_j\ge c_0\eps$. The finite selection argument in \cref{sec:bands} tests a single level at threshold $t$ with cost $O(2^j+C_j/t^2)$ and constant success.
+
+\block{Fine levels with $2^j v>1$}
+If this set $\mathcal I$ is nonempty, take
+\[
+ t_j=\frac{c_0\eps}{4}\frac{C_j^{1/3}}{\sum_{i\in\mathcal I}C_i^{1/3}} .
+\]
+Use $O(1+J-j)$ repetitions at level $j$ so that its failure probability is at most $c2^{j-J}$. Since $C_j$ is comparable to $2^jv$ on this set, the cost sums to $O(m+mv/\eps^2)$ by geometric summation. If any true $D_j$ exceeds $t_j$ the test has high power. Otherwise their total is at most $c_0\eps/4$.
+
+\block{Remaining levels with $2^j v\le1$}
+Let $K$ be their number, $K=O(k)$. We need only detect when the average of their $D_j$ is at least $c_0\eps/(2K)$. Put $H=\lceil\log_2 K\rceil$, $t_i=2^i c'\eps/K$ for $i=0,\ldots,H$. There exists an $i$ for which a uniform level has $D_j\ge t_i$ with probability at least $c''2^{-3i/2}$. Otherwise the top fraction is below $1/K$ so no value reaches the top threshold. The average is then at most
+$t_0+\sum_{i=0}^{H-1}t_{i+1}c''2^{-3i/2}$,
+too small for fixed sufficiently small $c',c''$. This also covers $K=1$ by the top-fraction argument.
+
+Independently draw $C2^{3i/2}$ levels with replacement at threshold $t_i$, rounded up. For each, run the adaptive level test with failure at most $c2^{-2i}$ by $O(1+i)$ repetitions. Under the null all false alarms have small total probability by summation. Under the promise at least one trial probes a large contrast with high probability. Total cost is bounded by
+\[
+ C\sum_{i=0}^H (1+i)2^{3i/2}
+       \left(m+\frac{K^2}{4^i\eps^2}\right)
+       =O(k^2/\eps^2).
+\]
+The rounding term grows only polynomially in $m$. A small constant failure budget at each of the two blocks suffices. Use the octave procedure in \cref{sec:bands} to conclude the one-step upper bound. The argument concerns detection under the common null. It does not assert a uniform reconstruction at this adaptive cost.

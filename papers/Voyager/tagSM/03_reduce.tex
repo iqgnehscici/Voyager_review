@@ -1,0 +1,47 @@
+\section{Two independent sources of evidence in one record}\label{s:proof}
+\begin{proof}[Proof of Theorem~\ref{th:limit}]
+\emph{Summability.} Each leading coefficient at the threshold is between fixed positive bounds. To obtain the lower bound, require the all-home state at just the at most $Q$ active times. Positivity also holds at all additional lags since $P^k_{xy}\ge\min P$ for $k\ge1$. To bound the difference across hypotheses, choose the largest time gap, including the initial delay in a prepared pattern. At an internal gap replace the propagator by the projection onto stationarity under its own law. The two sides have smaller weight, so the resulting product agrees between the mechanisms. If the largest gap is the initial delay the entire order-$q$ stationary coefficient is common since $q<Q$. The error in either replacement decays geometrically in that largest gap by mixing. Single-frame stationary patterns cause no tail. The number of patterns of bounded span grows only polynomially. Thus
+\begin{equation}
+ \sum_m(1+\operatorname{span}m)\,|u_1(m)-u_0(m)|<\infty,
+ \qquad \sum_m(1+\operatorname{span}m)\,|v_1(m)-v_0(m)|<\infty.
+ \label{eq:sum}
+\end{equation}
+Include the initial delay in the first sum. There may be infinite total intensity. The countable product exists, and the marks omitted past a large cutoff can be imputed under law 0 with vanishing total variation error for either law, by coupling Poisson laws with the common part of their intensities.
+
+\emph{Deleting thin intervals.} Put $L=\lceil c_0\log(1/\alpha)\rceil$ with $c_0$ large enough that $\rho^L=o(\alpha^{Q+2})$ for all contraction factors needed here. Use kept blocks of order $W=L^2$, separated by $L$ deleted frames. Each film begins with a kept block. A short final remainder is absorbed into the last kept block. For example, greedily take $W$ frames and delete the next $L$ whenever at least $2W+L$ frames remain. For a film shorter than $W$ keep it whole. The assumed lower bound gives all kept blocks lengths between constant multiples of $W$.
+
+We must control the cost of deleting observations \emph{under inference}. Let $P_i$ now stand for the complete laws of the records and $P_i^-$ for their retained marginals. Impute deleted symbols from their conditional distribution under 0. The relative entropy of the true law 1 from this reconstruction is
+\[
+ \KL(P_1\Vert P_0)-\KL(P_1^-\Vert P_0^-).
+\]
+This follows by the chain rule with the retained records listed first. Expand both divergences in chronological order. On a deleted stretch and the first $L$ subsequent retained frames discard any subtracted terms and use Lemma~\ref{lem:slot}. Outside those stretches either nothing has been deleted or both filters have seen at least $L$ identical final symbols. Conditional log probabilities in the two expansions then differ by $O(\rho^L)$ for each hypothesis, since the factor $\alpha^h$ cancels. Writing $m=\sum m_j$, the loss is bounded by
+\begin{equation}
+ C\big[m\alpha^Q L/W+r\alpha^q\rho^{cW}+m\rho^L\big]=o(1)
+\end{equation}
+for some $c>0$. Pinsker gives an imputation in total variation. This argument allows many hits on discarded frames. Ordinary mixing across each deleted stretch next replaces all retained blocks after the initial one by independent stationary blocks at total variation cost $O(m\rho^L)$. The first block retains its prepared law.
+
+\emph{Keeping only threshold patterns.} In an independent block of length $w=O(W)$ set $J=q$ for a first block and $J=Q$ otherwise. For exactly $j\le J$ reports at a specified pattern, including blanks everywhere else, the probability is at least $c\alpha^j(1-\alpha)^{Mw}$, uniformly for small $\alpha$. For $j<J$ its difference between mechanisms is at most
+$C\alpha^J w^{J-j}$. Indeed after factoring out $\alpha^j$, expand the no-report factors in \eqref{eq:emit}, use the cancellations through degree $J-1$, and bound the remaining binomial series by a constant times $(w\alpha)^{J-j}$. For $j=J$ the probability equals $\alpha^J$ times its leading coefficient up to relative $O(w\alpha)$. The probability of $j>J$ is $O((w\alpha)^{J+1})$.
+
+Retain the specified pattern when $j=J$ and a single null symbol otherwise. To reverse this operation, draw the omitted part conditional on the null symbol under 0. The square roots of the masses in that part form two vectors. Replacing the second vector by a rescaled first vector of the same length as the second costs in Euclidean norm at most twice their original difference. Thus the squared Hellinger cost of reconstruction is at most a constant times
+\[
+ \sum_{j<J}w^j\alpha^{2J-j}w^{2J-2j}+(w\alpha)^{J+1}
+ \le C(w\alpha)^{J+1}.
+\]
+There are $O(\alpha^{-J})$ blocks of either kind. The summed cost tends to zero, hence so does the product total variation cost. This removes all weaker patterns jointly.
+
+\emph{Poisson replacement.} One block now produces a single categorical mark with probability $p=O((\alpha w)^J)$, or no mark. Replace its law by independent Poisson counts of the different types with their corresponding probabilities as means. Probability of two or more counts and changes to the other probabilities are $O(p^2)$. Mapping multiple counts to the null symbol gives the reverse kernel. Replacing the category intensities by their leading approximations costs an additional $O((\alpha w)^{J+1})$ per block. Both errors vanish on summation.
+
+Aggregate all copies of each prepared pattern and all translations of each stationary pattern. Given an aggregate count, the allocations to admissible positions are uniform with replacement, independent of the mechanism. The resulting means have the form $a_m u_i(m)$ and $b_m v_i(m)$ for pattern-dependent exposures. Each $a_m\to a$ because all first blocks grow. For fixed span $d$, at most $O(rW+mL/W+(m/W)d)$ positions are lost from the stationary contribution. Multiplication by $\alpha^Q$ makes this negligible, so $b_m\to b$. All these exposures are bounded. A larger exposure can be thinned to a smaller one. To increase exposure, add the missing Poisson means using law 0. In either direction the sum of errors is bounded by
+\[
+ \sum_m |a_m-a|\,|u_1-u_0|(m)+\sum_m |b_m-b|\,|v_1-v_0|(m)=o(1)
+\]
+by \eqref{eq:sum}. This proves the two-way comparison.
+\end{proof}
+
+\begin{corollary}[Allocation at a crossover price]\label[corollary]{cor:allocation}
+At price $\theta\alpha^{q-Q}$ per film with $\theta>0$, unit cost per frame and budget $t\alpha^{-Q}$, the best limiting Bayes risk over designs fixed before observing any output equals the minimum over $\theta a+b\le t$ in \eqref{eq:marks}.
+\end{corollary}
+\begin{proof}
+Extend short films up to $W$ frames for an upper bound on their information. The additional scaled cost is $O(W\alpha^{Q-q})$. Extract a convergent subsequence of the two bounded exposures. The limiting risk is continuous in $(a,b)$ by the last coupling argument. Conversely use films of length $W$ and, for $b>0$, one long film, allowing a vanishing relative reserve for rounding, frame costs and one extra opening. For a fresh-only design a common length $w\to\infty$ of order $\log(1/\alpha)$ works too. Skip the interval deletion step and apply the short-block calculation directly to each fresh film.
+\end{proof}

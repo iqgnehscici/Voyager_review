@@ -1,0 +1,33 @@
+\clearpage
+\section{False reports, other background motions and physical time}\label{a:clocks}
+
+\subsection{Which false reports imitate a direct event?}
+Keep one specified direct triangle with unit reference bonds. Allow additional \emph{known} Poisson permutation clocks, identical in both hypotheses. Assume their rates are symmetric under inversion and the reference is irreducible on the relevant words. Any disconnected case below uses a common irreducible orbit. Condition \eqref{a:rank} still holds for the generators including this background. The single changed triangle is the only unknown. Set $g=0$ versus $g\ge\eps$ within the allowed rates. From the initial word list the possible positive numbers of movers (particles changing cells) under a single reference event in a set $S$. It contains 2. Define
+\begin{equation}
+ d_+=\min\{m-3:m\in S,\ m\ge3\},\qquad
+ b^{\infty}=0,\qquad b^0=1\quad\text{including at }b=0.
+\end{equation}
+The same definition can be used for the direct shuffler of Sec.~\ref{a:ladder} in its specified environment with unit $\nu$.
+
+\begin{proposition}\label{a:fake}
+For the single changed triangle the count-only price, even allowing exact logged ages, is
+\begin{equation}
+ \mathcal T\asymp\eps^{-2}\kdet^{-2}
+ \big(\eps+1-\alpha+b^{d_+}+\tau+\sigma^{-1}\big).
+\end{equation}
+For the direct $r$-site shuffler with the leaf background use $\eta$ as the strength and replace the power $2$ of $\kdet^{-1}$ by $r-1$. Then $d_+=\infty$ for $r=3$ and $d_+=1$ for $r\ge4$. In the repeated-color stages $k\ge1$ the serial price is $\asymp(1+\tau)\eps^{-2}\kdet^{-(r-1+k)}$.
+\end{proposition}
+
+\begin{proof}
+In the low-efficiency regime the ordinary band and power proof applies with the indicated first visible order. In the high-efficiency regime the additional possible exceptional contribution at one event has exactly three true changes. For the shuffler every number $m\ge4$ through $r$ already occurs in the odd law. On even $m$ take a single $m$-cycle, and on odd $m\ge5$ take a transposition and a disjoint $(m-2)$-cycle. Three moved sites require a three-cycle, which is even. Pure strings of face events collapse to at most one face event in the union of the supports. A shortest path of length $l\ge2$ therefore contains some unchanged-background move and can be realized in the reference in at most $2l-1$ steps. This also holds for any shortest path starting at the repeated-color preparation, since the parity of a first central permutation can be reversed by composing with an invisible transposition at the input.
+
+For a $3+d_+$ mover reference event, its count channel $B_{3+d_+}$ satisfies $B_3\le b^{-d_+}B_{3+d_+}$ if $b>0$ and $d_+$ is finite. This follows by changing $d_+$ Bernoulli parameters from $b$ to $\alpha$. The comparison with two movers from Sec.~\ref{a:fast} supplies the other obstruction. For $d_+=0$ the same three-mover law is already available. Thus the KL lower bound on live time includes $b^{d_+}\eps^{-2}$ in the high-efficiency region.
+
+For achievability count the event of exactly three \emph{reported} misses. Let $h=\max(\eps,\delta,b^{d_+},\sigma^{-1})$. If $h$ is bounded below use the band protocol. Otherwise a single null event gives three misses with probability $O(\delta+b^{d_+})$, conditional on that event. At zero events the probability is $O(\delta^3)$. The derivative of the one-event probability with respect to face strength, including clock rates, tends to 2 for the triangle as $b,\delta\to0$, or to $2(1-b)^3$ as $\delta\to0$ when $d_+=\infty$. The odd-to-even shuffler with rate one has limiting coefficient $2\binom r3/(r!/2)$ for $r\ge4$, and $(2/3)(1-b)^3$ for $r=3$ with $\delta\to0$. These are bounded below in the respective parameter ranges. The probability difference from two or more events is $O(g/s^2)$ or $O(\eta/s^2)$ by uniformization. At $s=1/h$ the variance and signal estimates of Sec.~\ref{a:fast} apply with $\delta/s$ there replaced by $(\delta+b^{d_+})/s$. This proves the upper bound.
+\end{proof}
+
+\block{Arbitrary powers from ordinary triangle substitutions}
+Use a direct active triangle and a disjoint rotor moving $3+d_+$ other, separately colored sites in one event. Give the rotor total rate one, split equally between forward and reverse. The complete set of positive one-jump numbers in the reference is $\{2,3+d_+\}$. Connecting the subsystems by ordinary swaps leaves the exponent unchanged. At independent exponential age, conditional on $t$ the disjoint subsystems are independent. One must convolve the two conditional distributions \emph{before} integrating in $t$. Independent age draws would create another measurement.
+
+\subsection{Many alternations of a worst-case exponent}
+One can alternate the ideal live-time power between one and two under coarsening on a connected simple cubic network. Take a ring of $m\ge2$ diamonds. In each copy of $K_4$ on $(x_i,y_i,z_i,r_i)$ delete $x_i r_i$. Connect $r_i$ to $x_{i+1}$, with indices modulo $m$. Give all bonds unit rates. The two triangles per module are the only candidates. Start with all sites separate. In one module merge $x_i$ with $y_i$. The $x_i y_i z_i$ face is indirect at depth one, by the unequal connections of $x_i,y_i$ to an exterior site in a distinct cell. The other face remains direct. Merge $z_i$ into the same cell. Now $y_i,z_i$ are indistinguishable twins. Their transposition commutes with the reference dynamics and preserves the starting word, so the alternating projection on either face kills every reference power. Process the modules in order. As long as an untouched module remains, a second merge restores the all-direct class. The last one removes the alternative. This calculation concerns a worst-case menu whose membership changes at each step. For a fixed face the sequence can only progress from direct to indirect to invisible, with stages possibly omitted.

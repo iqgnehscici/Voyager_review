@@ -1,0 +1,57 @@
+\usepackage[T1]{fontenc}
+\usepackage[margin=24mm,headheight=15pt,headsep=8mm,footskip=12mm]{geometry}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,mathtools,bm}
+\usepackage{graphicx,xcolor,booktabs,tabularx,array,fancyhdr,enumitem,placeins}
+\usepackage[tableposition=top,font=small,labelfont={bf,color=sea}]{caption}
+\usepackage{titlesec}
+\definecolor{ink}{HTML}{132D41}
+\definecolor{sea}{HTML}{006A76}
+\definecolor{soft}{HTML}{E8F4F4}
+\definecolor{accent}{HTML}{984523}
+\usepackage[colorlinks,allcolors=sea,bookmarksopen=true,bookmarksdepth=2]{hyperref}
+\hypersetup{pdftitle={Supplemental Material | Identifying collective exchange},pdfauthor={Voyager-R2 research draft}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{sea}VOYAGER \enspace R2}
+\fancyhead[R]{\sffamily\small\color{ink}Counting colors \quad / \quad Supplemental Material}
+\fancyfoot[L]{\small\color{ink}Research draft \enspace $\cdot$ \enspace 20 December 2026}
+\fancyfoot[R]{\sffamily\bfseries\color{sea}S\thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\renewcommand{\thesection}{S\arabic{section}}
+\renewcommand{\thetable}{S\arabic{table}}
+\renewcommand{\thefigure}{S\arabic{figure}}
+\renewcommand{\theequation}{S\arabic{equation}}
+\titleformat{\section}{\Large\sffamily\bfseries\color{ink}}{\color{sea}\thesection}{.72em}{}
+\titleformat{\subsection}{\large\sffamily\bfseries\color{sea}}{\thesubsection}{.6em}{}
+\titlespacing*{\section}{0pt}{2.4ex}{1.0ex}
+\titlespacing*{\subsection}{0pt}{1.9ex}{.7ex}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{.47em plus .05em minus .04em}
+\setlength{\emergencystretch}{1.8em}
+\setlist{nosep,leftmargin=*}
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd{\l@section}{1.5em}{2.45em}{}{}
+\makeatother
+\setcounter{tocdepth}{1}
+\newtheoremstyle{blue}{6pt}{3pt}{\normalfont}{}{\bfseries\color{sea}}{.}{.5em}{}
+\theoremstyle{blue}
+\newtheorem{thm}{Theorem}
+\newtheorem{prop}{Proposition}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Prob}{\mathbb{P}}
+\newcommand{\norm}[1]{\left\lVert#1\right\rVert}
+\newcommand{\code}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\lead}[1]{\textbf{\color{ink}#1.}\enspace}
+\newcommand{\callout}[1]{\par\smallskip\noindent\begingroup\setlength{\fboxsep}{9pt}\colorbox{soft}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\small\color{ink}#1}}\endgroup\par\smallskip}
+\DeclareMathOperator{\Var}{Var}
+\DeclareMathOperator{\Cov}{Cov}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\dist}{dist}
+\newcommand{\sg}{\mathcal{S}}
+\newcommand{\Lam}{\Lambda}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\pstart}{\par\FloatBarrier\ifdim\pagetotal>.51\textheight\clearpage\else\medskip\fi}
+\raggedbottom
+

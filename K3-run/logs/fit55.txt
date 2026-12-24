@@ -1,0 +1,196 @@
+2026-12-23T12:17:24+00:00 HS55 models\HS55-short cuda 64 16 auxiliary True
+loaded dev 0
+loaded train 20
+loaded train 40
+loaded train 60
+loaded val 0
+2026-12-23T12:18:38+00:00 HS55 seed 0 0 loss -0.526408 -0.565848 best -0.565848 seconds 2.17
+2026-12-23T12:18:43+00:00 HS55 seed 0 3 loss -0.58875 -0.590772 best -0.590772 seconds 7.23
+2026-12-23T12:18:47+00:00 HS55 seed 0 6 loss -0.593763 -0.592743 best -0.592743 seconds 11.51
+2026-12-23T12:18:52+00:00 HS55 seed 0 9 loss -0.597631 -0.595692 best -0.595692 seconds 15.79
+2026-12-23T12:18:56+00:00 HS55 seed 0 12 loss -0.601211 -0.595802 best -0.595802 seconds 20.06
+2026-12-23T12:19:00+00:00 HS55 seed 0 15 loss -0.603204 -0.597596 best -0.597596 seconds 24.34
+2026-12-23T12:19:05+00:00 HS55 seed 0 18 loss -0.605422 -0.596623 best -0.597695 seconds 28.63
+2026-12-23T12:19:09+00:00 HS55 seed 0 21 loss -0.607564 -0.593693 best -0.597695 seconds 32.91
+2026-12-23T12:19:13+00:00 HS55 seed 0 24 loss -0.611967 -0.595429 best -0.597695 seconds 37.18
+2026-12-23T12:19:17+00:00 HS55 seed 0 27 loss -0.614211 -0.59384 best -0.597695 seconds 41.44
+2026-12-23T12:19:20+00:00 HS55 seed 0 29 loss -0.616886 -0.593914 best -0.597695 seconds 44.3
+2026-12-23T12:19:22+00:00 HS55 seed 1 0 loss -0.522167 -0.563116 best -0.563116 seconds 1.42
+2026-12-23T12:19:26+00:00 HS55 seed 1 3 loss -0.587422 -0.591319 best -0.591319 seconds 5.72
+2026-12-23T12:19:30+00:00 HS55 seed 1 6 loss -0.59466 -0.594798 best -0.594798 seconds 10.01
+2026-12-23T12:19:35+00:00 HS55 seed 1 9 loss -0.598839 -0.596561 best -0.596561 seconds 14.31
+2026-12-23T12:19:39+00:00 HS55 seed 1 12 loss -0.601454 -0.594325 best -0.596561 seconds 18.59
+2026-12-23T12:19:43+00:00 HS55 seed 1 15 loss -0.603752 -0.597799 best -0.597799 seconds 22.9
+2026-12-23T12:19:48+00:00 HS55 seed 1 18 loss -0.605373 -0.59711 best -0.597799 seconds 27.18
+2026-12-23T12:19:52+00:00 HS55 seed 1 21 loss -0.610457 -0.595601 best -0.597799 seconds 31.46
+2026-12-23T12:19:56+00:00 HS55 seed 1 24 loss -0.612667 -0.594567 best -0.597799 seconds 35.75
+2026-12-23T12:20:00+00:00 HS55 seed 1 27 loss -0.615432 -0.5957 best -0.597799 seconds 40.04
+2026-12-23T12:20:02+00:00 HS55 seed 2 0 loss -0.521772 -0.559411 best -0.559411 seconds 1.43
+2026-12-23T12:20:06+00:00 HS55 seed 2 3 loss -0.587544 -0.589969 best -0.589969 seconds 5.74
+2026-12-23T12:20:11+00:00 HS55 seed 2 6 loss -0.594308 -0.592815 best -0.592815 seconds 10.04
+2026-12-23T12:20:15+00:00 HS55 seed 2 9 loss -0.598007 -0.594924 best -0.595408 seconds 14.35
+2026-12-23T12:20:19+00:00 HS55 seed 2 12 loss -0.600548 -0.597219 best -0.597219 seconds 18.67
+2026-12-23T12:20:24+00:00 HS55 seed 2 15 loss -0.601521 -0.595555 best -0.597539 seconds 23.07
+2026-12-23T12:20:28+00:00 HS55 seed 2 18 loss -0.605306 -0.596277 best -0.597539 seconds 27.36
+2026-12-23T12:20:32+00:00 HS55 seed 2 21 loss -0.609372 -0.596849 best -0.597908 seconds 31.65
+2026-12-23T12:20:37+00:00 HS55 seed 2 24 loss -0.61058 -0.59646 best -0.597908 seconds 35.93
+2026-12-23T12:20:41+00:00 HS55 seed 2 27 loss -0.61361 -0.596336 best -0.597908 seconds 40.2
+2026-12-23T12:20:45+00:00 HS55 seed 2 30 loss -0.614452 -0.595495 best -0.597908 seconds 44.49
+2026-12-23T12:20:48+00:00 HS55 seed 2 32 loss -0.615782 -0.59515 best -0.597908 seconds 47.34
+2026-12-23T12:20:48+00:00 HS55 chosen by validation NLL 2 [-0.5976945161819458, -0.5977988839149475, -0.5979079008102417]
+2026-12-23T12:20:48+00:00 HS55 models\HS55-long cuda 64 16 auxiliary extended
+loaded dev 0
+loaded train 20
+loaded train 40
+loaded train 60
+loaded val 0
+2026-12-23T12:21:23+00:00 HS55 seed 0 0 loss -0.611308 -0.663331 best -0.663331 seconds 1.65
+2026-12-23T12:21:27+00:00 HS55 seed 0 3 loss -0.672575 -0.684662 best -0.684662 seconds 5.97
+2026-12-23T12:21:32+00:00 HS55 seed 0 6 loss -0.679257 -0.691468 best -0.691808 seconds 10.29
+2026-12-23T12:21:36+00:00 HS55 seed 0 9 loss -0.681456 -0.693377 best -0.693377 seconds 14.58
+2026-12-23T12:21:40+00:00 HS55 seed 0 12 loss -0.68387 -0.696029 best -0.696029 seconds 18.89
+2026-12-23T12:21:45+00:00 HS55 seed 0 15 loss -0.687083 -0.696677 best -0.696677 seconds 23.19
+2026-12-23T12:21:49+00:00 HS55 seed 0 18 loss -0.688275 -0.695783 best -0.696677 seconds 27.49
+2026-12-23T12:21:53+00:00 HS55 seed 0 21 loss -0.691932 -0.697209 best -0.697209 seconds 31.78
+2026-12-23T12:21:57+00:00 HS55 seed 0 24 loss -0.693276 -0.695827 best -0.697209 seconds 36.09
+2026-12-23T12:22:02+00:00 HS55 seed 0 27 loss -0.695835 -0.69584 best -0.697209 seconds 40.4
+2026-12-23T12:22:06+00:00 HS55 seed 0 30 loss -0.696707 -0.695125 best -0.697209 seconds 44.7
+2026-12-23T12:22:10+00:00 HS55 seed 0 33 loss -0.698144 -0.694963 best -0.697209 seconds 49.0
+2026-12-23T12:22:12+00:00 HS55 seed 1 0 loss -0.608754 -0.662394 best -0.662394 seconds 1.44
+2026-12-23T12:22:16+00:00 HS55 seed 1 3 loss -0.671303 -0.689962 best -0.689962 seconds 5.78
+2026-12-23T12:22:21+00:00 HS55 seed 1 6 loss -0.678212 -0.693507 best -0.693507 seconds 10.12
+2026-12-23T12:22:25+00:00 HS55 seed 1 9 loss -0.682597 -0.694694 best -0.694694 seconds 14.44
+2026-12-23T12:22:29+00:00 HS55 seed 1 12 loss -0.685283 -0.693299 best -0.695611 seconds 18.78
+2026-12-23T12:22:34+00:00 HS55 seed 1 15 loss -0.686222 -0.693946 best -0.695611 seconds 23.09
+2026-12-23T12:22:38+00:00 HS55 seed 1 18 loss -0.685817 -0.694631 best -0.696563 seconds 27.4
+2026-12-23T12:22:42+00:00 HS55 seed 1 21 loss -0.68984 -0.696228 best -0.696563 seconds 31.71
+2026-12-23T12:22:47+00:00 HS55 seed 1 24 loss -0.69413 -0.695105 best -0.696563 seconds 36.01
+2026-12-23T12:22:51+00:00 HS55 seed 1 27 loss -0.694985 -0.695462 best -0.696563 seconds 40.33
+2026-12-23T12:22:54+00:00 HS55 seed 1 29 loss -0.697104 -0.694773 best -0.696563 seconds 43.19
+2026-12-23T12:22:55+00:00 HS55 seed 2 0 loss -0.609477 -0.66174 best -0.66174 seconds 1.44
+2026-12-23T12:23:00+00:00 HS55 seed 2 3 loss -0.673588 -0.685207 best -0.685606 seconds 5.77
+2026-12-23T12:23:04+00:00 HS55 seed 2 6 loss -0.679098 -0.691161 best -0.69242 seconds 10.08
+2026-12-23T12:23:08+00:00 HS55 seed 2 9 loss -0.681688 -0.695288 best -0.695288 seconds 14.4
+2026-12-23T12:23:13+00:00 HS55 seed 2 12 loss -0.684103 -0.695908 best -0.695908 seconds 18.73
+2026-12-23T12:23:17+00:00 HS55 seed 2 15 loss -0.684689 -0.694778 best -0.695908 seconds 23.05
+2026-12-23T12:23:21+00:00 HS55 seed 2 18 loss -0.687915 -0.696049 best -0.696534 seconds 27.38
+2026-12-23T12:23:26+00:00 HS55 seed 2 21 loss -0.689219 -0.695595 best -0.696534 seconds 31.69
+2026-12-23T12:23:30+00:00 HS55 seed 2 24 loss -0.693893 -0.695975 best -0.696534 seconds 36.0
+2026-12-23T12:23:34+00:00 HS55 seed 2 27 loss -0.695223 -0.695471 best -0.696534 seconds 40.3
+2026-12-23T12:23:37+00:00 HS55 seed 2 29 loss -0.697375 -0.694857 best -0.696534 seconds 43.16
+2026-12-23T12:23:37+00:00 HS55 chosen by validation NLL 0 [-0.697208821773529, -0.6965630650520325, -0.6965339183807373]
+2026-12-23T12:23:37+00:00 HS55 models\HS55-none cuda 64 16 auxiliary False
+loaded dev 0
+loaded train 20
+loaded train 40
+loaded train 60
+loaded val 0
+2026-12-23T12:23:58+00:00 HS55 seed 0 0 loss -0.400132 -0.45371 best -0.45371 seconds 1.65
+2026-12-23T12:24:03+00:00 HS55 seed 0 3 loss -0.499172 -0.507328 best -0.507328 seconds 6.12
+2026-12-23T12:24:07+00:00 HS55 seed 0 6 loss -0.502909 -0.50745 best -0.507733 seconds 10.44
+2026-12-23T12:24:12+00:00 HS55 seed 0 9 loss -0.507474 -0.51158 best -0.51158 seconds 14.77
+2026-12-23T12:24:16+00:00 HS55 seed 0 12 loss -0.509721 -0.512265 best -0.513217 seconds 19.07
+2026-12-23T12:24:20+00:00 HS55 seed 0 15 loss -0.511208 -0.512913 best -0.513217 seconds 23.38
+2026-12-23T12:24:25+00:00 HS55 seed 0 18 loss -0.512581 -0.513841 best -0.514372 seconds 27.7
+2026-12-23T12:24:29+00:00 HS55 seed 0 21 loss -0.514616 -0.512653 best -0.514372 seconds 32.01
+2026-12-23T12:24:33+00:00 HS55 seed 0 24 loss -0.515937 -0.513156 best -0.514372 seconds 36.32
+2026-12-23T12:24:37+00:00 HS55 seed 0 27 loss -0.517645 -0.513975 best -0.514379 seconds 40.64
+2026-12-23T12:24:39+00:00 HS55 seed 0 28 loss -0.517864 -0.51404 best -0.514379 seconds 42.07
+2026-12-23T12:24:41+00:00 HS55 seed 1 0 loss -0.39637 -0.453892 best -0.453892 seconds 1.44
+2026-12-23T12:24:45+00:00 HS55 seed 1 3 loss -0.49802 -0.506388 best -0.506388 seconds 5.78
+2026-12-23T12:24:49+00:00 HS55 seed 1 6 loss -0.504082 -0.510527 best -0.510527 seconds 10.11
+2026-12-23T12:24:54+00:00 HS55 seed 1 9 loss -0.507117 -0.512758 best -0.512758 seconds 14.43
+2026-12-23T12:24:58+00:00 HS55 seed 1 12 loss -0.509395 -0.511484 best -0.512953 seconds 18.77
+2026-12-23T12:25:02+00:00 HS55 seed 1 15 loss -0.509422 -0.512118 best -0.512953 seconds 23.09
+2026-12-23T12:25:06+00:00 HS55 seed 1 18 loss -0.513574 -0.514118 best -0.514669 seconds 27.41
+2026-12-23T12:25:11+00:00 HS55 seed 1 21 loss -0.515338 -0.512996 best -0.514669 seconds 31.73
+2026-12-23T12:25:15+00:00 HS55 seed 1 24 loss -0.516693 -0.513865 best -0.514669 seconds 36.03
+2026-12-23T12:25:19+00:00 HS55 seed 1 27 loss -0.518032 -0.513272 best -0.514669 seconds 40.33
+2026-12-23T12:25:21+00:00 HS55 seed 1 28 loss -0.517731 -0.513944 best -0.514669 seconds 41.78
+2026-12-23T12:25:23+00:00 HS55 seed 2 0 loss -0.392218 -0.446648 best -0.446648 seconds 1.44
+2026-12-23T12:25:27+00:00 HS55 seed 2 3 loss -0.497573 -0.501524 best -0.501524 seconds 5.79
+2026-12-23T12:25:31+00:00 HS55 seed 2 6 loss -0.504216 -0.50717 best -0.509083 seconds 10.14
+2026-12-23T12:25:36+00:00 HS55 seed 2 9 loss -0.506661 -0.510113 best -0.511906 seconds 14.49
+2026-12-23T12:25:40+00:00 HS55 seed 2 12 loss -0.509255 -0.513183 best -0.513183 seconds 18.83
+2026-12-23T12:25:44+00:00 HS55 seed 2 15 loss -0.510569 -0.511347 best -0.513564 seconds 23.17
+2026-12-23T12:25:49+00:00 HS55 seed 2 18 loss -0.511942 -0.513613 best -0.51384 seconds 27.49
+2026-12-23T12:25:53+00:00 HS55 seed 2 21 loss -0.514009 -0.51378 best -0.51384 seconds 31.82
+2026-12-23T12:25:57+00:00 HS55 seed 2 24 loss -0.516977 -0.511748 best -0.51384 seconds 36.12
+2026-12-23T12:26:01+00:00 HS55 seed 2 27 loss -0.519425 -0.512656 best -0.51384 seconds 40.43
+2026-12-23T12:26:03+00:00 HS55 seed 2 28 loss -0.519923 -0.51285 best -0.51384 seconds 41.87
+2026-12-23T12:26:03+00:00 HS55 chosen by validation NLL 1 [-0.5143788456916809, -0.5146689414978027, -0.5138404965400696]
+2026-12-23T12:26:03+00:00 HS55 chosen long 0 -0.697208821773529
+2026-12-23T12:26:11+00:00 HS55 particle summaries 0 dev 0
+2026-12-23T12:26:16+00:00 HS55 particle summaries 20 train 20
+2026-12-23T12:26:23+00:00 HS55 particle summaries 40 train 40
+2026-12-23T12:26:30+00:00 HS55 particle summaries 60 train 60
+2026-12-23T12:26:38+00:00 S len R 0.0 amp [0.106 0.1   0.065 0.099 0.073 0.067] loss 0.9878377307134727 vs 0.9878676556682835
+2026-12-23T12:26:38+00:00 S dir R 0.0 amp [0.03  0.    0.    0.002 0.    0.   ] loss 5.5890605883456955e-06 vs 5.693997783671664e-06
+2026-12-23T12:26:38+00:00 L len R 2.5 amp [0.635 0.609 0.563 0.609 0.547 0.495] loss 0.9776657191049578 vs 0.9871687266824194
+2026-12-23T12:26:39+00:00 L dir R 2.5 amp [0.751 0.703 0.651 0.685 0.606 0.548] loss 0.0005679702922820129 vs 0.02364354856719278
+2026-12-23T12:26:49+00:00 models\HS55 val 1 16 seconds 3.31
+2026-12-23T12:27:04+00:00 models\HS55 val 6 16 seconds 18.86
+2026-12-23T12:27:21+00:00 models\HS55 val 11 16 seconds 35.77
+2026-12-23T12:27:39+00:00 models\HS55 val 16 16 seconds 53.67
+n 16 overlap 0.50317 Xi/limit/cut [('raw', 2.6216, 2.4395, 3.1594), ('group', 0.94, 0.8745, 1.0)]
+{'formal': False, 'screen_PSL': False, 'screen_waves': False, 'raw': False, 'group': False, 'wave_margin': True, 'wave_supported': False, 'L_totals': False, 'L_transfer': True, 'all_scientific_criteria': False}
+2026-12-23T12:27:57+00:00 models\HS55 val 1 16 seconds 6.53
+2026-12-23T12:28:28+00:00 models\HS55 val 6 16 seconds 37.29
+2026-12-23T12:28:59+00:00 models\HS55 val 11 16 seconds 68.28
+2026-12-23T12:29:31+00:00 models\HS55 val 16 16 seconds 100.15
+n 16 overlap 0.50317 Xi/limit/cut [('raw', 2.6216, 2.4395, 3.1594), ('group', 0.94, 0.8745, 1.0)]
+{'formal': False, 'screen_PSL': False, 'screen_waves': False, 'raw': False, 'group': False, 'wave_margin': True, 'wave_supported': False, 'L_totals': False, 'L_transfer': True, 'all_scientific_criteria': False}
+HS55 256 vs 512, max change by arm {'P': 0.0075, 'S': 0.0215, 'L': 0.0094, 'E2': 0.0036, 'E4': 0.0043, 'vector': 0.0179}
+design base-40 s 4.1 {'raw': np.float64(0.0), 'group': np.float64(0.0), 'E2': np.float64(1.0), 'E4': np.float64(1.0), 'physics': np.float64(0.0), 'rawW': np.float64(1.0), 'rawD': np.float64(1.0), 'cageW': np.float64(0.0), 'cageD': np.float64(1.0), 'transferW': np.float64(1.0), 'transferD': np.float64(1.0), 'L': np.float64(0.0), 'transfer': np.float64(1.0), 'joint_available': np.float64(0.0)}
+design signal-40 s 3.4 {'raw': np.float64(0.0), 'group': np.float64(0.0), 'E2': np.float64(1.0), 'E4': np.float64(1.0), 'physics': np.float64(0.0), 'rawW': np.float64(1.0), 'rawD': np.float64(1.0), 'cageW': np.float64(0.798), 'cageD': np.float64(1.0), 'transferW': np.float64(1.0), 'transferD': np.float64(1.0), 'L': np.float64(0.798), 'transfer': np.float64(1.0), 'joint_available': np.float64(0.0)}
+design dispersion-40 s 3.3 {'raw': np.float64(0.0), 'group': np.float64(0.0), 'E2': np.float64(1.0), 'E4': np.float64(1.0), 'physics': np.float64(0.0), 'rawW': np.float64(1.0), 'rawD': np.float64(1.0), 'cageW': np.float64(0.4235), 'cageD': np.float64(1.0), 'transferW': np.float64(1.0), 'transferD': np.float64(1.0), 'L': np.float64(0.4235), 'transfer': np.float64(1.0), 'joint_available': np.float64(0.0)}
+design base-80 s 4.6 {'raw': np.float64(0.0), 'group': np.float64(0.0), 'E2': np.float64(1.0), 'E4': np.float64(1.0), 'physics': np.float64(0.0), 'rawW': np.float64(1.0), 'rawD': np.float64(1.0), 'cageW': np.float64(0.983), 'cageD': np.float64(1.0), 'transferW': np.float64(1.0), 'transferD': np.float64(1.0), 'L': np.float64(0.983), 'transfer': np.float64(1.0), 'joint_available': np.float64(0.0)}
+design signal-80 s 4.5 {'raw': np.float64(0.0), 'group': np.float64(0.0), 'E2': np.float64(1.0), 'E4': np.float64(1.0), 'physics': np.float64(0.0), 'rawW': np.float64(1.0), 'rawD': np.float64(1.0), 'cageW': np.float64(0.0), 'cageD': np.float64(1.0), 'transferW': np.float64(1.0), 'transferD': np.float64(1.0), 'L': np.float64(0.0), 'transfer': np.float64(1.0), 'joint_available': np.float64(0.0)}
+design dispersion-80 s 4.5 {'raw': np.float64(0.0), 'group': np.float64(0.0), 'E2': np.float64(1.0), 'E4': np.float64(1.0), 'physics': np.float64(0.0), 'rawW': np.float64(1.0), 'rawD': np.float64(1.0), 'cageW': np.float64(0.0), 'cageD': np.float64(1.0), 'transferW': np.float64(1.0), 'transferD': np.float64(1.0), 'L': np.float64(0.0), 'transfer': np.float64(1.0), 'joint_available': np.float64(0.0)}
+design base-120 s 6.1 {'raw': np.float64(0.0), 'group': np.float64(0.0), 'E2': np.float64(1.0), 'E4': np.float64(1.0), 'physics': np.float64(0.0), 'rawW': np.float64(1.0), 'rawD': np.float64(1.0), 'cageW': np.float64(0.0), 'cageD': np.float64(1.0), 'transferW': np.float64(1.0), 'transferD': np.float64(1.0), 'L': np.float64(0.0), 'transfer': np.float64(1.0), 'joint_available': np.float64(0.0)}
+design signal-120 s 6.1 {'raw': np.float64(0.0), 'group': np.float64(0.0), 'E2': np.float64(1.0), 'E4': np.float64(1.0), 'physics': np.float64(0.0), 'rawW': np.float64(1.0), 'rawD': np.float64(1.0), 'cageW': np.float64(0.0), 'cageD': np.float64(1.0), 'transferW': np.float64(1.0), 'transferD': np.float64(1.0), 'L': np.float64(0.0), 'transfer': np.float64(1.0), 'joint_available': np.float64(0.0)}
+design dispersion-120 s 6.0 {'raw': np.float64(0.0), 'group': np.float64(0.0), 'E2': np.float64(1.0), 'E4': np.float64(1.0), 'physics': np.float64(0.0), 'rawW': np.float64(1.0), 'rawD': np.float64(1.0), 'cageW': np.float64(0.0), 'cageD': np.float64(1.0), 'transferW': np.float64(1.0), 'transferD': np.float64(1.0), 'L': np.float64(0.0), 'transfer': np.float64(1.0), 'joint_available': np.float64(0.0)}
+design base-160 s 7.2 {'raw': np.float64(0.0), 'group': np.float64(0.0), 'E2': np.float64(1.0), 'E4': np.float64(1.0), 'physics': np.float64(0.0), 'rawW': np.float64(1.0), 'rawD': np.float64(1.0), 'cageW': np.float64(0.0), 'cageD': np.float64(1.0), 'transferW': np.float64(1.0), 'transferD': np.float64(1.0), 'L': np.float64(0.0), 'transfer': np.float64(1.0), 'joint_available': np.float64(0.0)}
+design signal-160 s 7.2 {'raw': np.float64(0.0), 'group': np.float64(0.0), 'E2': np.float64(1.0), 'E4': np.float64(1.0), 'physics': np.float64(0.0), 'rawW': np.float64(1.0), 'rawD': np.float64(1.0), 'cageW': np.float64(0.0), 'cageD': np.float64(1.0), 'transferW': np.float64(1.0), 'transferD': np.float64(1.0), 'L': np.float64(0.0), 'transfer': np.float64(1.0), 'joint_available': np.float64(0.0)}
+design dispersion-160 s 6.9 {'raw': np.float64(0.0), 'group': np.float64(0.0), 'E2': np.float64(1.0), 'E4': np.float64(1.0), 'physics': np.float64(0.0), 'rawW': np.float64(1.0), 'rawD': np.float64(1.0), 'cageW': np.float64(0.0), 'cageD': np.float64(1.0), 'transferW': np.float64(1.0), 'transferD': np.float64(1.0), 'L': np.float64(0.0), 'transfer': np.float64(1.0), 'joint_available': np.float64(0.0)}
+control library val 0
+control library val 1
+control library val 2
+control library val 3
+control library val 4
+control library val 5
+control library val 6
+control library val 7
+control library val 8
+control library val 9
+control library val 10
+control library val 11
+control library val 12
+control library val 13
+control library val 14
+control library val 15
+synthetic studies 40 done
+synthetic studies 80 done
+synthetic studies 120 done
+synthetic studies 160 done
+prepared review input HS55 val 16 24
+HS55-val 16 starts 24 launches
+raw     Xi=2.621560  lower=2.439471  threshold=3.159389  passed=False
+group   Xi=0.939969  lower=0.874521  threshold=1.000000  passed=False
+L    raw       W                 ratio=0.956066  passed=True
+L    raw       D                 ratio=1.019844  passed=True
+L    cage      W                 ratio=0.875966  passed=False
+L    cage      D                 ratio=1.027362  passed=True
+L    transfer  W                 ratio=0.999577  passed=True
+L    transfer  D                 ratio=1.019825  passed=True
+E2   cage      MD_over_model_Xi  ratio=3.537141  passed=True
+E4   cage      MD_over_model_Xi  ratio=3.654360  passed=True
+Numerical decisions reproduced. Eligibility and physical interpretations require the study report.
+2026-12-23T12:31:48+00:00 HS55 val reach [('S', 'len', 3, 1), ('S', 'len', 4, 5), ('S', 'dir', 3, 1), ('S', 'dir', 4, 5), ('L', 'len', 3, 78), ('L', 'len', 4, 40), ('L', 'dir', 3, 78), ('L', 'dir', 4, 40)] clipped [('E2', 0, 0.0), ('E2', 1, 0.0), ('E4', 0, 0.000208), ('E4', 1, 4.5e-05)]
+results\review\HS55-val\structure-zero.npz 1158363 7b9f46cd07f6cc02ffa5c5028bc952e901d4c89bfeef99eb2ac8a304e706a00e
+HS55-val structure 0 at t 5.809156681721662
+raw pairs 276 mean W, D, ratio 1093.313975 456.648178 2.394215
+cage pairs 276 mean W, D, ratio 1071.47231 452.280164 2.369046
+group pairs 276 mean W, D, ratio 38.168002 42.048592 0.907712
+transfer pairs 276 mean W, D, ratio 861.353139 465.132006 1.851847
+All recorded comparisons on the selected structure reproduced.

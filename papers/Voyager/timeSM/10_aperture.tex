@@ -1,0 +1,73 @@
+\clearpage
+\section{When is a timestamp worth another particle?}\label{sec:pair}
+We turn from search over a band to a simple-versus-simple problem. Both generators, the exposure law and the launch distributions are supplied. The observation budget is fixed and the two priors are equal. No uniform minimax interpretation is intended.
+
+\subsection{Complete loss at one rate}
+For one active face $u$, write $h(s)=u^\top(s+A_2)^{-1}z$. The rank-one identity, obtained by multiplying out the inverse, gives for a unit observed wedge
+\begin{equation}
+ Y(s)=\frac{6gs\,h(s)^2}{1-6g\,u^\top(s+A_2)^{-1}u}.
+ \label{eq:pairdark}
+\end{equation}
+The denominator is positive at every $s>0$ by positivity of $s+H_2$. By \cref{lem:six}, if $h$ has a zero at $s_0>0$, \emph{every} outcome probability of the two-tag readout agrees at this rate. There is no information in any number of independent repetitions. This does not imply agreement of the time-resolved laws.
+
+Suppose the zero has order $j$ and the reference probabilities on the feasible cells are positive. They are positive on the connected graphs below since a finite sequence of swaps reaches every feasible assignment. For $s=s_0(1+d)$ the probability changes are of order $d^{2j}$ on six entries. Consequently
+\[
+ H^2(P,Q)=1-\sum_i\sqrt{p_i q_i}
+  =\tfrac12\sum_i(\sqrt{p_i}-\sqrt{q_i})^2
+  \asymp d^{4j}.
+\]
+The power persists for independent hidden rate jitter $dZ$ with bounded $Z$ and $\E |Z|^{2j}>0$, averaging the probabilities before computing $H^2$. The leading even term cannot cancel. A bit comparing $T$ with a finite $U$ restores positive separation except at isolated thresholds. Otherwise analyticity would give $\int_0^U s_0 e^{-s_0t}Y_t\,\dt t=0$ identically, whence $Y_t=0$ and $h$ vanishes identically. An uninformative bit with flip probability $1/2$ is excluded from this assertion.
+
+\block{Four sites}
+Take weights $(1,6,1,1,0,4)$ on $(01,02,03,12,13,23)$, $g_{012}=1$, and cells $01|2|3$. Both marked cells are singletons. At $s_0=6$ even the full table agrees. Integer enumeration of the 24 permutations yields the common probability vector
+\[
+ (90991,25591,17300,45860,17300,14540,5918)/217500
+\]
+in the program's table order. The settings were selected in a small graph search. Among 51 search rows this example gave the largest numerical $H^2$ for $s_0U=1$. Even after choosing $s_0U=2^{-1/2}$ on a grid, $H^2\simeq1.174\,10^{-10}$. The sufficient sample size from $(1-H^2)^n/2\le0.1$ is about $1.37\,10^{10}$. Positive information can be useless at accessible budgets.
+
+\block{Seven sites}
+Use unit rates around $012$ and rates 3 on $05,06,13,14$, with no other edges. Replace the three unit swaps by rate 1 in each orientation. Use cells $034|156|2$ in the order $A,B',C'$. Mark $l$ of the three $B'$ occupants uniformly without replacement and the unique $C'$ occupant separately. Conceal individual initial and final sites. Record the numbers of each marked color in the three cells. At $l=3$ this is the full table. A smaller $l$ at the same clock is a random thinning of a larger $l$ by the hypergeometric law. Suppressing either color leaves a binary law.
+
+\begin{proposition}[Two ways to restore information]\label[proposition]{prop:mark}
+For $l=1$ the unique blind positive rate is the root $s_0=0.6768112785\ldots$ of
+$P(s)=s^3+30s^2+192s-144$. For $l=2,3$ no positive blind rate exists. At $s_0$, one $B'$ mark with the bit $s_0T\le2^{-31/8}$ has larger optimal error than two $B'$ marks without the bit for one release, and smaller optimal error for 4096 releases.
+\end{proposition}
+\begin{proof}
+Here is a finite certificate with reproducible arithmetic. Enumerate words with $l$ marks of one kind and one of the other, hence $7\binom{6}{l}$ words. On words use $M=\sum_\pi r_\pi(I-P_\pi)$, table incidence matrix $D$ and initial distribution column $v$ uniform on the specified launch words. Exposure at rate $s$ gives
+\[
+ p(s)=v^\top s(s+M)^{-1}D,\qquad
+ p_{>U}(s)=v^\top s(s+M)^{-1}e^{-U(s+M)}D.
+\]
+Early mass is $p-p_{>U}$. For anonymous ages take $d(s)=\det(s+M)=\sum_{i=0}^q d_i s^{q-i}$, $d_0=1$. The coefficients of $d(s)p(s)$ for $s^{q-j}$, $0\le j<q$, are $\sum_{i=0}^j d_i v^\top(-M)^{j-i}D$ by expansion at infinity. The constant term vanishes by boundedness and $d(0)=0$. Cancel common factors, difference the two rational vectors and cancel again entrywise. The gcd of all nonzero difference numerators up to constants is respectively $sP(s)^2,s,s$. The table sizes are $8,13,16$ and the numbers of entries agreeing at $s_0$ are $8,2,0$. Integer polynomials are in \texttt{pair\_rational.csv}. Strict increase of $P$ for $s>0$ completes the root test. At the smallest nonzero jitter amplitude $2^{-16}$ the numerical ratios $H^2/d^4$ for symmetric jitter are $3.2563\,10^{-11}$ and $5.1469\,10^{-8}$ on four and seven sites with one tag per marked cell.
+For the risk comparison use the following integral. Denote $a_i=\sqrt{p_iq_i}$, $w_i=\log(q_i/p_i)$, $\alpha=\sum_i a_i$, $\Phi(t)=\sum_i a_i e^{itw_i}$. Omit common zero bins. In the comparisons with nontrivial laws all retained probabilities are strictly positive. For $n$ releases independence gives
+\begin{equation}
+ \mathcal E_n=\tfrac12\sum_{\boldsymbol i}\min(p_{\boldsymbol i},q_{\boldsymbol i})
+ =\frac{1}{2\pi}\int_0^\infty
+ \frac{\Re\{\Phi(t)^n\}}{t^2+1/4}\,\dt t .
+ \label{eq:exactrisk}
+\end{equation}
+Indeed each minimum is its geometric mean times $e^{-|\sum w_{i_j}|/2}$. The Fourier transform of $e^{-|x|/2}$ is $(t^2+1/4)^{-1}$. The tail past $R=192$ is bounded by $\alpha^n/(2\pi R)$. On every complex disk of radius $1/4$ centered on the real axis, H\"older gives $|\Phi|\le1$ and $|t^2+1/4|\ge3/16$. On a panel of width $1/4$, the remainder after degree 31 at its midpoint is at most $(32/3)2^{-32}$ by Cauchy's bound. The positive 16-point Gauss rule integrates that polynomial exactly. Applying the remainder bound to both the integral and the rule gives total quadrature error at most $32R/(3\pi 2^{32})<1.52\,10^{-7}$.
+
+The code \texttt{pair\_balls.py} isolates the positive cubic root with opposite signs, encloses the matrix operations at 112 decimal digits and carries out the quadrature at 47 digits using real and complex balls. Integer powers are evaluated without a logarithm at zeros. For $n=1$ use total variation directly and check the integral independently. The outward intervals in \cref{tab:paircost} give the two strict orderings.
+\end{proof}
+
+\begin{table}[ht]
+\centering
+\caption{Optimal equal-prior error on the same seven sites. Display bounds are rounded out. The main comparison uses the third and fourth rows. All rows have one $C'$ particle.}\label{tab:paircost}
+\begin{tabular}{@{}clrrl@{}}
+\toprule
+$l$ & Observation & $H^2$ & $\mathcal E_1$ & $\mathcal E_{4096}$\\\midrule
+1 & No bit & 0 & 0.500000 & $1/2$\\
+1 & $s_0 U=1$ & $3.056\,10^{-7}$ & 0.499721 & $[0.4792,0.4809]$\\
+1 & $s_0 U=2^{-31/8}$ & $1.249\,10^{-4}$ & 0.498787 & $[0.15685,0.15785]$\\
+2 & No bit & $8.152\,10^{-5}$ & 0.494306 & $[0.20630,0.20750]$\\
+3 & No bit & $1.564\,10^{-3}$ & 0.475275 & $[0.00016,0.00018]$\\
+1 & $32s_0$, no bit & $1.325\,10^{-3}$ & 0.492601 & $[0.00048,0.00050]$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\block{Scope and checks}
+The conflicting order of total variation and Hellinger distance motivated the risk comparison. The example and thresholds were selected using the model, then the comparison and stochastic checks were specified in \texttt{PAIR\_RISK.md}. No claim of a continuous optimum or a unique crossover is needed. Changing the exposure rate freely can dominate either design. At the selected threshold an independent 1\% bit error reduces $H^2$ to about $5.6\,10^{-5}$, below the three-tag value. The noiseless comparison is sensitive to threshold placement and reliability.
+
+At 4096 releases, multinomial likelihood trials with 16384 data sets per mechanism gave risks $0.15546\pm0.00200$ and $0.20547\pm0.00223$ (one Monte Carlo standard error). A separate event simulation gave a maximum absolute standardized category deviation below 3.18 in $250000$ releases per mechanism. These are software checks. A rare-event diagnostic originally used a zero empirical standard error in five all-correct comparisons. For these the revised table gives the one-sided 95\% binomial upper limit $1-.05^{1/32768}$ for the equal-prior error by the arithmetic--geometric mean inequality. In the large-rate sweep roundoff in a spectral difference gave negative probabilities near machine precision. Rational evaluation and the interval checks above replace those subtractions. No comparison was discarded.

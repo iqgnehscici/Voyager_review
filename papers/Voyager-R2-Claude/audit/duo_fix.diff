@@ -1,0 +1,24 @@
+--- code/duo_export.py	2026-12-20 20:15:47
++++ code/duo_export_big.py	2026-12-20 20:20:10
+@@ -27,12 +27,10 @@
+         Y1=V[:,R]*NA
+         full=X1+Y1
+         def W(X):
+-            return sum(int(np.square(X[k+1:]-X[k]).sum(dtype=np.int64))
+-                       for k in range(N-1))
+-        # A single W term can exceed int64 on very uneven configurations.
+-        # At m=4 the coordinate extrema are small. Check the bound first.
+-        for Z in [X1,Y1,full]:
+-            check(N*sum(int(x)**2 for x in np.ptp(Z,axis=0))<2**63)
++            # Protocol 53a. Evaluate exactly in unbounded Python integers.
++            Y=X.tolist()
++            return sum((a-b)**2 for i,row in enumerate(Y)
++                       for q in Y[:i] for a,b in zip(row,q))
+         check(N*W(X1)==sum(int(u) for u in a)*NB**2)
+         check(N*W(Y1)==sum(int(u) for u in b)*NA**2)
+         check(N*(W(full)-W(X1)-W(Y1))==2*int(S[:,np.argsort(order)].trace())*NA*NB)
+@@ -71,3 +69,4 @@
+     print('Start count, cases, queries, candidates',record['S'].shape,'dense checks passed, bytes',p.stat().st_size)
+ if __name__=='__main__':run()
+ 
++

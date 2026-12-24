@@ -1,0 +1,29 @@
+\pstart
+\section{Extension to bounded permutations and a qualification}\label{s:powers}
+
+Transpositions in Theorem~\ref{th:linear} suffice for the four-color theorem. This extension addresses other moves, including the rotations used here.
+\begin{prop}
+Let every elementary permutation have support size at most $L$, with order $b_g$. Suppose for some fixed $C_*$ and each nonidentity $h$,
+\begin{equation}\label{eq:cover}
+ \sum_g\sum_{j=1}^{b_g-1}\one\{g^j=h\} r_g(s)\le C_*r_h(s)
+ \quad\text{for almost every }s .
+\end{equation}
+Then $\Var Q_1\le 64 L^2 U_0^2 D_0^2(1+C_*)\sigma^2$. Uniformly bounded parameters and diverging $\sigma^2$ imply the same normal limit. This includes any mixture of swaps and equal-rate opposite three-site turns, even with time-dependent weights.
+\end{prop}
+\begin{proof}
+Everything through \eqref{eq:sharpA} holds without a change. A jump uses $D_g=G\T B_sG-B_s$ with $G$ orthogonal. Let $\Pi=b_g^{-1}\sum_{j=0}^{b_g-1} G^j$ project onto its fixed subspace. The vector $(I-\Pi)z$ is supported on at most $L$ sites and has norm at most $2\sqrt L U_0$ for any current stack $z$. Also
+\begin{align*}
+ (\Pi z)\T D_g z
+ &=\big((B_s\Pi-\Pi B_s)z\big)\T(G-I)z,\\
+ (B_s\Pi-\Pi B_s)z
+ &=b_g^{-1}\sum_{j=1}^{b_g-1}G^j D_{g^j}z .
+\end{align*}
+For the first equality use $(G-I)\T\Pi=0$, for the second use $G^j(G^{-j}B_sG^j-B_s)=B_sG^j-G^jB_s$. Adding the bound for the moving component, squaring, and using Cauchy's inequality yields
+\[
+ \sum_g r_g |z\T D_g z|^2
+ \le 8 L U_0^2(1+C_*)\sum_g r_g\|D_g z\|^2 .
+\]
+The integrated derivative bound in S7 proves the variance estimate. The characteristic-function argument is unchanged.
+\end{proof}
+
+In \eqref{eq:cover} one must count all ways to form the same power. For example include all nonidentity powers of $(123)(ab)$ for many pairs $a,b$ outside the triple and give every \emph{distinct} move unit rate. Each such product has fourth power $(123)$. The left side for this power can grow although each individual comparison of weights is an equality. This identifies a limitation of the sufficient condition. We do not know whether the limit theorem fails for unrestricted bounded-support permutations. Normality for one linear reading does not turn a whole integer picture into a Gaussian statistical experiment.

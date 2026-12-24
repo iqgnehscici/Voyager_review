@@ -1,0 +1,25 @@
+@article{AmeurK,author={Y. Ameur},title={The {Calder\'on} problem for {Hilbert} couples},journal={Ark. Mat.},volume={41},pages={203--231},year={2003},doi={10.1007/BF02390812}}
+
+@article{BBL,author={J. Borcea and P. Br{\"a}nd{\'e}n and T. M. Liggett},title={Negative dependence and the geometry of polynomials},journal={J. Amer. Math. Soc.},volume={22},year={2009},pages={521--567},doi={10.1090/S0894-0347-08-00618-8}}
+
+@incollection{CarpenterRV,author={A. J. Carpenter and A. Ruttan and R. S. Varga},title={Extended numerical computations on the \textquotedblleft 1/9\textquotedblright{} conjecture in rational approximation theory},booktitle={Rational Approximation and Interpolation},editor={P. R. Graves-Morris and E. B. Saff and R. S. Varga},series={Lecture Notes in Mathematics},publisher={Springer},address={Berlin},year={1984},volume={1105},pages={383--411},doi={10.1007/BFb0072427}}
+
+@misc{EBM,author={D. Aharonov and A. Chailloux and M. Ganz and I. Kerenidis and L. Magnin},title={A simpler proof of existence of quantum weak coin flipping with arbitrarily small bias},eprint={1402.7166},archivePrefix={arXiv},year={2014},url={https://arxiv.org/abs/1402.7166}}
+
+@misc{Krav,author={E. Kravchenko},title={Coherent distributions: {Hilbert} space approach and duality},eprint={2405.04375},archivePrefix={arXiv},year={2024},url={https://arxiv.org/abs/2405.04375}}
+
+
+notes/binary.tex L19  Krav
+A related support argument for two calibrated forecasts uses a sum constrained by the Bernoulli outcome \cite{Krav}. Here the different coefficients and signs arise from the contact of two relaxation curves. We spell out the rare-event case because an unnormalized $L^2$ argument alone would lose it.
+
+notes/compatibility.tex L17  AmeurK EBM
+The scalar contraction used below is the quadratic Hilbert interpolation problem in Ameur's Theorem 2.2 \cite{AmeurK}. Related transitions expressible by ordered matrices and the role of operator monotonicity appear in the point-game literature, for example Secs.~3.2--3.5 and Lemma 31 of Ref.~\cite{EBM}. We give the simultaneous matrix construction and a realization by graph rates explicitly. This is an existence result. No assertion of priority in operator interpolation is required.
+
+notes/contact.tex L39  BBL
+The upper bound is Markov's inequality. The lower argument is a direct special case of negative dependence under symmetric exclusion \cite{BBL}. For clarity let $z_i$ indicate that the identity now at $i$ has visited the port. These marks are exchanged on every swap and the port is set to one at each recording epoch. Let $p_i=\E z_i$, $a_S=\E\prod_{i\in S}z_i$, $b_S=\prod_{i\in S}p_i$. Between observations $a$ evolves by the conservative exchange generator on subsets, in the usual derivative convention $\dot a=\mathcal L a$. Direct differentiation gives
+
+notes/laboratory.tex L29  CarpenterRV
+The path calculation in \ttt{paths.py} used 32 stratified spectra per size $m=2,3,4,6,8,12$ with Dirichlet weights, seed 161201, and 201 times from 0 to 10. The largest of 192 per-path maximum errors for the two reconstructed curves and the drop was below $2.8\,10^{-15}$. The two-atom sequence $p\delta_{x_*}+(1-p)\delta_{2^j}$ for $j=1,\ldots,40$ reached a drop within $3.1\,10^{-13}$ of $C_0$. High-precision bisection in \ttt{path_limit.json} gives $a_*=2.933862931454\ldots$, $s_*=.578999485798\ldots$. The difference between $C_0/2$ and the published 40-digit approximation in Table 1 of Ref.~\cite{CarpenterRV} was below $3\,10^{-42}$. This is a consistency check on a known scalar approximation constant.
+
+notes/scalar.tex L65  CarpenterRV
+Half of this limit is the classical best uniform rational approximation error of type $(1,1)$ for $e^{-x}$ on $[0,\infty)$ \cite{CarpenterRV}. Indeed $1-k(a_*)x/(x+s_*)+C_0/2$ has error alternating at $0,x_*,a_*,\infty$ with amplitude $C_0/2$. A better approximant would require three roots for the difference of two pole-free type $(1,1)$ approximants, impossible for a numerator of degree at most two. The numerical constant is known. The path construction gives it an interpretation for normalized relaxation.

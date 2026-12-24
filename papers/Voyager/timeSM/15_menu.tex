@@ -1,0 +1,81 @@
+\clearpage
+\section{A competing strategy without any time bit}\label{sec:menu}
+Suppose it is cheap to choose several exposure rates and accurate means have already been measured at each. What error can persist even at infinite sample size? This is a separate approximation question. Its answer is useful for interpreting a finite experiment and for designing controls.
+
+\subsection{A discrete oracle and an adversarial pair}
+Use $k$ distinct rates $r_i$ in local octave units, and let $d$ be the lower rate of the octave. For a constant extension of the last measured value the row of probabilities is
+\[
+ p_{u,j}=(1-e^{-du})e^{-duj}\quad(0\le j<256),\qquad
+ p_{u,256}=e^{-256du}.
+\]
+For a truncated experiment use the first 256 entries divided by $M_u=1-e^{-256du}$. Let $P$ stack the rows at $r_i$ and let the column $g$ of unknown means have entries in $[0,1]$. When the initial value is fixed at zero delete column zero throughout. Given $Pg$ exactly, the worst absolute error for predicting $p_u g$, optimized over all estimators, is
+\begin{equation}
+ {\cal E}(u)=\tfrac12\min_a\|p_u-a^\top P\|_1
+  =\tfrac12\max_{Ph=0,\ \|h\|_\infty\le1}|p_u h|.
+ \label{eq:menu}
+\end{equation}
+Indeed subtract the response of the vector $\one/2$, predict the centered residual by the linear rule and add back $p_u\one/2$. Linear programming duality gives the second expression. For an attaining $h$ choose conditional Bernoulli responses with means $(\one\pm h)/2$. Their anonymous laws coincide at every available setting, even if the rates are picked adaptively from this list. Their predictions differ by $2{\cal E}(u)$. This proves the matching lower bound and shows exactly where the finite list matters. These extremizers need not be the responses of grains.
+
+\block{Numerical check}
+The program \ttt{time_finite.py} uses a linear program to propose $k$ pivot lags and the signs away from the pivots at $u=1+5/16$. It solves $Ph=0$ on the pivots at 75 digits, and matches $p_u$ there for the upper rule, separately at every requested $u$. It checks the box constraints, annihilation and the attained duality gap at all lags. The maximum numerical gap in 2040 comparisons was $2.2\,10^{-77}$ or less. This is a high-precision check, without directed rounding. The pivots, signs and fractional entries in \ttt{tl_witness.csv} specify the indistinguishable pair. An indexing error in the first implementation was corrected before generating these outputs (\ttt{checks/tl_index.log}).
+
+\subsection{What if the signal really is a positive mixture?}
+Consider a different class $g(t)=\int e^{-\nu t}\,\mu(\dt\nu)$ for an unknown probability measure on $[0,\infty)$. Here time is continuous, $d$ is absorbed into $\nu$, and a measurement gives the integral of $f_r(\nu)=r/(r+\nu)$. The exact infinite-replication radius is
+\begin{equation}
+ {\cal E}_{+}(u)=\frac12\prod_{i=1}^k
+   \left|\frac{\sqrt{r_i}-\sqrt u}{\sqrt{r_i}+\sqrt u}\right| .
+ \label{eq:mixmenu}
+\end{equation}
+We supply the short rational alternation argument. For the general theory of rational extremal problems see \cite{Eichinger}. If $u$ is a node the radius vanishes. Otherwise set $D=\{u,r_1,\ldots,r_k\}$ and
+\[
+ c=\tfrac12\prod_{r\ne u,\ r\in D}\frac{\sqrt r-\sqrt u}{\sqrt r+\sqrt u},
+\qquad
+ R(\nu)=c\,\Re\prod_{r\in D}\frac{\sqrt r+i\sqrt\nu}{\sqrt r-i\sqrt\nu}.
+\]
+Adding the conjugate and dividing by two gives a rational function with simple poles at $-r$. The coefficient of $f_u$ is $2c\prod_{r\ne u}(\sqrt r+\sqrt u)/(\sqrt r-\sqrt u)=1$ by taking the residue at $-u$. The rest belongs to $\mathcal V=\operatorname{span}\{1,f_{r_i}\}$. The bound $|R|\le|c|$ is attained with alternating signs at the $k+2$ points where $2\sum_{r\in D}\arctan\sqrt{\nu/r}=j\pi$, $0\le j\le k+1$, including infinity. No correction in $\mathcal V$ can decrease its uniform norm. Such a correction would have at least $k+1$ zeros, while multiplication by the fixed positive denominator gives degree at most $k$.
+
+For an explicit lower bound take the evaluation matrix of $\mathcal V$ on the alternating points. Its signed maximal minors give a null vector of alternating signs, since the oriented evaluation determinants cannot change sign on strictly ordered points. This last fact follows from the same polynomial argument, using the nonvanishing leading value at infinity for the constant direction. The signed vector sums to zero. Normalize its two parts to unit mass each. They give the same observed integrals and differ on $f_u$ by $2|c|$. If an infinite rate is forbidden move the last point to a large finite rate and solve for the continuous perturbation of these weights. This proves the supremum in \cref{eq:mixmenu}. The bound concerns means. For binary releases the paired spectra again give a distributional lower bound.
+
+\begin{center}\small
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Rate menu & Constant & Truncated & Constant, $g_0=0$ & Mixtures\\\midrule
+$.5,2$ & $.09709$ & $.09685$ & $.09549$ & $.01472$\\
+C2 & $.02499$ & $.02492$ & $.02471$ & $.003726$\\
+C3 & $.002333$ & $.002325$ & $.002290$ & $.0001623$\\
+C4 & $2.158\,10^{-4}$ & $2.148\,10^{-4}$ & $2.108\,10^{-4}$ & $6.395\,10^{-6}$\\
+C6 & $2.453\,10^{-6}$ & $2.446\,10^{-6}$ & $2.364\,10^{-6}$ & $1.702\,10^{-8}$\\
+C8 & $2.337\,10^{-8}$ & $2.308\,10^{-8}$ & $2.192\,10^{-8}$ & $3.813\,10^{-11}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Here $g_0$ in the heading means lag zero. Each C$k$ uses $r_i=1.5-.5\cos(i\pi/(k-1))$, $0\le i<k$. Entries maximize the radius over the 17 target frequencies and, for discrete signals, the five octaves. The mixed-spectrum check in \ttt{tl_mixture.csv} compares independent null vectors with \cref{eq:mixmenu} to within $2.5\,10^{-16}$. Having a response of one sign in time does not imply the positive spectral hypothesis.
+
+\subsection{A finite counterweight to the asymptotics}
+We fixed this follow-up in \ttt{TIMER_LIMIT.md} after seeing the constant-tail sensitivity. It uses the same spatial libraries with fresh artificial ages. Test the two budgets at 512 replicates, all six groups and all 85 targets, including both continuations. The accepted-release budget is equal per octave. C$k$ shares it as equally as possible by cumulative nearest rounding. It evaluates the ordinary Lagrange interpolating polynomial of the $k$ empirical means. It is \emph{not} optimized for \cref{eq:menu}. Keep the earlier $.5,2$ split and all four reweighting rules.
+
+For truncation sample directly by the inverse distribution conditional on $T<256$. With the same convention for units, multiply each source numerator by $M_r$ and divide the reconstructed target by $M_u$. For L2 use the mixture of the two actual conditional source densities as the importance denominator. These operations leave the weighted procedures unbiased for the conditional targets. Interpolation uses the unadjusted conditional means. Paying for rejected attempts costs $1/M_r$ attempts in expectation per accepted preparation. The expected wait per attempt is $M_r/(dr)$ when stopped at 256. Thus total expected serial waiting per accepted sample is $1/(dr)$. Common uniforms couple the two continuations. In \ttt{time_tail.py}, PCG64 uses $(20262142,\text{group},n,\text{octave},\text{arm})$ with indices starting at zero and arm $0$ for the original pair, $k$ for C$k$. The maximum deviation from exact expectations was 3.55 standard errors or less across all component checks. No six-standard-error flag fired.
+
+\begin{center}\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Rule & Range of mean maxima, 512 & Minimum pass, 512 & Range of mean maxima, 4096\\\midrule
+D2 & $.0398$--$.0698$ & $.080$ & $.0138$--$.0247$\\
+L1 & $.0139$--$.0362$ & $.854$ & $.0048$--$.0129$\\
+L2 & $.0148$--$.0296$ & $.973$ & $.0052$--$.0105$\\
+J & $.0266$--$.0607$ & $.342$ & $.0092$--$.0215$\\
+$.5,2$ & $.0361$--$.0590$ & $.176$ & $.0132$--$.0528$\\
+C2 & $.0258$--$.0356$ & $.912$ & $.0108$--$.0161$\\
+C3 & $.0341$--$.0477$ & $.602$ & $.0124$--$.0169$\\
+C4 & $.0424$--$.0610$ & $.221$ & $.0151$--$.0213$\\
+C6 & $.0585$--$.0803$ & $.008$ & $.0207$--$.0282$\\
+C8 & $.0707$--$.0979$ & $.000$ & $.0259$--$.0341$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Each range is over groups and tail rules for the mean of the maximum absolute error per replicate. Pass means error at most $.05$. At 4096, anonymous C2 and C3 each improved on D2 in all 12 comparisons. Improvements were $.00094$--$.01159$ and $.00137$--$.00797$, respectively, with the smallest paired difference 3.38 estimated standard errors from zero. These are descriptive comparisons. C2 also used less waiting, 761856 versus 1650688 frame units, counting all five octaves. Increasing $k$ cuts the approximation floor but can worsen sampling error. The largest interpolation bias on these libraries was $.01330$ for C2 and $.00153$ for C3. The competitive anonymous controls preclude a practical requirement for a stochastic bit on this benchmark. Group-level errors, sampling uncertainties and costs including unsuccessful attempts are in \ttt{tl_stats.csv} and \ttt{tl_checks.csv}.
+\begin{figure}[ht]
+\centering
+\includegraphics[width=\linewidth]{../figures/timer_dust}
+\caption{Offline compression on measured position pairs. Left, exact averages under artificial exponential ages with constant continuation. Right, 4096 accepted releases per octave. Each mark is the replicate mean of the maximum error on one group. L2 logs the age, D2 uses one bit from two waits, and C$k$ uses no time information at $k$ preset rates. Both the tail convention and the accepted budget are controlled in each comparison.}\label{fig:dust}
+\end{figure}

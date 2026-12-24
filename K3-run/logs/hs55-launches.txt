@@ -1,0 +1,4 @@
+HS58 n 80 full family eligible False screen {'power': True, 'calibration_PSL': False, 'calibration_waves': False, 'queue_review': True, 'overlap': True} lag 3252.8674037713977
+HS55 n 80 full family eligible False screen {'power': False, 'calibration_PSL': False, 'calibration_waves': False, 'queue_review': True, 'overlap': True} lag 5.809156681721662
+2026-12-23T21:33:47+00:00 0.55 test nve 1920 records, max drift 5.329070518200751e-15 max com 3.0817213591669764e-16 seconds/launch 1.0293810870320763 mean overlap 0.50010390625
+0.55 test kinetic upper 1.1749464241088945 min a1 2.2659383737358834 Xi 0.6661270097918992 0.6665374644902778

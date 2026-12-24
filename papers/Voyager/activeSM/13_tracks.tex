@@ -1,0 +1,84 @@
+\section{What one endpoint count can establish in grain records}\label{a:data}
+
+\subsection{A model-independent question}
+The observations in this section are reused positions. We apply a proposed readout to pairs of recorded configurations. No time-homogeneous jump model is assumed. The aim is to decide whether the permutation $\pi$ assigning late occupants to early slots has a cycle longer than two. The negative class consists of involutions, including the identity. A long cycle can be built by successive swaps. A series of true collective jumps can also return to the identity. Thus a positive or negative result here cannot identify an elementary kinetic event.
+
+Let $c$ be a fixed coloring, $D_c=\sum_i\one_{\{c_i\ne c_{\pi(i)}\}}=N-Z$ the number of color changes. For one noiseless coloring, an odd $D_c$ is the strongest possible affirmative certificate without further assumptions on $\pi$. Every swap contributes either zero or two. Conversely let $a$ be the largest color class. Each changed pair of slots in the directed list touches a site outside that class, so $D_c\le2(N-a)$. One can construct $\min(\lfloor N/2\rfloor,N-a)$ mutually disjoint pairs of differently colored sites. If $a\ge N/2$ match all other sites to the largest class. Otherwise sort the colors contiguously, drop one site for odd $N$ and match opposite halves of the resulting even list. All color runs have length at most half the list. Any smaller number of such pairs realizes the corresponding even count. Binary changes necessarily come in equal numbers in both directions. They never provide this certificate.
+
+With three colors the difference of the two opposite entries of the table across any cut edge of the three-cycle, oriented consistently around it, is the same integer by conservation. Call that integer $J$. Then $D_c\bmod 2=J\bmod2$. If one color is a singleton, $J\in\{-1,0,1\}$ and the parity criterion agrees exactly with the absolute-current criterion. On a fixed record the singleton assay $|J|$ and the parity assay therefore provide one comparison.
+
+\subsection{The cost of dispensing with a geometric model}
+For this paragraph different probes are evaluated on the \emph{same} realized pair of endpoints with co-registered slots. All probes are chosen in advance. This differs from both independent releases and a choice of stain after a tracked permutation has been inspected.
+\begin{proposition}\label{a:codes}
+For exact simultaneous classification of every permutation on $N$ sites, the number of probes is $\Theta(N)$ with complete counts and $\Theta(N\log N)$ with only count parities. Both lower bounds allow arbitrary color alphabets. Binary counts and ternary parities suffice, respectively. For any fixed unknown permutation, $l$ random independent ternary probes give one-sided miss probability at most $(7/9)^l$.
+\end{proposition}
+
+\begin{proof}
+On $n=2\lfloor N/2\rfloor$ sites take two distinct perfect matchings $P,Q$. Their union has alternating cycles. Retain common edges as swaps, orient each other cycle, and fix the unused site, if any. The resulting permutation has a long cycle and its probe value is $(D_c(P)+D_c(Q))/2$ at every coloring. Hence the probe vectors must distinguish all $(n-1)!!$ matchings. With parity-only outputs the vectors of $D_c(P)/2\bmod2$ must be injective. Otherwise the new permutation has all-even outputs. The two alphabet sizes $N+1,2$ give the lower bounds by counting.
+
+In fact the count bound is at least $N(1-o(1))$. Take a uniform matching by pairing consecutive entries of a random ordering. Revealing one entry at a time, two choices can be coupled by a transposition and change at most two edges. Each Doob increment is bounded by four. The variance of a count is therefore at most $16n$. Adding independent uniform noise of width one converts its discrete entropy into differential entropy without changing the value. The Gaussian bound gives at most $\tfrac12\log n+O(1)$ per probe. Compare the sum with $\log((n-1)!!)=\tfrac n2\log n-O(n)$.
+
+For a parity upper bound let each site $i$ in turn be the unique third color. Use each binary digit of the remaining site indices to give the other two colors. Parity is odd exactly if the predecessor and successor of $i$ have different digits. This follows from conservation, and detects every vertex on a long cycle in at least one probe. For independent random trits, expose all colors except at a vertex in a long cycle. Its neighbors differ with probability $2/3$. Conditional on that event, two colors at the vertex give one incident change and the third gives two. At least one makes the total odd. This proves the randomized statement.
+
+A binary count is a cut query on the multigraph with edges $\{i,\pi(i)\}$ and loops removed. Long cycles give simple edges and swaps give double edges. Singleton queries give all degrees, after which subtraction of the cut and division by two give every induced-edge count. This connects the upper bound to sparse graph recovery by additive measurements~\cite{CK}. We give a self-contained existence argument for the exact alphabet and degree restriction here.
+
+Subtract two distinct such multigraphs. Suppose the difference has $l$ nonzero edges with weights $\pm1,\pm2$ and maximum support degree four. A greedy induced matching has size at least $c l$ since selecting one edge and excluding all edges incident to its endpoints or their neighbors removes at most a constant number. Condition on independent fair binary colors outside the matching. The cut difference is a constant plus a sum of independent integer random variables, one per matching edge. Each variable takes at least two different values, because the mixed finite difference of the four assignments is nonzero. Its maximal atom is at most $3/4$. Also its characteristic function has squared modulus at most $1-c_0\sin^2(dt/2)$ for a nonzero integer difference $d$ of two values, by expanding the squared modulus. All such $|d|$ are bounded by an absolute constant from the degree bound. Some $|d|$ occurs on at least $c_1 l$ matching edges. Fourier inversion and integration over the finitely many periods give a collision probability $\le C/\sqrt l$, uniformly in the conditioning. For $L$ independent cuts sum
+\[
+ \sum_{l=1}^{2N}(C_2 N^2)^l
+       \min\{3/4,C/\sqrt l\}^{L}
+\]
+over possible differences. For $l\le\sqrt N$ the first bound wins. For larger $l$ take $L$ a sufficiently large constant times $N$. The sum tends to zero, so such a design exists.
+\end{proof}
+
+Numerical checks in \ttt{cyclic.py} cover all permutations for $3\le N\le8$, all color multiplicity partitions for the one-probe claim, random-trit success by cycle type through seven sites, singleton and pair cuts for the exact-count algorithm, and the matching identities at four and six sites. The tested pair-cut construction is quadratic. It serves as a simple independent check of the recovery reduction. See \ttt{par_supports}, \ttt{par_random}, \ttt{par_universal} and \ttt{par_matching}.
+
+\subsection{A two-shell geometry reduces the requirement to one count per alignment}
+Suppose the inner pair permutes only between itself and the outer $m$ sites can only shift by $h$ in circular order. The long-cycle condition becomes $2h\not\equiv0\bmod m$. Mark only the outer set $S=\{0,1,3\}$ for $m=7$ or $S=\{0,4\}$ for $m=8$. Then
+\[
+ D_c=2(|S|-|S\cap(S+h)|)=4\one_{\{2h\ne0\bmod m\}}.
+\]
+On seven slots the six oriented differences among the marks cover each nonzero residue once. On eight the pair is antipodal. The threshold $D_c\ge2$ tolerates one error in either direction. No binary coloring has larger separation. Indeed $\sum_h D_c(h)=2|S|(m-|S|)$ is at most 24 or 32. Six long shifts each at distance at least six from identity would already exceed either total. A different color on each inner site reduces the available worst-case gap of these masks from four to two because an inner swap is allowed independently.
+
+For comparison, give the outer slot zero a unique color, the next $\lfloor(m-1)/2\rfloor$ slots a second color and all remaining sites a third. For every shift with a long cycle the two neighbors of slot zero along the permutation have different colors. Its odd count therefore also classifies this entire family. This statement requires ideal channels. With independent errors $\delta=1-\alpha$ and $b$, for the number $D_{\rm obs}=N-K$ of recorded changes,
+\[
+ \E[(-1)^{D_{\rm obs}}\mid D_c]=(1-2\delta)^{N-D_c}(2b-1)^{D_c}.
+\]
+For $m=8$ and $\delta=b=0.01$ the worst conditional false alarm and miss are $0.00427$ and $3.74\times10^{-6}$ for the binary threshold and $0.0915$ each for ternary parity. At $\delta=b=0.2$ the binary false alarm reaches $0.624$, above $0.497$ for parity. We evaluated all shifts and both inner permutations by convolution for symmetric errors $0,0.001,0.01,0.05,0.1,0.2$ and the two one-sided choices at $0.05$. The files \ttt{par_binary}, \ttt{par_inner}, \ttt{par_noise} contain the enumeration and hypothetical readout comparison. None of those error rates were measured on an instrument.
+
+\begin{figure}[ht]\centering
+\figfile{active_marks}
+\caption{(a) A fixed binary code for each model ring. Both inner slots share the unmarked color. (b) Hypothetical error rates on the eight-slot ring with two inner sites. All shifts and both inner permutations are included.}
+\end{figure}
+
+\subsection{Retrospective protocol on the positions}
+Mitu and coauthors studied driven strongly coupled dusty plasma~\cite{Mitu,MituData}. The public position sheets \ttt{data1.xlsx} and \ttt{data2.xlsx} are interpreted as the two coordinates. Identical column indices within one sequence stand for persistent particle identities. We did not independently verify the tracking. No material was colored. The marks are digital assignments using the tracked positions. A frame difference denotes a row difference. There is no conversion to seconds or identification of $\bg$.
+
+The original discovery columns gave conflicting labels under two registration rules. A minimum-displacement registration found 4 of 11 and 11 of 14 positives in the two discovery files. Composing local rotations gave 0 of 10 in each. We therefore use a specified set of allowed registrations and a worst-case decision. Intermediate columns A--F were held out for a previous phase test, then inspected. Protocol \ttt{CYCLIC.md} reuses them all for an exploratory detector study. It creates no independent holdout.
+
+Remove the numeric header. Use contiguous complete rows in the half-open zero-based column ranges $[9,18),[18,27),[27,36),[36,46),[46,56),[56,66)$. Subtract each centroid. Cycle the lags $15,30,60,120$ starting at row zero, restarting one row after each endpoint. Drop incomplete final segments. A slot $i$ at initial position $x_i$ accepts a final particle $j$ at position $y_j$ under angle $\theta$ if $|x_i-e^{\mathrm i\theta}y_j|<\zeta\min_{h\ne i}|x_i-x_h|$. All slots must be simultaneously occupied. The disks are disjoint for our $\zeta<1/2$. In complex coordinates a nondegenerate feasible pair gives an arc with center $\arg(x_i\bar y_j)$ and half-width
+\[
+ \arccos\frac{|x_i|^2+|y_j|^2-r_i^2}{2|x_i||y_j|},
+ \quad r_i=\zeta\min_{h\ne i}|x_i-x_h|.
+\]
+Treat empty, full and zero-radius cases by direct inequalities. Sort arc endpoints and test an interior angle per sector. By strict feasibility no isolated solution is lost. Ignore an endpoint pair when no alignment is admitted. For each covered pair use as reference the requirement $\pi^2\ne\Id$ at \emph{every} admitted alignment. Require the same unanimity for a positive by either detector. The binary color order is fixed in the first frame of the group using the angular order outside the two innermost particles. For the alternative anchors rotate this list through all $m$ choices. This comparison needs one count \emph{per alignment}, not one count for an unregistered pair.
+
+The earlier eligibility screen, retained here, required at least 90\% of frames to have inner-to-outer extreme radius ratio below 0.7, and magnitudes of the two shell harmonics above 0.7 and 0.5. On a shell of $l$ particles the harmonic is the mean of $e^{\mathrm i l\theta_i}$. Other requirements included nonzero harmonics, distinct positions, adjacent displacements below 0.30 of the previous nearest-neighbor distance, and a scaled relative shell phase step below $0.75\pi$. The latter uses separately unwrapped harmonic angles divided by shell size, differenced between shells and multiplied by $\operatorname{lcm}(2,m)$. These are diagnostics for confusion of frames and tracking. They cannot exclude all subframe rearrangements.
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule
+Group&Frames&Covered&All shifts&Long&Binary FP&Binary FN&Parity FN\\\midrule
+A&362&7&7&1&0&0&0\\
+B&1,424&26&26&5&0&0&0\\
+C$^\dagger$&1,001&17&12&3&1&0&0\\
+D&1,336&23&23&0&0&0&0\\
+E&1,129&19&19&1&0&0&0\\
+F$^\dagger$&967&18&12&3&0&0&3\\\bottomrule
+\end{tabular}
+\caption{All covered pairs at $\zeta=0.45$ for the canonical anchor. All shifts counts pairs for which every candidate matching obeys the two-shell shift model. The daggers indicate groups failing the earlier eligibility checks. No odd-count false positive is possible without report errors.}\label{a:emp}
+\end{table}
+
+At $\zeta=0.45$ all 75 admitted pairs in A, B, D, E obey the cyclic condition. Both ideal rules recover 7 positives and 68 negatives for every anchor. This is required by the geometry once that condition is checked. For B, rows 47 to 107, five allowed matchings give binary counts of four throughout, and ternary changes $5,3,7,5,3$. C failed the phase and motion checks. The pair starting at row 795 with lag 120 gives a binary false positive at three of seven anchors. The canonical binary list $2,6,2,2,4$ never drops below two although the first admissible permutation $\mathtt{012375648}$ is a product of disjoint swaps. F failed shape and phase checks. In F all three positives at the primary tolerance are missed by the canonical parity rule.
+
+At $\zeta=0.35,0.49$ the four eligible groups still have 75 covered pairs each, with 12 and 6 positives, respectively. Both rules again agree with all references there. At $0.35$ canonical parity misses one in C and two in F. At $0.49$ the binary false positive in C persists and parity misses two in F. These are correlated comparisons on the same sequences. We make no population inference or independent-trial confidence claim. Inputs are generated by \ttt{plasma_io.py}, \ttt{alignment.py}, \ttt{phase.py} and \ttt{paint.py}. Outputs \ttt{par_tiles}, \ttt{par_confusion}, \ttt{par_data} retain every admitted matching, anchor comparisons and group totals.

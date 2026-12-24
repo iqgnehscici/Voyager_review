@@ -1,0 +1,45 @@
+\documentclass[11pt,a4paper]{article}
+\newcommand{\secmark}{S}
+\newcommand{\headkind}{Supplemental Material}
+\newcommand{\runningtitle}{Return fluctuations under spatial and temporal coarse graining}
+\input{../shared/layout}
+\usepackage{mathrsfs}
+\fancyfoot[L]{\footnotesize\sffamily\color{graytext}Voyager \enspace /\enspace 16 December 2026 \enspace /\enspace Research draft}
+\begin{document}
+\cover{Supplemental material}{When spatial coarse graining reverses\\a signature of collective motion}{Proofs, finite-resolution laws, computation and measurement}
+Two stochastic exchange mechanisms can share every single-tracer path law and every binary movie. We show how a susceptibility can distinguish them, why its sign can depend on a choice of spatial cells, and which time protocols prevent a reversal. The unit of analysis throughout the main results is a \emph{difference} between two mechanisms at matched single-particle transport. Neither variance itself can be negative. We write $X_B=N\Delta\chi_K$ at fixed lag and $X_B[\mu]=N\Delta_B[\mu]$ for a random lag, in the notation of the Letter.
+{\small\setlength{\parskip}{0pt}\tableofcontents\par}
+\smallskip\noindent\footnotesize
+\textbf{Reading guide.} Sections S1, S3--S12 give the sign theorem, the rescaling result and the numerical comparisons. S2 gives a limited-color measurement. S13 tests the signed statistic in six recorded particle series. S14--S22 develop local survival criteria, finite-time decision bounds and an endpoint diagnostic on measured grain positions. They are independent of the sign proofs. S23--S24 give the fixed-delay tracer bound, its sharp order, and a test with weighted detectors. The computational-complexity discussions in S11.2--S11.3 are optional. The data test compares endpoint descriptions. It cannot verify elementary rotation clocks or their Poisson character. All claims are made in the explicitly stated model. Proofs have been reviewed with AI assistance only.
+\normalsize\clearpage
+\input{01_excess}
+\input{02_current}
+\input{03_flow}
+\input{04_shutters}
+\input{twin}
+\input{decimate}
+\input{higher}
+\input{finiteRG}
+\input{profile}
+\input{grid}
+\input{bank}
+\input{protocol}
+\clearpage
+\input{slot}
+\clearpage
+\noindent\textsf{\color{teal}\bfseries ADDITIONAL RESULTS \enspace / \enspace LOCAL MODES, MOVIES AND TRAJECTORIES}
+\input{05_poles}
+\input{06_packing}
+\input{07_patterns}
+\input{08_clocks}
+\input{09_aperture}
+\input{10_growth}
+\input{11_controls}
+\input{12_tracks}
+\input{13_scope}
+\clearpage
+\input{closure}
+\input{ports}
+\bibliographystyle{apsrev4-2}
+\bibliography{../shared/references}
+\end{document}

@@ -1,0 +1,88 @@
+\section{The price of restricting the number of times in a moment}\label{sec:order}
+
+\subsection{What is optimized}
+A correlator of order $K$ uses an arbitrary function of at most $K$ predetermined readings. The times need not be adjacent, equally spaced within a correlator, or the same for different terms. In the weak local experiment take the linear span of all such functions, allowing the full covariance between them. This is low coordinate degree in the \emph{colors} \cite{Kunisky}. An increment or a waiting time is not a single color reading. We measure local squared sensitivity, the squared slope of the mean divided by the variance. It is the squared projection of the score for the best linear estimating function \cite{Projection}. We state exactly which limit is used.
+
+Take $n+1$ successive color readings at spacing $h$, at the symmetric null, and let $\mathcal W_{K,n}$ be this span in their complex $L^2$ space, centered. Let $\mathcal N_n$ be the span in \cref{eq:nuisance}. Define
+\begin{equation}
+ f_K=\lim_{n\to\infty}
+ \frac{\|\Pi_{\mathcal W_{K,n}\cap\mathcal N_n^\perp} S(V_\perp)\|^2}
+ {\|S(V_\perp)\|^2},\qquad
+ f_K^{\rm cal}=\lim_{n\to\infty}
+ \frac{\|\Pi_{\mathcal W_{K,n}} S(V)\|^2}{\|S(V)\|^2}.
+ \label{eq:frac}
+\end{equation}
+Including all such functions is generous. For example, the linear influence of a differentiable statistic of a fixed collection of stationary empirical moments or cumulants is in this span. Conversely finite sums over lags can be implemented by averaging positions, as the decomposition below shows. This definition concerns leading regular sensitivity in the iterated local limit. In \cref{sec:tables} we extend it to arbitrary rules on pooled tables with a fixed maximum lag. Neither result bounds nonlinear reconstruction from a growing time-indexed array or specifies computational complexity. Even with many preset delays per term, keeping $K$ small imposes a meaningful restriction.
+
+\subsection{An exact tensor decomposition}
+Average over cyclic relabelings. This preserves the score, nuisance and admissible spaces and eliminates the initial color. A Fourier monomial $\prod_{j=0}^{n}\exp(2\pi i k_j X(jh)/3)$ in the single-site color $X$ is invariant precisely when $\sum k_j=0\bmod 3$. Expressed in increments, it is $\prod_{i=1}^n u_{s_i}(d_i)$ with $u_s(d)=e^{2\pi i sd/3}$ and $s_i=\sum_{j\ge i} k_j\bmod 3$. The number of nonzero $k_j$ is the number of changes of
+\begin{equation}
+ (0,s_1,\ldots,s_n,0).
+ \label{eq:switch}
+\end{equation}
+This identifies the exact constraint in the conjugate coordinates. Complex conjugation preserves the subspace and the scores are real. Real linear statistics give the same supremum.
+
+Under the independent increment law, decompose functions orthogonally by the first and last nonconstant factors. A two-endpoint subspace has mean-zero factors at $i,j$, arbitrary interior and constants outside. A projection on that subspace takes expectations outside and centers the two endpoint characters. It preserves the order bound. Indeed truncation replaces a prefix or suffix by a direct change from or to zero, and subtracting the mean at an outermost slot just shortens the word. Neither operation increases the count in \cref{eq:switch}. In particular the moment space itself splits into these projections. Single-slot terms contain the marginal nuisance and have no overlap with the target. The other two nuisance coordinates are global over lengths, so the final orthogonalization must take place after summing lengths.
+
+For $g=C/\sqrt H$, $q=B/\|B\|_p$, define the normalized insertion tensor on $L$ interior increments by
+\begin{equation}
+ b_L=L^{-1/2}\sum_{k=1}^{L} g^{\otimes(k-1)}\otimes q\otimes g^{\otimes(L-k)} .
+ \label{eq:one}
+\end{equation}
+Here $g,q$ are orthonormal. Omitting the common normalized endpoints and irrelevant overall scales, the two nuisances and the target have respective interior vectors
+\begin{equation}
+ H^{L/2}g^{\otimes L},\qquad L H^{L/2}g^{\otimes L},\qquad
+ \sqrt{L}H^{(L-1)/2}b_L .\label{eq:nuisance3}
+\end{equation}
+At $L=0$ retain the first vector alone. At each $L$ there are $(n-L-1)_+$ equivalent terms. After division by $n$, the projected three-by-three Grams converge by dominated convergence, bounded by geometric sums with polynomial factors. For $K\ge2$ the projected two-nuisance rank is two. For example, use centered two-reading characters spanning adjacent and next-to-adjacent increments, take endpoint projections and use $\langle u_\pm,C\rangle_p=y\ne0$. Thus the Schur complement is continuous. $K=1$ has no signal. The limiting coefficients can be approached by retaining finitely many $L$ and then taking that truncation to infinity. At each length the optimal combination can be taken identical for all translations, since the endpoint spaces are orthogonal and the relevant vectors are translates. This proves existence in \cref{eq:frac} and the asserted connection to stationary averages.
+
+The relative mass over lengths in the efficient score is exactly
+\begin{equation}
+ \nu_L=L(1-H)^2H^{L-1},\qquad L\ge1 . \label{eq:gamma}
+\end{equation}
+The probability here is a fraction of squared score norm, not a waiting-time distribution. For $K\le3$ the calibrated score is orthogonal to the space by the equal three-time laws, hence both fractions vanish. For $K\ge4$ the $W=0$ statistic in \cref{eq:R} gives a nonzero signal. In particular $f_K$ need not be close to one merely because the population parameter is identified.
+
+\subsection{Two product bases with a changing reference frequency}\label{sec:prefix}
+The single-step character Gram has diagonal one and off-diagonal $a$. Start with a pointer $s=+1$ or $-1$ and take one of two Gram--Schmidt bases at each interior position. The pointer for the next basis depends on the \emph{basis label} just chosen, never on the data. Leaves of each construction are an orthonormal basis, because at the first differing choice two leaves have the same local basis. In either construction all one-site coefficients of $g,q$ are real and independent of $s$ by symmetry. Put $c=y/\sqrt H$. Then
+$\IP{u_\pm}g_p=c$, $\IP{u_0}g_p=ac$.
+
+\block{A space containing the signal accessible to the camera}
+Order the local basis as $(u_s,u_0,u_{-s})$ before Gram--Schmidt, and flip $s$ only on label 3. The third vector is orthogonal to $u_s,u_0$. Thus every nonzero coefficient of a frequency word on such a leaf must have frequency $-s$ at a label 3. These forced frequencies alternate. Under the squared coefficients of $g^{\otimes L}$ the labels are independent, with probabilities $(c^2,0,1-c^2)$. If $j$ labels are 3, at least $j-1$ interior changes are necessary. With boundaries one can do better.
+
+For centered endpoints use the isometric embedding
+\begin{equation}
+ u_s-a\longmapsto\sqrt{a(1-a)}\,|*\rangle+\sqrt{1-a}\,|s\rangle,
+ \qquad s\in\{+1,-1\},
+\end{equation}
+where the three displayed coordinate types are orthogonal. This follows from their Gram. The direction $d$ is proportional to $u_+-u_-$, so has no star component and divides its squared mass equally between the two signs. Discarding stars in either endpoint of a prospective statistic contracts its norm and preserves all inner products with \cref{eq:nuisance3} including the two endpoint factors. Start the interior pointer at the exposed left sign. The admissible image lies within
+\begin{equation}
+ j+\one_{\{\text{right sign differs from final pointer}\}}\le K-2 .\label{eq:cap}
+\end{equation}
+The last mismatch is a fair coin for all relevant Gram entries. Label 2 is assigned zero cost here, even when the insertion $q$ activates it. This is an enlargement, sufficient for a bound.
+
+\block{A space achievable by the camera}
+Use instead $(u_s,u_{-s},u_0)$, flip $s$ only after label 2 and assign costs $(0,1,2)$. In any word in the expansion of a leaf, a first label stays at $s$, a second can move from $s$ to $-s$ with one change, and a third can visit any frequency and return to $s$ with two changes. Joining these paths cannot increase their total cost. With arbitrary normalized $d$ endpoints reserve four further changes for the two outer boundaries and two joins. Thus all leaves of cost $\le K-4$ are achievable. For $g$ the probabilities are
+\begin{equation}
+ \pi_1=c^2,\qquad \pi_2=c^2(1-a)/(1+a),\qquad \pi_3=1-\pi_1-\pi_2 .
+\end{equation}
+Consequently, as $t\downarrow0$ the necessary count per slot on the pure product is $1-c^2=2t+O(t^2)$ in the first construction. The sufficient one is $\pi_2+2\pi_3=5t/2+O(t^2)$ in the second.
+
+\subsection{Computable bounds for every order}
+For either basis write $g_i,q_i$ for the local coefficients and $l_i$ for their respective costs $(0,0,1)$ or $(0,1,2)$. Introduce polynomials $P(z)=\sum g_i^2 z^{l_i}$, $Q(z)=\sum g_iq_i z^{l_i}$ and $U(z)=\sum q_i^2 z^{l_i}$. With $D=1-HP(z)$, $a_z=HP(z)$, the Gram of \cref{eq:nuisance3} summed over all lengths and weighted by total cost is the rational matrix
+\begin{equation}
+ {\cal G}(z)=\begin{pmatrix}
+ D^{-1}&a_zD^{-2}&\sqrt H Q D^{-2}\\
+ *&a_z(1+a_z)D^{-3}&\sqrt H Q(1+a_z)D^{-3}\\
+ *&*& UD^{-2}+2H Q^2D^{-3}
+ \end{pmatrix} .\label{eq:gf}
+\end{equation}
+A star in this matrix denotes the symmetric entry. The last diagonal has a same-position term and an ordered distinct-position term. They follow by differentiating the geometric series once and twice. For example $\sum_{L\ge1}L(HP)^{L-1}=D^{-2}$. The $L=0$ contribution cannot be dropped in the top left.
+
+For a positive semidefinite three-by-three matrix $M$, write $\mathcal S(M)=\min_{u,v}(u,v,1)M(u,v,1)^\top$. Let $[z^{\le j}]$ denote the sum of Taylor coefficients through order $j$ taken entrywise, zero for $j<0$. Subtracting nuisances once globally gives
+\begin{equation}
+ (1-H)^2\mathcal S\big([z^{\le K-4}]{\cal G}_{\rm ach}(z)\big)
+ \ \le f_K\le\
+ (1-H)^2\mathcal S\big([z^{\le K-2}]\tfrac{1+z}{2}{\cal G}_{\rm cap}(z)\big).
+ \label{eq:finite}
+\end{equation}
+The upper bound uses the contracted statistic in \cref{eq:cap}, whose nuisance inner products are unchanged. The lower bound uses an actual subspace. Real parts suffice for real measurements. When there is no label 3 in the achievable basis, $g$ and $q$ project to proportional vectors inside $\operatorname{span}(u_+,u_-)$. This explains why the constructive Schur bound vanishes at orders four and five even though a strided four-reading statistic works.

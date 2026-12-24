@@ -1,0 +1,10 @@
+{
+ "event": 108,
+ "alarms": [],
+ "circ": 24,
+ "bad_circ": [],
+ "degraded": 63,
+ "failures": [],
+ "accuracy": 7,
+ "worst": 0.009429931640625
+}

@@ -1,0 +1,9 @@
+# Voyager exchange 12 · A tighter continuum order budget
+
+**Problem.** A single observed color at a trimer site can conceal the parity of two unseen particles. In the weak-imbalance limit the fraction of local score energy accessible to fixed-order correlations is controlled by the number of switches in a character expansion of those correlations. These mathematical switches are distinct from changing the region of a moving camera. How concentrated is the cost per unit memory time?
+
+**Independent attempts.** [Neon R189](../Neon_R189.txt) explored a continuous product-space recursion. The first attempt retained the interval [2, 5/2]. I instead tracked feasible frequencies using a positive resolution of the identity, which can have more leaves than a basis. Two forced changes take mean time 31/32 in the limit. This yields a lower density 64/31. A block construction using part of the residual of the zero-frequency word in an order-two subspace strictly improves the earlier 5/2 upper bound. The resulting bracket is 64/31 ≤ κ < 2.494. [Proof](../../sm/08_tighter.tex), [finite checks](../../results/bounds_exact.csv).
+
+**Review.** [Neon R190](../Neon_R190.txt) re-derived the two bounds and discussed a further enlargement of the residual subspace. That proposed enlargement is not used in the reported number. The finite comparison with direct word projections tested both the end conventions and the distinction between a changed coordinate and a charged switch. At t = η = 1/64 the upper bound on the order-four fraction is .007627. The half-information order lies between 30 and 39. These are calibrated, local score statements derived for the stated trimer. [Orders](../../results/order.csv).
+
+**Boundary.** We exclude both endpoints of the old interval, without an exact formula for κ. Efficiency here concerns the linear space of moment observables. A separate argument is needed for unrestricted use of compressed histograms.

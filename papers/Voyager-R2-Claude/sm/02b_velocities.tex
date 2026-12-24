@@ -1,0 +1,30 @@
+\pstart
+\subsection{A finite control for the initial velocity constraints}\label{sec:kac}
+
+The simulated velocities are dependent before any force acts. Here we bound what these correlations can do on their own. This is a post-outcome implication of the same confidence limits. It uses an established spectrum for the uniform energy and momentum sphere.
+
+Assume unit masses, $k\ge5$ and three velocity components per particle. At a fixed start draw $v$ uniformly subject to $\sum_i v_i=0$ and $\sum_i |v_i|^2=3(k-1)T$, $T>0$. Write $\nu$ for the common marginal. On the centered subspace of $L^2(\nu)$ set
+\[
+ (Kf)(w)=\E[f(v_2)\mid v_1=w],\qquad
+ -\frac1{k-1}\,\mathrm{Id}\preceq K\preceq
+ \frac{5k-3}{3(k-1)^3}\,\mathrm{Id}.
+\]
+$K$ is self-adjoint by symmetry. The inequalities use the two-velocity correlation spectrum of Carlen, Geronimo and Loss \cite{cgl}. Rescaling the sphere only changes velocity units. The negative eigenvalues for linear velocity and centered squared speed and the largest nonconstant eigenvalue follow from Eqs.~(7.10)--(7.11), Lemma 7.2 and Theorem 8.1 of their preprint. We use no collision model from that work.
+
+For a cell of size $n$ and arbitrary centered functions $g_i(v_i)$, the variance of the sum is the quadratic form on their direct sum with identity diagonal and $K$ off the diagonal. Resolve the particle index into the constant vector and its orthogonal complement. The two operators are $\mathrm{Id}+(n-1)K$ and $\mathrm{Id}-K$. Therefore
+\begin{equation}
+ \Var\left(\sum_{i\in b}g_i(v_i)\right)
+ \le \kappa(n)\sum_{i\in b}\E g_i(v_i)^2,\qquad
+ \kappa(n)=1+\max\left\{\frac1{k-1},\frac{(n-1)(5k-3)}{3(k-1)^3}\right\}.
+ \label{eq:kac}
+\end{equation}
+For $n=1$ only the constant direction exists, and the bound can be replaced by one.
+
+Suppose $U_s$ orders the regional means and the conditional velocity law given $U_s$ is the same sphere law. Given $U_s,v$, assume independent responses with probabilities depending on $U_s$, the initial structure and $v_i$ only. The conditional variance of $Y_b$ is a sum of the expected private variances and the variance of the sum of the probabilities. Apply Eq.~\eqref{eq:kac} to their centered versions and then total variance. This yields $V\le\kappa(k) H$, hence $\delta\le\kappa(k)<1.00041$ at $k=4096$. Both limits in Table~\ref{tab:exact} at 380 exclude this mechanism. The bound permits nonidentical nonlinear responses and includes free ballistic translation. It does not cover interacting motion or a clock that changes the conditional velocity law. In particular, a nonconstant deterministic clock extracted from the initial velocities cannot leave their joint conditional distribution unchanged.
+
+\lead{A different bound without clock independence}Let $\phi_s$ take values in any chain of ordered vectors. It can depend on the velocities. Write $Y_b=\phi_{s,b}+G_{s,b}+e_{s,b}$ with $G_{s,b}=\sum_{i\in b}g_{s,i}(v_i)$, the functions centered and fixed for each start. Assume the budget $\sum_{s,i}\E g_{s,i}^2\le I$. Evaluate the distance of $x$ to $\sg$ at $\phi_s-\phi'_s$ and use the triangle inequality in the direct sum of the two-copy $L^2$ spaces. The pooled error vector $(G_s-G'_s)_s$ has expected squared Euclidean norm at most $2\kappa(k) I$ by Eq.~\eqref{eq:kac}. Thus, at $\Pi_*$,
+\[
+ \sum_{s,b}\Var_s(e_{s,b})\ \ge\
+ I\left(\sqrt{\delta}-\sqrt{\kappa(k)}\right)_+^2.
+\]
+This concerns additive approximation with an explicit budget. Arbitrarily large canceling terms or a nonlinear joint dependence on a velocity-dependent clock and the local velocity lie outside this statement.

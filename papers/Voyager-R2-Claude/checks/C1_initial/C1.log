@@ -1,0 +1,56 @@
+C1 3 15 5
+C1 4 15 15
+C1 5 15 52
+C1 6 15 203
+C1 {
+  "counts": {
+    "merges": 16848,
+    "direct": 4608,
+    "static": 35200,
+    "driven": 8800,
+    "host_views": 4400
+  },
+  "max_differences": {
+    "dose": 4.440892098500626e-16,
+    "merge even": 1.6653345369377348e-16,
+    "merge odd": 2.220446049250313e-16,
+    "subgroup f": 1.9317880628477724e-14,
+    "subgroup p": 6.5503158452884236e-15,
+    "one-vector law": 2.168404344971009e-19,
+    "sign": 3.4416913763379853e-15,
+    "tracer operator": 6.106226635438361e-15,
+    "det identity": 2.5792701308091637e-12,
+    "replica": 0.00889019790959722
+  },
+  "majorities": 6760,
+  "majority_views": 845,
+  "views_missed": 0,
+  "positive": 6550,
+  "false_positive": 0,
+  "reversals": 100,
+  "spurious_reversal": 0,
+  "max_bound_error": 1.1102230246251553e-13,
+  "max_upward_error": 1.5210055437364665e-13,
+  "driven_naive_false_positive": 3782,
+  "driven_replica_false_positive": 0,
+  "driver": {
+    "p": [
+      0.132651,
+      0.24509799999999998,
+      0.127449,
+      0.122451,
+      0.244902,
+      0.127449
+    ],
+    "W": 0.112455,
+    "W2": -0.026464514958
+  }
+}
+Traceback (most recent call last):
+  File "/LOCAL_USER/Documents/Voyager/Voyager-R2/code/parity.py", line 145, in <module>
+    if __name__=="__main__":checks()
+                            ^^^^^^^^
+  File "/LOCAL_USER/Documents/Voyager/Voyager-R2/code/parity.py", line 143, in checks
+    assert max(v for k,v in dev.items() if k!='det identity')<1e-12 and dev['det identity']<1e-10
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError

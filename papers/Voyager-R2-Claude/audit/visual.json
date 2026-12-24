@@ -1,0 +1,166 @@
+{
+  "edition": "R2",
+  "files": {
+    "mixing/Mixing.pdf": {
+      "sha256": "f51a839ada5a58e4ffcdfb1acce84659fcf144a7718d305e4f85e6ad1fff5830",
+      "compiler": "pdflatex",
+      "byte_equal": true,
+      "warnings": [],
+      "pages": 4,
+      "text": "aefb097cd471b6bf3307455dc1785bfeca6ca99c45aef5394248551309c73424",
+      "render": "bfaa93d38ef0d7d158e45e8fb9c5aeacfa416166b7618d35c1a0a1d305d33253",
+      "visual_and_text_equal": true
+    },
+    "mixsm/MixingSM.pdf": {
+      "sha256": "1ad76362d4ebeee0ab3d6283fcbeee60a7d3e26c6103a2d188c7d587e44e0f1c",
+      "compiler": "pdflatex",
+      "byte_equal": true,
+      "warnings": [],
+      "pages": 45,
+      "text": "8ed25a458d0b4d42a0b24d5a09e8dbd08b339085a7983aa703fc66846c29ef3d",
+      "render": "5320d367000fb8da7882ac918d5c37cd71c2d7258ad95b6eb4e25fc0b7bcd98e",
+      "visual_and_text_equal": true
+    },
+    "paper/Letter.pdf": {
+      "sha256": "6e1e873971884e19a52358000e1ac7051d406f956d8d611a6ad71109a33c4d79",
+      "compiler": "pdflatex",
+      "byte_equal": true,
+      "warnings": [],
+      "pages": 4,
+      "text": "090b8cc9017a3d1d36fa326b969505e347892f3127f091f39598b8a422cee7bd",
+      "render": "b94c353e70431e250916db86e57ce24bdd0f70839009fc40940ed63b65f1d820",
+      "visual_and_text_equal": true
+    },
+    "sm/SM.pdf": {
+      "sha256": "23513f43a78c53f5ef5273e73082ab2d3bd94eba2bf0f80f98295cb74c850fef",
+      "compiler": "pdflatex",
+      "byte_equal": true,
+      "warnings": [],
+      "pages": 39,
+      "text": "9de15e9e45f32048b0d8c4110f49db3d003babc5619145fbf8f3f94b7881cee9",
+      "render": "0d1abf341a2ec913207ea147a9f8b96c6f4f3ced7702d15b65f453cff8efe765",
+      "visual_and_text_equal": true
+    },
+    "palette/Palette.pdf": {
+      "sha256": "c34a4c6d111bf32cf29f23ebea1caca14a24c0873ac64a46e0615c6862f9a73c",
+      "compiler": "pdflatex",
+      "byte_equal": true,
+      "warnings": [],
+      "pages": 4,
+      "text": "6be97c7e4f6ef2fceb2b1939f2e729ca063850d5fa4dc854f00ddd8d7199cc37",
+      "render": "1cc28e9e4b22ae63dd942d3a013e5d44ae8f0459e219ee49a9593d27c21ee9fb",
+      "visual_and_text_equal": true
+    },
+    "palsm/PaletteSM.pdf": {
+      "sha256": "e5a8d30976793acc920b0da4f0016323fd9fb565034bb295aead4357943cf983",
+      "compiler": "pdflatex",
+      "byte_equal": true,
+      "warnings": [],
+      "pages": 36,
+      "text": "55d0a9d35b248174593a1216bfabbfd4e7d119900ad45a07afed52c663c9e6d0",
+      "render": "3dfefc167dfb150e0cf1b63a2e2ae7c5a5ae8cc1f71db883e330fb25f7b63da1",
+      "visual_and_text_equal": true
+    },
+    "ranking/Rank.pdf": {
+      "sha256": "358a9844edc514922b65f7e8f782bdf2e3966b27bf812e775b1d9c3a23e6e20c",
+      "compiler": "pdflatex",
+      "byte_equal": true,
+      "warnings": [],
+      "pages": 4,
+      "text": "ee147cb51980d4bb949367fb9914cb020c3fcc20bdfd8ca537b735f4c0bfbe07",
+      "render": "f25bd87e9bd99e6b87b60bb9697acee64a8d9a521a4e43f7469cb0145672b3ca",
+      "visual_and_text_equal": true
+    },
+    "ranksm/RankSM.pdf": {
+      "sha256": "38ef2299deae823f3fa8c7a5575b1b130bd277e1cc3c1eea55ef3943e590d3c3",
+      "compiler": "pdflatex",
+      "byte_equal": true,
+      "warnings": [],
+      "pages": 56,
+      "text": "1cb5352db9b8c6264123f76217c87b0e64b52495594f9266ba7693c289d9ec4f",
+      "render": "5973238f8e4c5e17e7e63ee4df150235e96b22bf594774ce2d0507ebf32b377e",
+      "visual_and_text_equal": true
+    },
+    "guide/Guide.pdf": {
+      "sha256": "c927f580a5af93c7ee311353eddec7529c8ed8f3d407a5f14801d91a5b57eaba",
+      "compiler": "xelatex",
+      "byte_equal": true,
+      "warnings": [],
+      "pages": 100,
+      "text": "cb810195c10c6f7ec3307f85abb3b6c9cd4cba8c5bce30cc67e1e86276f04a96",
+      "render": "a26cb754c67469e16275522878b9b31df727981b3905276dd31605b119f29226",
+      "visual_and_text_equal": true
+    },
+    "companion/Exchange.pdf": {
+      "sha256": "6e8a1d254f924386614213b72d67cf6f9d108878b9a6cc15fcad8dc51b2c6ff2",
+      "compiler": "pdflatex",
+      "byte_equal": false,
+      "warnings": [],
+      "pages": 17,
+      "text": "b82d3ff3a9822f5f1bc5a45359e531113a4c8026c809688fa2e2876ff2668308",
+      "render": "a4fcd05073005321677ce3b856a47bc6faf785882421a155c203f5c6c887e709",
+      "visual_and_text_equal": true
+    },
+    "detector/Detector.pdf": {
+      "sha256": "ce4763100f05378ceae0f1531bfbeaa3ba7e8596b8475a4e9ec9ba56ff519373",
+      "compiler": "pdflatex",
+      "byte_equal": true,
+      "warnings": [],
+      "pages": 33,
+      "text": "e4bc8d589e5adc70f5d9deb5516c67b2d2aa16c41bf0bb9760c62721078a5dd7",
+      "render": "428e73efacf1de8b410aca9cc96612140d2a80a871899fb11a1f2f1503b17ad5",
+      "visual_and_text_equal": true
+    },
+    "detector/Twins.pdf": {
+      "sha256": "5c8ffa6059971893110955908e2a36b758665dedd2cad1bfb54b49f1b50843bc",
+      "compiler": "pdflatex",
+      "byte_equal": true,
+      "warnings": [],
+      "pages": 7,
+      "text": "6abff134d54003e7e8e3feedc6b7e539e18a7efb0262df4023df185e60fe2fa4",
+      "render": "644a37d0a939ea81629671973118571cc4e87b89959256c3bdfeaf5ee5e9a9ee",
+      "visual_and_text_equal": true
+    },
+    "intervention/Assignment.pdf": {
+      "sha256": "331f24b7a804f2dcf75a73e9ac73e3d0c29997f77badd56c37a6bee4d19d880a",
+      "compiler": "pdflatex",
+      "byte_equal": true,
+      "warnings": [],
+      "pages": 8,
+      "text": "674f82f3dcdc9e1736b5f2d60529a75c0a2d064c717873e282f5c0ace4b67ada",
+      "render": "825cb925f2ec13a2353eda2502d69ddc90f2f668382f3b4038132276b3e41213",
+      "visual_and_text_equal": true
+    },
+    "intervention/Return.pdf": {
+      "sha256": "44b030b991c82de1c5c38edac5cb2986e92dffeefce198195ad80bb6aa6f324f",
+      "compiler": "pdflatex",
+      "byte_equal": true,
+      "warnings": [],
+      "pages": 19,
+      "text": "9c750930bf0f9eefc3afedb712a536d31ebb4df13fdd9fb64f44ce83c436a902",
+      "render": "1b48304382a764a084f9152bf3bb51578754b5400c22fdf04677e38aada23afd",
+      "visual_and_text_equal": true
+    },
+    "timing/Timing.pdf": {
+      "sha256": "737670c59fc73ca6b6da4a3a3b8f19a4d0555f014e86b042295dec901efa6f15",
+      "compiler": "pdflatex",
+      "byte_equal": true,
+      "warnings": [],
+      "pages": 15,
+      "text": "bbd1c521ff84986a137f18bcb51b47101fb24f26b1e8cd5b0ebe361da39bd994",
+      "render": "899ae209d43a37ac4f432dd57ddd270dec8932c098672ce1bb484937cf2dd612",
+      "visual_and_text_equal": true
+    },
+    "stats/TimeTags.pdf": {
+      "sha256": "7ce2fe44b780867cb8b51ed0d027bf00ea877599c15b1edb0a8216651704fdac",
+      "compiler": "pdflatex",
+      "byte_equal": false,
+      "warnings": [],
+      "pages": 4,
+      "text": "a39f22a318104f4dd26bfadac27b4e27a51a69181ec96f027f6972566e8a50ae",
+      "render": "018ae7cb1c830c189e0a41ab8b29691bd0d608418b96b3dcd532712ab7b68d55",
+      "visual_and_text_equal": true
+    }
+  },
+  "renderer": "pypdfium2 5.13.0"
+}

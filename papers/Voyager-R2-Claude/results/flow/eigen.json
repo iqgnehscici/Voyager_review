@@ -1,0 +1,36 @@
+{
+ "cases": [
+  {
+   "n": 3,
+   "states": 55,
+   "binary_constraints": 290,
+   "invisible": 21,
+   "eigenvalue": 0.05555555555555555,
+   "eigenexact": true,
+   "all_binary_exact": true,
+   "variance_exact": "4374/245",
+   "competitor_signed": -0.11111111111111115,
+   "competitor_relative": 2.000000000000001,
+   "rev_err": 3.2338521298944223e-16,
+   "invar_err": 6.278224626038716e-16
+  },
+  {
+   "n": 6,
+   "states": 406,
+   "binary_constraints": 5350,
+   "invisible": 231,
+   "eigenvalue": 0.008888888888888889,
+   "eigenexact": true,
+   "all_binary_exact": true,
+   "variance_exact": "1366875/99008",
+   "competitor_signed": -0.004444444444444452,
+   "competitor_relative": 0.5000000000000009,
+   "rev_err": 9.468930664968335e-16,
+   "invar_err": 1.293782380990967e-15
+  }
+ ],
+ "off_calibrated_check": [
+  1.0024378173892508e-16,
+  1.4198178020113396e-16
+ ]
+}

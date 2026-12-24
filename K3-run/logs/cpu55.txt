@@ -1,0 +1,13 @@
+HS55 80 raw 0 1.0
+HS55 80 group 0 1.9
+HS55 80 paired bootstrap 200 6.7
+HS55 80 paired bootstrap 400 10.9
+HS55 80 paired bootstrap 600 15.1
+HS55 80 paired bootstrap 800 19.3
+HS55 80 paired bootstrap 1000 23.5
+HS55 80 paired bootstrap 1200 27.7
+HS55 80 paired bootstrap 1400 31.9
+HS55 80 paired bootstrap 1600 36.1
+HS55 80 paired bootstrap 1800 40.3
+HS55 80 paired bootstrap 2000 44.5
+Verified base design HS55 80 {'raw': 0, 'group': 0, 'E2': 2000, 'E4': 2000, 'rawW': 2000, 'rawD': 2000, 'cageW': 0, 'cageD': 2000, 'transferW': 2000, 'transferD': 2000, 'physics': 0, 'L': 0, 'transfer': 2000, 'joint_available': 0}

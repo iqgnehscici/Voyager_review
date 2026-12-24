@@ -1,0 +1,43 @@
+\pstart
+\section{Reproduction and cross-reference guide}\label{s:sources}
+
+\begin{center}\small
+\begin{tabularx}{\linewidth}{@{}p{.36\linewidth}Xl@{}}
+\toprule
+Question & Mathematical location & Calculation\\
+\midrule
+Binary versus multicolor information & S1--S3 and \eqref{eq:stats} & T41\\
+No three-color decoder on the full class & \eqref{eq:lower} and S5 & T43, S14\\
+A budget that ignores arbitrarily fast dimers & \eqref{eq:V}, Proposition~\ref{prop:activity}, S6 & T45\\
+Normality of a growing contrast & Theorem~\ref{th:linear} and S8 & proof only\\
+How much fourth color is needed & S4, S9 and \eqref{eq:XY} & T44\\
+Which errors limit the readout & S10--S11, \eqref{eq:blind} & T45, descriptive\\
+Constraint on a single deficit difference & S12--S13 & T46\\
+Interpretation and assumptions & S16 & no physical data\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\lead{Numerical implementation}
+T41, T43, T44 and T45 use exact continuous-time models. Given the total number of attempts of a superposition of independent Poisson clocks, draw its marks independently in chronological order from their relative intensities. For a common swap fraction $\theta$, this count has mean $m(2+\theta)$ and the probability of a swap is $3\theta/(2+\theta)$. An edge can be drawn once using its unique up base and one of its three sides. For a turn choose the support with probabilities $(1\pm u)/2$ and the two senses with equal probability. In an isolated hot triangle use the three-site endpoint probabilities in S4 and for an isolated dimer the odd parity probability. Interacting turns in the lattice are always composed in order for the main readings. The event simulation avoids a time mesh. Pseudorandom sampling and floating arithmetic are used. Large arrays are handled by recording sites touched by the event list, leaving untouched entries implicit. The direct checks on small systems build full permutations independently from the event list. Both margins are checked.
+
+T41 uses driver prefix \code{trimer}, T43 \code{palette}, T44 \code{rare}, T45 \code{stress}. Each has a grid or design program, C++ simulator, Python scoring program and directory of the same name in \code{results/}. The exact input streams are in \code{paths.in}. Batch seeds for the C++ MT19937-64 generator were drawn using PCG64 with seeds 621411, 621431, 621441 and 621451, respectively. T45 uses 621452 for reporting draws. T41 uses 64 batches per law and setting. T43--45 each have 32 batches of 128 per law and setting. The post-scoring analyses are \code{rare_cross.py} and \code{stress_spill.py}. For T46 run \code{front.py}. All radial results are in \code{results/front/}. The plotting script \code{color_plots.py} reads these tables for the main and supplemental figures. Its schematic evaluates \eqref{eq:codes} and S9 on 36 sites. Details of C++ library dependence and portable replay are in \code{REPRODUCE.md}. Data in \code{results/} include the failed small cases, confusion probabilities, all error settings and diagnostic contrasts. Use these tables to reproduce plots without a large array in memory.
+
+\lead{Inference}
+Each prospective exercise has its own locally recorded protocol and digest. These are integrity checks, not external registrations. Pointwise binomial intervals are equal-tailed exact intervals, except where explicitly one-sided with the family allocations above. If $k$ successes are observed out of $n_0$ with error allocation $\alpha_0$, take the lower $\alpha_0$ quantile of $\operatorname{Beta}(k,n_0-k+1)$ and the upper $1-\alpha_0$ quantile of $\operatorname{Beta}(k+1,n_0-k)$, with the natural limits at zero and $n_0$. The two-sided choice uses $\alpha_0=.025$. Bonferroni within a named family needs no independence across paired maps. Nothing combines successive developments into a single simultaneous confidence claim.
+
+\begingroup\small
+\begin{thebibliography}{10}
+\bibitem{bernu} B. Bernu and D. M. Ceperley, \href{https://doi.org/10.1088/0953-8984/16/11/018}{J. Phys. Condens. Matter \textbf{16}, S701 (2004)}.
+\bibitem{lai} H.-H. Lai, \href{https://doi.org/10.1103/PhysRevB.87.205131}{Phys. Rev. B \textbf{87}, 205131 (2013)}.
+\bibitem{kov} Y. Kovchegov, \href{https://doi.org/10.1016/j.spa.2005.03.003}{Stochastic Process. Appl. \textbf{115}, 1233 (2005)}.
+\bibitem{bbl} J. Borcea, P. Br\"and\'en, and T. M. Liggett, \href{https://arxiv.org/abs/0707.2340}{J. Am. Math. Soc. \textbf{22}, 521 (2009)}.
+\bibitem{vandenberg} A. Vandenberg-Rodes, A limit theorem for particle current in the symmetric exclusion process, \href{https://arxiv.org/abs/1002.4148}{arXiv:1002.4148}.
+\bibitem{ghosh} S. Ghosh, T. M. Liggett, and R. Pemantle, Multivariate CLT follows from strong Rayleigh property, \href{https://arxiv.org/abs/1607.03036}{arXiv:1607.03036}.
+\bibitem{casini} F. Casini, C. Giardin\`a, and F. Redig, Density fluctuations for the multi-species stirring process, \href{https://arxiv.org/abs/2307.05111}{arXiv:2307.05111}.
+\bibitem{meer} B. van der Meer \emph{et al.}, \href{https://doi.org/10.1073/pnas.1411215111}{Proc. Natl. Acad. Sci. USA \textbf{111}, 15356 (2014)}.
+\bibitem{martin} W. J. Martin and B. E. Sagan, \href{https://doi.org/10.1112/S0024610705022441}{J. London Math. Soc. \textbf{73}, 1 (2006)}.
+\bibitem{simper} M. Simper, \href{https://arxiv.org/abs/2208.10700}{arXiv:2208.10700}.
+\bibitem{hodge} X. Jiang, L.-H. Lim, Y. Yao, and Y. Ye, \href{https://doi.org/10.1007/s10107-010-0419-x}{Math. Program. \textbf{127}, 203 (2011)}.
+\end{thebibliography}
+\endgroup

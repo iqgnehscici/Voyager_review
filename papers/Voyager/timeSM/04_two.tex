@@ -1,0 +1,85 @@
+\section{Two stochastic steps}\label{sec:two}
+\subsection{Matched steps give an integral of a derivative}
+Set the exposure to $s=1/2$, let $v_0=u-1/2$, and write $H(\lambda)=\E_{1/2}[\widetilde Z F]$ for equal stages. By \cref{eq:timer},
+\begin{equation}
+ H(\lambda)=\tfrac12[f(1/2+\lambda)-\lambda f'(1/2+\lambda)],\qquad
+ \frac{A(u)}u=\frac{v_0 A(2)}3+
+ 2v_0\int_{v_0}^{3/2}H(\lambda)\frac{\dt\lambda}{\lambda^2}.
+ \label{eq:invert}
+\end{equation}
+Differentiate $f(1/2+\lambda)/\lambda$ to obtain the second identity. All settings have $1\le\lambda/s\le3$. Sample $\lambda$ with density $.75/\lambda^2$ on $[.5,1.5]$. Estimate the integral by the empirical sum of $\one_{\lambda\ge v_0}\widetilde Z F$ divided by $.75$ times sample size. Use a separate exposure at 2 for the anchor. The random term has uniform expected supremum error $O(n^{-1/2})$. Indeed symmetrize with an independent copy, then use independent random signs. Given the observations, sorting by $\lambda$ makes the signed sums nested partial sums. The $L^2$ martingale maximal inequality bounds the expected maximal absolute sum by twice the square root of the sum of squared weights. Symmetrization costs at most another factor two. This proof holds with independent stratified draws of $\lambda$ having the right average design. Uniform confidence follows by repetition. A full time log can simulate the bit, but is not needed.
+
+\block{Calibration error in the matched-step formula}
+For a single exponential density $r e^{-rt}$, differentiating with respect to $\log r$ gives the density times $1-rt$. Its absolute integral is $2/\exp(1)$. Thus perturbing each log rate by at most $\eta$ costs at most $\eta$ in total variation per exponential. This holds for the capture and the two sequential waits, including unequal true rates near their programmed common value. A perturbation by $\eta$ in the flip probability adds at most $\eta$. Conditioning on the assigned settings, the joint observation changes by TV at most $4\eta$. Hence a corrected $H$ using the assigned flip rate has bias at most $8\eta/(1-2e_{\max})$. The independent anchor has bias at most $2\eta$. Since $v_0\int_{v_0}^{3/2}\lambda^{-2}\dt\lambda\le1$, the bias in the reconstructed $A$ is at most $(2+32/(1-2e_{\max}))\eta$ on the octave. This argument allows deterministic, setting-dependent inaccuracies with fresh independent trials and a fixed law of the endpoint given its true age. It gives a sufficient tolerance, without claiming necessity or cost-free calibration in a material. If an independent comparator is measured as well, add its bias bound.
+
+\subsection{A simple construction for finite rate ratios}\label{sec:bounded}
+First suppose $\miss>0$ and write $r_c=1+\miss$, $t=1/r_c$, $q=1-t$. Two shifted rates $u=s+\lambda$, $v'=s+r_c\lambda$ obey
+\begin{align}
+ \E_s[\miss\widetilde Z F/s]&=r_c f(u)-f(v'),\label{eq:survdiff}\\
+ f(u)&=t f(v')+q f(s)-q \E_s[(1-\widetilde Z)F/s].
+ \label{eq:interp}
+\end{align}
+The second formula is interpolation between $s$ and $v'$ with a random correction. In particular the linear part has nonnegative coefficients summing to one. The correction uses a \emph{completion}, whose probability at small $\lambda/s$ is quadratic.
+
+Here is an upper bound valid with all speed ratios in $[1/32,4]$. If $\miss<c\eps$, use the matched estimator. Changing only the density of the second waiting time changes the total variation distance by $O(\miss)$ uniformly in its rate. To see this, differentiate the density $b e^{-bw}$ in the log rate and integrate its absolute value, obtaining the finite expectation of $|1-W|$ for $W\sim\mathrm{Exp}(1)$. This bounds the bias uniformly, and $c$ can be made sufficiently small for any required accuracy.
+
+Otherwise let $J=\lceil8/\miss\rceil$, $\Delta=1/J$, and $u_j=1+j\Delta$ for $0\le j\le J+1$. Estimate $f(2+\Delta)$ from $n$ fresh observations there. Using $v'=u_{j+1}$, $u=u_j$, estimate backwards by \cref{eq:survdiff} with $\lambda=\Delta/\miss$. Use $\lceil n/J\rceil$ fresh observations for each increment. Each step scales the accumulated error by $t\le1$. The sum of variances of the independent increments is at most $C J^2\miss^2/n=O(1/n)$. The sum of squared ranges of their individual summands has the same bound. By summation by parts the maximum discounted error is at most twice the largest ordinary partial sum. Applying the exponential moment bound for bounded centered sums to the first crossing of a positive or negative threshold yields a tail $C e^{-cnx^2}$ at error $x$. Thus all anchors are accurate with no union bound in $J$. The number of queries is $O(n+1/\eps)$.
+
+For any desired node $u$ choose a stored anchor $v'$ with $v'-u\in[\Delta,2\Delta]$. Equation \eqref{eq:survdiff} expresses $f(u)$ as a discounted anchor and a fresh mean with range $O(\miss)$. Indeed $\lambda=(v'-u)/\miss\in[1/9,1/4]$, $s=u-\lambda\ge3/4$. These bounds and the extra anchor ensure that all ratios obey the promised limits. Conditional on accurate anchors the one-octave adaptive cost is $O(\eps^{-2}(1+m\miss^2))$, taking $n=C\eps^{-2}$ and using the finite selection argument for the fresh terms. The preset cost over $\ellb$ octaves is at most
+\[
+ C\ellb\eps^{-2}\{\log(2\ellb)+m\miss^2\log(2m\ellb)\}.
+\]
+Indeed a union bound is needed only over octaves for the shared anchors. Round-up costs are absorbed. This suffices when $e+\slo^2$ is bounded below by a positive universal constant, however small. It also suffices if $\miss\le 1/m$ since $m^{-1}\log(2m\ellb)\le C\log(2\ellb)$.
+
+\subsection{Arbitrarily slow timers and rare completions}\label{sec:rare}
+We supply the uniform improvement missing from the preceding argument. Assume $\miss>1/m$ and put
+\[
+ H_*=\max(128\slo,\sqrt e,1/m).
+\]
+When $H_*>1/256$, use \cref{sec:bounded}. For sufficiently small $\eps$ this is within a fixed factor of the desired order. We prove the remaining case $H_*\le1/256$. At rates $x\in[.5,2.5]$, $\lambda\le1$, the variance of $(1-\widetilde Z)F/x$ is at most $C(e+\lambda^2)$, because the probability of both steps by the exposure is
+\[
+ \frac{\lambda}{x+\lambda}\frac{r_c\lambda}{x+r_c\lambda}.
+\]
+This expression follows by conditioning on the two independent waits, or by integrating \cref{eq:timer}. The second moment obeys the same bound. Absolute values are bounded by a fixed constant. These properties remain true for a reference difference by independent subtraction.
+
+\begin{lemma}[A dense set of anchors]\label[lemma]{lem:anchors}
+At a cost $O(n+m^2)$, $n\ge C\eps^{-2}$, preset measurements give estimates of $f$ on a mesh covering $[.72,2.25]$ with no gap greater than $3\miss H_*$. Their maximal error is at most $C_1\eps$ except with probability $C_2\exp(-c n\eps^2)$. The constant $C_1$ can be made arbitrarily small at a constant cost. In particular, the estimates have expected maximal error $O(n^{-1/2})$ when $n$ is increased with the mesh held fixed.
+\end{lemma}
+\begin{proof}
+Begin with direct estimates on $.5,1,1.5,2,2.5$, each using $n$ trials. For an interval $[x,y]$ of length $h>H_*$ with known endpoint estimates, successively insert
+\[
+ y_i=x+t^i h,\quad 1\le i\le K=\left\lceil\frac{\log(3/2)}{\log(1+\miss)}\right\rceil,\qquad y_0=y .
+\]
+At step $i$ use \cref{eq:interp} with $s=x$, $\lambda_i=t^i h$ and right endpoint $y_{i-1}$. Retain all inserted values. The last point $y_K$ splits the interval into two with each daughter between $h/3$ and $2h/3$, since $t\ge1/2$. Recurse until widths are at most $H_*$. The terminal endpoints have gaps between $H_*/3$ and $H_*$. All design points are fixed in advance.
+
+A last pass is necessary. The first insertion sequence can leave its left subinterval almost empty. For each terminal interval $[x,y]$ intersecting $[.7,2.3]$ choose an already estimated terminal endpoint $z\in[x-2H_*,x-H_*]$. This exists by the mesh bound and the outer margin. With pivot $z$ start from $y$ and successively contract toward $z$ by factor $t$ until reaching or crossing $x$. At most $C/\miss$ new estimates are needed. Their rates belong to $[H_*/2,3H_*]$, and each new gap is at most $3qH_*$. This yields the required mesh. On all passes $\lambda/s\in[\slo,4]$.
+
+For the error budget, group interval widths in dyadic bins of order $b_*$. Count the last pass at width $H_*$. There are at most $C/b_*$ insertion sequences in a bin and only $O(1)$ such sequences along an ancestry, since lengths shrink by a factor at most $2/3$ and siblings have disjoint interiors. Use
+$\lceil n\miss h^{3/2}\rceil$ independent releases per insertion, replacing $h$ by $H_*$ for the last pass. The total over bins is at most
+\[
+ C\sum_{b_*}\left(n b_*^{1/2}+\frac1{\miss b_*}\right)
+ \le C'(n+m^2).
+\]
+The two endpoint errors contribute at most their larger absolute value, by convexity. Within one insertion sequence each new noise is independent, centered and enters with coefficient $q$. The total variance over a sequence of length at most $C/\miss$ is at most $C b_*^{1/2}/n$ because $e\le H_*^2$. Individual centered summands have size at most $C/(n b_*^{3/2})$. Discounting has a maximal cost of two by summation by parts.
+
+For clarity, the maximal Bernstein bound used here follows from the conditional moment generating function
+$\E e^{\theta X}\le\exp[\theta^2\E X^2/(2(1-|\theta|b/3))]$
+for a centered term $|X|\le b$, $|\theta|b<3$, by expanding the exponential. Multiply the normalized bounds to form a positive supermartingale, stop at the first crossing in either direction and minimize in $\theta$. At error $u b_*^{1/8}$ the failure bound within one sequence is at most
+\[
+ 2\exp\{-c n\min(u^2 b_*^{-1/4}, u b_*^{13/8})\}.
+\]
+For $u=C\eps$, the second term in the minimum is at least a constant times the first, since $b_*\gtrsim1/m$ and $\eps m^{15/8}\to0$. Union over the $C/b_*$ sequences per bin and sum over bins. For $n\eps^2$ sufficiently large, exponential decay in $b_*^{-1/4}$ absorbs the counts. The sum of errors on an ancestry is $O(u)$ since $\sum b_*^{1/8}$ is bounded. This proves the probability bound. For the expectation, direct integration of the Bernstein bound gives per bin
+$O(\sqrt{b_*^{1/2}\log(2/b_*)/n}+\log(2/b_*)/(n b_*^{3/2}))$.
+Its sum is $O(n^{-1/2})$ for $n\ge C\eps^{-2}$.
+\end{proof}
+
+\block{An arbitrary target from the stored anchors}
+Starting with $u_0=u\in[1,2]$, choose a stored $y_j$ at distance in $[\miss H_*,4\miss H_*]$ to the right of $u_j$. Put $\lambda_j=(y_j-u_j)/\miss$ and $u_{j+1}=u_j-\lambda_j$. Iterate for $J=\lceil\log_2(1/H_*)\rceil$ stages. The targets remain in $[.75,2]$ since $4JH_*\le1/4$. The mesh lemma therefore applies at every stage and the rate restriction holds. With $W_j=(1-\widetilde Z)F/u_{j+1}$ measured at $(u_{j+1},\lambda_j)$, \cref{eq:interp} gives
+\begin{equation}
+ f(u)=\sum_{j<J}t q^j f(y_j)
+    -\sum_{j<J}q^{j+1}\E W_j + q^J f(u_J).
+ \label{eq:cascade}
+\end{equation}
+The stored first sum has error bounded by the maximal anchor error. Estimate the remaining terms using a single fresh release by choosing one term with probability proportional to its bound on root mean square, namely $q^{j+1}H_*$ or $q^J$ up to a common factor. Divide by the selection probability and retain the sign. The sum of these bounds is at most $C q H_*$ because $q\le1/2$ and $q^J=q\,q^{J-1}\le2q\,2^{-J}\le 2q H_*$. The fresh term therefore has second moment $O(\miss^2 H_*^2)$. The random settings can be assigned before seeing data for any preset list of targets.
+
+Use the adaptive or preset search of \cref{sec:bands} with these fixed offsets and fresh terms. The price of the latter has $\miss^2 H_*^2=O(\beta^2+m^{-2})$ in place of $\miss^2$. The $m^{-2}$ contribution is absorbed in the base price. For preset designs a single set of anchors per octave, each with $n=C\eps^{-2}\log(2\ellb)$, suffices. This proves the two-stage upper bound of \cref{thm:general}. At $e=\slo=0$, a two-step clock requires no matching to achieve the log-time benchmark in order. This construction may require many programmed rates. Correcting even a small read error while retaining a mesh designed for a perfect instrument can incur large variance, as the checks below illustrate.

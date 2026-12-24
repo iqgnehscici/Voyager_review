@@ -1,0 +1,45 @@
+\section{What the detector is allowed to know}\label{p:contract}
+\subsection{Rearrangements and their net effect}
+An exchange clock has an assigned permutation of $N$ sites and a constant rate. On each ring of its Poisson process it sends the occupant at each site to its image. All clocks, observed for dimensionless duration $x>0$, are independent. Permutations multiply chronologically. Each rate is quoted in units of a fixed physical frequency $w$, so $x$ corresponds to waiting $x/w$. A zero rate suppresses a clock. The net permutation $\pi$ need not be an elementary event.
+
+Our principal class uses $N=3M$ and a symmetric nonnegative matrix $W$, with zero diagonal. The reference uses a transposition clock at each unordered edge, with rate $W_{ij}$. A change of mechanism is specified by a list of $g_f\ge0$ indexed by unordered triples. The changed model has rates
+\begin{equation}
+ W'_{ij}=W_{ij}-\sum_{f\supset\{i,j\}}g_f\ge0,\qquad
+ \text{each of the two cyclic turns on } f\text{ at rate }g_f.
+ \label{eq:main}
+\end{equation}
+Put $G=\sum_f g_f$. The test in the Letter has $G=0$ against $G=1$. In particular $W$ is a tracer rate matrix in both arms. A triangle with two colors has either no minority site or exactly one. In the second case the two possible moves of its minority occur at the two rates subtracted from swaps. Hence the entire binary transition generator agrees for every initial binary pattern. Overlapping substitutions present no problem since generators add. Equivalently, the difference on one triple is a signed sum over its six permutations, which kills every binary pattern because it has a transposition stabilizer. This is related to the exchange identity in two-component spin models \cite{Bieri}. We use permutation clocks on labeled sites in the sense of stirring processes \cite{Kovchegov,Aldous}. No coherent superposition is assumed.
+
+\subsection{A fresh three-color read}
+Each trial starts with a new independent assignment $c_i$ of a color to each site, uniform on $\{A,B,C\}$. Color follows the particle without disturbing it. Only the table
+\begin{equation}
+ D_{ab}=\sum_i\one\{c_i=a,\ c_{\pi^{-1}i}=b\}
+\end{equation}
+survives from the two images. The comparison thus requires a common registration of sites. A single sum of total intensity cannot implement this operation. The row and column margins agree, so
+\[
+ J=D_{AB}-D_{BA}=D_{BC}-D_{CB}=D_{CA}-D_{AC}.
+\]
+This is a skew contrast of a square table. Classical tests of such tables include Bowker's symmetry test \cite{Bowker}. The mechanism here is tested through the \emph{fluctuation} of the contrast. Its mean is zero in both arms. Sections S3 and S10--S12 explicitly mark a second painting convention, one of each color in each disjoint trimer. No controller may plant a special color at a suspected defect, retain a map of the assignments, or read out individual cells separately.
+
+A policy chooses $x$ from past tables and private randomness, obtains a new independent trial at $x$, and either repeats or returns a decision. Its two costs are the worst-case expectations of $R$ and $\sum_{j\le R}x_j$, with $R$ the almost surely finite number of trials. We charge all trials including calibration. The time objective is accumulated waiting, with no reset, read or paint overhead. These costs answer separate questions. An upper bound on both refers to one policy unless explicitly specified. We take each of the two error probabilities at most $.1$, not just their mean. For unknown $W$ both guarantees are uniform over the relevant class. Lower bounds may reveal the graph and the candidate changes to the observer.
+
+\subsection{Comparison inequalities used throughout}
+For a pair $P,Q$ of outcome laws, write $\TV(P,Q)=\|P-Q\|_1/2$,
+$\HH^2(P,Q)=1-\int\sqrt{\dt P\,\dt Q}$ and
+$\chi^2(Q,P)=\int(\dt Q/\dt P-1)^2\,\dt P$. We use
+\[
+ \tfrac12\TV^2\le\HH^2\le\min(\TV,\tfrac12\chi^2),
+ \qquad \KL(Q\Vert P)\le\log(1+\chi^2(Q,P)).
+\]
+These inequalities follow from Cauchy--Schwarz, pointwise comparison of square roots, and Jensen's inequality. A test attaining our targets requires $\TV\ge.8$ and relative entropy in either direction at least
+\begin{equation}
+ I_{.1}=.9\log(9)+.1\log(1/9)=.8\log 9
+ \label{eq:decisionkl}
+\end{equation}
+by mapping its data to the final decision.
+
+The divergences contract under a common channel. This follows by conditional expectation of likelihood ratios and convexity. For an adaptive schedule, ordinary conditional factorization adds the relative entropies with weights from the first law. For squared Hellinger distances subtract the affinity of the tree through query $j$ from its value through query $j-1$. The difference is the conditional $\HH^2$ integrated against the geometric mean of the two prefix laws, counting no more information after stopping. This geometric mean is at most the arithmetic mean. Thus a one-trial upper bound $a+b x$ on squared Hellinger distance yields the upper bound
+\[
+ a\,\max_i\E_i R+b\,\max_i\E_i\sum_{j\le R}x_j
+\]
+for the stopped experiment. These proofs first apply to a finite depth, with identical blank observations appended after stopping. Let depth grow. For almost surely finite policies the truncated decisions converge under both laws, which is enough for all the lower bounds here. This argument also justifies using statements about one conditional trial under a fixed, persistent unknown hypothesis.

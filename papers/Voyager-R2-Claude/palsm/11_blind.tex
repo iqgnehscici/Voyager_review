@@ -1,0 +1,63 @@
+\pstart
+\section{A four-color decision without prior error estimates}\label{s:blank}
+
+Keep $x$ and the permitted $k$ known and take \eqref{eq:triple}. This section does not assume rates of convergence toward those limits. Introduce a square of side $\ell'$ divisible by 3 and a smaller, protected region as in S9 inside it. Up to relative rounding put
+\begin{equation}\label{eq:M}
+ M=x(\ell')^2/3\sim\min\{kx/3,\sqrt m,x^{-1/2}\},\qquad
+ h=1/4,\quad H_0\sim hM .
+\end{equation}
+Round both sides down to multiples of three. Thus $M\to\infty$, $M/m\to0$, $Mx\to0$. In particular the side can be chosen on the lattice and at most $k$ sites of color 3 are used. The code in the square is R with the smaller patch at a proportional distance from the square's edge, using offsets divisible by three. Paint every exterior site color \emph{2}. It is the abundant reference symbol and serves a second role inside the coded square.
+
+\lead{Noiseless measurements under turns}
+Attempts across either interface have expectation $O(x\ell')=O(\sqrt{Mx})$. Intersections involving the coded square have expectation $O(Mx)$. With probability tending to one all observed changes come from isolated turns internal to the two regions. All movements wholly outside are invisible to the table. After merging 3 into 0 the inner faces have at most two colors, 0 and 1. Each visible turn there contributes equal deficits in these two bins. Every visible outer turn gives one deficit in each of the three merged bins. Therefore
+\begin{align}
+ & T=0\ \text{with probability tending to one},\qquad
+ H/\sqrt M\ \Longrightarrow\ {\cal N}(0,2(1-h)),\label{eq:blindSignal}\\
+ & D_f/M\ \longrightarrow\ 6(1-h)+4h,\qquad
+ (X,Y/2)\ \text{obeys \eqref{eq:sk} up to }o(1)\text{ in total variation}.\notag
+\end{align}
+Here $H=K_{20}-K_{02}$ on the merged table. The last two readings use the original unmerged table.
+
+\subsection{Reading the background}
+
+Estimate $d$ by the fraction $\hat d$ of all sites lost. Use the abundant row to estimate the false-positive probability per color,
+\[
+ \hat\beta=\frac{\sum_{j\ne2}\mathcal Y_{2j}}{3n_2}.
+\]
+Use only off-diagonal reports of the other three rows. Put $\hat Z_{ij}=\mathcal Y_{ij}-n_i\hat\beta$ for $i\ne2$, $j\ne i$. Complete each of these rows to zero sum by its diagonal, then complete row 2 by the column constraints. This recovers all 16 increments algebraically without enforcing nonnegative counts. Use hats for the corresponding linear contrasts, including $\hat D_f$ and the merged $\hat H,\hat T$. We prove the uniform bound
+\begin{equation}\label{eq:recon}
+ \|\hat Z-\alpha Z\|
+ =\Op\left(\frac{M}{m}D_f+\sqrt{(d+e)D_f+e(\ell')^2}\right).
+\end{equation}
+Conditional on $K$, the bias of $\hat\beta$ from $\beta$ is nonnegative and at most $D_f/(3n_2)$. Its variance is at most $C[(d+e)D_f+en_2]/n_2^2$ by the conditional bounds of S10. Since $n_2\sim N$, multiplication by $n_i\le(\ell')^2$ for the other rows gives at most the two stated orders. The same variance estimate applies directly to the individual off-diagonals with $n_i$ replacing $n_2$ in the numerator. Completion is a fixed linear map. There is no term of order $\sqrt{d N}$ from losses of unchanged labels.
+
+Write
+\[
+ r=M^{-1/2}+d+e/x,\qquad
+ \hat r=M^{-1/2}+\hat d+4\hat\beta/x .
+\]
+When $\E D_f=O(M)$, we have $\hat r/r\to1$ in probability. The inherited bias in $4\hat\beta/x$ is $O_{\mathbb P}(M/m)$, the fluctuation $O_{\mathbb P}(\sqrt M/m+\sqrt{(e/x)/m})$, and the remaining difference from $e/x$ is $-de/x=o(r)$. Also $\hat d-d=\Op(\sqrt{d/N})$. The bound $M\le\sqrt m$ makes all absolute stochastic errors $o_{\mathbb P}(M^{-1/2})$. On this scale \eqref{eq:recon} is $\Op(\sqrt{rM})$ since $M^2/m\le1$. When $\E D_f/M$ tends to infinity, \eqref{eq:size} and \eqref{eq:recon} imply $\hat D_f/M\to\infty$ in probability. In particular the reset noise there has scale $\sqrt{e(\ell')^2}=\sqrt{3(e/x)M}=o_{\mathbb P}(D_f)$. When the mean ratio tends to zero, $\hat D_f/M\to0$. Full activity matters here. The merged activity can conceal many true transfers between 0 and 3.
+
+\subsection{Using a single diagonal difference to rule out swaps}
+
+We need a stronger variance statement than \eqref{eq:area}, because $T$ is only one direction in the two-dimensional diagonal space.
+\begin{thm}[One-direction constraint]\label{th:angle}
+For any steady exchange graph of transpositions and any three classes, let $L=\E D>0$ and $v=\Var T/L$. As $v\downarrow0$,
+\begin{equation}\label{eq:angle}
+ \Var H/L\le C[\log(1/v)]^{-1/7}.
+\end{equation}
+The constant is uniform in the rates, graph and classes. If $v=0$ the left side is zero. No bound of the form $\Var H\le C'\Var T$ with an absolute constant holds.
+\end{thm}
+We prove the positive result in S12 and the negative one in S13. Neither exponent nor the constant in \eqref{eq:angle} is claimed optimal.
+
+Use the following three tests before looking at the local signal:
+\begin{equation}\label{eq:blind}
+ M\le\hat D_f\le10M,\qquad
+ \hat T^2\le\sqrt{\hat r}\,M,\qquad
+ \hat H^2> M[\log(\mathrm e+1/\hat r)]^{-1/8}.
+\end{equation}
+All must hold to allow turns. Otherwise choose $\Swap$. Here $\mathrm e$ is the base of natural logarithms. Under pure turns \eqref{eq:blindSignal}, \eqref{eq:recon} and $\alpha\to1$ prove passage in probability. For the local choice call $\hat X$ or $\hat Y$ small if its square is at most $\sqrt{\hat r}M$. Use the zero rule of S9 with \emph{small} in place of zero. Under turns an inactive true coordinate is zero with probability tending to one. An active one divided by $\sqrt M$ converges to a continuous, nondegenerate normal. Thus the decision succeeds.
+
+For swaps it suffices to treat subsequences with $\E D_f=O(M)$ by the full-activity check. If $\Var T>r^{1/4}M$, the standard deviation diverges and dominates both $\sqrt M\,r^{1/4}$ and $\sqrt{rM}$. Theorem~\ref{th:linear} makes passage of the $\hat T$ test improbable for any deterministic center. Otherwise consider $L=\E D\le\E D_f$. If $L\le r^{1/8}M$, use $\Var H\le C L$ by S3. If larger, $\Var T/L\le r^{1/8}$ and Theorem~\ref{th:angle} bounds $\Var H$ by $O(M[\log(1/r)]^{-1/7})$. Both bounds are little-o of the last threshold in \eqref{eq:blind}. Since $\E H=0$, Chebyshev and \eqref{eq:recon} give the result. This proves Theorem~\ref{th:main} subject to the next two sections.
+
+This asymptotic decision deliberately uses a slowly vanishing cutoff. It gives no useful uniform finite performance claim. The smaller arrays in S15 use a specified finite procedure, with its own calibration failures reported separately.

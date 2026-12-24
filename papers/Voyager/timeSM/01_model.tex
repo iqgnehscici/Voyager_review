@@ -1,0 +1,76 @@
+\section{Measurement and main result}\label{sec:sample}
+\subsection{One release}
+Choose an exposure rate $s>0$ and prepare a fresh system. Its age at readout is $T\sim\mathrm{Exp}(s)$ with density $se^{-st}$ on $t>0$. The recorded endpoint $F$ takes values in $[-1,1]$. Given $T=t$, its law is independent of all settings and of the timing hardware. Each release is fresh. Conditional on the past and the settings chosen for this release, its law is the specified single-release law. We define
+\begin{equation}
+ g(t)=\E[F\mid T=t],\quad A(s)=\E_s F,\quad f(s)=\frac{A(s)}s
+                =\int_0^\infty e^{-st}g(t)\,\dt t.
+ \label{eq:relax}
+\end{equation}
+This identity also describes stationary ages under independent Poisson resets \cite{Reset}. Independent replicas are essential here. Samples from a single reset trajectory need not be independent.
+
+A known reference $g_0$ has transform $A_0$ of the same form. Equivalently we may request independent releases from a second preparation with unknown $g_0$. We use $Y=A-A_0$. On a prespecified physical frequency band $[a,b]$ with $0<a<b$ and $B=b/a\ge2$, the test is
+\begin{equation}
+ H_0:\quad Y|_{[a,b]}=0,\qquad
+ H_1:\quad \sup_{s\in[a,b]}|Y(s)|\ge\eps .
+ \label{eq:hyp}
+\end{equation}
+Upper bounds hold without a sign restriction. Hard alternatives below have $Y(s)\ge0$ everywhere. By analyticity on $\Re s>0$, the null gives zero on the entire positive axis. We require both error probabilities at most $1/10$ uniformly. Other fixed errors below $1/2$ change constants. Reference responses can be subtracted exactly from estimates or evaluated using their own independent releases. For the latter all budgets include both arms up to an absolute factor of two.
+
+\subsection{The timing channel}
+In a blind release only $F$ is retained. A full log includes $T$. A comparison bit reports $\one_{T\le U}$ for a prespecified or randomly programmed threshold $U$ known to the observer. Randomizing $U$ is allowed separately on each release. No other event times are retained.
+
+A stochastic timer starts with the system. Read one bit $Z$ reporting whether the timer is still running at age $T$. With one exponential waiting step of rate $\lambda$ its survival curve is $p_\lambda(t)=e^{-\lambda t}$. With two sequential independent exponential waits of rates $\lambda$ and $(1+\miss)\lambda$, $0\le\miss\le1$, the curve is
+\begin{equation}
+ p_{\lambda,\miss}(t)=
+ \begin{cases}
+ [(1+\miss)e^{-\lambda t}-e^{-(1+\miss)\lambda t}]/\miss,&\miss>0,\\
+ (1+\lambda t)e^{-\lambda t},&\miss=0 .
+ \end{cases}\label{eq:timer}
+\end{equation}
+Conditioning on the first step and integrating its density gives this formula. The two-stage bit never reports which step is in progress. A known independent misread probability $0\le e\le e_{\max}<1/2$ gives $Z'$, and $\widetilde Z=(Z'-e)/(1-2e)$ is unbiased conditional on the true bit. The corresponding corrected completion is $1-\widetilde Z$. A single independent read error is assumed, with no latching errors or random unknown rates. We take
+\begin{equation}
+ \lambda/s\ge\slo,\qquad 0\le\slo\le1/32.
+\end{equation}
+The observer is free to vary both $s$ and $\lambda$ per release. All stochastic-timer upper bounds below only use $\lambda/s\le4$. A small $\slo$ allows a slow clock to be run over a short exposure. The cost of a more extensive calibration menu is not counted as an extra recorded bit. The choice of setting must be known at analysis.
+
+The random-age problem differs from learning a Markov transition matrix from a subsampled path \cite{RandomTimes}. A supplied comparator is related to current-status censoring \cite{Curr} and to one-bit communication with shared randomness \cite{OneBit}. Serial molecular clocks have experimental antecedents \cite{Serial}. Equation \eqref{eq:timer} is an ideal independent timing channel. None of these analogies identifies a particular material with this statistical experiment.
+
+\subsection{Costs}
+A preset schedule may be randomized independently of the unknown system, with no use of data to allocate the trials. An adaptive schedule may use past retained outputs and settings. Hidden ages, the running sum of waiting times, the times at which samples arrived and any side channel through the operation of the apparatus are unavailable unless explicitly recorded. In particular the decision to stop can depend only on retained information. We count either releases, or worst-case expected total \emph{serial} waiting time, with no overhead. The latter is the expectation of $\sum_i 1/s_i$ over chosen queries by conditional expectation. A hard cap on releases is attained by the upper bounds. Lower bounds also allow a worst-case bound on their expectation. All algorithms terminate almost surely. The elapsed-time objective gives no license to observe the unrecorded waiting time.
+
+\begin{center}
+\begin{tabularx}{\linewidth}{@{}lX@{}}
+\toprule
+Symbol & Meaning\\\midrule
+$\eps,\ a,\ b,\ B$ & Detectable excess, rate endpoints and rate ratio.\\
+$m=1+\log(1/\eps)$ & Order of the grid size per octave. Integer pulse counts below are chosen as small constant multiples of $m$.\\
+$k=\log(2m)$ & Order of the number of resolution levels.\\
+$\ellb=1+\log B$ & Order of the number of octaves. All logs are natural unless indicated.\\
+$v=e+\slo$ & One-stage noise and speed limitation.\\
+$\beta^2=\miss^2(e+\slo^2)$ & Two-stage mismatch penalty per fine node.\\
+$\asymp$ & Uniform upper and lower bounds up to finite positive constants, allowed to depend on $e_{\max}$ and the error target.\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\begin{theorem}[Reading the age of a release]\label{thm:general}
+As $\eps\downarrow0$, for all finite $B\ge2$, the minimax numbers of releases in \cref{eq:hyp}, divided by $\ellb/\eps^2$, have the following orders. Instrument parameters may vary with $\eps,B$ within the stated ranges.
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Time information & Adaptive & Preset\\\midrule
+None & $m$ & $m\log(2m\ellb)$\\
+One stochastic step & $k^2+mv$ & $(k^2+mv)\log(2m\ellb)$\\
+Two stochastic steps & $1+m\beta^2$ & $\log(2\ellb)+m\beta^2\log(2m\ellb)$\\
+One programmable comparison & $1$ & $\log(2\ellb)$\\
+Full log & $1$ & $\log(2\ellb)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+For the serial waiting objective replace $\ellb$ by $1$ in the whole formula and divide by $a$. The lower bounds allow any positive exposure rate. The upper designs use only $s\in[a/2,5b/4]$. This fixed enlargement leaves the claim for strictly in-band hardware open in general. For the programmed comparator we assume the threshold is executed exactly. A fixed known bit error in that comparison is also tolerable using the bounded out-of-band design below.
+\end{theorem}
+
+The statement is about worst-case detection, including changes of sign and interference between relaxation modes. Monotone autocorrelations from a fixed equilibrium observable, a single known decay pole, observing the hidden walker without any coarse graining, many synchronized readouts sharing one age, or a clock interacting with the sample define narrower or different problems. The supremum in \cref{eq:hyp} is not a pointwise estimation target at a supplied rate. For that easier target direct averaging at the requested $s$ already costs $O(\eps^{-2})$ without any clock.
+
+\block{Two limits of the result}
+At either fixed nonzero read error or fixed positive lower ratio, a one-step clock costs the same order as forgetting time. In the ideal limit $e=\slo=0$, one step still costs $k^2$ adaptively per octave, whereas two steps attain the logged rate even if their rates differ by a factor of two. Precision of the readout and access to rare events can therefore change the meaning of a clock mismatch. The experimental implications differ from simply increasing the alphabet of stored outcomes.

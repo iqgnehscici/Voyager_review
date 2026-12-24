@@ -1,0 +1,85 @@
+\pstart
+\section{A common submeasure for every private coloring}\label{s:lower}
+
+The obstruction is an overlap of \emph{integer table laws}. Convergence to Gaussian vectors, even with identical moments, would not exclude a decision based on microscopic lattice residues. We prove the result on a general class with no geometrical hypotheses.
+
+\subsection{Two ways to decompose a weighted graph into triangles}
+
+Let $z_f^a\ge0$ for $a\in\{\U,\Down\}$ be weights per cyclic sense on finite sets of triples. Combine coincident triples within each collection. Suppose
+\[
+ q_{ij}=\sum_{f\supset\{i,j\}}z_f^\U
+        =\sum_{f\supset\{i,j\}}z_f^\Down,\quad
+ \lambda_i=\tfrac12\sum_{j\ne i}q_{ij},\quad
+ m=\sum_f z_f^a=\tfrac13\sum_i\lambda_i,\quad
+ \Omega=\sum_i\lambda_i^2 .
+\]
+Use both sets at half weight for $\Both$. The homogeneous example has $\lambda_i=x$, $\Omega=3nx^2$. Write $L_k$ for the sum of the $k$ largest $\lambda_i$ (use all if necessary). This definition is independent of the mask.
+
+Fix $0<y<1$ and let $w=-\log(1-y)/3$. Define two priors $H_\U,H_\Down$ over \emph{steady} ordinary networks. In prior $H_a$ independently draw $\Pois(3z_f^a/y)$ potential islands on each face. If a repeat, a shared site or a total above $6m/y$ occurs, use the idle graph. Otherwise activate the three edges of each chosen face with time-independent integrated weight $w$ per edge. All other rates are zero. These are valid graphs even under restriction to edges supporting $q$. The draws use no information about where colors will be placed. They are a device to lower bound maximum error. A frozen disorder ensemble in a material need not have this law.
+
+\begin{prop}[Uniform lower bound]\label{prop:lower}
+If the swap class admits the supports of both priors, then every rule observing a table with a fourth population at most $k$ obeys
+\begin{equation}\label{eq:lower}
+ \mathcal R_n\ \ge\ \tfrac15
+ \exp\big[-C_y(1+L_k+\Omega)\big].
+\end{equation}
+For instance $C_y=10^9/y^5$ suffices. This loose constant is for uniformity, not a prediction of the finite risk. No embedding, spectral dimension, degree control or independence among table entries is assumed.
+\end{prop}
+
+\subsection{Poisson coordinates and the lost integer direction}
+
+Fix a mask and first merge color 3 into 0. For an additive three-color table there are five nonzero types of elementary increment. Two are opposite cyclic permutations, $C_+,C_-$, with the initial diagonal subtracted. The other three are transpositions $P_i$ of the two colors other than $i$, with the same subtraction. Directly,
+\begin{equation}\label{eq:lattice}
+ C_++C_-=P_0+P_1+P_2.
+\end{equation}
+For a turn law, write $a$ for the total $\U$ weight of three-color faces, $b$ for its $\Down$ counterpart. Exchange names to take $a\le b$. Write $p_i$ for twice the $\U$ weight of two-color faces missing $i$. On summing the edge conductances $q$ between the two present colors, a tricolored face counts once, a two-color face twice. Consequently $Q_i=p_i+a=p'_i+b$ where $p'_i$ is the analogous $\Down$ intensity. In particular $Q_i\ge b$.
+
+Simulate also the endpoint on \emph{each potential island} before canceling any graph. On three sites the mean action on the centered plane is $(1-y)I$. The mean permutation sign is $(1-y)^2$, since the number of swaps is $\Pois(3w)$. By symmetry all three transpositions have the same probability. Their total is $[1-(1-y)^2]/2$. Subtract the single named transposition probability from the chance $y/3$ to move a tag from one site to another. This gives $y^2/6$ per cyclic sense. On a two-color face the chance of a visible swap is $2y/3$. Multiplying by the prior intensity and thinning gives five independent Poisson counts in all five ideal experiments, with means
+\begin{equation}\label{eq:five}
+ (\alpha,\alpha,Q_0-\alpha,Q_1-\alpha,Q_2-\alpha),\qquad
+ \begin{array}{c|ccccc}
+ &\U&\Down&\Both&H_\U&H_\Down\\ \hline
+ \alpha&a&b&(a+b)/2&ya/2&yb/2 .
+ \end{array}
+\end{equation}
+Keep a separate independent count of zero increments, which may include invisible faces and idle endpoints. The ideal table before cancellation allows overlapping attempts. We use its mass only on paths without such overlaps.
+
+If $a\ge b/4$, compare $\U$ with $\Both$. Otherwise compare $\Both$ with $H_\Down$. The two correct answers differ. Their five means differ by a common signed multiple of $(1,1,-1,-1,-1)$. Each coordinate has mean ratio between $1/R_0$ and $R_0$ with $R_0=4/y$, allowing zero paired with zero. Indeed in the first case the last three $\Both$ means lie between $p_i/2$ and $p_i$. In the second case $Q_i\ge b$ makes them at least $3Q_i/8$ and the last three island means at least $Q_i/2$.
+
+\subsection{Protecting the rare symbols and aligning the counts}
+
+Set $\eta=y/300$ and $M_0=1+3(L_k+\Omega/\eta)/y$. Suppress all potential draws touching a fourth-color site or any site with $\lambda_i>\eta$. Each law pays at most a factor $\exp(-M_0)$ in the lower bound, by independence of Poisson restrictions and $\sum_{\lambda_i>\eta}\lambda_i\le\Omega/\eta$. Conditional on no such draw the rare sites remain fixed. The full four-color table is then recovered from the merged increments and the known margins. Each ideal coordinate mean decreases by at most $M_0$. The remaining total incident intensities $d_i^*$, counting even zero-increment draws, satisfy $d_i^*\le3\lambda_i/y$ and $d_i^*\le1/100$.
+
+Here is a paired rectangle of counts using the \emph{original} lesser coordinate means $t$. Mark coordinates with $t<4M_0$ as small. Set each such count to zero in both laws. This costs at most $4R_0 M_0$ in negative log probability per small coordinate. If any coordinate is small, the absolute common shift $\Delta$ of the original means is at most $4R_0 M_0$ and we use identical counts everywhere. Otherwise translate along the signed integer direction in \eqref{eq:lattice} with magnitude $\floor{|\Delta|}$. In detail, for each large coordinate use each integer between $\floor t$ and $\floor t+\floor{\sqrt t/4}$ in the law with the smaller original mean. In the other law add $\floor{|\Delta|}$ if translating and zero otherwise. Equation~\eqref{eq:lattice} makes the two resulting tables identical.
+
+For a large coordinate with surviving mean $\mu$ these integers $j$ satisfy
+\[
+ 1\le j\le 2\mu,\qquad
+ 3t/4\le\mu\le R_0t,\qquad
+ |j-\mu|\le 6R_0 M_0+\sqrt t .
+\]
+For example $j$ at the larger end is at most the larger original mean plus $\sqrt t/4$, and that mean decreased by at most a quarter of itself. When there is no translation the chosen value stays below $t+\sqrt{t}/4\le 2(3t/4)$ for both laws. The larger original mean is then at most $t+4R_0M_0$, with a subsequent loss of at most $M_0$. This gives the stated deviation bound also in this case. The elementary bound $j!\le e\sqrt j(j/e)^j$ and $\log u\le u-1$ give
+\[
+ \Prob(\Pois(\mu)=j)\ \ge\
+ \frac{\exp[-1-(j-\mu)^2/\mu]}{\sqrt{2R_0 t}}
+ \ \ge\ \frac{\exp[-1-30R_0^2M_0]}{\sqrt{2R_0 t}}.
+\]
+There are at least $\sqrt t/4$ choices. The pairings are injective in the latent vectors on both sides. If projected tables coincide, the sum of the smaller paired masses is still a lower bound on the smaller total mass. Restrict the independent zero count to at most twice its own mean in each law, costing a factor at most two by Markov. Every count including hidden draws is now at most twice its own intensity. Thus the numerical cap of the island prior is respected.
+
+\subsection{Putting back chronology without conditioning on typical positions}
+
+Given such counts, choose each draw's support independently from its normalized conditional intensity. For draws $s,t$ let $p_{st}$ denote the chance that their supports meet. The expected incidence at any site is at most $2d_i^*$ by the separate bounds on the counts. Even conditioning on a fixed support of one draw gives
+\[
+ \sum_{t\ne s}p_{st}\le6\max_i d_i^*\le .06,\qquad
+ \sum_{s<t}p_{st}\le 2\sum_i(d_i^*)^2\le18\Omega/y^2 .
+\]
+For the second inequality, count unordered pairs through each site, using independence across draws. An intersection event is independent of the collection of events involving neither of its indices.
+
+For completeness, assign to each bad event $e=(s,t)$ a number $b_e=2p_{st}$. The product of $(1-b_j)$ over its neighbors is at least $1-.24>1/2$. Conditional on avoiding any given subset of the other events, the chance of $e$ is at most $b_e$. To prove this by induction, first condition on avoiding the nonneighbors, which leaves its probability unchanged. Conditioning also on avoiding the neighbors increases the bound to at most $p_{st}$ divided by the conditional probability of avoiding those neighbors. That last probability is at least the product of their $1-b_j$ by induction applied to successively larger subsets, each with one fewer event than the given subset. This proves the assertion, starting from the empty subset. Multiplying the conditional success probabilities yields
+\begin{equation}
+ \Prob(\text{no intersections}\mid\text{counts})
+ \ge\prod_e(1-b_e)\ge \exp(-72\Omega/y^2).
+\end{equation}
+We used $\log(1-z)\ge-2z$ for $0\le z\le1/2$. On this event the actual chronological movements agree with the additive increments and there is no island cancellation. Combining the costs gives a shared submeasure of mass at least $\exp[-C_y(1+L_k+\Omega)]$.
+
+Finally choose the five experiments in \eqref{eq:five} with equal probabilities before the observer's randomization. The pair producing the overlap can depend on the realized mask but the five priors do not. At any shared table the two conditional error probabilities must sum to at least one. Averaging proves \eqref{eq:lower}, also for private masks and randomized decisions. An error channel applied to the table cannot decrease this lower bound. \hfill$\square$

@@ -1,0 +1,9 @@
+# Audit notebook
+Shanghai date 20 December 2026. Machine log UTC.
+
+- The [R1 source audit](../audit/R1_verify.log) preceded the R2 study. No R1 test became a held-out R2 test. New files are under Voyager-R2.
+- The numerical discovery work on 4–7 sites and profiles was open exploration (logs/dev.log, amp.log, profsearch.log). A development shape-zero error before running the optimizer was fixed. Exploratory examples may support mathematical existence with a certificate; no prevalence inference.
+- Raw archive A was acquired only after locking [the plan](../protocol/01_rest2.md). Its summary lines and timestamp format were then examined. An extra initial parser check required successive *printed* MD times to differ by 1.6000 to 0.0001 ps. All 624998 differences in integer step numbers were exactly 800. The floating output near one million ps varies from nominal by at most 0.025 ps. We checked each printed time against the nearest float32 representation of 0.002 times the step, to 0.0000051 ps, consistent with decimal printing. This formatting correction was disclosed and reviewed in R393. No record, split or scientific threshold changed. Success counts on all nine links agree exactly with the footer. All 97360 empty attempts were included. Input attribution and hashes are in data/README.md and checks/rest2_parse.json.
+- In R392, finite weak windows are taken to zero at bounded instantaneous rates. Their doses tend to zero. The normalized contrast is the limit. A necessary number of at least three windows in one symmetric example is separate from the sufficient bound for arbitrary systems.
+- R393–394. The four-window extension produced a spurious lower-order term in the first review; both orderings and all activation subsets must be tested with the full chain. Membership in an arbitrary controlled Markov family is different from a common memoryless update at a fresh coarse boundary.
+

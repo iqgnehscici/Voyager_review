@@ -1,0 +1,32 @@
+{
+  "pass_primary": true,
+  "primary": [
+    {
+      "name": "line16_10",
+      "truth": "turn",
+      "L": 1024,
+      "cross": 512,
+      "rate": 1.0,
+      "lo": 0.9847892095128369,
+      "hi": 1,
+      "primary": true,
+      "hit": 1,
+      "alarm": 0
+    },
+    {
+      "name": "aligned_U",
+      "truth": "turn",
+      "L": 1024,
+      "cross": 512,
+      "rate": 1.0,
+      "lo": 0.9847892095128369,
+      "hi": 1,
+      "primary": true,
+      "hit": 1,
+      "alarm": 0
+    }
+  ],
+  "alarms": [],
+  "moment_flags": [],
+  "maximum_abs_se": 2.5560508088740006
+}

@@ -1,0 +1,22 @@
+\subsection{A follow-up separating duration from spacing}\label{sec:pace}
+The following diagnostic was specified in \ttt{protocol/PACE.md} after seeing the previous failures. It uses new independent paths on the same three hosts and the same threshold. It tests the proposed explanation for those failures, with no new population of networks. For a stationary finite connected process, disjoint padded slots with independent settings obey the ergodic law of large numbers, also following directly in probability from \cref{eq:slot}. Whenever the true null mean exceeds the threshold, this \emph{fixed rule} therefore has false-positive probability tending to one as the number of pairs increases. The optimal risk cannot get worse as more frames are made available. A decoder can ignore them.
+
+For each host and class generate 256 independent trajectories. Read the first $2^{20}$ pairs as a prefix of $2^{24}$. A long observation costs 16 times the calendar duration and switch allowance, reaching $6\,815\,744$ time units and $100\,663\,296$ possible changes. Hold each pair's duration at $104/256$ and its budget at six. The fine camera grid is $1/1024$ for all rules. Keep $J_0=4$. Compare the same active spacings $s,2s$ for $s=1/256$ (coarse) or $s=1/1024$ (fine), using the same mask choices and allowing one interrogation step for return. A further control interrogates at the fine pace but takes four of its steps to return, restoring the coarse response time. The two programmed returns compare only at bin four on their respective grids.
+
+At $N=5,6$ the predicted pure means under fine interrogation were $.000170,.000284$, respectively, below the fixed threshold $.0020833$. At the original pace they were above it (\cref{tab:pred}). Thus the sign prediction concerned both the duration effect at coarse spacing and the benefit of using finer frames at the longer duration.
+
+\begin{table}[htb]\centering\small
+\begin{tabular}{@{}lrrrrrrr@{}}\toprule
+&\multicolumn{2}{c}{Coarse FP}&\multicolumn{2}{c}{Fine FP}&\multicolumn{3}{c}{Long control FP}\\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(l){6-8}
+$N$&Short&Long&Short&Long&Delayed&Fixed coarse&Fixed fine\\\midrule
+4&.0898&.0000&.0352&.0000&.0000&.0703&.0000\\
+5&.5977&.7070&.2695&.0430&.1016&.9961&.1328\\
+6&.6836&.9453&.3750&.1094&.2070&1.0000&.2109\\\bottomrule
+\end{tabular}
+\caption{False positives in the diagnostic. Each long condition detected all 256 active trajectories per host, which gives a Wilson 95\% lower endpoint of .9852 for power. No zero count is a zero population probability.}\label{tab:pace}
+\end{table}
+
+For $N=5,6$, respectively, the coarse long-minus-short increases in false positives were $.1094$ $[.0331,.1857]$ and $.2617$ $[.2016,.3219]$. At long duration the coarse-minus-fine differences were $.6641$ $[.6041,.7240]$ and $.8359$ $[.7905,.8814]$. Restoring the slower return at the fine pace increased false positives by $.0586$ $[.0225,.0947]$ and $.0977$ $[.0500,.1453]$. The intervals here are paired 95\% normal intervals, unadjusted for multiple comparisons. For the long fine rule the host-specific Wilson intervals for FP were $[0,.0148]$, $[.0242,.0753]$ and $[.0768,.1535]$. The last interval includes the $.15$ cutoff. At short duration, fine powers were $.9219,.8633,.8320$, with two FP failures. No mean discrepancy exceeded $2.75$ observed standard errors. The literal cross-check agreed on all six short validation paths in \ttt{results/pace_logic.csv}.
+
+A fixed four-bin controller does not test a growing logarithm. A large duration can make small systematic errors dominate. The change in active spacing exploits available frames differently and uses no further switches within a given duration. These results support the finite-bias diagnosis for the specified rule. They do not show that coarse frames are fundamentally inadequate, that a longer record destroys information, or that optimal feedback is necessary on the heterogeneous hosts.

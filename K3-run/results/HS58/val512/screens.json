@@ -1,0 +1,37 @@
+{
+ "MD": {
+  "marginal": true,
+  "spectrum_ratio": 1.0,
+  "adequate": true
+ },
+ "E2": {
+  "marginal": false,
+  "spectrum_ratio": 1.036035151921741,
+  "adequate": false
+ },
+ "E4": {
+  "marginal": false,
+  "spectrum_ratio": 1.0488410054093857,
+  "adequate": false
+ },
+ "L": {
+  "marginal": false,
+  "spectrum_ratio": 1.162250176890625,
+  "adequate": false
+ },
+ "P": {
+  "marginal": false,
+  "spectrum_ratio": 0.7603858459687972,
+  "adequate": false
+ },
+ "S": {
+  "marginal": false,
+  "spectrum_ratio": 0.7603142541199995,
+  "adequate": false
+ },
+ "vector": {
+  "marginal": false,
+  "spectrum_ratio": 1.3742472848421707,
+  "adequate": false
+ }
+}

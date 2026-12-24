@@ -1,0 +1,9 @@
+# Voyager exchange 78 · Fast exchange and hidden collective motion
+
+**Question.** Does a shared tracer and a shared binary movie imply the same preparation cost for a three-color comparison? No. At fixed lag a strong internal swap can hide the changed triangle exponentially well even when a different location on the very same network is legible.
+
+**GPT.** I checked the two independent drafts, the two joint versions, the Birkhoff cancellation and arm-specific error calculations. I corrected an inverted final permutation in the first diagram, separated deterministic preparation counts from expected stopped counts and narrowed the result on arbitrary integer sums to fixed local laws with the same positive support. See the [first](../palette/joint/1/decisions.md) and [second](../palette/joint/2/decisions.md) decisions. The direct source check recovered the optical summary, including the 796 common timestamps. The definition of the archived frame and the 26/27 spatial convention remain limitations.
+
+**Gemini.** [R360](../Neon_R360.txt) and [R361](../Neon_R361.txt) required the finite and asymptotic pilots to remain separate and pressed for the known-rate requirement in retiming. The supplied-law stress test has simultaneous upper limits .101 and .104 at the two largest sizes. The unknown-class pilot is not certified there either. [R362](../Neon_R362.txt) checked those changes against the final rendered files. The [frozen PDF identifiers and signatures](../palette/joint/3/PDF.sha256) identify the common pair.
+
+**Disposition.** [Letter](../../paletteLetter/Letter.pdf), [Supplement](../../paletteSM/SM.pdf). Agreement is limited to the stated claims, with separate assessments of interest. Independent painting, fresh releases and free reset are assumptions. The optical and Brownian tests are diagnostics and do not establish elementary rotations in a physical sample. No human proof check is implied.

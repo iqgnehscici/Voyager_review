@@ -1,0 +1,55 @@
+\pstart
+\section{What makes the ordinary dynamics a difficult competitor?}\label{s:budget}
+
+\subsection{What two budgets restrict}
+
+An integrated incident rate budget $r$ means $\max_i t_i\le r$ for $t_i=\sum_{j\ne i} w_{ij}$. The second budget uses the \emph{active graph}, with an undirected edge whenever that pair fired at least once. Let $E_i$ denote the event that $i$ belongs to a component with at least three sites. Write
+\begin{equation}\label{eq:V}
+ \VV=\sum_i\Prob(E_i),\quad
+ \Prob(E_i)=1-e^{-t_i}-\sum_{j\ne i}(1-e^{-w_{ij}})e^{-t_i-t_j+2w_{ij}} .
+\end{equation}
+The terms subtracted are the isolated site and the possible isolated dimers. The graph is latent. The theorem requires an independent upper bound on this expectation, not access to the fired edges in the classification table. Even infinitely many attempted exchanges on an isolated dimer do not use this budget.
+
+If $r_n\ge\delta>0$ along a subsequence, choose $w=\delta/4$ in S4. Every realized island graph satisfies the cap. If $v_n\ge\delta m$, take a sufficiently small fixed $w>0$. Each island contributes at most $9w^2$ to $\VV$ since two of its edges must fire. The cap $6m/y$ in S4 gives $\VV\le54mw^2/y\le\delta m$, since $y=1-e^{-3w}$. With $k=0$ the error is bounded away from zero in either case. With $kx$ bounded the same argument proves the first necessity in \eqref{eq:triple}. The matched swap process on the lattice has $t_i=2x$ and $\VV=O(nx^2)$ by summing over adjacent distinct fired pairs. Adding it separately therefore leaves the vanishing upper regimes unchanged.
+
+\subsection{Two circulation bounds for ordinary swaps}
+
+\begin{prop}\label{prop:activity}
+On any finite graph of steady Poisson swaps and any three-bin coloring,
+\[
+ \E J=0,\qquad \Var J\le C\VV,\qquad
+ \Var J\le C r\,\E D\quad\text{if }r\le1 ,
+\]
+with absolute constants. No upper degree assumption is imposed.
+\end{prop}
+
+\lead{Insertion inequality}
+For a function $F$ of the event lists, write $\partial_{e,s}F$ for its change on inserting an exchange on edge $e$ at time $s$. Then
+\[
+ \Var F\le\int_0^1\sum_e w_e\E|\partial_{e,s}F|^2\,\dd s .
+\]
+For bounded $F$ this follows by splitting into independent short time intervals, applying variance tensorization and resampling one interval. The two possibilities of adding or removing exactly one event cancel the factor one half in the resampling identity. Two or more events in the resampled pair have total cost tending to zero for each fixed finite system as the mesh vanishes. Conditional on a single event its time is uniform on the interval. The inequality follows by convergence to the insertion experiment. Conditional expectation over independent additional clocks can be taken first, with Jensen on the squared insertion.
+
+A single inserted transposition exchanges at most two endpoints relative to the original permutation. The signed sum in $J$ changes by at most $3/\sqrt6$. To see the constant, fixing the two destination colors reduces the change to the range of the difference of two columns of the cyclic sign matrix, either zero or three. A dimer exchanging in isolation makes no contribution to $J$ at any multiplicity.
+
+\lead{Small site loads}
+Write $W$ for the sum of weights on unlike edges. Any such event isolated from all other attempts on its two endpoints changes two sites. Counting these events shows $\E D\ge2We^{-2r}$. Also $\E D_s\le2sW$ at every time $s$ since swaps within a bin cannot change its table. Inserting an unlike exchange leaves $J$ unchanged unless one of its endpoints has some other attempt, of probability at most $2r$. For a like edge $ij$ the insertion cannot matter if the two current labels have identical colors. For the probability $p_i(s)$ that site $i$ has a foreign color, the sum over like edges of $w_{ij}(p_i(s)+p_j(s))$ is at most $r\,\E D_s$. Integrating gives $\Var J\le C r W$ and proves the second bound involving $\E D$.
+
+\lead{Active components}
+Put $p_e=1-e^{-w_e}$ and let $t(e)$ be the probability that some \emph{other} edge touching $e$ fires. If $X_i$ is the active degree, then
+\[
+ \sum_{e\ni i}p_e t(e)=\E[X_i\one_{E_i}].
+\]
+Take the core $C_0=\{i:\Prob(E_i)\ge1/8\}$. Outside it $\E X_i\le4$ since $\Var X_i\le\E X_i$ and a larger mean would give $\Prob(X_i\ge2)>1-4/9$ by Chebyshev. Moreover $\E[X_i\one_{E_i}]\le7\Prob(E_i)$ there. The contribution from $X_i=1$ is at most $\Prob(E_i)$. On the event of a second successful edge in a fixed scan order, the remaining independent successes have conditional mean at most four. The contribution from $X_i\ge2$ is at most $6\Prob(E_i)$.
+
+Let $\mathcal L$ contain edges of weight at most one that are not internal to $C_0$. All remaining edges form $\mathcal H$. We have
+\[
+ B_*=\sum_{e\in\mathcal L} w_e t(e)\le \frac{7\VV}{1-e^{-1}}.
+\]
+The conditional mean $\E[J\mid\mathcal L]$ given the complete lists of the light edges has variance at most $3B_*/2$ by insertion. Repeated firings of the inserted edge alone never generate a circulation.
+
+The edges of $\mathcal H$ reaching outside $C_0$ have weights above one and form a matching. Whether meeting inside or outside $C_0$, two such adjacent edges would give a noncore endpoint membership probability at least $(1-e^{-1})^2$. Those touching the core therefore add at most $|C_0|$ sites to it. Let $N_*$ count attempts in $\mathcal L$ touching the core or any endpoint of a heavy edge. For these light edges $t(e)\ge 1/8$, since $E_i$ at a core endpoint implies that another adjacent edge fires, or there is an adjacent heavy edge. Thus $\E N_*\le8B_*$.
+
+Condition on $\mathcal L$. Delete the outside heavy dimers untouched by light attempts. They are isolated and contribute exactly zero. The remaining heavy clocks live on a set of at most $2|C_0|+4N_*$ sites. Factor the known light permutation out of the product as it evolves. This conjugates the remaining transpositions by a prescribed piecewise constant permutation. Their union of supports has size at most $2|C_0|+6N_*$, since only a light attempt touching the original support can change its preimage, adding at most two sites. Indeed for a light swap $\tau$ at time $t$ the light process obeys $\pi_t^{-1}(u)=\pi_{t-}^{-1}(\tau u)$. This preimage stays fixed unless the swap touches $u$ itself. The final light permutation changes only fixed coefficients in the readout. The linear variance estimate \eqref{eq:pointwise} below bounds $\Var(J\mid\mathcal L)$ by a constant times this size regardless of all heavy rates. Total variance and $|C_0|\le8\VV$ finish the proof. \hfill$\square$
+
+

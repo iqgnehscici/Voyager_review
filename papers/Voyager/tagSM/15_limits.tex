@@ -1,0 +1,29 @@
+\section{A solvable three-site control and the order of limits}\label{s:small}
+With three sites take rate one on every edge, divert $g\in(0,1)$, and prepare all three labels at their own addresses. Read the total from all three. With $Z$ the number at home, $V=Z-1$ and $Y$ the permutation sign, the three functions $1,V,Y$ are orthonormal at equilibrium. The three permutation classes have $Z=3,1,0$, stationary probabilities $1/6,1/2,1/3$ and signs $+,-,+$. Direct substitution gives propagation factors $1,r=\E\exp(-3D),s_i=\E\exp[-6(1-g_i)D]$. This case has no fourth particle to create an accidental pair in the absence of a full return. Expanding on the three classes gives
+\begin{align}
+ W_l&=A_l+B_l V+C_lY,\\
+ (A_0,B_0,C_0)&=(1/2,1,1/2),\\
+ (A_l,B_l,C_l)&=(1+r^l,1+2r^l,r^l),\quad l\ge1,\\
+ u_i(l,k)&=A_l+2B_l r^k+C_l s_i^k,\\
+ v_i(l,k,j)&=A_l A_j+B_l B_j r^k+C_l C_j s_i^k .
+\end{align}
+In particular $v_i(l,k,0)=u_i(l,k)/2$ and for $j>0$ the remainder after subtracting $C_j u_i(l,k)$ is $A_l+B_l r^k>0$. Summing $C_j$ and repeating the two extremal tests gives the sharp bounds
+\[
+ \tfrac12\exr\preceq\exs\preceq \frac{1+r}{2(1-r)}\exr .
+\]
+A direct enumeration compared 7,800 unequal and 5,400 common coefficients. The diagnostic at unlogged exponential rate 3 with $g=.9$ gives $r=1/2$, $s_0=1/3$, $s_1=5/6$, and the incomparable range $2/3<\theta<2$. The price at which the two pure designs have equal log affinity is $\theta=C_{\exr}/C_{\exs}=1.2853546$. Set $t=.25/C_{\exs}$. The fresh and long equal-prior risks in the limit are $0.239766$ and $0.239781$. At log prior odds $-1.15$ and $+1.20$ the differences are approximately $-0.000559$ and $+0.000598$. Even the unsharpened frequency bound of Sec.~\ref{s:risks} at $T=4096$ suffices for the last two signs. The equal-prior gap is not a practically large prediction.
+
+\block{A separate finite check}
+Using the two exact policies of Sec.~\ref{s:simulation} at this price, with $k=2,\ldots,6$, we tested the absolute error prediction, not the tiny sign. The same forward algorithm uses the exact three-class chain. Capped blank runs were independently compared to enumeration of eight-frame policies. All eight posterior checks passed. With 8,192 independent records per policy the simultaneous 95\% radius is $\sqrt{\log(400)/(8\cdot8192)}=0.00956$ to five decimals.
+\begin{center}
+\begin{tabular}{lrrrrr}
+\toprule
+Yield & $1/4$ & $1/8$ & $1/16$ & $1/32$ & $1/64$\\\midrule
+Fresh & .22707 & .22355 & .22520 & .23505 & .23593\\
+Long & .18308 & .19194 & .20967 & .21992 & .22877\\\bottomrule
+\end{tabular}
+\end{center}
+Under the declared absolute margin of $.02$, the long-film prediction misses at $1/4,1/8,1/16$. Fresh-film errors at $1/32,1/64$ are within the margin. The five other comparisons are unresolved. The software also reports the separate interpolation obtained by inserting the actual finite exposures in \eqref{eq:marks}. It has no optimality claim.
+
+\block{The time between frames}
+For deterministic gap $\Delta$ take the sparse-record limit first, then let $\Delta\downarrow0$. In $C_{\exr}$ the double sum over positive $(l,k)$ becomes a Riemann integral on multiplying by $\Delta^2$. In $C_{\exs}$ the corresponding power is $\Delta^3$. Coincident end terms occupy lower-dimensional faces and drop out. Geometric decay in the scaled gaps bounds both tails and the reference rates are bounded below. The limiting integrands are the displayed squared root differences with $r^l,s_i^k$ replaced by their continuous-time exponentials, and each integral is positive. For $g=.9$ numerical quadrature gives $0.00560633$ and $0.000636144$, respectively, hence $C_{\exr}/C_{\exs}\sim 8.813\,\Delta$. The values in \ttt{mov_cadence.csv} use orders 32 and 56 for interpolation in the exponential variables and direct discrete checks for $.05\le\Delta\le2$. This sequential limit cannot justify taking arbitrarily many independent readings inside a fixed exposure without charging time or damage.

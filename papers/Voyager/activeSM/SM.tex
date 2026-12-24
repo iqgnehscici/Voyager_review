@@ -1,0 +1,43 @@
+\documentclass[11pt,a4paper]{article}
+\newcommand{\secmark}{S}
+\newcommand{\headkind}{Supplemental Material}
+\newcommand{\runningtitle}{Resolution and the first visible order of exchange}
+\input{../shared/layout}
+\fancyfoot[L]{\footnotesize\sffamily\color{graytext}Voyager \enspace / \enspace 16 December 2026 \enspace / \enspace Research draft}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\cell}{\mathcal P}
+\newcommand{\word}{\mathcal W}
+\newcommand{\face}{\mathcal F}
+\newcommand{\bg}{\boldsymbol g}
+\newcommand{\A}{\mathcal A}
+\newcommand{\Aa}{\mathsf A}
+\newcommand{\Hh}{\mathsf H}
+\newcommand{\kdet}{\kappa}
+\newcommand{\op}{\operatorname{op}}
+\newcommand{\KL}{D_{\rm KL}}
+\newcommand{\NE}{\mathcal N}
+\DeclareMathOperator{\Alt}{Alt}
+\begin{document}
+\cover{Supplemental Material}{Spatial Resolution Selects the Correlation Order Needed to See Cyclic Exchange}{One preparation, one terminal count, and a graph-dependent observation time}
+An array of tracers can have exactly the same one-particle propagator under pair exchange and collective exchange. The question here is which order of a fluctuating return count first resolves the two mechanisms. The answer changes when a detector merges cells. We prove a criterion for every fixed finite network, a bound on all admissible decisions, and exact examples. We also give an endpoint-only test whose limitation can be checked on tracked grains.
+{\small\setlength{\parskip}{0pt}\tableofcontents\par}
+\block{Scope}
+The count in this work is a random overlap with the starting partition. The unknown is a law of motion. The sampled unit is a fresh preparation. The constants in the order results may depend strongly on the network. All numerical powers concern specified stochastic models. The experimental trajectories are reused to study the information retained by a proposed measurement. There are no physical estimates of exchange rates in this supplement.
+\clearpage
+\input{01_exchange}
+\input{02_visibility}
+\input{03_merge}
+\input{04_price}
+\input{05_shutter}
+\input{06_ladder}
+\input{07_clocks}
+\input{08_crossover}
+\input{09_catalog}
+\input{10_exact}
+\input{11_measure}
+\input{12_parity}
+\input{13_tracks}
+\input{14_scope}
+\bibliographystyle{apsrev4-2}
+\bibliography{../shared/references}
+\end{document}

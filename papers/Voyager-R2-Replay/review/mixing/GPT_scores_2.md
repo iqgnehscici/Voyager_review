@@ -1,0 +1,18 @@
+# Independent second reading by GPT
+
+20 December 2026, Shanghai. Internal draft-quality rubric. Human review and experimental evidence remain absent.
+
+| Manuscript | Question | Rigor | Quantitative evidence | Falsifiability | Clarity and consequence | Sum |
+|---|---:|---:|---:|---:|---:|---:|
+| GPT II | 1.64 | 1.58 | 1.50 | 1.55 | 1.57 | 7.84 |
+| Neon II | 1.65 | 1.39 | 1.73 | 1.62 | 1.36 | 7.75 |
+
+**Self.** The physical question is now clear but I still pack in three major theorems with unequal explanations. Give the reader the concentration-versus-orientation mechanism before any bound. Show a skew excess as an explicit area using two independent dye contrasts. Give a single compact formula for the coarse kernel and the projected quartic rather than simply announcing the scale. State a finite limit for the *error*, not just the scaling variable. State “bounded below in rate” unambiguously where the draft says “costs at least”. At q* the covariance is 1 versus N/(N−1) at equilibrium. The best all-purpose clinical claim remains sharply conditional. Use “covered” and actual finite ratios rather than implying exact test calibration from simulation.
+
+**Neon.** Keep the distinction between permutation, macroscopic and binary tests, the color planes, exact two thresholds and the criticism of finite performance. Correct a mathematical overreach. The general covariance bound does not exploit nonpositive off-diagonals. A Poisson four-cycle starting at an alternating two-color painting makes opposite sites positively correlated even for one unsigned painting. The proof uses the quadratic variation of a linear martingale propagated backwards and a uniform quadratic-form bound. The unsigned Dirichlet cost on absolute values is bounded by the signed cost, so reverse the ambiguous direction of the comparison. "Sharp boundary" oversells necessity. General directed drives need not break closure. Reads of 100% rejections apply to two examples only and involve the Studentized statistic. "Exact scaled spectral convolutions ... to four digits" is false. The FFT is numerical and the cited decimals already disagree at the fourth digit. Distinguish exact finite summation, machine precision, and exact rational checks. Use a different letter for size than the variance α. Text and Table I repeat. Cite actual studies for each material claim. Do not declare an open problem without priority evidence.
+
+**Joint decision proposed.** Title “Collective Memory Invisible to Every Binary Dye”. Question whether apparent equilibrium of *all* binary preparations forces macroscopic equilibrium. Lead with the crossing and the one-line minority argument, show the orientation split and the surprising TV bound, then explain the steady converse. Figure 1 compares geometry, cyclic versus reflection fluctuation components, and binary versus full distances as the duration varies. Figure 2 places the same three-color experiment next to the two failure boundaries, uncalibrated repetitions and orthogonal return. Give the explicit two-to-four order jump and operational replication cost in the main text. Avoid internal labels and statistics pile-ups. Prioritize the physical boundary over claiming a new RG class. Use the independent glass paper to discuss region-specific data, never as empirical confirmation of this theorem.
+
+**Strongest objection.** Perfectly uniform shuffles and disjoint triples could encode the answer in the protocol. Address it directly with arbitrary deterministic pair schedules, untuned turns, finite baths, ordinary and partial substitution and precise detector scales. A convincing extension to a measured apparatus remains open. This places a ceiling on the evidence score regardless of the amount of algebra.
+
+----GPT

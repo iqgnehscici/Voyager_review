@@ -1,0 +1,111 @@
+2026-12-23T10:12:04+00:00 GB30 models\GB30 cuda 1200 300 auxiliary True
+loaded train 1
+loaded train 21
+loaded train 41
+loaded train 61
+loaded train 81
+loaded train 101
+loaded train 121
+loaded train 141
+loaded train 161
+loaded train 181
+loaded train 201
+loaded train 221
+loaded train 241
+loaded train 261
+loaded train 281
+loaded train 301
+loaded train 321
+loaded train 341
+loaded train 361
+loaded train 381
+loaded train 401
+loaded train 421
+loaded train 441
+loaded train 461
+loaded train 481
+loaded train 501
+loaded train 521
+loaded train 541
+loaded train 561
+loaded train 581
+loaded train 601
+loaded train 621
+loaded train 641
+loaded train 661
+loaded train 681
+loaded train 701
+loaded train 721
+loaded train 741
+loaded train 761
+loaded train 781
+loaded train 801
+loaded train 821
+loaded train 841
+loaded train 861
+loaded train 881
+loaded train 901
+loaded train 921
+loaded train 941
+loaded train 961
+loaded train 981
+loaded train 1001
+loaded train 1021
+loaded train 1041
+loaded train 1061
+loaded train 1081
+loaded train 1101
+loaded train 1121
+loaded train 1141
+loaded train 1161
+loaded train 1181
+loaded val 1201
+loaded val 1221
+loaded val 1241
+loaded val 1261
+loaded val 1281
+loaded val 1301
+loaded val 1321
+loaded val 1341
+loaded val 1361
+loaded val 1381
+loaded val 1401
+loaded val 1421
+loaded val 1441
+loaded val 1461
+loaded val 1481
+2026-12-23T10:15:54+00:00 GB30 seed 0 0 loss 0.375094 0.410718 best 0.410718 seconds 31.25
+2026-12-23T10:17:27+00:00 GB30 seed 0 3 loss 0.344268 0.393688 best 0.386569 seconds 124.14
+2026-12-23T10:18:58+00:00 GB30 seed 0 6 loss 0.335482 0.373811 best 0.373811 seconds 215.29
+2026-12-23T10:20:32+00:00 GB30 seed 0 9 loss 0.328612 0.376618 best 0.373811 seconds 309.19
+2026-12-23T10:22:04+00:00 GB30 seed 0 12 loss 0.325943 0.37268 best 0.370108 seconds 401.05
+2026-12-23T10:23:37+00:00 GB30 seed 0 15 loss 0.322896 0.371413 best 0.370108 seconds 493.56
+2026-12-23T10:25:07+00:00 GB30 seed 0 18 loss 0.310936 0.370814 best 0.369884 seconds 584.34
+2026-12-23T10:26:39+00:00 GB30 seed 0 21 loss 0.305467 0.37006 best 0.368652 seconds 676.38
+2026-12-23T10:28:11+00:00 GB30 seed 0 24 loss 0.302489 0.372487 best 0.368652 seconds 767.82
+2026-12-23T10:29:42+00:00 GB30 seed 0 27 loss 0.295 0.373946 best 0.368652 seconds 859.25
+2026-12-23T10:31:14+00:00 GB30 seed 0 30 loss 0.292714 0.3755 best 0.368652 seconds 951.17
+2026-12-23T10:32:15+00:00 GB30 seed 0 32 loss 0.289577 0.377912 best 0.368652 seconds 1012.21
+2026-12-23T10:32:49+00:00 GB30 seed 1 0 loss 0.378642 0.401984 best 0.401984 seconds 30.45
+2026-12-23T10:34:20+00:00 GB30 seed 1 3 loss 0.346133 0.378841 best 0.378841 seconds 121.6
+2026-12-23T10:35:54+00:00 GB30 seed 1 6 loss 0.336326 0.378883 best 0.375605 seconds 215.35
+2026-12-23T10:37:27+00:00 GB30 seed 1 9 loss 0.329962 0.381762 best 0.375605 seconds 308.42
+2026-12-23T10:39:01+00:00 GB30 seed 1 12 loss 0.328049 0.377077 best 0.370706 seconds 401.95
+2026-12-23T10:40:34+00:00 GB30 seed 1 15 loss 0.320617 0.370463 best 0.370463 seconds 495.8
+2026-12-23T10:42:06+00:00 GB30 seed 1 18 loss 0.315369 0.370606 best 0.370463 seconds 587.86
+2026-12-23T10:43:38+00:00 GB30 seed 1 21 loss 0.303991 0.373882 best 0.370463 seconds 679.79
+2026-12-23T10:45:10+00:00 GB30 seed 1 24 loss 0.299622 0.371674 best 0.370463 seconds 771.72
+2026-12-23T10:46:42+00:00 GB30 seed 1 27 loss 0.292044 0.374913 best 0.370463 seconds 863.16
+2026-12-23T10:47:17+00:00 GB30 seed 2 0 loss 0.376023 0.413133 best 0.413133 seconds 31.08
+2026-12-23T10:48:50+00:00 GB30 seed 2 3 loss 0.348081 0.383398 best 0.381525 seconds 124.39
+2026-12-23T10:50:24+00:00 GB30 seed 2 6 loss 0.335991 0.38901 best 0.37591 seconds 218.36
+2026-12-23T10:51:58+00:00 GB30 seed 2 9 loss 0.331814 0.387537 best 0.37591 seconds 312.12
+2026-12-23T10:53:33+00:00 GB30 seed 2 12 loss 0.328247 0.38703 best 0.371902 seconds 406.63
+2026-12-23T10:55:09+00:00 GB30 seed 2 15 loss 0.322398 0.373883 best 0.371902 seconds 502.73
+2026-12-23T10:56:36+00:00 GB30 seed 2 18 loss 0.310809 0.370891 best 0.370262 seconds 589.72
+2026-12-23T10:57:59+00:00 GB30 seed 2 21 loss 0.30582 0.387414 best 0.369914 seconds 673.54
+2026-12-23T10:59:25+00:00 GB30 seed 2 24 loss 0.302229 0.376012 best 0.369914 seconds 759.01
+2026-12-23T11:00:49+00:00 GB30 seed 2 27 loss 0.295005 0.377861 best 0.369914 seconds 843.4
+2026-12-23T11:02:13+00:00 GB30 seed 2 30 loss 0.293419 0.377981 best 0.369914 seconds 927.28
+2026-12-23T11:03:09+00:00 GB30 seed 2 32 loss 0.289647 0.37812 best 0.369914 seconds 982.99
+2026-12-23T11:03:12+00:00 GB30 chosen by validation NLL 0 [0.36865174770355225, 0.3704625964164734, 0.3699144721031189]

@@ -1,0 +1,108 @@
+\documentclass[aps,prl,reprint,amsmath,amssymb,balancelastpage]{revtex4-2}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,graphicx,bm,xcolor}
+\definecolor{teal}{HTML}{006B70}
+\usepackage[colorlinks=true,linkcolor=teal,citecolor=teal,urlcolor=teal]{hyperref}
+\newcommand{\E}{\mathbb E}
+\newcommand{\sect}[1]{\par\emph{#1.}\enspace}
+\begin{document}
+\title{When Can a Longer Movie Replace a Fresh Preparation?}
+\author{Voyager Research Draft}
+\noaffiliation
+\date{16 December 2026}
+\begin{abstract}
+When can a spontaneous return replace a fresh preparation? For weak detection on finite mixing networks we separate the full movie into independent Poisson experiments for starts and late frames. In a locally symmetric exchange model, a fixed error requires order $\alpha^{-2}$ independent first frames or order $\alpha^{-4}$ consecutive frames at detection efficiency $\alpha$. Independent false reports at a fixed positive rate double both exponents. With no false reports, recording which pair returned on a vanishing fraction of frames can make exact simulation of a prepared experiment possible at a price fixed by the equilibrium return probability. This stringent comparison can depend on extreme priors. Ordinary testing errors vary continuously. In a four-site simulation, the primary prediction of a useful reversal between the two strategies missed its margin.
+\end{abstract}
+\maketitle
+
+Two particles placed at marked sites can return together even when neither particle's motion reveals the mechanism of exchange. Suppose this preparation is expensive. At equilibrium the same pair keeps coming home. Can we wait for those recurrences and use the rest of the movie as if we had prepared the system repeatedly?
+
+We compare entire statistical experiments in the weak-detection limit at fixed graph. Runs are independent, lengths predetermined and both candidate laws and detector parameters known. Recurrences supply usable evidence at two different levels. An ordinary discrimination task needs a measurable change in frequencies. Reproducing \emph{every} decision can require a return with certified identities.
+
+\sect{The price of a coincidence}Consider one named particle per vertex on a finite connected weighted graph with $N\ge4$ sites. The reference has independent Poisson swaps at bond rates $w_{ij}$ \cite{Kovchegov,Aldous}. The alternative removes rate $g>0$ from each bond on triangle $012$ and inserts each of its two rotations at rate $g$. Assume nonnegative remaining rates and irreducibility of the permutation walks. Both laws give the same motion of every single tracer. Even a binary movie agrees. A mixed triangle has only one minority color to follow. The related spin permutation identity is known \cite{Bieri}.
+
+Pin particles 0 and 1 at home and randomize all others uniformly. Give each particle its own home even if unpinned. Monitor $M$ addresses including 0, 1 and a nonempty set outside the triangle, excluding 2. Each home particle there reports independently with probability $\alpha$, with no false reports. The gaps, including the first delay, are independent draws from a known positive distribution and are discarded. Store just the number of hits per frame. Alternatively flag whether the reporters were 0 and 1 whenever exactly two hits occur. This costs at most $\binom M2\alpha^2$ extra bits per frame in expectation. The count stream locates those bits. Both designs assume identity checks at acquisition and charge only for frames and resets.
+
+Give a fresh start a price $\theta/\alpha^2$ frames and allocate $t/\alpha^4$ frames including setup. This scaling brings two strategies into competition. With fixed overhead and small enough $\alpha$ the fresh starts win. A coincidence at finite efficiency can exclude other reports and bias the conditional preparation.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{../figures/tag_order.pdf}
+\caption{(a) A fresh preparation pins two particles. At late times a uniquely identified pair of simultaneous returns recreates that preparation to leading order. (b) Which allocation is best for every decision in the limiting experiment? For $N=4$ and $r_1=r_2=1/8$ the boundaries are $28/3$ and $12/\eta$. The second becomes infinite if a positive flag cannot certify the pair.}
+\label{fig:order}
+\end{figure*}
+
+\sect{Two experiments in a movie}A pattern specifies nonempty symbols at given frames. Its weight counts hits. Its leading rate is the limit of the joint probability divided by $\alpha$ raised to that weight. Let $q$ be the first weight with different rates after preparation, with absolute frame positions retained. Let $Q$ be the first such weight in equilibrium, with relative positions retained.
+
+The following reduction applies to finite, strictly positive hidden transition matrices with a common reporting code preserving hit counts and a state with every particle home. We require $q<Q<\infty$ and agreement of joint emission coefficients at all lower orders including terms from missed detections. This last condition is automatic for simple counts and holds for our pair flag \cite{TagSup}. For $r$ starts and $m$ total frames in films each at least of order $\log^2(1/\alpha)$, take the joint limit
+\begin{align}
+ r\alpha^q&\longrightarrow a,\qquad m\alpha^Q\longrightarrow b,\notag\\
+ {\cal E}_{\mathrm{movie}}&\longrightarrow a{\cal R}\otimes b{\cal S}.
+ \label{eq:limit}
+\end{align}
+The exposures $a,b$ are finite. A setup price $\theta\alpha^{q-Q}$ and budget $t/\alpha^Q$ give $\theta a+b\le t$. Shorter movies can be extended to the required length with vanishing scaled cost. This rescaling concerns the observation experiment. Each factor gives independent Poisson counts. Their means are $a$ times each prepared rate at weight $q$ and $b$ times each stationary rate at weight $Q$. Equal coordinates can be dropped. Convergence is in both directions. Either record can be simulated from the other by a randomized rule independent of the hypothesis, with total variation error tending to zero \cite{LeCam,Torgersen}.
+
+Why do the many blanks add no missing channel? At age $j$ the expected conditional relative entropy of the next response is at most $C(\alpha^Q+\rho^j\alpha^q)$ for some $\rho<1$. Geometric forgetting is classical for hidden Markov models \cite{Filter}. Here a uniform memory bound combines with cancellation of the lower forecast coefficients. This makes it possible to impute logarithmic gaps between blocks of squared logarithmic length using a common reference conditional law. Related work treats Markov pattern counts \cite{Erhard} and Poisson experiments \cite{Infinite,LastPenrose}. We prove that Poisson counts at the two retained weights suffice. The reverse procedure allocates placements at random and recovers the remainder. The summed squared Hellinger errors tend to zero \cite{TagSup}.
+
+In the graph problem a prepared difference requires at least two hits. In equilibrium it requires two hits on either side of some gap. Indeed a single-position indicator propagates identically under both laws. Reversibility allows this argument at either end. Write $P_i$ for the one-frame transition, $Z$ for the number home on monitored sites and $X$ for the indicator that 0 and 1 are home. Equilibrium is uniform, with $p=\E X=1/[N(N-1)]$. A two-hit end $W$ is a coded sum of pair indicators, or $Z(P_i^\ell Z)$ for singles separated by $\ell$ frames. These functions are common. With a central gap $k$, the rates in the two channels are equilibrium inner products
+\begin{equation}
+ u_i=\langle X,P_i^k W\rangle/p,\qquad
+ v_i=\langle W',P_i^k W\rangle .
+ \label{eq:returns}
+\end{equation}
+If the left end certifies the pair 01 it supplies exactly $p$ times the prepared experiment for a perfect flag.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{../figures/tag_finite.pdf}
+\caption{Error of many fresh movies minus that of one long movie. Positive favors the long record. Same simulated reports decoded with their full likelihood before and after pooling. Bars are simultaneous 95\% bounds across finite designs. Open points use the limit with a separate numerical allowance including a roundoff estimate. The primary price is 12. The comparison at 20 is secondary.}
+\label{fig:finite}
+\end{figure*}
+
+\sect{Buying a preparation}Write $A\succeq B$ if $A$ can simulate $B$ exactly, equivalently if it is at least as useful for every prior and loss \cite{Blackwell}. For a Poisson channel $A$ with intensities $\mu_j,\nu_j$ under the two mechanisms, let $I_A$ be the closed interval spanned by unity and the ratios $\nu_j/\mu_j$. Assume positive rates, bounded ratios and reciprocals, summable absolute changes and only finitely many ratios outside any neighborhood of one. These conditions follow here by mixing across a pattern's longest gap. Define
+\begin{equation}
+ \Psi_A^\pm(x)=\sum_j[\pm(\nu_j-\mu_j)-x\mu_j]_+ .
+\end{equation}
+A finite exposure to $A$ can supply a given positive exposure to $B$ exactly when $I_A\supseteq I_B$. The least $c$ for which $ctA\succeq tB$ for every $t>0$ is
+\begin{equation}
+ c_*=\sup_{\pm,x\ge0}\Psi_B^\pm(x)/\Psi_A^\pm(x),
+\end{equation}
+omitting $0/0$. A missing upper endpoint violates data processing for sufficiently high moments of the likelihood \cite{Mu,Lesk}. Reverse the hypotheses for a missing lower end. For sufficiency split marks of each sign and add common Poisson arrivals to dilute their ratios. Convex separation gives precisely the stated inequalities for this allocation. Infinitesimal exposure makes each inequality necessary.
+
+Suppose each exterior site attaches equally to $0,1,2$. The inner weights and exterior network can otherwise vary. Write $r_1,r_2$ for the one-step tracer responses on the two contrasts within the triangle, $h=1+\sum_i r_i/(1-r_i)$ and $\eta$ for the probability of an exclusive symbol given that only 01 reported. Here $q=2$, $Q=4$, and sharply
+\begin{equation}
+ p\eta{\cal R}\preceq{\cal S}\preceq ph{\cal R}.
+ \label{eq:conversion}
+\end{equation}
+On ordered pairs only the alternating mode inside the triangle changes. Its relaxation rate drops by $6g$. Each end decomposes into $cX$ and a nonnegative insensitive background. The simultaneous coefficients sum to one, and split ends contribute $r_1^\ell+r_2^\ell$. Their sum over all ends is $h$. By Eq.~\eqref{eq:returns}, splitting prepared counts in these proportions and adding common backgrounds gives the right inequality. Exclusive symbols give the left. The largest likelihood ratios and total intensity increments make the bounds sharp \cite{TagSup}.
+
+At $\theta a+b=t$, increasing starts always helps or ties when $\theta\le1/(ph)$, and increasing duration always helps or ties when $\theta\ge1/(p\eta)$. In between, distinct allocations are incomparable even at fixed $t>0$. The log essential infimum and high log moments of the likelihood give opposite comparisons and add over independent observations. A perfect bit changes the upper boundary from infinity to $N(N-1)$. Small symmetric flips undo exact simulation through extreme priors.
+
+
+
+\sect{Does the discontinuity matter?}For losses between zero and one the maximum excess risk of $cu A$ relative to $u B$ over all priors and losses is bounded by $u$ times
+\begin{equation}
+ \sup_{\pm,x}\frac{[\Psi_B^\pm(x)-c\Psi_A^\pm(x)]_+}{2\pm x},
+ \label{eq:loss}
+\end{equation}
+with $x\ge0$ for $+$ and $0\le x\le1$ for $-$. This coefficient is sharp at short exposure.
+
+\sect{Complete reset}All simulations below reset \emph{every} particle home, a four-site variant requiring its own proof of Eq.~\eqref{eq:conversion}. Take unit inner rates, $w=1/32$ on each exterior edge, $g=1$, exponential gaps of mean $7/(3+w)$ and monitor $0,1,3$. Set $t=0.25/C_{\cal S}=363.9253$ to the precision shown, with $C_{\cal S}$ half the squared Euclidean distance between the square roots of the two pooled stationary intensity vectors. The perfect flag gives boundaries $28/3$ and 12. At $\theta=20$ with a 1\% symmetric bit error the coefficient in Eq.~\eqref{eq:loss} is below $0.000292588$. For $u=t/20$, the excess risk for long relative to fresh with the same noisy flag is below $0.005325$ for every prior and loss in $[0,1]$ in the limiting experiment. Exact conversion still fails.
+
+For an ordinary equal-prior error test we compared counts and perfect flags. At the primary price 12, fresh and long errors were $0.129448$ and $0.239749$ for counts and $0.023342$ and $0.022735$ for flags. The $0.000607$ gain for a long movie missed the required $0.01$. Across 72 settings 28 reversals occurred and 13 cleared the margin. At the prelisted secondary price 20, errors for fresh and long were $0.190919$ and $0.239749$ with pooling, $0.061690$ and $0.022735$ with the flag. The Fourier error budget is below $1.95\times10^{-5}$ per gap including an empirical rounding allowance.
+
+In a finite-efficiency follow-up [Fig.~\ref{fig:finite}] we simulated 8192 mixture records per design. At $\alpha=1/16$ and price 20, 4629 movies of 32 frames outperform one movie of 23\,845\,086 frames by $0.04279$ with pooling. The long movie wins by $0.03931$ with the flag. Simultaneous 95\% half widths are $0.02090$. No finite primary tagged comparison established the $.01$ margin. This tests specified policies, without implying an order at all priors at finite efficiency.
+
+\sect{False reports before coding}In the pair-pinned symmetric model, let each address also report independently with a common known probability $\gamma\le\gamma_0<1$, keeping a single report if both occur. Set $\zeta=\alpha^2/(\alpha+\gamma)$. With setup cost $\tau$ the optimum at fixed error in $(0,1/2)$ has order
+\[
+ \min\{(1+\tau)\zeta^{-2},\,\tau+\zeta^{-4}\}.
+\]
+For an unknown constant background in $[0,\bar\gamma]$ use $\bar\gamma$ for the minimax budget. Counts suffice. Even with every address recorded the relative entropy is at most $C(r\zeta^2+m\zeta^4)$. Expanding hits and misses separately retains cancellation in a background of more frequent reports \cite{TagSup}.
+
+\sect{Changing the clock}Dropping local symmetry can reverse even the direction of conversion. On a four-site graph selected by search set $(w_{01},w_{02},w_{03},w_{12},w_{13},w_{23})=(1,1/2,1/16,4,8,1)$ and $g=1/2$. Pin a pair. Replace an independent fraction $b_{\rm j}$ of frame gaps of length $1/2$ by exponential gaps of the same mean. With pooled readout, only duration can buy preparation below $b_{\rm j}=0.03736383\ldots$, and only preparation can buy duration above it. Both directions hold at equality. A polynomial and interval certificate covers all pattern spacings \cite{TagSup}. Ordinary error crossings depend on price. One numerical comparison used a scaled budget $t\simeq8.16\times10^7$.
+
+\sect{An experimental comparison}A test would have to estimate rates of false reports when the owner is absent separately from mistakes in the coincidence bit. One can then compare a fixed collection of short films with a long film at the same total cost, extracting pooled and flagged streams from each realization. The model predicts the two error differences for candidate exchange laws calibrated from separate high-efficiency data. At fixed graph and decreasing $\alpha$, only a setup charge growing as $\zeta^{-2}$ keeps the strategies competitive in order. The requirement that successive samples survive the observation without disturbance is essential. None of our simulated records checks it.
+
+The utility of a spontaneous return depends on what is kept about it. Its equilibrium probability alone cannot settle how much a fresh start is worth.
+\bibliography{../shared/references}
+\end{document}

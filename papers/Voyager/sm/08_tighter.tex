@@ -1,0 +1,74 @@
+\subsection{Sharper bounds by tracking the admissible frequencies}\label{sec:sharp}
+The estimates $2$ and $5/2$ are strict. Here we prove
+\begin{equation}
+ \boxed{\quad \frac{64}{31}\le\kappa<2.494 .\quad} \label{eq:strict}
+\end{equation}
+We also give the improved finite-order calculation used for the Letter. Everything in this argument takes place in the three-dimensional space of the functions of one increment and its tensor powers. None of the changes of basis requires the camera to adapt to a hidden state.
+
+\block{A stronger necessary condition}
+At a slot choose positive matrices $E_\omega$ summing to the identity. The map $x\mapsto(E_\omega^{1/2}x)_\omega$ into the orthogonal sum of the ranges is an isometry. At subsequent slots the choices can depend on previous \emph{matrix labels}. The resulting map on words is still isometric by summing from the last slot back. Declare a set of possible frequencies $D_\omega$ containing every $s$ with $E_\omega u_s\ne0$. If a word contributes to the leaf, each of its letters must lie in that leaf's declared set.
+
+Start at a prescribed left sign. Let $S$ be the current set of possible last letters at minimum cost. Replace $S$ by $S\cap D_\omega$ if nonempty. Otherwise charge one change and set $S=D_\omega$. Indeed if no old optimum can continue for free, one change from an old optimum attains every new letter. If some can continue for free, they are exactly the new optima. A prescribed last sign outside $S$ costs one further change. This recursion minimizes the cost with the declared sets, hence lower bounds the true cost. Here are the three states, with $s=\pm1$.
+\begin{enumerate}[label=(\alph*)]
+\item At $A=\{s\}$ use the projections on the Gram--Schmidt basis of $(u_s,u_{-s},u_0)$. The first outcome stays at $A$. The second enters $B_*=\{-s,0\}$ and the third enters $C_*=\{0\}$, both with charge one.
+\item At $B_*=\{s,0\}$ use the projection on the unit vector $v_{-s}$ perpendicular to $u_s,u_0$, and its complement. A hit costs one and forces $A=\{-s\}$. On a miss allow all letters.
+\item At $C_*$ use $\lambda v_\pm v_\pm^*$ and the positive remainder, with $\lambda=(1+a)/(1+2a)$. Each hit costs one and forces its sign. The remainder allows all letters. Indeed the two unit normals have absolute overlap $a/(1+a)$ by the inverse character Gram, so the sum of the two unscaled projections has norm $1/\lambda$.
+\end{enumerate}
+For the target $g^{\otimes L}$ the nontrivial transition probabilities are
+\begin{equation}
+ p_{AB_*}=\pi_2,\quad p_{AC_*}=\pi_3,\quad
+ p_{B_*A}=1-c^2,\quad p_{C_*A}=2\lambda(1-c^2).
+\end{equation}
+For instance the component orthogonal to $u_s,u_0$ has mass $1-c^2$ by $\IP{u_0}g_p=a\IP{u_s}g_p$. Divide the probabilities by $t$ to obtain limiting rates $3/2,1/2,2,8/3$. For $L=R/t$ on a fixed interval these finite transition matrices converge under powering to the continuous chain, and so do their mean total charges, by summing expected one-step costs. The expected charge is at most $1+\E J_L^{(t)}$ because a free left boundary saves at most one. This follows from inclusion of the image of each word space in the leaves of allowed cost. Take $t=R/L\downarrow0$ and then $R\to\infty$. Between visits to $A$ following an exit there are two charges and the mean cycle length is
+\[
+ \tfrac12+\tfrac34\cdot\tfrac12+\tfrac14\cdot\tfrac38=\tfrac{31}{32}.
+\]
+The finite-state long-run mean gives the first bound in \cref{eq:strict}.
+
+\block{The corresponding finite upper bound for $f_K$}
+Expose the two signs by the endpoint contraction of \cref{sec:prefix}. The terminal generating vector of the extra charge in states $A,B_*,C_*$ is
+$w(z)=((1+z)/2,(1+z)/2,z)^\top$. The right sign is equiprobable in each of the three Gram vectors. Let $\mathcal T_{ij}$ sum
+\[
+ z^{\text{charge}}\IP{C+lq}{E_\omega(C+r q)}_p
+\]
+over labels taking $i$ to $j$. The auxiliary variables $l,r$ are real. For each realized label path a forbidden interior word has a factor killed by the assigned matrix on that path. Linear combinations of forbidden words are killed on the same leaf. The entries are independent of the orientation by reflection symmetry. Use $U$ locally for the generating function below, with length variable $d$,
+\[
+ U(d,l,r;z)=e_A^\top(\Id-d\mathcal T)^{-1}w(z),\qquad D=d\,\partial_d .
+\]
+Because $H<1$ the sum over lengths and its derivatives converge in a neighborhood of $(d,l,r)=(1,0,0)$ for $0\le z\le1$. Each mixed insertion derivative supplies the two copies of the last vector in \cref{eq:nuisance3}, including coincident insertions. Indeed $\partial_r(C+r q)^{\otimes L}|_{0}=\sqrt L H^{(L-1)/2}b_L$ because every unchanged slot carries $C=\sqrt H g$. Hence a further upper bound is
+\begin{equation}
+ f_K\le(1-H)^2\mathcal S\left([z^{\le K-2}]
+ \begin{pmatrix}
+ U&DU&\partial_r U\\
+ *&D^2 U&D\partial_r U\\
+ *&*&\partial_l\partial_r U
+ \end{pmatrix}_{(1,0,0)}\right).\label{eq:transfer}
+\end{equation}
+At length zero retain the starting state and terminal charge. As in \cref{eq:finite} the bound holds for every nuisance subtraction and then for the minimum. We intersect the two upper bounds. Neither one needs to be sharp for a small record.
+
+\block{A strict improvement on the sufficient cost}
+On a block of $L$ slots let $\mathcal A_j(s)$ be the span of frequency words with at most $j$ changes including the two exterior pointers $s,(-1)^j s$. These spaces are nested because changing the terminal pointer adds at most one. Decompose into orthogonal innovations indexed by $j$, updating the incoming sign for the next block to the outgoing pointer of this index. Products of these innovations at distinct index lists are orthogonal at their first disagreement. By reflection the squared masses on a pure product multiply. Costs add without a boundary penalty since the two pointers at a join agree. Free outer boundaries can only lower cost.
+
+At each $j$, $\mathcal A_j(s)$ contains the leaves of the achievable basis with cost at most $j$, by the path construction and the spare change if the parities differ. At $j=2$ it also contains $u_0^{\otimes L}$. Remove from this last vector its projection onto the achievable leaves of cost $\le2$. Put $\zeta^2=(1-a)/(1+a)$. In the three one-slot basis directions the cross products between $g$ and $u_0$ are $ac(1,\zeta^2,-\zeta^2)$, and the squared coefficients of $u_0$ are $a^2,a^2\zeta^2,(1+2a)\zeta^2$. The cost-$\le2$ leaves have zero, one or two middle labels, or one third label. Thus at $t=R/L$ the residual overlap and residual squared norm tend to
+\[
+ -(ac)^L {L\choose2}\zeta^4\longrightarrow-e^{-4R}\frac{9R^2}{8},
+ \qquad
+ 1-e^{-6R}\left(1+6R+\frac{9R^2}{8}\right),
+\]
+respectively. The gain in projection mass at this one threshold is at least the squared overlap divided by the squared norm. The mean cost is the sum of the tail probabilities. Concatenate any fixed number of these blocks, pass to the continuum, then let the number grow. It follows that
+\begin{equation}
+ \kappa\le\frac52-
+ \frac{e^{-8R}(9R^2/8)^2}{R[1-e^{-6R}(1+6R+9R^2/8)]}<2.494
+ \qquad (R=11/50).
+\end{equation}
+For example the last inequality follows by bounding the exponentials by consecutive Taylor partial sums through degrees 13 and 14. There is no numerical fit to a limiting cost.
+\subsection{Which changes matter? Two exactly soluble restrictions}\label{sec:neutral}
+In the interior of a frequency word a run of zeros separates factors invariant individually under cyclic relabeling. A change of nonzero sign can also occur with no intervening gap. We can price these features separately. For the first restriction allow at most $k_0$ maximal runs of zero letters and arbitrarily many sign changes. For the second count only sign alternations after erasing all zeros, allowing at most $k_{\pm}$. We work with invariant characters and both endpoints free up to $O(1)$ changes. Since trimming prefixes and suffixes does not increase either count, the endpoint decomposition still applies. With either budget $k$ and $k\delta\to x$ the limits of \cref{eq:limit} hold with $\kappa$ replaced by $8/17$ for the first restriction and $2$ for the second. These marginal costs cannot be added on the basis of this result.
+
+For the first claim use unit vectors with $\IP{y_+}{y_-}=a$, $\sigma^2=(1+a)/2$, $v=(y_++y_-)/(2\sigma)$, $\IP{x_0}{x_1}=a/\sigma$, and the isometry
+\[
+ u_\pm\mapsto x_1\otimes y_\pm,\qquad u_0\mapsto x_0\otimes v.
+\]
+The character Gram is unchanged. The even vectors $g,q$ have second factor $v$. For any zero pattern, summing over the two signs off that set generates $v$ there as well. Thus every projection needed for the three vectors in \cref{eq:nuisance3} reduces exactly to the binary first-factor word space. Starting at pointer $i=1$, use Gram--Schmidt on $(x_i,x_{1-i})$ and flip the pointer on label two. Each such label forces the other letter and the expansion can pay for that change even when the old letter is used. More explicitly the emitted path is a subsequence of the pointer path with repetitions, up to the first and last pointer. Consequently $j$ flips correspond, within an additive constant, to $j/2$ zero runs in the upper and lower inclusions. The transition probabilities $1\to0$ and $0\to1$ on $g$ are $1-c^2/\sigma^2\sim t/2$ and $1-a^2c^2\sim8t$. Each round trip contributes one zero run, with mean duration tending to $2+1/8$. The rate of \emph{switches} between zero and nonzero is twice the rate $8/17$ of runs.
+
+For the other restriction take Gram--Schmidt on $(u_0,u_s,u_{-s})$ and flip on label three. Such a label forces $-s$ and these forced signs alternate. Conversely every leaf expands in words whose nonzero subsequence follows the pointer path with possible omissions and repetitions. Thus $j$ third labels give the necessary and sufficient counts up to one. Their pure-product probability per slot is $1-c^2\sim2t$. In both arguments, for a fixed block length in physical units, the mesh counts have uniformly bounded exponential moments since a pointer flips with probability $O(t)$ at every slot. At large length they concentrate at the stated rates by the two-state renewal calculation or independent trials. To carry this over to $b_L$, split the word into blocks as in \cref{sec:limit}. A cut changes either count by at most one. The single changed block has a uniform exponential-moment bound since both costs are bounded by the ordinary switch budget plus one, for which \cref{eq:insertgf} applies. Repeating the block concentration and orthogonalization therefore gives the two gamma curves. These are constraints on character subspaces, with no assumption about cumulant truncation.

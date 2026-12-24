@@ -1,0 +1,55 @@
+\pstart
+\section{When contacts raise an observable return}
+
+\subsection{Three matching legs on an arbitrary network}
+
+Take $n$ triples and join copies $i$ and $j$ by three independent swaps of the corresponding legs at rate $c_{ij}$. Let $G$ be the symmetric walk generator on the copies with these off-diagonal rates. Within each copy take $0\le g_i\le w_i$, internal swaps at $w_i-g_i$ per pair and cyclic rotations at $g_i$ per sense. The output class is the leg, so $W=\sum_i U_i$. For steady rates and duration $t$ write
+\[
+ L=G-3\diag(w),\qquad
+ \mathcal A=L\otimes I+I\otimes L+
+ 6\sum_i g_i(e_i\otimes e_i)(e_i\otimes e_i)\T .
+\]
+On the two leg-contrast directions the mean tag action is $e^{tL}$ on copy space. Let $u_i,v_i$ be the columns of $U_i$. In the orthonormal sector spanned by $u_i\wedge v_j$ the expected two-particle area generator is $\mathcal A$. Indeed at $g=0$ use \eqref{eq:wedge}. Each substitution changes just the area of the internal centered plane by rate $6g_i$, since a swap reverses that area while a turn preserves it. All other wedges of one internal contrast with a fixed vector on that triple follow the identical tag law. Thus
+\begin{align}
+ \E F&=\frac1n(\one\otimes\one)\T e^{t\mathcal A}\sum_i e_i\otimes e_i,\label{eq:dual}\\
+ \E U&=\E D_{\rm twist}=\|e^{tL}\one\|^2/n .
+\end{align}
+The identity also extends by chronological composition on each segment of an aligned protocol. It need not hold for a misalignment of the legs. The initial index pair in \eqref{eq:dual} is equal. The final pair is summed without restriction, because the final camera is fixed.
+
+Start two independent $G$-walks $X,Y$ together at a uniform copy. By conditioning on each infinitesimal jump interval, \eqref{eq:dual} equals
+\[
+ \E\exp\int_0^t[-3(w_{X_s}+w_{Y_s})+
+  6g_{X_s}\one_{\{X_s=Y_s\}}]\dd s .
+\]
+The mean return is the same expression with the last term deleted. Any nonzero $g_i$ gives a strictly positive mean gap when $t>0$, since both chains can stay at $i$ for a positive interval. On heterogeneous finite systems this is already a prediction without a spatial dimension. For $s>0$, compress the free two-walk resolvent to diagonal indices. Its matrix is
+\[
+ K_{ij}(s)=\int_0^\infty e^{-st}[(e^{tL})_{ij}]^2\dd t.
+\]
+The full diagonal compression is $(I-6K(s)\diag(g))^{-1}K(s)$ by the resolvent identity. The square in the integrand is entry by entry. Replacing it by the product of the two matrices changes the prediction.
+
+\subsection{A classical local-time transition, and a visibility caveat}
+
+Take homogeneous $w,g$ and nearest-neighbor matching edges with rate $c$ on each lattice bond. Then $\E U=e^{-6wt}$ and the ratio $R(t)=\E F/\E U$ is the exponential moment of $6g$ times the time at zero of the relative walk with generator $2G$. This is the usual annealed pinning problem \cite{pin}. We include the short derivation to identify its use and units. Let $p(t)$ be the return probability of this walk, $\mathcal G(s)=\int_0^\infty e^{-st}p(t)\dd t$. Expand the exponential into ordered contact times and use the Markov property. Then
+\[
+ R(t)=1+6g(p*R)(t),\qquad
+ \widehat R(s)=\{s[1-6g\mathcal G(s)]\}^{-1}
+\]
+where the transform converges. In infinite volume $g_c=1/[6\mathcal G(0)]$, taking $1/\infty=0$. Below $g_c$ monotone convergence of the geometric series gives $R(\infty)=(1-g/g_c)^{-1}$. Above it there is a unique positive $\gamma$ with $6g\mathcal G(\gamma)=1$. Then $\lim t^{-1}\log R(t)=\gamma$: the positive transform above $\gamma$ and monotonicity give the upper bound. For any $s<\gamma$ positive choose $b$ so $6g\int_0^b e^{-sv}p(v)\dd v>1$. The recurrence for $e^{-st}R(t)$ prevents a new minimum below its positive minimum on $[0,b]$, proving the lower bound. At the critical point the exponential rate is zero. For fixed finite systems $p(t)\to1/n$ on a connected torus. Every $g>0$ then has a positive growth rate. The finite and infinite-volume statements are different.
+
+For the line the Fourier integral is $1/\sqrt{s(s+8c)}$, giving $\gamma=\sqrt{16c^2+36g^2}-4c$. In two dimensions, writing $y=2+s/(4c)$, the Green function is $\mathsf K(4/y^2)/(2\pi cy)$ with complete elliptic integral parameter $m$ defined by $\mathsf K(m)=\int_0^{\pi/2}(1-m\sin^2 v)^{-1/2}\dd v$. One obtains it by integrating one Fourier denominator and substituting the half-angle in the other. Since $\mathsf K(1-r)=\log(4/\sqrt r)+o(1)$, the small-$g/c$ rate is $64c\,\exp[-4\pi c/(3g)](1+o(1))$. In three dimensions
+\[
+ \mathcal G(0)=\frac1{4c}\int_0^\infty [e^{-v}I_0(v)]^3\dd v,\qquad
+ g_c/c\simeq1.31892534.
+\]
+Here $I_0$ is the modified Bessel function, from factorization of the Fourier integral. For any subcritical $g$ an explicit remainder follows by writing $R$ as a sum of distribution functions of the contact durations and using $\one_{\{v>t\}}\le(1-e^{-v/t})/(1-e^{-1})$:
+\begin{equation}
+ 0\le R(\infty)-R(t)\le
+ \frac{(1-g/g_c)^{-1}-(1-6g\mathcal G(1/t))^{-1}}{1-e^{-1}} .
+\end{equation}
+At $c=1,g=.9g_c,t=10^6$ the bound is .03165 or less, compared with a limiting ratio 10.
+
+In a cubic torus of side $\ell$ the transform is the average of $(s+8c\sum_j \sin^2(\pi k_j/\ell))^{-1}$. Separating the zero frequency gives $n\gamma\to6g/(1-g/g_c)$ at fixed subcritical $g>0$ as $\ell\to\infty$. For the other frequencies the Riemann sums are controlled at the origin by the integrable $1/\|k/\ell\|^2$ singularity, using spherical shells. At $g/g_c=.5$ and side 128 the relative error was .00695 or less. At $g/g_c=2$ the positive root agreed with the infinite-volume prediction to within $10^{-12}$ relatively. We also evaluated near-threshold cases without fitting an exponent. These are deterministic numerical checks, not certified intervals. For the Bessel quadrature the large-$v$ change $s=v^{-1/2}$ and an independent asymptotic tail beyond 5000 agreed within $3\times10^{-17}$ at $c=1$.
+
+\lead{Which number is measurable?}
+The actual gap is $e^{-6wt}[R(t)-1]$. A large ratio can coexist with very little contrast. For the 16-copy ring at $c=.25$, $w=g=1$ the mean gap is .70362 at $t=.4$ but .06186 at $t=3.2$. The ratio at the latter time exceeds ten million. The finite sequential test below rarely detected the late case on its early budgets. This transition of a ratio does not establish any abrupt change of the minimum detection cost.
+

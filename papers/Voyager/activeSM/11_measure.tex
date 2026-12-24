@@ -1,0 +1,53 @@
+\section{Detection efficiency, background and finite rate grids}\label{a:measure}
+
+\subsection{The weak-contrast constants}
+Fix an age law and two true return distributions. Write $M_{iq}=\E_i\binom Zq$, with $i=0,1$, and let $q$ be their first unequal positive degree. At $b=0$, $\alpha\downarrow0$,
+\begin{equation}\label{a:light}
+ H^2=\tfrac12\big(\sqrt{M_{1q}}-\sqrt{M_{0q}}\big)^2\alpha^q+o(\alpha^q).
+\end{equation}
+Indeed the bin $K=q$ has probabilities $M_{iq}\alpha^q+O(\alpha^{q+1})$. Higher bins together have mass $O(\alpha^{q+1})$. Below $q$, the shifts are $O(\alpha^q)$ by \eqref{a:polychannel}, and the sum of the two probabilities at $l<q$ is bounded below by a constant times $\alpha^l$ since at least one law can reach $q$. The contribution to the squared root difference is thus $O(\alpha^{2q-l})$.
+
+At $b>0$ fixed and $\alpha\downarrow b$ the baseline has full support. Then
+\begin{equation}\label{a:fog}
+ H^2=\frac{(M_{1q}-M_{0q})^2}{8\binom Nq}
+ \left(\frac{(\alpha-b)^2}{b(1-b)}\right)^q
+ +o((\alpha-b)^{2q}).
+\end{equation}
+To see the normalization, put $p_l=[z^l](1+b(z-1))^N$ and $w_{ql}=[z^l](z-1)^q(1+b(z-1))^{N-q}$. Given $l$ successes in $N$ independent Bernoulli($b$) trials, take the conditional expectation of the product of $(I_i-b)/(b(1-b))$ over the first $q$ sites. It equals $w_{ql}/p_l$ by the generating function of one centered variable. It also equals the average of the same product over all $q$-subsets. Distinct subsets are orthogonal by independence and centering. Consequently
+\[
+ \sum_l \frac{w_{ql}w_{jl}}{p_l}=\frac{\one_{\{q=j\}}}{\binom Nq[b(1-b)]^q}.
+\]
+Expansion of the square roots gives \eqref{a:fog}. The two limiting paths have different prefactors. One cannot substitute $b=0$ in \eqref{a:fog}.
+
+\subsection{Nine sites and two independent calculation methods}
+\ttt{lad_yield.csv} contains 600 comparisons for L2--L4, $g=1/2$, four rates, $b=0,1/8$ and $\alpha=b+(1-b)2^{-j}$, $0\le j\le24$. The maximum relative error on the 24 terminal rows is $1.38\times10^{-6}$ or smaller, within the $10^{-4}$ target. Using instead $\kdet^q/(1-b)^q$ for the power in \eqref{a:fog} gives errors below $8.4\times10^{-7}$. In all 200 matched settings $H^2$ decreased from L2 to L3 and from L3 to L4. This grid ordering is numerical. The first visible degree obeys a general ordering even though a scalar count at the coarser resolution need not be obtainable from a finer scalar count. At perfect yield and $s=1$, extrapolating \eqref{a:light} underestimates the actual information by factors of $24.6$, $25.5$ and $41.7$.
+
+As a separate control \ttt{active_loss.py} used equitable refinement starting at the true count bins. Split each bin by its vector of generator row sums into the current bins and continue until no split occurs. If $W$ is the bin membership array, verify $(2\Hh)W=WQ$ exactly. Solve $(2s\Id+Q)^\top u=2s\,e_{\rm initial\ bin}$ over the rationals. Aggregate $u$ by count. A full-word solve without compression differed by at most $2.7\times10^{-15}$ in absolute mass over 114 bins at $s=1,3,10$. Such a check alone cannot certify a tiny squared distance or distinguish an identically zero coefficient from rounding.
+
+\begin{table}[ht]
+\centering\small
+\begin{tabularx}{\linewidth}{@{}lXrrr@{}}
+\toprule
+Test & Unit triangle $012$ with the indicated additions & $q$ & Necessary & Sufficient\\\midrule
+D3 & All different &2&302&952\\
+R4 & Add $03$, cells $01|2|3$ &2&291,302&917,794\\
+R5 & Add $04,23$, cells $02|1|34$ &3&57,798&182,100\\
+R8 & Two common sites, $a=1,b'=2$, no mutual link &4&$2.89\times10^{21}$&$9.11\times10^{21}$\\
+R9 & Nine-site L4 &4&11,223,487&35,361,392\\
+Blind & Cells $01|2$ & --- &\multicolumn{2}{c}{impossible}\\\bottomrule
+\end{tabularx}
+\caption{Affinity bounds from \eqref{a:risk} at $s=1,g=1/2,\alpha=1,b=0$. R8 is rounded. R8 and R9 have the same degree and very different costs. R4 and R5 even reverse a degree-only prediction at this setting.}
+\end{table}
+
+The same control used 155-digit channel arithmetic at the dyadic settings above, omitting $j=0$ for $b>0$ and adding $\alpha=0.75,0.9,0.95,0.99$ at $b=0$. The 30 endpoints of 795 rows give maximum relative error $1.06\times10^{-6}$ against the $\kdet$ version. Exact reference fractions appear in \ttt{act_mass.csv}. Read the long trial counts of \ttt{act_detector.csv} as integers without floating conversion.
+
+\subsection{Discrete choices of release frequency}
+For the nine-site count use the exact fractions of Sec.~\ref{a:exact}, taking their differences \emph{before} conversion to 176-digit arithmetic. For $g=2^{-j}$ at the seven positive settings above evaluate $s=2^i$, $-5\le i\le26$. Use $b=0$ with $\alpha=1,0.99,0.5,1-g$ and $(b,\alpha)=(1/8,9/64)$. Store all 3,360 rows. For caps $2^{10},2^{26}$ and $\tau=0,0.01,1$, maximize $H^2/(\tau+1/s)$ and separately maximize $H^2$. The former makes 37 boundary choices among 630 searches. For $g=2^{-20}$ with ideal detection and zero tax the first criterion chooses $2^{26}$ at the boundary for L2 and interior values $8,4$ for L3,L4. With these settings the ratios after multiplying the information rate by the corresponding time factor in \eqref{a:pricetime} and dividing by $g^2\kdet^q$ are $0.368$, $1.57\times10^{-5}$ and $2.79\times10^{-7}$. The files \ttt{lad_rates.csv} and \ttt{lad_peak.csv} include all maxima, including rates selected by the trial criterion. We infer no continuous optimum.
+
+\begin{figure}[ht]\centering
+\figfile{active_clock}
+\caption{Measured information per unit live time from the probability laws on the nine-site grid. Solid curves show perfect detection and dashed curves include one percent missed returns. Both use $b=\tau=0$. Circles and squares mark the respective maxima. Values below the displayed range are retained in the tables.}
+\end{figure}
+
+\block{Independent direct and indirect example}
+\ttt{active_shutter.py} compares D3 and R4 on $s=2^{i/4}$ for $-16\le i\le160$, $g=2^{-j}$ for $1\le j\le18$, $\delta=1-\alpha\in\{0,2^{-6},\sqrt g,g,1/2\}$ and $b=0$. Use direct solves below twice the uniformization rate and a positive 75-term sum above it. Compute the difference prior to thinning by the exact formula on each host. For D3 it is $gs(2,-3,0,1)/[(s+6)(s+6-6g)]$ in order of increasing $Z$. For R4 the corresponding vector is $gs(0,2,-3,0,1)/[a(a-2g(3s+13))]$ with $a=(s+4)(s+7)$. Both follow by substitution in the finite resolvent. The count formulas agree with the independent rational calculations at three rates. Minimize $(\tau+1/s)\log(5)/C$ over this finite grid for caps $2,256,\infty$ and taxes $0,10^{-3},1$. No integer ceiling is applied to this proxy. Of 1,620 decisions 685 hit an edge. Ratios to the predicted orders range from $1.28$ to $450$ for D3 and $4.72\times10^4$ to $2.88\times10^6$ for R4. The absolute constants preclude an interpretation of the order theorem as a calibrated prediction of trial number. The source tables are \ttt{act_speed.csv} and \ttt{act_shutter.csv}.

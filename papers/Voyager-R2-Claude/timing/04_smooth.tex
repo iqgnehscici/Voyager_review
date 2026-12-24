@@ -1,0 +1,62 @@
+\pstart
+\section{Upper bound for every classifier}\label{sec:smooth}
+
+We prove an upper bound on the distance between the two entire table laws. This direction needs both the integer structure and the cancellations at order two. A Gaussian approximation on four components is not uniform near the optimal time.
+
+\subsection{Passing through signed measures}
+
+Write $\tau_y$ for a translation of a measure by $y$ and $\delta_y^*=\tau_y-I$ for a finite difference. For an absolutely continuous parameter path of probabilities write
+\[
+ \partial_u P_u=G_u+E_u,\qquad
+ \|G_u\|_{p,P_u}^p=\sum_y |G_u(y)|^p P_u(y)^{1-p}.
+\]
+Finiteness of the norm requires $G_u$ to vanish on the zero set of $P_u$. The remainder $E_u$ need only be summable. The following device avoids any division by a boundary probability:
+\[
+ \widetilde P_u=P_u+\int_0^u (E_v)_-\dd v+\int_u^1 (E_v)_+\dd v.
+\]
+This measure dominates $P_u$ and has derivative $G_u$. With squared distance defined on finite masses as half the squared root difference, its endpoint distance is at most $\int_0^1\|G_u\|_{2,P_u}\dd u/(2\sqrt2)$. Use a positive regularization on a finite set and then take limits. Returning to the original endpoints costs at most $\int_0^1\|E_u\|_1\dd u$ in the sum of their squared errors. These estimates apply on any fixed subset of atoms and on shortened intervals of $u$. In particular if uniformly
+\begin{equation}\label{eq:path}
+ \|G_u\|_{2,P_u}\le C\sqrt r,\qquad \|E_u\|_1\le Cr,
+\end{equation}
+then $H^2(P_0,P_1)=O(r)$. This accounts for signed exceptional mass, not merely probability of an atypical original record.
+
+\subsection{Independent increments inside the actual law}
+
+For $0\le u\le1$ every up face has rate bounded below per unit exposure. Reserve disjoint patches of constant size separated by at least three lattice spacings, using a sufficiently sparse periodic array and discarding a boundary strip. There are at least $c_0 n$ patches for large $n$. Each can realize an isolated up face and two distinct up faces sharing exactly one vertex. Translate patches to realize all three colors at that vertex. Set aside a fixed fraction of patches for each displacement below, with as many disjoint groups per type as any fixed number of difference operations requires.
+
+Condition on attempts that touch both a patch and its exterior. A patch with no such attempt is independent of the rest as regards its internal clocks. These events use disjoint sets of clocks and have probability at least $c>0$ for $x$ bounded. Except on an event of probability $O(e^{-cn})$ a positive fraction of every group is available. Each available patch has a probability bounded below at zero and at least $cx$ for a prescribed clean increment $f_\pm$, or at least $cx^2$ for a displacement $d_i^\pm$ of defect projection $\pm v_i$ from two turns. The latter assertion uses the one-site row of the two-attempt table with the shared color selected appropriately. In lattice coordinates $d_i^\pm$ differs from $\pm p_i$ by a bounded sum of signed clean increments.
+
+For a designated increment split the patch law as a mixture with a fixed positive probability of a Bernoulli move of parameter $c' x^j\le1/8$, $j=1$ or 2, and a residual probability law. This is possible by subtracting less than the specified lower masses at zero and the increment. All selectors can be taken independent for disjoint copies. A further exceptional event of probability $O(e^{-cn})$ covers failure to obtain at least $c'' n$ selected copies per group. Conditional on the selectors and exterior, sum a fixed number $b=\lfloor c'' n\rfloor$ of selected variables per group to obtain independent binomials. Their means are comparable to $m$ on the clean axes and to $a$ on the defect axes. The remaining table is a random translation independent of these binomials given the conditioning variables. We apply translations to the resulting law. We do \emph{not} differentiate the selectors.
+
+\subsection{A shift estimate with its boundary terms}
+
+Let $B$ be the mass of $\Bin(b,p)$, $p\le 1/8$, $\mu=bp$. On its support, for a unit translation to the right,
+\[
+ \frac{B(k-1)}{B(k)}-1=\frac{k-\mu-p}{(b-k+1)p}.
+\]
+On $k\le b/2$ its second norm is $O(1/\sqrt\mu)$, by $\Var k\le\mu$ and $p\le \sqrt\mu$. On the complementary range the same bound follows by bounding the numerator ratio by $O(b/p)$ and the probability by $2^b p^{b/2}$, for $b$ sufficiently large. The missing mass at $b+1$ is at most $e^{-cb}$. A left shift when $\mu\ge c_0>0$ uses the ratio $(b-k)p/((k+1)(1-p))$. Split at $\mu/2$ and use the binomial lower tail. The norm bound is the same, with omitted mass at $-1$ at most $e^{-\mu}$. These inequalities hold also in fourth norm for $\mu\ge c_0$, by the binomial fourth central moment $O(\mu+\mu^2)$.
+
+For a fixed bounded number of simple forward shifts in a direction with $\mu\ge c_0$, use separate binomial groups. The norm of an undifferenced unit shift is $O(1)$ there. If $\mu\ge c\sqrt m$ and a shift has magnitude $O(\log m)$, one group suffices for uniformly bounded norm. Indeed on $|k-\mu|\le\mu^{2/3}$ the product of the one-step ratios is at most $\exp(O(\mu^{-1/3}\log m))$. In the remaining region the binomial tails are $\le 2e^{-c\mu^{1/3}}$ and each ratio grows at most polynomially in $m$ since $a\ge\sqrt m$ implies $n=m^2/a\le m^{3/2}$. Missing boundary mass is exponentially small in $\mu$. No backward shift on a small-mean defect reserve is needed.
+
+Products of these regular signed densities on disjoint groups have norms equal to products of norms. On mapping back to the observed table their norms cannot increase, by conditional Jensen's inequality. The same holds on averaging the conditional laws with their original weights. Every missing boundary mass, and all shifted laws on the exceptional conditioning events, are put into $E_u$ \emph{before} applying this contraction. Their total absolute mass is bounded using the other signed factors' total variations, at most two per simple difference.
+
+\subsection{Using vanishing moments}
+
+Differentiate \eqref{eq:log}:
+\[
+ \partial_uP_u=\sum_{j\ge2}x^j(\partial_u\nu_{j,u})*P_u .
+\]
+If $m\le1$ the right side has norm $O(a)$ in total mass, proving the bound directly. If $m\ge1$ and $a<1$, discard terms from $j=3$ on, with mass $O(ax)=O(x)$. For $j=2$ group the shifts by their defect projection, which is zero or one of the six possibilities $\pm v_i$. Their signed masses sum to zero within each group. Subtract the representative shift $0$ or $d_i^\pm$. The remaining terms have at least one clean difference by telescoping and at most one forward defect translation. Applying the estimates above costs
+\[
+ O\!\left(\frac{a}{\sqrt m}(1+a^{-1/2})\right)=O(\sqrt x)
+\]
+in second norm. The omitted boundary and exceptional terms have mass $O(a e^{-cm})=O(x)$. This proves \eqref{eq:path} for $r=x$. In particular replacing the single $-v_2$ translation by two separate shifts could give an incorrect norm at small $a$.
+
+Suppose now $a\ge1$. Factor each translation with $\|y\|_1\le Cj$ into $O(j)$ unit signed basis translations. Expand around the identity through order two, leaving each remainder as three simple differences times a translation of length $O(j)$. Here is a lattice justification. For one positive coordinate, telescope $(1+D)^k$ with $D=\tau-I$, expanding lower powers twice more. The two coefficients are $k$ and $\binom{k}{2}$, and at most $O((1+k)^3)$ translated products of three differences remain. For negative $k$, telescope with $\tau^{-1}-I=-D+D^2-\tau^{-1}D^3$ to obtain the same falling coefficients and polynomially many remainders. Multiply the four expansions, stopping at total degree three, or telescope one axis at a time. Any fixed polynomial in $j$ is harmless below. All terms through degree two vanish when integrated against $\partial_u\nu_{j,u}$ by Section~\ref{sec:sparse}. For $j=2$ first subtract the translation of the same defect coordinates with zero clean coordinates. Telescoping now starts with one clean difference, so every triple contains a clean factor.
+
+Finally, any signed basis displacement in the defect plane is an actual forward displacement with that projection plus bounded signed clean translations. Split a difference of their product by telescoping. Every affected factor costs $O(a^{-1/2})$ or better. A clean difference costs $O(m^{-1/2})$. Thus the $j=2$ cost in second norm is $O(a/(\sqrt m\,a))$. Terms $j\ge3$ cost in total
+\[
+ O\!\left(\sum_{j\ge3}n(Cx)^j a^{-3/2}\right)=O(n^{-1/2}).
+\]
+Choose $x_0$ small enough throughout. If $1\le a<\sqrt m$, use only $j\le8$, since $x=a/m<m^{-1/2}$ and the discarded mass is $O(m(Cx)^8)=O(m^{-3})$. For the finitely many defect translations use separate forward groups. Their boundary losses are exponentially small in $n$, and backward clean losses are exponentially small in $m$. If $a\ge\sqrt m$ truncate at a sufficiently large multiple of $\log m$, with remainder mass $O(m^{-2})$. The long-shift estimate absorbs all translations in this range. Boundary errors times the summed coefficient weights are $o(1/m)$. This proves \eqref{eq:path} for $r=1/m$. Together with the lower comparison this proves the small-exposure claim.
+

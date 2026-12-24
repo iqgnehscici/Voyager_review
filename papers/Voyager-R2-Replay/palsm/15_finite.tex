@@ -1,0 +1,118 @@
+\pstart
+\section{What works at finite size?}\label{s:panels}
+
+\subsection{One chosen three-color method and an abundant fourth label (T43)}
+
+Read one table, with 4,096 independent trials for each size and generating law. The five laws in order are the three supports of turns, homogeneous nearest-neighbor swaps S, and the steady island competitor I of S14 (H in the files). The last two require the same answer, $\Swap$. Use the grid of S14. In the three-color method F take the small square of side $\ell/b_*$ for $c$, the rest for $d_{\rm t}$. Require $m\le D\le10m$ and $J^2>b_*/2$ for turns. Return $\Down$ if $A\le2b_*$, then $\U$ if $J^2\le m/b_*$, else $\Both$.
+
+The original four-color comparison G paints the small square by $d_{\rm t}$ relabeled in order $0,3,1$ and the rest by $c$, splitting exterior class 0 into 0 and 3 by the parity of $i+j$. It uses $(1+h)n/2$ sites of label 3. After merging 3 into 0 use $D\in[m,10m]$, $J^2>.015h^{1/4}D$, $A_h\le .8h^{3/4}D$ from \eqref{eq:center}. If accepted, estimate the four possible directed exterior turn multiplicities by $K_{02},K_{20},K_{32},K_{23}$. For example $K_{02}$ identifies a $2\to0\to1\to2$ exterior cycle. Subtract their full increments from $Z$, keep the $(0,3,1)$ submatrix and apply the T41 decision with $m$ replaced by $hm$. These residuals need not be nonnegative counts. The four-turn subtraction is exact on an isolated exterior event. Interfaces and contacts can corrupt it. At fixed $\kappa$ their total effect is $\Op(1)$ on linear counts. The resulting consistency follows as in S9 since $hm\to\infty$.
+
+\begin{center}
+\begin{tabular}{lrrrrr}
+\toprule
+Correct of 4,096, $b_*=8$ & $\U$ & $\Down$ & $\Both$ & S & I\\
+\midrule
+F, $\kappa=12$ & 3241 & 4042 & 3012 & 4096 & 84\\
+G, $\kappa=12$ & 3657 & 3059 & 2947 & 4096 & 3814\\
+\bottomrule
+\end{tabular}
+\end{center}
+For both maps the one-sided exact binomial lower endpoints at error .005 exceeded .60 for all turns and .80 for S. On I the corresponding endpoint exceeded .80 for G, and the upper endpoint for F was below .20. These ten decisions include a predicted failure. In particular one cannot label the F result an adequate classifier against unrestricted steady swaps. The main array has $49{,}152^2=2{,}415{,}919{,}104$ sites. No claim is made that this is an accessible labeling effort.
+
+\subsection{Using fewer sites of the fourth color (T44)}
+
+T44 was designed after T43 showed weak power on $\Down$ at $\kappa=3$. It used fresh seeds. Three scarce-label codes use exactly $s=n/b_*^2$ marked sites with $H_0=b_*^2$. R is S9 with $a=\ell/b_*$. P repeats a small patch on a square grid of period $3b_*$, painting coordinates in $[1,5)^2$ within each cell with the relabeled trimer code and all others with $c$. C cuts the R patch down to $[2,a+2)^2$ at the same coordinates, retaining the rare sites but removing a layer of their neighborhood.
+
+The merged bulk test for these maps uses the T43 thresholds, replacing $\rho_h v_2$ by the geometric vector $\one/3-b/\sum_i b_i$, where $b_i$ counts incidences of unlike-color edges on merged class $i$. In the additive description of turns $\E D_i=(x/3)b_i$ since the two orientations have identical edge marginals. The correction is independent of the selected mechanism. Use the exact-zero decision on \eqref{eq:XY} for the second stage. Run G unchanged as a comparator.
+
+\begin{center}
+\begin{tabular}{lrrrrr}
+\toprule
+Correct of 4,096, $b_*=8$ & $\U$ & $\Down$ & $\Both$ & S & I\\
+\midrule
+R, $\kappa=3$ & 3505&3441&3251&4096&3847\\
+R, $\kappa=12$&3489&3541&3190&4096&3861\\
+\bottomrule
+\end{tabular}
+\end{center}
+Every turn fraction in the table has one-sided lower limit above .70 and both swap fractions above .80. Two more decisions addressed $\Down$ at $\kappa=3$. The fraction correct with R but wrong with G was $1542/4096$, lower limit .35653, above .18. The reverse occurred 19 times. An additive version of G was correct where the true G failed in $1047/4096$, lower limit .23782, above .15. The reverse occurred 60 times. All 12 decisions use $.05/12$ per one-sided limit.
+
+\lead{What the diagnostic interventions establish}
+For this case G was right on 3,166 additive trials omitting interface events, 2,905 including them and 1,918 on chronologically composed permutations in the simulator. R had 3,462 additive and 3,441 permutation successes. No additive table is available to the observer. On R just 39 of 4,096 paths changed $X$ or $Y$ because of nonadditivity, below the analytic union estimate $24sx^2=.125$ in probability. R, P and C were locally correct on 3,880, 3,894 and 3,678 before the bulk check and correct on 3,441, 3,083 and 3,270 after it. Scattering the patch did not keep the same bulk performance.
+
+In an exploratory calculation \emph{after} opening T44 we crossed the two maps with two local readings, keeping the four-turn subtraction in the comparison. For G the norm rule and the exact-zero rule gave 1,918 and 1,995 successes. For R they gave 2,040 and 3,441. Allowing a nonzero tolerance on both coordinates changed the last column to 2,975 and 3,172. Hence this case demonstrates a gain from joint choice of map and reading. It does not establish that every scarce-label rule beats every abundant one. For R the tolerance and subtraction checks are comparisons on the same paths. They are not new prospective trials.
+
+\begin{figure}[!ht]
+\centering\includegraphics[width=\linewidth]{../figures/color_compound.pdf}
+\caption{Different readings of the same permutations. (a) The circulation moment from T41 at $\ell=768$, $x=x_*$, with twice its Monte Carlo standard error. The trimer markings have an exact factor $2/3$ in their one-particle relaxation rate relative to the ordinary map. The slopes here concern support choice, not that rate. (b) A post hoc comparison at $\kappa=3,b_*=8$ in T44, with 4,096 samples from $\Down$. Use the four-cycle-count subtraction and the original bulk tests. On the residual let the two tests of smallness be either $J^2\le\sqrt{b_*},A\le2\sqrt{b_*}$, or $X=Y=0$ tested separately, or $X^2\le\sqrt{b_*},Y^2\le4\sqrt{b_*}$, respectively. The labels above bars are counts.}\label{fig:compound}
+\end{figure}
+
+\subsection{Finite arrays with exactly matched mean controls (T45)}
+
+Use $\ell=72,144,288,576$, $x=1/\ell$, $m=\ell/3$, $h=1/4$. The F and R squares have nominal side $\ell/2$. Each of 40 cases has 4,096 paths. The four basic laws are $\U,\Down,\Both$ and S. Six further laws are \emph{all ordinary exchanges}. They put active islands in two regions separated from the patch boundary.
+
+In an island packet, use three copies of each of three downward face types, one type for each possible $c$ residue of the base, with weights 6 on all three edges of each face. In a dimer packet use \emph{two} isolated copies of each of the three edges of each of those types, each dimer with weight 9. The second packet thus uses 18 disjoint pairs in place of nine disjoint triangles. Both are packed using the same $18$ available $3\times3$ cells, with offsets $(0,0),(1,0),(0,1)$ for the rhombus bases for the respective types. Skip the strips adjacent to the patch or array boundaries. Use $m/12$ packets inside and $m/4$ packets outside. In each region round the number of island packets at fraction $f$ to the nearest integer, half up. Repeated discrete settings at small sizes are retained separately.
+
+Put $y=1-e^{-18}$. A single island transfers a tag to each other site with probability $y/3$. A dimer transfers it to the other site with probability $y/2$. Thus three copies of a triangle and two copies per edge give exactly $y$ in each directed transfer on each edge type. Since the F and R patterns are periodic in each interior, \emph{all} these controls have the same mean table separately under each map. This calculation concerns the controls as $f$ varies. It does not assert equality with the means of a turn law. Their individual tag matrices, peak site loads, active-site populations and event totals differ. Their expected numbers of transfers are identical at a fixed map. A dimer contributes zero to $\VV$. Per island packet the contribution is $27(3p^2-2p^3)$ with $p=1-e^{-6}$ by independent edge firing. At the largest size it ranges in aggregate from zero to $8.999834\,m$.
+
+\lead{Prescribed decisions}
+For F use the T43 classifier with $b_*=m^{1/4}$ in its thresholds. For R require
+\begin{equation}\label{eq:finiteG}
+ m\le D_f\le 10m,\qquad |H|>.16\sqrt m,\qquad |T|\le3
+\end{equation}
+and then apply \eqref{eq:XY}. The last two tests use the merge, the first uses the four unmerged classes. These choices have finite power targets. A fixed standardized skew cutoff would leave positive miss probability even for the ideal limiting normal. It is \emph{not} the asymptotic rule \eqref{eq:blind}.
+
+\begin{center}
+\begin{tabular}{llrrrc}
+\toprule
+Map & True law at $\ell=576$ & Correct & Fraction & One-sided limit & Target\\
+\midrule
+R & Up &3026& .73877& .72124 & $>.50$\\
+R & Down &3198& .78076& .76418 & $>.50$\\
+R & Balanced &3113& .76001& .74293& $>.50$\\
+R & Matched swaps &4091& .99878& .99663& $>.80$\\
+R & Dimers &4096& 1& .99876& $>.80$\\
+R & Islands &3296& .80469& .78876& $>.65$\\
+F & Dimers &4096& 1& .99876& $>.95$\\
+F & Islands &380& .09277& .10468& $<.40$\\
+\bottomrule
+\end{tabular}
+\end{center}
+All eight decisions pass, including the prespecified F failure. One-sided binomial bounds at $.05/8$ are printed outward. In both T43 and T45 the ordinary homogeneous reference was much easier for F than the fast islands. The R decision on islands at $\ell=72$ was only .469. Exact mean matching does not imply a single underlying structural parameter was changed. In particular no causal effect per unit of $\VV$ is estimated.
+
+\subsection{Error channel and a failed finite attempt without calibration}
+
+On each stored permutation draw one independent report at perfect readout and at each of the following settings. For loss alone take $d\in\{.01,.05,.20\}$. For reset alone take $e/x\in\{.01,.05,.25,1\}$. Conditional on $K$, use binomial draws for retention and replacement and a multinomial redistribution of the reset counts in each row. For known rates use \eqref{eq:report} and row completion. Write $r'=d+e/x$. Keep the first two cuts in \eqref{eq:finiteG}, require $|T|\le3+2\sqrt{r'm}$, and define the two small values by $|X|\le.5+.7\sqrt{r'm}$ and $|Y|\le.5+\sqrt{r'm}$. With perfect reports this is the integer-zero rule. These diagnostics compare specified simple methods, with no fitted thresholds.
+\begin{center}
+\begin{tabular}{rrrrrrr}
+\toprule
+$d$&$e/x$ & $\U$ & $\Down$ & $\Both$ & S & Islands\\
+\midrule
+0 &0& .739&.781&.760&.999&.805\\
+.01 &0&.706&.573&.598&.953&.712\\
+.05 &0&.519&.471&.420&.802&.593\\
+.20 &0&.349&.350&.356&.563&.438\\
+0 &.01&.730&.601&.636&.979&.684\\
+0 &.05&.634&.571&.528&.806&.506\\
+0 &.25&.469&.396&.425&.598&.363\\
+0 &1&.306&.236&.499&.305&.229\\
+\bottomrule
+\end{tabular}
+\end{center}
+Here $\ell=576$ and every pointwise proportion has standard error at most .00782. The literal zero comparator after continuous bias correction gave no up detections at any of these nonzero reset settings. The reason can be purely arithmetic. The fractional off-diagonal corrections need not preserve the zeros of the lattice. For instance at $e=.01x$ and $d=0$ in R, $(n_0-n_3)e/4=433/1200$. Subtracting this quantity from an integer cannot give zero.
+
+\begin{figure}[!ht]
+\centering\includegraphics[width=\linewidth]{../figures/color_reporting.pdf}
+\caption{Two separate noise sweeps in T45 for the calibrated, finite-width decision on R at $\ell=576$. Tick spacing enumerates the tested settings. Bars are pointwise 95\% binomial intervals. Pair denotes homogeneous swaps, Islands the control with every packet hot. The three-color-support answers are mutually exclusive. The increase for Both at the largest reset reflects the convention for ambiguous signals. It does not demonstrate a gain in available information.}\label{fig:report}
+\end{figure}
+
+For an exploratory analogue W of S11, place an R code of side $\ell/2$ in a color-2 exterior, with internal trimer side $\ell/4$, and use $M=m/4$. Estimate $r'$ by $\hat d+4\hat\beta/x$ and reuse the finite bands above with $M$. The informative fraction here is a \emph{fixed} quarter, unlike \eqref{eq:M}. In the largest system, even with perfect reports, the homogeneous swap success dropped from .997 with known rates to .323 with this heuristic. For dimers it dropped from 1 to .327. A transfer out of the reference bin can be physical. The approximation was poor at this size. We do not infer a finite calibration procedure from Theorem~\ref{th:main}.
+
+\lead{Why the uncalibrated finite decision failed}
+This is a post hoc calculation on the same paths. Write $a_i$ for the class populations of W, here $(27744,27648,269472,6912)$. At perfect readout, $H$ after merging 3 into 0 equals $K_{01}+K_{31}-K_{10}-K_{13}$. The completion in S11 therefore gives
+\[
+ \widehat H-H=(2a_1-a_0-a_3)\hat\beta=20640\hat\beta .
+\]
+For homogeneous swaps put $f=\one_{\{c_W=2\}}$ and let $P$ be the one-tag transition matrix. Then $3a_2\E\hat\beta=f^\top(I-P)f$. On Fourier mode $(q,r)$ with $q,r\in(2\pi/\ell)\mathbb Z$ the eigenvalue of $P$ is
+$\exp[-2x(3-\cos q-\cos r-\cos(q-r))/3]$.
+The expected spill is $71.925$ particles, giving an inferred $4\E\hat\beta/x=.205$ despite zero resets. The predicted signed bias is $+1.836$ against a quiet cutoff of $1.109$. The two sample means of $H$ were $-.0039$ with calibration and $1.8385$ without. The wide-$T$ and quiet-$H$ tests selected $26.88\%$ and $7.35\%$, with $1.95\%$ in both sets and no size rejections. Their union accounts for the $.323$ recall. In the proof in S11 the small parameter suppressing this bias is $M/m$, the coded fraction of all sites. The trimer fraction inside the square stays fixed.

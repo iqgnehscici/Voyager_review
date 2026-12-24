@@ -1,0 +1,79 @@
+\input{Style}
+\graphicspath{{../figures/}}
+\newcommand{\para}[1]{\par\noindent\textbf{\color{navy}#1}\quad}
+\newcommand{\pstart}{\clearpage}
+\newcommand{\norm}[1]{\left\lVert#1\right\rVert}
+\newcommand{\img}[3][.98]{\begin{center}\includegraphics[width=#1\linewidth]{#2}\par\smallskip\parbox{.98\linewidth}{\small\color{haze}#3}\end{center}}
+\newcommand{\prob}{\mathbb P}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\defined}{\mathrel{\mathop:}=}
+\newcommand{\area}{\mathcal A}
+\begin{document}\color{ink}
+\begin{titlepage}\thispagestyle{empty}
+\noindent{\sffamily\bfseries\color{teal}\large VOYAGER\enspace / \enspace R2\hfill 研究精读讲义}\par
+\noindent{\color{teal}\rule{\linewidth}{.9pt}}
+\vspace{11mm}
+
+{\raggedright\color{navy}\bfseries\fontsize{26}{36}\selectfont
+怎样才能看见集体运动？\par}
+\smallskip
+{\large\color{haze}从一颗示踪粒子的轨迹，到三色混合和玻璃中的慢区域\par}
+\vspace{10mm}
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,>=Stealth]
+\foreach \x/\lbl in {0/出发,5.5/两两互换,11/三粒子轮转}{
+ \foreach \t/\u in {90/1,210/2,330/3}{
+   \node[circle,minimum size=11mm,fill=pearl,draw=teal!40!white] (\lbl\u) at ({\x+1.2*cos(\t)},{1.2*sin(\t)}) {};
+ }
+ \node[font=\bfseries,text=navy] at (\x,-1.78) {\lbl};
+}
+\foreach \nm/\col/\lab in {出发1/teal/A,出发2/clay/B,出发3/navy/C,两两互换1/clay/B,两两互换2/teal/A,两两互换3/navy/C,三粒子轮转1/navy/C,三粒子轮转2/teal/A,三粒子轮转3/clay/B}{
+\node[circle,fill=\col,text=white,font=\sffamily\bfseries,minimum size=9mm] at (\nm) {\lab};}
+\draw[<->,very thick,teal] (两两互换1) -- (两两互换2);
+\draw[->,very thick,teal] (三粒子轮转1) -- (三粒子轮转2);
+\draw[->,very thick,clay] (三粒子轮转2) -- (三粒子轮转3);
+\draw[->,very thick,navy] (三粒子轮转3) -- (三粒子轮转1);
+\end{tikzpicture}
+\end{center}
+\noindent{\small\color{haze}手算例。两种运动中，A 都从上方到了左下角。只跟踪 A 的人看到了同一件事。B 和 C 的去向却不同。正文要证明的结论更强，涉及整段随机轨迹的概率分布。}
+\vspace{7mm}
+
+\begin{focus}{读完以后，你应该能自己回答三个问题}
+为什么给同一群粒子分别做很多次双色实验，仍然可能错过一次三色实验能看到的信号？为什么只改两个位置的分组，就会改变判别误差？为什么在同一份玻璃结构上重复实验，慢粒子的总数完全相同，仍然可以问它们是否集体移动？
+\end{focus}
+
+\vfill
+\noindent{\small\color{haze}本讲义区分数学定理、模型内复算、公开模拟资料和新生成的分子动力学轨迹。文中的分子动力学图来自计算实验。两种混合程序的对照尚无相配的实验室实测。}\par
+\smallskip
+\noindent{\color{teal}\rule{\linewidth}{.55pt}}\par
+\noindent{\small 2026 年 12 月 20 日\hfill 对应 Voyager-R2 本轮研究稿}
+\end{titlepage}
+\renewcommand{\contentsname}{从哪里开始读}
+\tableofcontents
+\clearpage
+\input{01_question}
+\input{02_paint}
+\input{03_hidden}
+\input{04_pulse}
+\input{05_clock}
+\input{06_restart}
+\input{07_coarse}
+\input{08_marks}
+\input{09_finite}
+\input{10_reverse}
+\input{11_glass}
+\input{12_rank}
+\input{13_comparisons}
+\input{13a_harmonic}
+\input{13b_pair}
+\input{13c_four}
+\input{14_inference}
+\input{15_results}
+\input{15c_external}
+\input{15cc_foot}
+\input{15ccc_duo}
+\input{15d_sampling}
+\input{16_evidence}
+\input{17_worked}
+\end{document}
+

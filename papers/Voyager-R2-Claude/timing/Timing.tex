@@ -1,0 +1,54 @@
+\documentclass[11pt,a4paper]{article}
+\input{Style}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\T}{^{\mathsf T}}
+\newcommand{\U}{\mathsf U}
+\newcommand{\Down}{\mathsf D}
+\newcommand{\Both}{\mathsf B}
+\newcommand{\Swap}{\mathsf S}
+\newcommand{\I}{\mathsf I}
+\newcommand{\F}{\mathcal F}
+\newcommand{\VV}{\mathcal V}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Varop}{\operatorname{Var}}
+\newcommand{\TV}{d_{\rm TV}}
+\newcommand{\triple}{\mathcal T}
+\newcommand{\mean}[1]{\left\langle #1\right\rangle}
+\newcommand{\Ltwo}{L^2}
+\newcommand{\floor}[1]{\lfloor #1\rfloor}
+\newcommand{\rr}{\mathrm r}
+\newcommand{\Pois}{\operatorname{Pois}}
+\newcommand{\Op}{O_{\mathbb P}}
+\newcommand{\op}{o_{\mathbb P}}
+\newcommand{\rulehead}[1]{\medskip\noindent{\sffamily\color{ink}\bfseries #1}\par}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\Bin}{Bin}
+\newtheorem{lem}{Lemma}
+\newtheorem{cor}{Corollary}
+\begin{document}
+{\sffamily\color{sea}\large COLLECTIVE TRANSPORT \enspace / \enspace TECHNICAL NOTE\par}
+{\sffamily\bfseries\color{ink}\LARGE The price of a symmetric coarse graining\par}
+{\sffamily\color{sea}\large Detecting a hidden redistribution of ring exchanges\par}
+\smallskip
+\callout{\textbf{How many times should we repeat the same picture?} In a filled triangular array, changing which triangles rotate can leave the entire family of binary movies and all covariances of a three-color transfer table unchanged. For a particular observation, two overlapping moves supply the first information. We compute its size. Even with a known clock the best common delay in a fixed bounded range costs about $470\sqrt n$ independent repetitions at 10\% error, for $n$ sites per color. Repainting the same sites can eliminate this growth.}
+\begingroup\setlength{\parskip}{0pt}
+\tableofcontents\endgroup
+
+\lead{Read this separately}
+This note concerns one prescribed three-color pattern and one endpoint per fresh launch. Its large cost is not a bound on every choice of spatial coarse graining. We compare two specified generators. An unknown ordinary swap network is a different nuisance problem. The accompanying color study treats it.
+
+\lead{Evidence}
+All event laws are stipulated. Analytical work is complemented by finite computations, integer bounds on a limiting coefficient and simulations. A measured colloidal time series has not been used. The mathematical review was AI-assisted, with no human verification implied.
+\input{01_statement}
+\input{02_cubic}
+\input{03_sparse}
+\input{04_smooth}
+\input{05_peak}
+\input{06_late}
+\input{07_numbers}
+\end{document}
+

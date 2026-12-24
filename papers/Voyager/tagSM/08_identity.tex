@@ -1,0 +1,42 @@
+\section{Resetting every address instead of pinning a pair}\label{s:allhome}
+The finite simulation uses a complete reset. Here we prove why the same thresholds apply for that experiment. Take four sites with all internal weights one, an edge of weight $w\in(0,1]$ from each to site 3 and $0<g\le1$. Name all four particles, read $A=\{0,1,3\}$ and prepare the identity $e$. Define
+\[
+ r=\E\exp[-(3+w)D],\qquad t=\E\exp(-4wD),\qquad
+ s_i=\E\exp[-(6(1-g_i)+2w)D].
+\]
+Then $r_1=r_2=r$, $h=(1+r)/(1-r)$ and $p=1/12$. Write $Y_i$ for the event particle $i$ is anywhere on the face. The single-particle eigenspaces of dimensions $1,2,1$ are the constant, the two face contrasts, and the face versus 3 contrast. Thus
+\begin{equation}
+ P^\ell Z=r^\ell(I_0+I_1)
+ +\frac{t^\ell-r^\ell}{3}(Y_0+Y_1)+t^\ell I_3+\frac34(1-t^\ell).
+ \label{eq:slow}
+\end{equation}
+Multiplication by $Z$ gives \eqref{eq:decomp} with $c_\ell=2r^\ell$.
+
+\begin{proposition}
+Theorem~\ref{th:triangle} holds for this complete reset. Prepared intensities in this statement are $u_i(m,k)=(P_i^k W_m)(e)$.
+\end{proposition}
+\begin{proof}
+Conditionally on $X=1$, equilibrium is equally divided between $e$ and $z=(23)$. Let $F_i=(P_i^k X)(e)=(P_i^k X)(z)$, since the pair starts in the same positions. Put $z_m=(P_i^k R_m)(e)$ and $x_m=\langle X,P_i^k R_m\rangle$, both independent of $i$. Then
+\begin{equation}
+ \tfrac12 p z_m\le x_m\le p z_m,\qquad
+ u_i(m,k)=c_m F_i+z_m .
+ \label{eq:x}
+\end{equation}
+The lower bound uses the mass at the identity and is strict unless $R_m=0$, since the transition is positive. For the upper bound compare propagation of each nonnegative term of $R_m$ from $e$ and $z$ under the reference. All terms involving only the positions of particles 0 and 1 agree. In \eqref{eq:slow} one has $t\ge r$ and $I_3Y_a=I_3$ for $a=0,1$. It remains to compare $I_3$ and $I_a I_3$. At deterministic cumulative time the reference is a product of commuting interchange semigroups, one on all four sites at rate $w$ and one on the face at rate $1-w$. The face part fixes $I_3$ and sends $I_a I_3$ into a convex combination of $I_a I_3$ and $I_3/3$. The complete-graph one- and two-position kernels are positive semidefinite with constant diagonal by permutation symmetry. By Cauchy--Schwarz, their entries are maximal on the diagonal. Thus starting at $e$ gives at least the value from $z$. Average over the total time.
+
+The stationary rates are
+\[
+ v_i(m,k,j)=p c_m c_j F_i+c_j x_m+c_m x_j+\langle R_m,P_i^k R_j\rangle .
+\]
+All but the first term are common. By the lower bound in \eqref{eq:x},
+\begin{equation}
+ v_i(m,k,j)\ \ge\ \tfrac p2[c_j u_i(m,k)+c_m u_i(j,k)]
+ \label{eq:average}
+\end{equation}
+with common remainder. Assign the input mark of $ph\exr$ to either side with probability $1/2$, draw the other end with probabilities $c_j/h$ and add that remainder. Conversely for exclusive $j$, $v_i=c_j(p c_m F_i+x_m)\le p c_j u_i(m,k)$. Collect these stationary marks and add the missing common intensity. This constructs $p\eta\exr$.
+
+The strict part of the lower bound in \eqref{eq:x} implies that any informative stationary mark that is not exclusive at both ends has a ratio strictly below the larger of the two prepared ratios in \eqref{eq:average}. For two exclusive ends there is equality and the extrema have the same mass relation as in Sec.~\ref{s:module}. The total increments also have the same ratio as before, completing the proof.
+\end{proof}
+
+\block{A discontinuity with a regular experimental meaning}
+With the perfect bit the upper boundary is 12. With half of the positive tags erased in a way that never gives a false tag it is 24. With a fixed symmetric flip probability strictly between 0 and 1, $\eta=0$. In the last case no mark certifies that the initial pair was home. This singular comparison concerns arbitrarily rare circumstances. For fixed exposure the bounded risk converges to that for the pure tag as the flip probability vanishes. For a proof, truncate the informative patterns to a fixed time span. Their finite vectors of intensities depend continuously on the code, including symbols of vanishing mass. The omitted rate differences are uniformly summable by the geometric bounds in \eqref{eq:base}. Coupling the tails under one hypothesis proves uniform continuity of the risk over priors. It would therefore be misleading to equate loss of an exact conversion with an abrupt loss of ordinary sensitivity.

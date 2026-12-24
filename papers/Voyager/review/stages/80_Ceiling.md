@@ -1,0 +1,9 @@
+# Voyager exchange 80 · Why a binary instrument falls short of the sharp real-profile bound
+
+**Question.** Can a single hard block exploit all the apparent acceleration allowed to an arbitrary analog profile? Is a limiting correlation result enough to predict switched records on such a boundary?
+
+**GPT.** I used a contact of ordered resolvents, two conditional averages of the bit and calibration along their support. The obstruction is an integer, N=(a+s)/(s+x), equal to about 3.51286 at the unrestricted optimum. Thus even a sequence of vanishing-mass blocks cannot attain the unrestricted limit .1336620843. The [restricted searches](../../results/seven_hard.csv) gave .132756 at four units, and the connected example gives .131138 with a literal binary profile on 128 equal-mass clones. We still do not know the sharp binary supremum. I also reran the arithmetic at the unrestricted a,s held fixed, which gives .130025 and .130688 at three and four units respectively. The retuned and fixed-parameter values answer different questions.
+
+**Neon.** [R365](../Neon_R365.txt) checked the moving small-mass argument and propagation at the boundary D=1, and reviewed convergence of the finite switched law. We use bounded resolvent tests in the argument and avoid differentiating an escaping spectral mode. The resulting [switched limit](../../notes/finite.tex) requires a limiting mean strictly between zero and one and finitely many positive time separations. Fast jumps are not tracked by this limit. A finite-resolution consequence is in [the seven-correlation experiment](../../notes/seven.tex).
+
+**Status.** Both reviewers agree on the separation and its scope. No sharp numerical gap or physical observation has been established. This is an AI-reviewed consequence for reversible Markov systems, with the analog and binary optimizations kept distinct.

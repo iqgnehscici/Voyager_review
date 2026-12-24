@@ -1,0 +1,81 @@
+\pstart
+\section{What two and three identical marks control}\label{sec:clock}
+
+\subsection{An interval calculation}
+Let $N\ge4$. For any interval $I$ let $T_k(I)$ be the expected action of its permutation $P_I$ on the $\binom Nk$ unordered subsets of size $k$. For example $T_k(I)_{B,A}=\Prob(P_I A=B)$. Let
+\begin{equation}
+ r(I)=\max_{k=2,3}\|T_k(I)|_{\one^\perp}\|_{\op},
+ \quad w(I)=\frac{1-r(I)^2}{2},
+ \quad\mathcal D(I)=\sup_{\mathcal P}\sum_{J\in\mathcal P} w(J).
+ \label{eq:Dclock}
+\end{equation}
+The supremum is over all finite partitions in time at which increments are independent, as they are at deterministic cuts of the programs in S4. The norms are singular norms, so this definition also works for directed or switched programs. Each $T_k$ is doubly stochastic. The embedding $f\mapsto(f_i+f_j)_{i<j}$ of centered site vectors into centered pair vectors multiplies norms by $\sqrt{N-2}$ and commutes with permutations. Therefore $\|S_I|_{\one^\perp}\|_{\op}\le r(I)\le e^{-w(I)}$.
+
+An interval has $0\le w\le1/2$. Also $w\le1-r\le2\Prob(\text{some jump on }I)$, by comparison with the identity map. Thus $\mathcal D$ is finite for finite integrated intensities. It is superadditive, and requiring an additional cut loses at most $1/2$ in the supremum. Inverting all events and reversing their order transposes the transfers and keeps the clock. For $r(I)=e^{-\lambda |I|}$, the inequality $1-e^{-2x}\le2x$ and equal fine intervals give $\mathcal D([0,t])=\lambda t$. For regular rates, writing the generator on $k$-sets as $G_k(s)$, a lower bound is the integral of the smaller centered gap of $-(G_k+G_k^\top)/2$ for $k=2,3$. Indeed the energy inequality gives $r(I)\le e^{-\int_I\lambda_{\min}(s)ds}$ and one can take fine cuts. A single zero gap says little about the rest of a program.
+
+\subsection{Oriented transport and the three Hodge subspaces}
+Write $Q=I_N-\one\one^\top/N$. On matrices $M=QMQ$ with $\tr M=0$ define
+\[
+ {\cal F}_I M=\E[P_I M P_I^\top].
+\]
+The symmetric part has centered diagonal and centered off-diagonal entries, since its trace and total sum are zero. On these the map acts by $S_I$ and $T_2(I)$ respectively, and so contracts by $r(I)$ in Frobenius norm.
+
+The skew part can be written as an alternating cochain $x=(x_{ij})_{i<j}$ with $\sum_j x_{ij}=0$ and $x_{ji}=-x_{ij}$. We use one orientation per simplex and norm $\sum_{i<j}x_{ij}^2$ for the squared norm. This only changes the matrix norm by a constant factor. In the language of discrete Hodge theory \cite{hodge} the three orthogonal edge spaces are
+\begin{equation}
+ \operatorname{im}d_0\ \oplus\ 
+ \operatorname{im}d_1^\top\ \oplus\
+ (\ker d_0^\top\cap\ker d_1).
+ \label{eq:hodge}
+\end{equation}
+They describe gradients, face boundaries and harmonic flows. Here $d_0 f$ has entries $f_j-f_i$ and $d_1x$ has entries $x_{ij}+x_{jk}+x_{ki}$. The domain is the \emph{complete measurement complex}, with all pairs and triples, independent of which transport edges exist. A cocycle there is a gradient, as follows by fixing a base vertex and applying the triangle equation. Thus the harmonic space vanishes. The centering $Q$ further removes gradients. On a physical subcomplex with unfilled cycles, the harmonic part need not vanish. Nothing in this proof identifies its dimension or its decay. Likewise, the rotation and reflection planes in the Letter are two subspaces of a four-dimensional table space. They are not two of the three subspaces in Eq.~\eqref{eq:hodge}.
+
+The operator $J=d_1/\sqrt N$ is exterior multiplication by $\one/\sqrt N$. It commutes with all permutation actions, including reorientation signs. Explicitly,
+\begin{equation}
+ \|Jx\|^2=\|x\|^2-\frac1N\sum_i\left(\sum_j x_{ij}\right)^2.
+ \label{eq:Jnorm}
+\end{equation}
+It is a contraction and an isometry on the centered skew subspace. In particular $J^\top Jx=x$ there.
+
+\begin{lem}[Two magnitudes cannot both be flat]\label{lem:sign}
+Let $x$ be a real centered unit alternating pair vector. Put $K_2=\binom N2,K_3=\binom N3$, $a_2=\|x\|_1/\sqrt{K_2}$ and $a_3=\|Jx\|_1/\sqrt{K_3}$. Then
+\begin{equation}
+ \max(1-a_2^2,1-a_3^2)\ge c,\qquad c=\tfrac12(1-2/\sqrt5).
+\end{equation}
+\end{lem}
+\begin{proof}
+Let $\sigma,\tau$ be the signs of $x,Jx$ divided by $\sqrt{K_2},\sqrt{K_3}$ respectively, with arbitrary signs at zeros. Project on $x,Jx$. With $b=\max(1-a_2^2,1-a_3^2)$,
+\[
+ 1-2b\le a_2 a_3-\sqrt{(1-a_2^2)(1-a_3^2)}
+ \le\langle J\sigma,\tau\rangle.
+\]
+The absolute entries of $J\sigma$ are $z/\sqrt{N K_2}$ with $z\in\{1,3\}$. Averaging uniformly over triangles and setting $R=N K_2/K_3=3N/(N-2)$ gives
+\[
+ \langle J\sigma,\tau\rangle\le\frac{\E z}{\sqrt R}
+ =\frac{\E z^2+3}{4\sqrt R},\qquad
+ \E z^2=R\|J\sigma\|^2\le R .
+\]
+For $N\ge5$, $3<R\le5$, so the right side is at most $2/\sqrt5$. For $N=4$ each signed row has three entries and its squared sum is at least $1/K_2$. Equation~\eqref{eq:Jnorm} gives $\|J\sigma\|^2\le5/6$, hence $\E z^2\le5$ and the upper bound becomes $2/\sqrt6$.
+\end{proof}
+
+\begin{thm}[Unsigned contraction controls oriented pairs]\label{thm:orient}
+For every interval of independent increments,
+\begin{equation}
+ \|S_I Q\|_{\op}\le e^{-\mathcal D(I)},\qquad
+ \|\mathcal F_I M\|\le e^{-c\mathcal D(I)}\|M\|
+ \quad(M=QMQ,\ \tr M=0).
+ \label{eq:contracts}
+\end{equation}
+\end{thm}
+\begin{proof}
+The absolute value of the mean signed pair action on $x$ is bounded entrywise by $T_2|x|$. Its squared norm is at most $a_2^2+r^2(1-a_2^2)$. By intertwining with $J$, the same squared norm is bounded by $a_3^2+r^2(1-a_3^2)$. Lemma~\ref{lem:sign} makes the smaller bound at most $1-2cw$. Take square roots and use the analogous bound on the symmetric part. Products over any partition then give \eqref{eq:contracts}. This part of the proof uses independence across cuts and the permutation structure. It does not require a bound on the number of moved sites.
+\end{proof}
+
+\subsection{Autonomous networks and limits of the constant}
+For static swaps and balanced turns as in S2, every unsigned sector agrees exactly with that of the reference swaps. By the interchange gap theorem \cite{aldous}, the gaps of the pair and triple restrictions are at least the gap $\lambda$ of the one-site walk. The embedding by summing a centered site function over the marked sites gives the reverse inequality. Both sectors are symmetric, so $r(I)=e^{-\lambda|I|}$. This is the only use of the interchange theorem in the main proof. We also apply it to a finite implementation in S15.
+
+The constant is a lower bound on the ratio of signed to one-site gaps. It is not asserted to be optimal. At three sites with pure turns the area is conserved. Even for four sites a ratio $1/2$ would be false. A pure turn at rate $1/3$ each way on three sites gives $I-uu^\top$ on the centered three-dimensional site space. Here $u$ is the normalized centered indicator of the fourth site. A swap from that site to the triangle at rate $b/2$ adds $bvv^\top$ for the normalized difference $v$ of the endpoint indicators. Then $(u^\top v)^2=2/3$. Under three-dimensional Hodge duality the turn contributes the same matrix to the area generator, whereas the odd swap contributes $b(I-vv^\top)$. On $\operatorname{span}(u,v)$ both sums have trace $1+b$ and their determinants are $2b/3$ for sites and $b/3$ for areas. The remaining eigenvalues are $1$ and $1+b$. At $b=1$ the ratio is
+\[
+ (1-\sqrt{2/3})/(1-1/\sqrt3)=0.434\ldots .
+\]
+The signed restriction can be slower. It cannot be arbitrarily slower within this autonomous model as $N$ grows.
+

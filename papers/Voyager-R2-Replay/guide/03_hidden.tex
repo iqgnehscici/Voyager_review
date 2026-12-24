@@ -1,0 +1,118 @@
+\start{三项 Hodge 分解与两个涨落平面}{这里有三个不同的空间。先看三色计数表，再看所有位置对，最后看真实的物理网络。}
+
+\subsection{九个数里为什么只有四个自由度}
+
+每个源头有 $n$ 颗球，每个探测格也容纳 $n$ 颗。约定 $K_{ji}$ 记录从 $i$ 出发、最后落进 $j$ 的数目。只要给出左上角四个数，右边和下面就都能从行列和补出。例如
+\[
+ \begin{pmatrix}
+ a&b&n-a-b\\ c&d&n-c-d\\ n-a-c&n-b-d&a+b+c+d-n
+ \end{pmatrix}.
+\]
+每个数必须是非负整数。若将一切身份随机打乱，各格的期望是 $n/3$。行、列总和不涨落。把它们掐掉，可以保留如下两个独立方向
+\[
+ H=\begin{pmatrix}
+ 1/\sqrt2&-1/\sqrt2&0\\
+ 1/\sqrt6&1/\sqrt6&-2/\sqrt6
+ \end{pmatrix}.
+\]
+第一行比较颜色 1 和 2，第二行比较前两种与第三种。检查一下，每一行长度都是 1，内积为 0，都与 $(1,1,1)$ 垂直。把后者的垂直平面记为 $W$。因为 $H\one=0$，左右各做一次对比，就得到
+\[
+ Z=\sqrt{3/n}\, H K H^\top,\qquad
+ K=\tfrac n3\one\one^\top+\sqrt{n/3}\, H^\top Z H.
+\]
+第二式说明没有丢掉任何可变的数。左右同用一种定向，是为了让镜像翻转有统一的正负号。因子 $\sqrt{3/n}$ 把常见的 $\sqrt n$ 级计数起伏缩放到 1 左右。
+
+\para{什么是有向面积？}把 $Z$ 的两列看成平面上的两支箭。如果箭在同一条直线上，两种对比只传来一种独立变化，面积为零。若相互垂直，面积绝对值是两支箭长度之积。按固定次序从第一支转向第二支时，方向决定正负号。若交换两种颜色的名字，这个符号也会反转。
+\begin{focus}{从照片测面积}
+记 $Z=\left(\begin{smallmatrix}a&b\\ c&d\end{smallmatrix}\right)$，则面积是 $ad-bc$。单个颜色对比配上单个位置对比只形成一个秩为 1 的矩阵，其行列式恒为零。需要两个独立源对比和两个独立探测对比才能传递这种二阶信号。
+\end{focus}
+
+\pstart
+\subsection{两平面从哪里来}
+
+换一套坐标，令
+\[
+ z_+=\frac{(a+d,c-b)}{\sqrt2},\qquad
+ z_-=\frac{(a-d,c+b)}{\sqrt2}.
+\]
+这是四维空间中的一次正交变换。直接平方相加、相减，可以得到
+\[
+ \norm{z_+}^2+\norm{z_-}^2=a^2+b^2+c^2+d^2,\qquad
+ \norm{z_+}^2-\norm{z_-}^2=2(ad-bc).
+\]
+在第一个平面里，矩阵长成 $\left(\begin{smallmatrix}u&-v\\v&u\end{smallmatrix}\right)$，相当于旋转并缩放；第二个平面里的矩阵是 $\left(\begin{smallmatrix}u&v\\v&-u\end{smallmatrix}\right)$，还多一次镜像反射。把三种颜色轮流改名是等边三角形绕中心转 $120^\circ$，只用第一平面。把任意两种互换则用第二平面。
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,>=Stealth]
+\foreach \x/\d/\msg in {0/1/原像,5/1/旋转,10/-1/镜像}{
+  \begin{scope}[shift={(\x,0)}]
+  \draw[->,haze] (-1.6,0)--(1.6,0);
+  \draw[->,haze] (0,-1.45)--(0,1.58);
+  \pgfmathsetmacro{\rot}{\x==5?120:0}
+  \begin{scope}[rotate=\rot,yscale=\d]
+  \fill[teal!10] (0,0)--(1.22,.16)--(1.4,1.18)--(.18,1.02)--cycle;
+  \draw[teal,->,ultra thick] (0,0)--(1.22,.16);
+  \draw[clay,->,ultra thick] (0,0)--(.18,1.02);
+  \end{scope}
+  \node[navy] at (0,-1.92) {\msg\quad $\det\ \ifnum\d=1 >\else <\fi 0$};
+  \end{scope}}
+\end{tikzpicture}
+\end{center}
+这两平面描述同一张表里四个随机数的关系。旋转平面能量较高，意味着某一类相关涨落更常见。它既不要求粒子总体朝顺时针转，也不证明发生了不可逆流动。两种方向一样快也能给出正的平均面积。
+
+\begin{care}{“两项”与“三项”各指什么}
+上面的两项是表格的旋转、反射分量。另一套常见的二分是把粒子对的系数矩阵拆成对称与反对称部分。Hodge 分解只在后者的反对称部分上再做，一般有三项。把三次不同的分解写成一件事，会使物理解释出错。
+\end{care}
+\pstart
+\subsection{Hodge 分解的三项，一项也没有少}
+
+现在把纸上的点改为 $N$ 个具体位置。对每一对位置定义 $x_{ij}=-x_{ji}$，例如某个系数随两个身份对调而变号。只记 $i<j$，反向的数由负号补上。这个对象叫有向边上的一阶上链。可以借助“沿边流动”来想象它，但它在证明中主要是一个统计量的系数。
+
+设点上的函数是 $f$，定义 $d_0 f(i,j)=f_j-f_i$。沿三角形绕一圈，定义 $d_1x(i,j,k)=x_{ij}+x_{jk}+x_{ki}$。沿闭合路径把势差相加一定为零，故 $d_1d_0=0$。由此得到正交分解
+\[
+ \underbrace{\operatorname{im}d_0}_{\text{梯度部分}}\ \oplus\
+ \underbrace{\operatorname{im}d_1^\top}_{\text{三角面边界的组合}}\ \oplus\
+ \underbrace{(\ker d_0^\top\cap\ker d_1)}_{\text{调和部分}}.
+\]
+第一项是高低差，在点上可有净流出；第二项是绕已填面的小环流，点上净流出为零；第三项既无净流出，也不能用已填面的边界解释。为什么恰是这三项？前两项的内积是 $\langle d_1d_0 f,h\rangle=0$。与二者都正交的向量按转置定义恰好属于最后两个核的交集。有限维空间里，子空间和它的正交补拼起来就是全空间。
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,>=Stealth]
+\foreach \x/\lab in {0/空心的环,5/填入对角线和面,10/所有点对与三元组}{
+  \begin{scope}[shift={(\x,0)}]
+  \ifnum\x>0
+   \fill[teal!12] (-1,0) rectangle (1,2);
+   \draw[teal,thick] (-1,0)--(1,2);
+  \fi
+  \ifnum\x>5 \draw[teal,thick] (1,0)--(-1,2);\fi
+  \foreach \a/\b/\c/\d in {-1/0/1/0,1/0/1/2,1/2/-1/2,-1/2/-1/0}
+    \draw[->,clay,line width=1pt] (\a,\b)--(\c,\d);
+  \foreach \a/\b in {-1/0,1/0,1/2,-1/2}\fill[navy] (\a,\b) circle(2.2pt);
+  \node at (0,-.52) {\small \lab};
+  \end{scope}}
+\end{tikzpicture}
+\end{center}
+四点环每条边顺向流一个单位。左图无面，环流是调和的。中图两块三角面同向相加，共享边的流互相消去，余下的就是原来的环。右图示意在四个点上记录全部点对与全部三角面。两条对角线的交点不算顶点。
+\pstart
+\subsection{为什么在本证明中只留下面边界部分}
+
+证明需要控制任意两个位置的相关涨落，所以在\textbf{测量空间}中给所有点对和三元组坐标。物理链上即使不存在 $i$ 到 $k$ 的直接跃迁，也完全可以问它们的相关性。区分“能交换”和“能定义相关系数”，是这一计算的关键。
+
+\para{第一步，减掉均值。}令 $Q=I-\one\one^\top/N$。对系数矩阵左右乘 $Q$，每行每列的和均为 0。对反对称的 $x$，这正好给出 $\sum_j x_{ij}=0$。因而它与任意梯度正交。第一项没有投影。
+
+\para{第二步，所有三角形都能用来比较。}若 $d_1 x=0$，任选一个基点 $o$，就有 $x_{ij}=x_{oj}-x_{oi}$。取 $f_i=x_{oi}$，整个 $x$ 就是 $d_0f$。这说明没有非零调和项。第三项所在空间在这里本来就是零维。换回只有真实边且有洞的复形，这步就可能失败。
+
+\para{第三步，系数搬到三元组上而不改变长度。}取 $Jx=d_1x/\sqrt N$。将每个三角形的环和平方，展开后每条边的平方出现 $N-2$ 次。每对共享端点的边出现一次交叉项，在同一顶点都按出边写时带负号。所以
+\begin{align*}
+ \sum_{i<j<k}(x_{ij}+x_{jk}+x_{ki})^2
+ &=(N-2)\sum_{i<j}x_{ij}^2
+   -2\sum_i\sum_{\substack{j<k\\j,k\ne i}}x_{ij}x_{ik}\\
+ &= N\sum_{i<j}x_{ij}^2-\sum_i\bigg(\sum_j x_{ij}\bigg)^2 .
+\end{align*}
+最后一项正是已经去掉的净流出。因此 $\norm{Jx}=\norm{x}$。稍后将看到，观察不带方向的两粒子和三粒子混合速度，竟能间接限制这个带方向的分量。这里的等长性让两种观察结果具有相同的计量单位。
+
+\begin{focus}{真正用到拓扑的地方}
+填满三角面让我们能够从一组边系数无损地转到三元组系数，并利用符号间的相容性。它没有测出真实材料里有几个洞。若有人声称本论文发现了材料中调和环流的寿命，应要求给出额外的动力学和测量证据。
+\end{focus}
+\src{\file{mixsm/02_pulse.tex} 的两平面，\file{mixsm/05_signed.tex} 的三项分解与等长公式。四点示意图为手算例。}
+

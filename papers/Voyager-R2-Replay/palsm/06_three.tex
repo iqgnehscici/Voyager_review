@@ -1,0 +1,35 @@
+\pstart
+\section{A three-color rule when contacts are scarce}\label{s:three}
+
+For either upper regime of Theorem~\ref{th:three} use the ordinary code $c$ on a square of area fraction $f$ and $d_{\rm t}$ outside. Use $f\to0$ with $fm\to\infty$. Round the square side down to a multiple of three. Since $\ell\sqrt f\to\infty$ the relative rounding error vanishes. The bins remain balanced. The expected number of turn attempts touching the interface is $O(x\ell\sqrt f)=O(\sqrt f)$ by \eqref{eq:scale}. The periodic idealizations of the two pieces differ from the true geometry only by this boundary cost. The total number of colliding attempts is tight. We denote this hybrid mask by F.
+
+Take
+\[
+ a_n=\max\{m^{-1},\,r_n,\,2x\}
+ \quad\text{or}\quad
+ a_n=\max\{m^{-1},\,v_n/m\}
+\]
+in the two cases. Constant factors in the latter absorb the matched swap control under \eqref{eq:scale}. For known reporting errors include $d+e/x$ in the maximum and use the corrected table of S10. Take $f\sim\sqrt{a_n}$. Under pure turns $D/m\to4$ in probability. On the up support the small ordinary patch alone contributes leading circulation with variance $3fm$. On the down support the entire trimer region has zero individual imbalance. Equation~\eqref{eq:trimer} applied to the two pieces gives
+\begin{center}
+\begin{tabular}{lcc}
+\toprule
+Class & Nondegenerate limit for the signed channel & Diagonal channel\\
+\midrule
+$\U$ & $J^2/(fm)\Rightarrow3\chi_1^2$ & $A/m\Rightarrow2\chi_2^2$\\
+$\Both$ & $J^2/m\Rightarrow\chi_1^2$ & $A/m\Rightarrow\chi_2^2$\\
+$\Down$ & $J^2/m\Rightarrow2\chi_1^2$ & $A=\Op(1)$, perfect reading\\
+\bottomrule
+\end{tabular}
+\end{center}
+A consistent decision, with no estimated covariance matrix, is as follows.
+\begin{enumerate}
+ \item Return $\Swap$ unless $m\le D\le10m$ and $J^2>m\sqrt{a_n f}$.
+ \item Return $\Down$ if $A\le m\sqrt{a_n}$.
+ \item Otherwise return $\U$ if $J^2\le m\sqrt f$, and $\Both$ in the remaining case.
+\end{enumerate}
+Any fixed positive multipliers on the shrinking thresholds give the same limiting result. If the expected number of transfers under swaps divided by $m$ tends to zero or infinity the activity gate rejects the turn hypothesis with probability tending to one by \eqref{eq:size}. Along any subsequence on which this ratio is bounded above and below, Proposition~\ref{prop:activity} gives $\E J^2=O(a_n m)$. Since $a_n=o(f)$ even the lower circulation cutoff eliminates this possibility. Subsequences suffice for the uniform conclusion, since one could otherwise take almost maximizing nuisance choices along a violating subsequence.
+
+For perfect reading one can omit the rate budget in the threshold by using $J^2\gg1$ against a collection of disjoint dimers alone. Uniformity over \emph{all} unknown sequences $\VV/m\to0$ without specifying a common envelope is a different adaptive question.
+
+\subsection{Why a gate on movement enters}
+The activity gate limits spurious circulation in rapidly stirred samples using visible changes alone. With color 3 and noisy reports it uses $D_f$, since true transfers between 0 and 3 can add noise even after merging.

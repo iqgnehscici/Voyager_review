@@ -1,0 +1,26 @@
+G8 044 8 3.42
+G8 044 16 5.55
+G8 044 24 7.62
+G8 044 32 9.79
+G8 044 40 11.86
+G8 044 starts 40 raw/cage/group Xi [('raw', 6.1959), ('cage', 6.9065), ('group', 1.316), ('private_raw', 0.6071), ('private_cage', 0.7638), ('private_group', 0.5443), ('unpaired_cage', 4.7488)]
+MD/private [('raw', 10.206, 10.016), ('cage', 9.043, 8.899), ('group', 2.418, 2.384)]
+G8 056 8 2.75
+G8 056 16 4.75
+G8 056 24 6.87
+G8 056 32 8.98
+G8 056 40 10.95
+G8 056 starts 40 raw/cage/group Xi [('raw', 1.8079), ('cage', 1.602), ('group', 0.7629), ('private_raw', 0.6388), ('private_cage', 0.685), ('private_group', 0.633), ('unpaired_cage', 1.3221)]
+MD/private [('raw', 2.83, 2.793), ('cage', 2.339, 2.313), ('group', 1.205, 1.192)]
+G10 044 8 2.13
+G10 044 16 4.01
+G10 044 24 6.08
+G10 044 32 8.12
+G10 044 starts 32 raw/cage/group Xi [('raw', 6.2903), ('cage', 7.0436), ('group', 1.3242), ('private_raw', 0.5992), ('private_cage', 0.7652), ('private_group', 0.5476), ('unpaired_cage', 4.8822)]
+MD/private [('raw', 10.498, 10.304), ('cage', 9.204, 9.077), ('group', 2.418, 2.384)]
+G10 056 8 2.07
+G10 056 16 3.93
+G10 056 24 5.9
+G10 056 32 7.81
+G10 056 starts 32 raw/cage/group Xi [('raw', 1.8357), ('cage', 1.6285), ('group', 0.7662), ('private_raw', 0.6377), ('private_cage', 0.6881), ('private_group', 0.6381), ('unpaired_cage', 1.3296)]
+MD/private [('raw', 2.878, 2.841), ('cage', 2.367, 2.335), ('group', 1.201, 1.187)]

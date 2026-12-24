@@ -1,0 +1,35 @@
+{
+  "prefixes": [
+    "public_dataset/AQS/",
+    "public_dataset/temperature_044/",
+    "public_dataset/temperature_04685/",
+    "public_dataset/temperature_050/",
+    "public_dataset/temperature_056/"
+  ],
+  "items": [
+    {
+      "name": "public_dataset/temperature_044_$folder$",
+      "generation": "1574167294360309",
+      "size": "6",
+      "md5Hash": "hRFItP2P1650vZEAxcDImA=="
+    },
+    {
+      "name": "public_dataset/temperature_04685_$folder$",
+      "generation": "1574179940071055",
+      "size": "6",
+      "md5Hash": "hRFItP2P1650vZEAxcDImA=="
+    },
+    {
+      "name": "public_dataset/temperature_050_$folder$",
+      "generation": "1574192537044056",
+      "size": "6",
+      "md5Hash": "hRFItP2P1650vZEAxcDImA=="
+    },
+    {
+      "name": "public_dataset/temperature_056_$folder$",
+      "generation": "1574205036050821",
+      "size": "6",
+      "md5Hash": "hRFItP2P1650vZEAxcDImA=="
+    }
+  ]
+}

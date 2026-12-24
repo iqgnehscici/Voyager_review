@@ -1,0 +1,86 @@
+\pstart
+\captionsetup{hypcap=false}
+\section{Common-lag numerical comparison}\label{sec:G7}
+The simulation and verification rules are specified in Secs.~\ref{sec:starts} and \ref{sec:tests}. Treat both integrators separately. The endpoint pair tests use distinct batches only across the two temperatures. All lags of the same trajectory and both steps of a given velocity are paired.
+
+\begin{center}
+\small\begin{tabularx}{\linewidth}{@{}llX@{}}
+\toprule
+Lag & State & Alternative at each step, all on the $2k$ cap\\\midrule
+$.03$ & Cold & $\Xi_{\rm cap}<2$. Initial speed ranks supply a descriptive control at zero lag.\\
+$73.2$ & Cold & $\Xi_{\rm cap}>2$. Also invert the same curve and report comparison with three.\\
+$73.2$ & Warm & $\Xi_{\rm cap}<3$. This will not give a bound on the uncapped ratio.\\
+$73.2$ & Joint & $\Xi_{{\rm cap},c}>\Xi_{{\rm cap},w}$. Use the common nuisance threshold of Eq.~\eqref{eq:gap}.\\
+\bottomrule
+\end{tabularx}
+\end{center}
+For exchangeable speed ranks let $P_\alpha=\sum_{b<c}n_{\alpha b}n_{\alpha c}$ and $\sigma_\alpha^2=(1-1/n_\alpha^2)/12$. At fixed starting sites the uncapped prediction is
+\begin{equation}
+ \E W=\sum_\alpha\frac{4P_\alpha\sigma_\alpha^2}{n_\alpha-1},\qquad
+ \E D_{\rm ord}=\sum_\alpha\frac{\lambda_\alpha P_\alpha}{2n_\alpha}.
+ \label{eq:baseline}
+\end{equation}
+The first follows from Eq.~\eqref{eq:rank-iid}, the second from a fair comparison reversed with probability $1/2$. Divide the summed expectations. The rank of the initial speed is the free short-time prediction when no speeds tie. It is not the order given by breaking the all-zero displacement tie at $t=0$.
+
+For descriptive uncertainty let $q_{(-s)}$ be a ratio recalculated without one of $N=16$ structures. The jackknife standard error shown is
+$\sqrt{(N-1)N^{-1}\sum_s(q_{(-s)}-\overline q_{(-\cdot)})^2}$.
+For shifts use a difference of paired leave-one-out estimates. These errors describe sensitivity to structures. They do not replace the conditional bounds from fresh velocity draws. Follow the original $.15$ warning for numerical shifts at the inherited lags. The design includes both earlier and later diagnostics without a fit to a continuous onset time.
+
+\lead{Numerical checks}
+All 384 fresh initial velocities generated two trajectories to $73.2$ without a failed run. The maximum recorded absolute energy drift per particle and center-of-mass displacement were $1.887\times 10^{-4}$ and $3.87\times 10^{-14}$, respectively, rounded up. We checked direct comparisons against inversion counts for the first two launches of every start, both integrators at all thirteen lags, and initial speeds. No $W$ exceeded $2k$ in the observed smooth-score pairs. The capped and full point estimates thus coincide, although their population targets need not.
+
+\callout{All eight directional tests passed. For $\Delta t=.003$ and $.0015$, respectively, the lower limits on the late \emph{capped} cold minus warm difference were $2.24$ and $2.25$. Matching the observation time does not match the extent of relaxation.}
+
+\pstart
+\subsection{Eight one-sided decisions}
+
+\begin{center}
+\includegraphics[width=.96\linewidth]{../figures/rank_lags.pdf}
+\captionof{figure}{Paired launches, no smoothing. (a,b) The two numerator conventions and the free-flight reference from Eq.~\eqref{eq:baseline}. (c) Fraction of pairs above the cap. (d) Fraction of sites with squared displacement below $.09$. (e) Squared displacements. (f) Mean squared separation of the two matched paths. Both distances use the minimum image. The logarithmic axes in (e,f) differ. Reusing velocities permits paired comparisons, not independent replications at each time.}
+\label{fig:matched}
+\end{center}
+
+\begin{center}\small
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Quantity & Step & Estimate & Limit at 160 & At 1100\\\midrule
+Cold at $.03$ & $.003$  & $.66691$ & $<1.188221$ & $<1.372407$\\
+              & $.0015$ & $.66691$ & $<1.188220$ & $<1.372405$\\
+Cold at $73.2$& $.003$  & $3.98572$& $>3.462449$ & $>3.312604$\\
+              & $.0015$ & $4.02903$& $>3.491653$ & $>3.340498$\\
+Warm at $73.2$& $.003$  & $1.15406$& $<1.678480$ & $<1.862047$\\
+              & $.0015$ & $1.17796$& $<1.699428$ & $<1.882935$\\
+Cold minus warm at $73.2$ & $.003$ & $2.83166$ & $>2.24$ & $>2.05$\\
+                        & $.0015$ & $2.85107$ & $>2.25$ & $>2.06$\\
+\bottomrule
+\end{tabular}
+\captionof{table}{G7. All rows use $\Xi_{\rm cap}$ at cap $2k$. Threshold 160 is the prospective family decision. Threshold 1100 is a sensitivity analysis. The scalar limits use the exterior end of each certified crossing. The gap limits use Eq.~\eqref{eq:gap}, not differences of marginal limits.}
+\end{center}
+
+At threshold 160 the certified product lower bounds at the two reported gaps are $161.4398$ and $161.8779$ or larger. The limiting grid intervals for the nuisance level are $[1.46,1.47]$ and $[1.47,1.48]$. At 1100 these intervals move to $[1.62,1.63]$ and $[1.63,1.64]$. No ray needed doubling. Late cold lower limits carry over to full $\Xi$ because $U\le W$. Neither upper limits nor the contrast transfer this way.
+
+\pstart
+\subsection{What changes on refining the integrator?}
+\begin{center}
+\includegraphics[width=\linewidth]{../figures/rank_shift.pdf}
+\captionof{figure}{Finer minus coarser using the same initial velocity. Teal circles denote the colder state and orange squares the warmer state. Bars show one descriptive paired jackknife standard error. Dashed lines mark the shift criterion applied at $1.65$ and $73.2$ only.}
+\label{fig:paired}
+\end{center}
+\begin{center}\small
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+State & Lag & Change of mean $W$ & Change of mean $D_{\rm ord}$ & Change of $\widehat\Xi_{\rm cap}$\\\midrule
+Cold & $1.65$ & $-.064\pm.246$ & $-.013\pm.009$ & $-.00005\pm.00028$\\
+Warm & $1.65$ & $.237\pm.518$ & $.016\pm.016$ & $.00022\pm.00054$\\
+Cold & $73.2$ & $34.31\pm80.64$ & $-1.005\pm2.033$ & $.0433\pm.0882$\\
+Warm & $73.2$ & $24.90\pm27.03$ & $.682\pm.526$ & $.0239\pm.0267$\\
+\bottomrule
+\end{tabular}
+\captionof{table}{Paired shifts at both inherited lags. Errors have the same descriptive meaning as in Fig.~\ref{fig:paired}.}
+\end{center}
+No inherited ratio shift crossed $.15$. As a descriptive check at the original G6 state--lag pairs, changes in the earlier binary, smooth and neighbor-relative $\Gamma$ with the earlier cap were respectively $+.11226,+.07319,+.02568$ in the cold state and $+.00045,+.00033,+.00241$ in the warm state. None crossed the warning level in this fresh panel. The four cold warnings on the previous smaller panel remain part of the record. Neither screen is an equivalence test.
+
+\lead{Interpretation}
+At $73.2$ the average squared discrepancy of the paired paths was $.337$ and $8.251$ in the two states. The late differences in the ratios are small by comparison with the contrast between the ensembles. Agreement of directional tests despite separation of the paths is evidence about two finite-step distributions. It cannot establish convergence as $\Delta t\to0$. Cold self-overlap was still about $.50$, while warm overlap had fallen below $.005$. Even were both states observed at every instant, a process traversing a common fluctuation curve at different rates could have different values at a common lag. The within-launch ranking invariance is narrower than invariance under an arbitrary change of the time argument.
+
+A separate 50-digit direct-product implementation confirmed 318 checks on the exported numbers to $2\times10^{-13}$ tolerance, including 54 point rows and 48 scalar-curve evaluations. It did not repeat the global minimization, dynamics or data acquisition. See \code{results/step/independent.json} for scope.

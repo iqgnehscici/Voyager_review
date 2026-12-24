@@ -1,0 +1,42 @@
+\section{Achievability with a schedule fixed in advance}\label{sec:program}
+
+The unknown graph is allowed to differ under the two hypotheses in the risk. It is not enough to exhibit a nonzero difference for each matched pair if an unrelated swap network can mimic the data. We give a direct separation of the observable families. Constants below may be extremely large. Section \ref{sec:construct} avoids the large moment construction in useful special cases.
+
+\subsection{A finite family of lags detects a derivative}
+Let $d_\Omega=N!/(n_0!n_1!n_2!)$ be the number of color words. For any fixed model, the function $q_1(s)$ from \cref{eq:deriv} is a finite sum of real exponentials in $s$ with at most $M_0=d_\Omega^3$ distinct rates. Indeed each of the three transition factors has at most $d_\Omega$ terms in its spectral resolution. Averaging over masks changes only the coefficients. All decay rates lie in $[0,\Lambda]$ with $\Lambda$ finite uniformly on the class, by bounding the total clock rate.
+
+\begin{lemma}[No spectral separation needed]\label{lem:exp}
+For two such functions take their difference $q$ and assume $q(0)=0$. For every $0<\Delta\le\Delta_0<\infty$,
+\begin{equation}
+ |q'(0)|\le C_{\Lambda,M_0,\Delta_0}\max_{1\le i\le 2M_0}|q(i\Delta)|/\Delta .\label{eq:interpolate}
+\end{equation}
+\end{lemma}
+\begin{proof}
+After merging equal rates write $q(s)=\sum_{\alpha=1}^{d'} d_\alpha e^{-\lambda_\alpha s}$ with $d'\le2M_0$. The nodes $x_\alpha=e^{-\lambda_\alpha\Delta}$ belong to $[x_*,1]$, $x_*=e^{-\Lambda\Delta_0}$. Interpolate $\log x$ on these distinct nodes. Its Newton divided difference of order $j\ge1$ has magnitude at most $1/(j x_*^j)$, by the derivative formula for divided differences. Each factor $x-x_\alpha$ has coefficient $\ell^1$ norm at most 2. Thus the power coefficients of the interpolant $P_*(x)=\sum_i p_i x^i$ satisfy
+\[
+ \sum_i|p_i|\le |\log x_*|+\sum_{j=1}^{2M_0-1}\frac{(2/x_*)^j}{j}.
+\]
+Now $\Delta q'(0)=\sum_\alpha d_\alpha P_*(x_\alpha)=\sum_i p_i q(i\Delta)$. The $i=0$ term vanishes. The proof is uniform as nodes approach each other. It does not call for solving an ill-conditioned Vandermonde system from data.
+\end{proof}
+
+With $q_1$ from any alternative and any reference, \cref{eq:deriv,eq:interpolate} imply a separation $c r$ of the vectors $(q_1(i\Delta)/\Delta)_{i=1}^{2M_0}$ in maximum norm. The masks are sampled in the same way in both models. For known bounds and address set, the two families of possible mean vectors are compact. This follows from the finite number of positive supports and the compact weight intervals and rate simplexes. A distance-to-family comparison in this finite-dimensional space is a valid measurable test. For example decide rotations if the distance of the empirical vector to the set of all pure predictions exceeds that to the alternative set, breaking ties deterministically. This device needs no true graph as input. It may require optimization over a very large nuisance family. The interpolation polynomial is used only to prove separation.
+
+\subsection{A uniform variance estimate}
+For small $r$ every reference edge retains rate $\ge a/2$. Transpositions on a connected graph generate every permutation, so the color process has a positive gap. There are finitely many supports and the rates lie in compact sets. This gives a common physical-time gap $\gamma>0$ for fixed $N,a,b$ and counts. The process is unaffected by the observation decisions.
+
+Use deterministic slots, with consecutive starts separated by $P_0>0$, and an observable $W_l$ produced inside each slot, including its private random seed. Assume identical design, conditional second moment at most $v_2$ and magnitude of conditional mean at most $b_1$ given the state at the start. The conditional means are a function of the Markov state at deterministic times. Their centered covariances at $j$ slots apart have magnitude at most $b_1^2 e^{-\gamma j P_0}$. Subtracting the conditional means leaves martingale differences between slot boundaries. By $\var(U+V)\le2\var U+2\var V$ we get
+\begin{equation}
+ \var\left(\frac{1}{M}\sum_{l=1}^M W_l\right)
+ \le\frac{C}{M}\left(v_2+\frac{b_1^2}{\min(1,P_0)}\right).
+ \label{eq:slot}
+\end{equation}
+The same estimate applies separately to contiguous groups of slots using a common protocol within each group. No resetting or mixing assumption at a trigger is used.
+
+\subsection{The programmed experiment}
+Take
+\[
+ \Delta=h\left\lceil\frac{\max(h,r,\min(1,D))}{h}\right\rceil .
+\]
+This lies between the maximum in the numerator and twice that maximum and has a fixed upper bound. For each $i=1,\ldots,2M_0$ take quartets with spacing $s=i\Delta$. The device holds its settings through any skipped frames. Choose the deterministic slot length to be the smallest grid multiple at least $\max((6M_0+2)\Delta,4D)$. It is comparable to $\max(\Delta,D)$ with constants independent of $r,h,D$. The slot pays at most three changes including the next starting mask.
+
+Use $W=Y/\Delta$. Given the starting state, a nonzero value requires a rotation or at least two events in the three gaps. Its probability is at most $C(\Delta r+\Delta^2)$ by bounded clocks. The determinant is bounded at fixed $N$. Since $\Delta\ge r$, in \cref{eq:slot} one can take $v_2\le C$ and $b_1\le C\Delta$. Variance is at most $C'/M$. Taking $M=\lceil C''/r^2\rceil$ slots per spacing, Chebyshev and a union bound keep every empirical coordinate within $c r/3$ of its mean at the desired confidence. Here $c$ is the separation constant above. The total duration is $O((h+r+D)/r^2)$, which proves the upper bound at infinite delay, or whenever $G$ is bounded by a fixed constant. The detector may simply ignore feedback.

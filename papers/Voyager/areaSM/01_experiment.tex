@@ -1,0 +1,56 @@
+\section{The physical comparison and what the instrument stores}\label{sec:setup}
+\subsection{Two ways of moving the occupants}
+There are $n$ sites, each with one occupant. A permutation $\pi$ maps the original occupants to final sites, with permutation matrix $P_\pi e_i=e_{\pi(i)}$. Initially $\pi=\mathrm{id}$. Each event $\sigma$ has an independent, homogeneous Poisson clock of rate $w_\sigma$ and sends $\pi$ to $\sigma\pi$. Simultaneous events have probability zero. This is a permutation dynamics of the type studied in \cite{Kovchegov}. The identity has no effect. In the reference law $\Po$ the only clocks are transpositions $T_{ij}$ at rates $W_{ij}=W_{ji}\ge0$ for $i<j$, with $W_{ii}=0$. A particle is a tracer with positive generator
+\begin{equation}
+ L=\sum_{i<j}W_{ij}(e_i-e_j)(e_i-e_j)^{\transp},\quad d_i=\sum_j W_{ij},\quad
+ H=\sum_i\left(d_i^2-\sum_j W_{ij}^2\right).
+ \label{eq:rates}
+\end{equation}
+Here $H$ sums ordered pairs of distinct adjacent exchange rates with their products as weights. A single edge with a large rate contributes no term by itself.
+
+In the alternative $\Qo_f$ we use an eligible triangle $f=\{1,2,3\}$, renumbering sites locally. Subtract the rate $g$ from each of its three swaps and add both $(123)$ and $(132)$ at rate $g$ \emph{each}. Necessarily $0<g\le\min_{ij\subset f} W_{ij}$. Unless stated otherwise we measure time in $1/g$ and rates in $g$, henceforth $g=1$. The lag $x$ is dimensionless. The rates $W$ include the part that can be diverted. There are no ties in the model between the paint and the clocks. Both processes obey detailed balance with respect to uniform permutations. A preferred direction, force or entropy production is unnecessary.
+
+\subsection{Whole movies with two colors}
+Consider first noiseless observation of the occupant colors at all sites throughout an interval. Give the initial binary image full support and include that image in the record. One triangle with both colors present has a unique minority mark. It jumps to each of the other two sites at the diverted rate under either mechanism. This elementary equality extends to the entire graph by addition of generators. It is related to the vanishing of the antisymmetrizer on three factors of a two-state space, familiar also from spin exchange \cite{Bieri}. A single tracer has the same law in either case, including all its transition probabilities.
+
+\begin{theorem}[Exact binary equivalence]\label{th:binary}
+Among independent constant-rate permutation clocks, the mechanisms with the same full binary law as $\Po$ are exactly simultaneous choices of nonnegative triangle rates $g_t$ satisfying
+\begin{equation}
+       \sum_{t\supset e}g_t\le W_e,\qquad
+       w_{T_e}=W_e-\sum_{t\supset e}g_t,\qquad
+       w_{(ijk)}=w_{(ikj)}=g_{\{i,j,k\}}.
+\end{equation}
+All remaining nonidentity rates vanish. No reversibility assumption is needed on the competing mechanisms.
+\end{theorem}
+\begin{proof}
+Full support gives every infinitesimal transition rate by conditioning on the starting image. A permutation moving at least four sites can change at least four visible colors. Alternate two colors on a cycle of length at least four (an odd cycle has one unchanged pair), or use a nonconstant pattern on each of two nontrivial cycles. The reference has zero rate for this visible transition and positive rates cannot cancel. This leaves only single swaps and single three-cycles. Fix unequal colors at $i,j$. For the transition changing precisely these two colors, toggling the color at $k$ interchanges the contributions from the two orientations of $(ijk)$ while preserving all other contributions. The reference rate is independent of the toggle. Hence those two rates coincide. Summing the resulting contributions at $ij$ gives the claim. The minority-mark argument proves the converse.
+\end{proof}
+
+This statement includes all frame schedules and all spatial sums of the binary record. It does not address interventions or two differently painted views of the very same realization. Randomizing a single binary input at every independent preparation does not help. If the positive-rate support has no triangle, there is no ambiguity of this type. A triangle with rates below one can still divert a smaller positive rate.
+
+\subsection{Three colors and two frames}
+At each independent preparation draw a fresh color $C_i$ at every site, independently and uniformly in $\{1,2,3\}$. Carry the paint with the particle. Report only
+\begin{equation}
+ D_{ab}=\sum_i \ind\{C_i=a,C_{\pi^{-1}(i)}=b\},\quad
+ J=D_{12}-D_{21},\quad S=D_{12}+D_{23}+D_{31}-D_{21}-D_{32}-D_{13}.
+ \label{eq:measurement}
+\end{equation}
+Both readings refer to the \emph{same site}. A counter can compare initial and terminal images and add one to the relevant cell. Rearranging the nine counts by an arbitrary permutation of sites does nothing. The two images require registration to a common set of positions. We discard the site addresses after comparing them, as well as any track information. This differs from tracking the same particle at the two times, which would return its own color. Reversibility makes the convention $\pi$ versus $\pi^{-1}$ immaterial to the averaged table law.
+
+The row sum and column sum for each color agree exactly. Thus $D_{12}-D_{21}=D_{23}-D_{32}=D_{31}-D_{13}$ and $S=3J$. Conditional on $\pi$, $D$ in law depends only on the cycle lengths, since relabeling the sites preserves the paint law. Use
+\[
+ f_\pi=\#\{\text{fixed sites}\},\quad u_\pi=2\#\{\text{two-cycles}\},\quad
+ F=n-f_\pi-u_\pi.
+\]
+These count the endpoint permutation. A site revisited after many jumps can be fixed. The observable $F$ is an analytical aid and is unavailable to the pooled detector. We have
+\begin{align}
+ \E[D\mid\pi]&=\tfrac{n}{9}\one\one^\transp+
+        f_\pi\left(\tfrac13 I-\tfrac19\one\one^\transp\right),\\
+ \E[S\mid\pi]&=0,\qquad
+ \E[S^2\mid\pi]=\tfrac23F,\qquad \E[J^2\mid\pi]=\tfrac{2}{27}F.
+ \label{eq:J}
+\end{align}
+Indeed, fixed points give zero oriented increment and dimers cancel. Each edge of a longer cycle has a uniform increment in $\{-1,0,1\}$. Two distinct edges there are uncorrelated, since, even if they share an endpoint, conditioning on the common paint leaves both remaining colors independent with zero conditional mean increment.
+
+\block{Notation}
+We write $\Delta_f=\E_fF-\E_0 F$, $b=\E_0f_\pi$, $u_2=\E_0u_\pi$ and $b_2=\tr e^{-2xL}$. The subscripts $0,f$ denote the reference and a specified alternative. Tildes designate measured counts under read error. In particular, $\hatS$ is formed by the same expression as $S$, even if the observed margins do not balance. Matrix transpose is denoted by $\transp$. In order relations $U\asymp V$ the ratio is bounded above and below by positive constants, whereas $U\sim V$ requires the ratio to tend to one. We specify which rates and network sizes may vary.

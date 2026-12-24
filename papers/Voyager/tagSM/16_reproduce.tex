@@ -1,0 +1,29 @@
+\section{Reproduction and limits of interpretation}\label{s:repro}
+The programs use the common \ttt{code/} directory, plan texts and local SHA-256 in \ttt{protocol/}, and CSV files in \ttt{results/}. The report \ttt{checks/tag_integrity.md} records numerical corrections. The results are generated from the displayed generators. No trajectory archive is used in this paper. Each plan is a local record. No public timestamp is implied. Run the commands described in the package README in a fresh destination. A C++17 compiler is needed for the long-record tests. Monte Carlo seeds are fixed. Polling times and number of workers do not enter an observation.
+
+\begin{center}
+\small
+\begin{tabularx}{\linewidth}{@{}lX@{}}
+\toprule
+Source programs in execution order & Output and status\\\midrule
+\ttt{dark_movie} & Two $24$-state resolvents, the short-record floor and all coefficients through the cancelled orders.\\
+\ttt{movie_limit}, \ttt{movie_finite} & Three-site pattern intensities and eight-frame coefficient checks.\\
+\ttt{movie_risk}, \ttt{movie_cadence} & Prior comparisons, transform checks and dense-spacing limit.\\
+\ttt{movie_mc}, \ttt{movie_sample.cpp} & Exact hidden-chain simulation of both fixed policies. Seeds $16122026+100k+\one_{\rm fresh}$.\\
+\ttt{tag_model}, \ttt{tag_laws} & 24-state verification and infinite-sum comparison for eight codes.\\
+\ttt{tag_risk}, \ttt{tag_finite} & All three allocations, prior and budget grid, plus exact integer recursions after quantization.\\
+\ttt{tag_mc}, \ttt{tag_sample.cpp} & Finite movies, with seed $20261216+100k+10000m$ for mode $m=0$ long, 1 fresh, 2 and 3 checks. Replicate index selects a separate deterministic stream.\\
+\ttt{pin_panel} & Module ladder and perturbations. Seeds $20261216+100N+j$ for $0\le j<8$.\\
+\ttt{pin_break}, \ttt{pin_seek} & Exploration after the graph panel. Selection only, never used as verification. The 32,768 four-site draws use seed $20261216+643\cdot4$.\\
+\ttt{pin_cert}, \ttt{pin_jitter} & Standalone exact cancellation checks and directed bounds for all relevant gaps and spacings.\\
+\ttt{pin_risk} & Equal-prior calculations on the timing example.\\
+\ttt{tag_defect}, \ttt{tag_tail}, \ttt{tag_plots} & Interval decisions, fixed-exposure tail check and all figures.\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\block{What was selected}
+The existence example \eqref{eq:example} was found by exploration after the fixed graph ladder. A first survey evaluated short lags and two types of clocks. The slope screen and search for a sufficient positivity condition retained the case with index 4266 for the rigorous calculation. In the fixed-mean study the slopes at the earliest mark had already been inspected before fixing the risk grid. The exact argument certifies existence on the specified graph, not prevalence. In contrast, the complete-reset bit protocol had a designated condition where the desired practical margin failed. Its positive secondary result has a different evidentiary role.
+
+\block{Limits}
+The exact comparison is a binary choice of known dynamics with calibrated detector and known exposure law. Sec.~\ref{s:dark} separately allows a common constant background in a known interval for an ordinary risk budget. It does not prove exact simulation with unknown parameters. Site-dependent or drifting backgrounds, unknown caps, feedback control, unboundedly fast sampling and uniformity over growing populations are outside these results. In particular the asymptotic ability to simulate a design does not prove exact simulation of its finite counterpart. An order obstruction at extreme priors need not be important for a specified laboratory accuracy. The four-particle calculations predict outcomes of specified stochastic protocols, without claiming that a microscopic exchange model has been inferred from measured matter.

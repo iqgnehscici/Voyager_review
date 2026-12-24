@@ -1,0 +1,65 @@
+\section{A crossover when one bond splits a symmetry}\label{a:transition}
+
+The constants of Theorem~\ref{a:priceThm} can be singular near an exact symmetry. We derive a uniform alternative for four vertices. Begin with the complete unit graph on $0,1,2,3$. Increase $w_{03}$ to $1+d$, $d\ge0$. Use cells $01|2|3$ and perfect terminal readout. Here $d$ denotes the bond increment. The two singleton labels determine the table. To specify the target normalization let
+\begin{equation}
+ z_2=\tfrac12(1,1,-1,-1)^{\mathsf T}\wedge
+ \tfrac1{\sqrt2}(0,0,1,-1)^{\mathsf T},\quad
+ Y_s=s\IP{z_2}{[(s+H)^{-1}-(s+A)^{-1}]z_2},
+\end{equation}
+where $H=A-6\sum_f g_f a_fa_f^{\mathsf T}$ in the exterior square of Sec.~\ref{a:merge}. In this section use $\max_{[1,2]}Y_s\ge\eps$ as the alternative and zero as the null.
+
+\subsection{Reduction of seven outcomes to one amplitude}
+Use the following order for the destinations of the two singleton colors,
+\[
+ (0,1),(0,2),(1,0),(1,2),(2,0),(2,1),(0,0).
+\]
+Their probability changes form
+\begin{equation}\label{a:seven}
+ \frac{Y_s}{4}(1,-1,-1,1,1,-1,0).
+\end{equation}
+To verify this, the unordered pair sector is unchanged. The signed matrix of ordered changes is antisymmetric with zero row sums by the tracer equality. Thus there is just one coefficient. For the home event the tested ordered vector is $e_2\otimes e_3$, whose antisymmetric component is $(e_2\wedge e_3)/\sqrt2$ in an isometric wedge convention. Its overlap squared with $z_2$ is $1/4$. After projecting to the centered cell plane this is the only direction left. This also proves the formula at fixed time with the propagator in place of the resolvent. In particular the band table distance is $3\max Y_s/4$ and the excess at $Z=4$ is $Y_s/4$.
+
+Let $P$ project onto wedges with one leg on $(e_0-e_3)/\sqrt2$. Directly $A=8\Id+2dP$. In face order $012,013,023,123$,
+\begin{align}
+ \sqrt6\,(a_f^{\mathsf T}z_2)_f&=(0,0,2,2),&
+ \sqrt6\,(a_f^{\mathsf T}Pz_2)_f&=(-1,0,2,1),&
+ a_{012}^{\mathsf T}Pa_{012}&=1/3.
+\end{align}
+The orientations use the ascending site order. Hence $013$ is invisible and $012$ becomes indirect as soon as $d>0$. With no direct rates, $g_{012}+g_{013}\le1$. The scalar inverse quadratic form is convex in the rates, as seen by maximizing $2x^{\mathsf T}z_2-x^{\mathsf T}(s+H)x$ over $x$. Thus the largest indirect response is achieved at $g_{012}=1$. A rank-one inverse gives, with $u=s+8$ and $v=u+2d$,
+\begin{equation}
+ Y_s(012:g)=\frac{4s g d^2}{u^2v^2(1-4g/u-2g/v)},\qquad
+ b_*(d)=\max_{1\le s\le2}Y_s(012:1).
+\end{equation}
+In particular $b_*(d)=b_0d^2+O(d^3)$ with $b_0=\max 4s/[(s+8)^3(s+2)]$ attained at $s=(-2+2\sqrt{13})/3$. The symbol $b_*$ is unrelated to a false-report probability.
+
+\begin{proposition}[Uniform serial cost near the symmetry]\label{a:k4}
+For $d,\eps$ sufficiently small, put $h=(\eps-b_*(d))_+$. With a zero denominator interpreted as $+\infty$, the optimal expected serial cost is comparable to
+\begin{equation}\label{a:uniform}
+ \min\!\left\{\frac{1+\tau}{\eps^2},\
+      \frac1h+\frac{\tau+\sigma^{-1}}{h^2}\right\}.
+\end{equation}
+The lower bound permits the complete table and the actual age. The upper bound uses $Z$ and chosen stopping rates.
+\end{proposition}
+\begin{proof}
+The home event estimates $Y_s/4$. Use a fixed finite grid in $[1,2]$ controlling the maximum of any polynomial numerator of $Y_s$. Indeed a common denominator is the product of two determinants in dimension three, uniformly bounded above and below there. Polynomial interpolation with a fixed number of distinct nodes bounds the supremum by a constant times the largest sampled magnitude. The nonnegative excess then gives the first option. For the second remove all direct transfers and use the resolvent identity. This changes $Y_s$ by at most six times their total rate, so for $h>0$ that total is at least $h/6$. Nondirect rates may be large under the alternative. At high $s$ a report $Z=1$ occurs after a single direct rotation or after at least two events. Under the null the probability is $O(s^{-2})$ while a single direct rotation yields at least $c h/s$ in the alternative. When $s\gtrsim1/h$ use this rare category directly.
+
+For a smaller cap use the following sharper comparison, which also justifies subtracting the null baseline. At a fixed $s$ the inverse is increasing with every individual diversion. The response is bounded below by that with all nondirect transfers zero. At high rates \eqref{a:green} therefore gives $Y_s\ge cG_{\rm dir}/s$. In \eqref{a:seven} the two positive entries $(0,1),(2,0)$ are exactly the three-mover outcomes. Their excess is $Y_s/2$. Their variance is bounded by $C/s^2+Y_s/2$. At $s=\min(1/h,\sigma)$ a threshold of order $h/s$ above the calibrated baseline and $C h^{-2}$ trials suffice. All constants can be made uniform down to $s=2$ by compactness or the explicit direct lower bound. This proves achievability.
+
+For necessity, first use face $012$ alone. When $0<\eps\le b_*(d)$ choose $g$ continuously so the band maximum equals $\eps$. Then $gd^2\asymp\eps$. The deterministic-time amplitude satisfies
+$|Y_t|\le C g d^2 t^3 e^{-2t}$
+where here $Y_t$ uses the semigroups. Indeed Duhamel gives a product of two propagator contacts with $a_{012}$ integrated over the insertion time. Both contacts vanish at $d=0$ and their first perturbations at elapsed time $u'$ are bounded by $C d u' e^{-2u'}$, since the exterior generators are at least $2\Id$ along this single-face family. Every reference category has mass $\ge c\min(t^2,1)$ by at most two swaps and positivity at large time. The squared Hellinger distance is bounded by $C\eps^2\min(t,1)$.
+
+If $\eps>b_*(d)$ begin with $g_{012}=1$. Transfer $r$ of it to $023$, a feasible path. At $d=0,r=0$ the directional derivative of $Y_s$ is strictly positive uniformly in the band, since the negative rank-one derivative vanishes and the direct one is positive. By continuity some $r=O(h)$ suffices at a maximizing rate for $b_*$. For times up to one, coupling to the preceding $012$ model gives TV at most $Cht$. At larger times the change is $O(h)$ from the uniform positive exterior gap near this path and \eqref{a:seven}. Combining with the previous estimate by the triangle inequality for Hellinger, and also using the squared change divided by the reference probabilities for the entire perturbation, gives
+\begin{equation}
+ H_t^2\le C\left[\eps^2\min(t,1)+\min(ht,h^2)\right],
+ \qquad H^2(P,Q)=1-\sum_x\sqrt{P(x)Q(x)} .
+\end{equation}
+Indeed for $t\le1$ the $O(ht)$ change costs $O(h^2)$ in chi-square since the reference probabilities are $\Omega(t^2)$. This covers $d=0$ as well.
+
+For varying rates the sum of the conditional squared Hellinger distances weighted by the geometric mean of the two prefix densities equals the full squared distance. This follows by subtracting successive prefix affinities, padding a stopped history with deterministic symbols. Bound the geometric mean by the arithmetic mean. At each step average over $T$ and divide by expected price $\tau+1/s$. The ratio is at most a constant times
+$\eps^2/(1+\tau)+\min\{h,h^2/(\tau+1/\sigma)\}$.
+A positive separation in total variation requires positive squared Hellinger distance. Taking the reciprocal gives \eqref{a:uniform}.
+\end{proof}
+
+\block{Interpretation}
+With no tax and no cap, the indirect response can absorb a target of order $d^2$. The change of serial regime on the upper side of that threshold occurs when the excess $h$ is of order $\eps^2$. Plugging a small effective bond into a fixed-graph asymptote can miss this window.

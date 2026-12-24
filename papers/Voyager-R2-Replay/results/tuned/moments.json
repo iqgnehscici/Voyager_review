@@ -1,0 +1,10 @@
+{
+  "count": 144,
+  "max4": 0.0006506652742398478,
+  "max5": 1.0386040777582353,
+  "err_share": 0.5362193181276788,
+  "pass_4": true,
+  "pass_5": false,
+  "pass_share": false,
+  "note": "The two n=54 specifications coincide at m=1."
+}

@@ -1,0 +1,66 @@
+\section{Three obstructions for an unknown network}\label{sec:lower}
+We prove the remaining directions of Theorem~\ref{th:clocks}. The first obstruction is a missing location. The second is a slow component that carries very little local weight. The third concerns independent repeated preparations. A large number of short measurements need not determine the asymptotic return plateau.
+
+\subsection{A complete exchanger and the price of reaching a boundary}
+Let $\gamma=1/\tau$ and use edges $\gamma/M$. This network satisfies every moment promise. Given the port bit and the count, a stirring pulse redraws the bit from the count with probability $1-e^{-\gamma}$, otherwise holding it. Grant the statistician independent activation marks in addition to the bit for a lower bound. Before the first activated stirring in a trial all contact updates use the common port law. The unseen $M-1$ spectators are still independent Bernoulli$(q)$. Even with history-dependent restarts we can sample them lazily at first activation. Augment with their coupled counts $k,k+\xi$ on the two candidate systems, with $k\sim\Bin(n-1,q)$ and $\xi\sim\mathrm{Bernoulli}(q)$ independent. The joint label has the same distribution in either experiment. On common histories the offset remains fixed.
+
+For preset schedules the count law at a fixed activated step is binomial under the smaller-size stationary experiment, conditional on the independent activation pattern. Conditioning a schedule on the first bit costs a bounded density ratio at most $1/\min(q,1-q)$. Under the coupled coordinates the only informative transitions are activated stirs. Always take divergence from size $n$ to size $n+1$. The two probabilities of one differ by at most $1/n$ and have shared support in the required direction, including at the count boundaries. If $J$ is the total for the smaller model the one-step divergence is at most
+\[
+ \frac{C}{n}\left(\frac1{J+1}+\frac1{n-J+1}\right).
+\]
+This follows directly from the Bernoulli chi-square bound with larger probability $(J+\xi)/(n+1)$, treating coincident deterministic outcomes separately. Binomial concentration bounds its expectation by $C_q/n^2$. Thus a total budget $T$ gives divergence at most $C_q T(1-e^{-\gamma})/n^2$, including adaptive choice of each next preset trial. One can condition on earlier trials because the next preparation is fresh.
+
+For feedback truncate the number of activated stirs at $c n\log n$ with $c<1/4$. If $T\le c'\tau n\log n$ with $2c'<c$, the probability of exceeding this is negligible by a Chernoff bound on a dominating binomial with $T$ trials and probability $1-e^{-\gamma}$. Only $O(n\log n)$ initial spectator populations are then sampled. With high probability each has at least $c_q n$ ones and holes. A single activated stir can reduce the spectator ones, or the holes, by one with probability at most the corresponding count divided by $n$. The coupon survival comparison of Sec.~\ref{sec:capacity} therefore keeps both above $\sqrt n$ until the cap with probability tending to one, uniformly in $\gamma$. Stopping at exit gives KL divergence at most $O(n\log n/n^{3/2})$. The stopped total variation and the exit probability under one law again control the unrestricted comparison. The argument also works at any fixed $\gamma>0$. The delayed sampling of the spectators is important if $\tau$ is very large. Union bounds over all possible fresh starts without a stirring activation would not be uniform.
+
+\subsection{One weak satellite}
+For $p<\infty$, $\Delta=1/[n(n+1)]$, put $r=2^{1/p}/\tau$, $\lambda=(2\Delta)^{1/p}/\tau$ and $w=\lambda/(n+1)$. On $n$ sites use a complete bulk with weights $r/n$. At size $n+1$ use bulk weights $(r-w)/n$ and add a satellite connected to each bulk site by weight $w$. The port lies in the bulk. Its bulk-centered modes still decay at $r$, while the additional mode has weight $\Delta$ and rate $\lambda$. The $p$th inverse moments are at most $\tau^p$, since $r^{-p}=\tau^p/2$ and $\Delta\lambda^{-p}=\tau^p/2$. The free return difference is
+\[
+ G_n(t)-G_{n+1}(t)=\Delta(1-e^{-\lambda t}).
+\]
+Couple the common swap rates, initial bits and contacts, redrawing the extra satellite at each independent restart. Up to the first unmatched event the entire visible histories agree even under feedback. The rate of unmatched events during stirring is at most $nw+\binom n2 w/n\le 3\lambda/2$. Any experiment of fixed advantage therefore requires order at least $1/\lambda$. This and the complete graph prove the movie and feedback lower bounds.
+
+\subsection{A common bound for all words of endpoint experiments}
+On centered single-site observables of the product equilibrium, a stirring step acts by $P$, while the contact acts by $I-\alpha e_oe_o^\top$. Thus a word's normalized endpoint correlation is the joint probability of a tag returning and surviving, with a chance $\alpha$ of killing it at $o$ at each specified contact. Write $t$ for the number of stirring pulses. For two candidate models these killed returns differ by at most
+\begin{equation}\label{eq:renew}
+ 4\sup_{0\le u\le t}|G_n(u)-G_{n+1}(u)|.
+\end{equation}
+For a proof, expand each contact as the identity minus its rank-one term. A subset $S$ of contacts contributes $(-\alpha)^{|S|}$ times the product of the free returns between consecutive members of $S$ with the initial and final times included. Telescope that product, using the first model before a distinguished interval and the second afterwards. Sum at fixed left and right endpoints of this interval. A nonempty prefix ending at contact $i$ sums to minus the first model's probability of first successful killing at $i$, whose total absolute mass over $i$ is at most one. The empty prefix contributes one. The suffix has the identical bound with the second model read backwards. Summing absolute values proves \eqref{eq:renew}. Repeated contacts at equal stirring times are allowed and ordered by pulse index.
+
+Conditional on initial bit $i$, the final probability of one is $q+(i-q)C$ with killed return $0\le C\le G(t)$. For the satellite construction and $t\ge1$, $1-G(t)\ge c_p\min(1,t/\tau)$ from the bulk weight. The Bernoulli denominator in this direction is at least $q(1-q)(1-G_{n+1}(t))$. Inserting \eqref{eq:renew} into the Bernoulli divergence gives an upper bound
+\[
+ C_{p,q}\Delta^2\frac{\min(1,\lambda t)^2}{\min(1,t/\tau)}
+ \le C'_{p,q}\Delta^2\lambda t .
+\]
+Use $\lambda\tau\le1$ and split at $t=\tau$. If $t=0$ the laws are equal. Sum over independent endpoint trials, adaptively designed as permitted, to get the lower bound $\Omega_p(\tau n^{4+2/p})$.
+
+\subsection{Why a gap still leaves a logarithm}\label{sec:beta}
+For $p=\infty$ choose $\gamma=1/\tau$, $k=\lfloor c\log n\rfloor$ with $0<c<1/\log8$. We construct two graphs with all nonzero rates in $[\gamma,2\gamma]$ and
+\[
+ G_n(t)-G_{n+1}(t)=\Delta B_k(\gamma t),\qquad
+ B_k(z)=I_{1-e^{-z/k}}(k,k),
+\]
+where $I$ is the regularized beta integral. Its derivative is $e^{-z}(1-e^{-z/k})^{k-1}/[k\,{\rm B}(k,k)]$, so integrating from infinity gives
+\[
+ B_k(z)=1-\sum_{j=0}^{k-1}c_j e^{-(1+j/k)z},\qquad
+ c_j=\frac{(-1)^j\binom{k-1}{j}}{(k+j){\rm B}(k,k)} .
+\]
+Here $\sum c_j=1$, $\sum|c_j|\le8^k$ by the central binomial bound, and $0\le B_k(z)\le\min(1,2z/k)$. For the last inequality use the probability of at least $k$ successes in $2k-1$ independent Bernoulli trials with parameter $1-e^{-z/k}$ and Markov's inequality.
+
+For $j>0$ put positive spectral weights $\Delta[-c_j]_+$ and $\Delta[c_j]_+$ at $\lambda_j=\gamma(1+j/k)$ on the graphs of sizes $n$ and $n+1$, respectively. Their zero weights are $1/n,1/(n+1)$. Put all remaining weight at $\gamma$. These laws have the required difference. We must also ensure nonnegative graph rates.
+
+For each size $m$ let $v_0=(e_o-\one/m)/\sqrt{1-1/m}$. Away from the port choose disjoint even groups of sizes comparable to $m/k$, one per $j>0$. Let $v_j$ be a normalized balanced sign vector on group $j$ and $P_j$ the projection onto all centered functions supported on it. Start with
+\[
+ L_{\rm base}=\gamma(I-\one\one^\top/m)+\sum_{j>0}(\lambda_j-\gamma)P_j .
+\]
+Its off-diagonals are at most $-\gamma/m$. Set $\xi_j$ to the square root of the desired $j$th weight divided by $\sqrt{1-1/m}$. Use a plane rotation with sine $\|\xi\|$ taking $v_0$ to $\sqrt{1-\|\xi\|^2}v_0+\sum_j\xi_j v_j$, and conjugate the base matrix accordingly. The zero case needs no rotation. Since $\|\xi\|=O(\sqrt{\Delta8^k})$, the first-order entry change is $O(\gamma\sqrt{\Delta8^k}\sqrt{k/m})$. Indeed the unit direction of the combination of $v_j$ has sup norm $O(\sqrt{k/m})$, unchanged in order after applying $L_{\rm base}/\gamma$. The quadratic remainder has operator norm $O(\gamma\Delta8^k)$. Both bounds are $o(\gamma/m)$ under the chosen growth condition. Constants remain fixed by the rotation and hence each rotated matrix is a valid equal-mass graph Laplacian for large enough $n$.
+
+The same endpoint argument now bounds KL by
+\[
+ C_q\Delta^2\frac{\min(1,\gamma t/k)^2}{\min(1,\gamma t)}
+ \le C'_q \Delta^2\gamma t/k .
+\]
+This proves the missing $\Omega(\tau n^4\log n)$ direction and completes Theorem~\ref{th:clocks}. The matrix validity condition is asymptotic. A more aggressive finite example fails the off-diagonal sign requirement below and cannot be counted as a legal graph.
+\subsection{Continuous time under a specified resource}
+The primary theorem counts unit pulses. Here is a distinct extension of that theorem for the heterogeneous family. Keep a deterministic total calendar horizon, nonexplosive, predictable piecewise-constant switching between pure gates, finitely many switches and preparations almost surely, and a single contact of fixed renewal rate $a>0$ ($\alpha=1-e^{-a}$ in one time unit). Take exact endpoint or continuous bit observations, without any other data. The same schedules as in the discrete upper bounds can be used. For lower bounds the satellite coupling is in total stirring time and applies unchanged. The killed-return proof for endpoints works for arbitrary positive stirring durations by using these real durations in the segments and contact factors $1-e^{-a u}$ at each contact of length $u$. Both Bernoulli estimates use $\min(1,t/\tau)$ and hold also for $0<t<1$. Empty stirring carries no size information for product equilibrium.
+
+For the complete graph lower bounds, the exact continuous process projected to $(f,J)$ has stirring redraws at rate $\gamma$ and bath redraws at rate $a$, including null updates. This follows by summing the flip rates to opposite-bit positions in the current configuration. One may reveal possible rings from two common independent Poisson clocks to bound information, allowing only the prescribed policies. Counts of possible stirring rings are dominated by a Poisson variable of mean $\gamma T$. At a passive trial, condition on the preset schedule and ring positions. Averaging in the argument above charges at most $C/n^2$ per active stirring ring. For feedback the same small truncation threshold works by a Poisson tail estimate. Equilibrium spectator counts are assigned only when a stirring ring becomes active, so free instantaneous repetitions of the same size-independent initial bit do not accumulate a divergence term. A finite but unbounded number of restarts can first be truncated and the truncation removed under both laws. No inference is made here about unlimited instantaneous changes of the rate scale, simultaneous noncommuting controls, or noisily sampling a continuously evolving position.

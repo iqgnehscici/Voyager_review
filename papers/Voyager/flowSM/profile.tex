@@ -1,0 +1,155 @@
+\section{A spatial and temporal profile with fixed microscopic rates}\label{sec:profile}
+The supremum permits a new network at each resolution. To identify the effect of changing the measurement separately, we derive a profile on a family with fixed bond rates. First we give the calculation shared by two architectures. We then test both the required accuracy of rate tuning on a finite hub and the elimination of rate tuning on a chain.
+
+\subsection{A missing direction at a four-to-three merge}
+A cell of $n$ sites includes a site $x$, and three singleton cells contain $y,C_1,C_2$. Merge the large cell with $y$. The reference is symmetric under $C_1\leftrightarrow C_2$. Bonds within $\{x,C_1,C_2\}$ all have rate $h$. The two bonds $y,C_i$ have rate $u$. The bond $x,y$ has rate $W$. The other sites of the large cell attach through $x$. Only the triangle $x,C_1,C_2$ is active at rate $g$ in each sense. In this section use
+\[
+ w=(e_{C_1}-e_{C_2})/\sqrt2,\quad
+ a_\triangle=(2e_x-e_{C_1}-e_{C_2})/\sqrt6,\quad
+ v=\sqrt{n/(n+1)}\,(e_y-\one_{\rm large}/n).
+\]
+Since $Lw=\omega w$, $\omega=3h+u$, only the odd lost vector $w\wedge v$ contributes. The raw lost excess is
+\begin{equation}
+ \mathcal L_p=v^\top[f_p(Y)-f_p(X)]v,\quad
+ X=\omega I+L,\quad Y=X-\gamma a_\triangle a_\triangle^\top,\quad\gamma=6g.
+ \label{eq:profile1}
+\end{equation}
+The formula extends the active restriction to the full vertex space because the unused directions cancel. We always have $Y\ge\omega I$ since $\gamma\le 3h$ in both examples. Divide by two for a per-mode loss. A remote extra bin increases the divisor to three without changing the form of \eqref{eq:profile1}.
+
+\block{Tuning the reference pole}
+Put $\ell=\omega+1/(1+pa)$ with $a=m_2/2-1$. The effective shifted exponential in \eqref{eq:pole} has zero excess if
+\[
+             a_\triangle^\top(\ell I+L)^{-1}v=0 .
+\]
+For the first device attach just one leaf of rate $Z$ at $x$, leaving $n-2$ inert pads in the large cell. For the second attach a chain of $n-1$ edges at $x$, each of rate $Z$. Elimination of these sites in the equation with source $e_y-\one_{\rm large}/n$ adds to the $x$ row
+\[
+     \ell(r-1)\left(\phi_x+\frac1{n\ell}\right),\qquad
+ r(\ell)=
+ \begin{cases}
+ 1+Z/(\ell+Z)&\text{one leaf},\\
+ (1+\sqrt{1+4Z/\ell})/2&\text{long chain},
+ \end{cases}
+\]
+with exponentially small error for the chain. For a leaf, $\phi_z=(Z\phi_x-1/n)/(\ell+Z)$. On the chain the inhomogeneous solution is $-1/(n\ell)$ plus a geometric solution with ratio $q<1$ satisfying $Z(q+q^{-1}-2)=\ell$. Then $Z(1-q)=\ell(r-1)$. Truncating the bounded half-line solution changes its last equation by $O(q^{n-2})$. The inverse has norm at most $1/\ell$, so the same error bound holds at the hub. Extending the chain with a separate bin of length $n$ also has exponentially small impact there. In fact, for a nearest-neighbor graph the power series of the resolvent in $(dI-L)/(d+\ell)$ starts at the graph distance off diagonal and the row sums of the base are $d/(d+\ell)<1$.
+
+At a zero, $\phi_x=\phi_{C_1}=\phi_{C_2}=c$ and $\phi_y=(1+\ell/u)c$. The $y$ equation gives $c=u/[\ell(3u+\ell+W)]$. The $x$ equation now gives
+\begin{equation}
+          W_c(p,n)=r(\ell)\,\frac{u+(3u+\ell)/n}{1-r(\ell)/n}. \label{eq:Wc}
+\end{equation}
+Only $n$ sufficiently large is used. For the chain this zero is accurate to exponentially small error.
+
+\subsection{The full signed profile}
+Let $np\to\lambda\in(0,\infty)$ and $W-W_c(p,n)=\nu p^2+o(p^2)$. Use a subscript $\infty$ for the limiting reference on the core with its leaf, or the core with a half-line, at $W_\infty=u r(1+\omega)$. Define
+\begin{align*}
+ R_0&=(I+X_\infty)^{-1},&
+ M&=a_\triangle^\top R_0 a_\triangle,& K&=W_\infty-u,\\
+ D_0&=-a_\triangle^\top R_0 d_0d_0^\top R_0 e_y,&
+ d_0&=e_x-e_y,&
+ H_0&=c_0 a_\triangle^\top(I-R_0)^2e_y .
+\end{align*}
+Here $D_0$ is a derivative with respect to $W$. Differentiation of the limiting zero also gives $H_0=c_0 D_0 u r'(1+\omega)$ since $a_\triangle^\top e_y=a_\triangle^\top R_0e_y=0$. Then
+\begin{equation}
+ \boxed{\displaystyle
+  \frac{\mathcal L_p}{p^4}\longrightarrow
+ \gamma\left[\frac{(H_0+D_0\nu)^2}{1-\gamma M}
+    +\frac23\left(\frac{c_0}{\lambda^2}-\frac{2c_1 K}{\lambda}+c_2K^2\right)\right].}
+ \label{eq:profile}
+\end{equation}
+All resolvent limits here follow either from the eliminations or from the convergent series above. The sums with an extra power of the resolvent also converge by the same geometric tail bound multiplied by a polynomial. Norms of the source vectors are bounded and $\|v-e_y\|=O(n^{-1/2})$.
+
+\begin{proof}
+Use $z=G_X v$ in \eqref{eq:2res} with $\xi=p$, and let $h_j=a_\triangle^\top X^j z$. In operator norm,
+\[
+ G_X=G_0+p^2 c_0 G_0 X G_0+O(p^3),\qquad
+ G_0=[(1+pa)I+X^{-1}]^{-1}.
+\]
+The fixed lower spectral bound is important for this expansion. We obtain
+\[
+  h_{-1}/p^2\to H_0+D_0\nu,\qquad h_0/p\to-\sqrt{2/3}/\lambda,\qquad
+  h_1\to-\sqrt{2/3}K .
+\]
+For the first limit use $X^{-1}G_0=(\ell I+L)^{-1}/(1+pa)$ and \eqref{eq:Wc}. For the others use $(1+pa)G_0=I-X^{-1}G_0$, then $a_\triangle^\top v=-\sqrt{2/3}/\sqrt{n(n+1)}$ and $a_\triangle^\top X_\infty e_y=-\sqrt{2/3}K$.
+Write $m_X=a_\triangle^\top X^{-1}a_\triangle$. The rank-one inverse formula and the polynomial expansion give
+\begin{align*}
+ z^\top J z &=
+   \frac{\gamma h_{-1}^2}{1-\gamma m_X}
+  +\gamma[c_0p^2h_0^2-2c_1p^3 h_0h_1+c_2p^4 h_1^2]+o(p^4),\\
+ Jz&=\frac{\gamma h_{-1}}{1-\gamma m_X}X^{-1} a_\triangle+O(p^3).
+\end{align*}
+The subtracted term in \eqref{eq:2res} cannot be discarded here. Combining the two pole contributions by rank-one inversion at $I+X^{-1}$ replaces $m_X$ by
+\[
+ m_X-a_\triangle^\top X^{-1}(I+X^{-1})^{-1} X^{-1}a_\triangle
+    =a_\triangle^\top (I+X)^{-1}a_\triangle.
+\]
+This proves \eqref{eq:profile}. If $W-W_c=\nu_1 p+o(p)$, $\nu_1\ne0$, the same derivation instead gives $\mathcal L_p/p^2\to\gamma D_0^2\nu_1^2/(1-\gamma M)$, positive for these devices.
+\end{proof}
+
+\subsection{Leaf test and detuning}
+Take $(h,u,Z,\gamma)=(1/3,1,3,1)$ and the $0.9,9$ clock. Then $\omega=2$, $W_\infty=3/2$, $M=7/43$, $H_0=-0.81\sqrt6/1935$, $D_0=4\sqrt6/645$. At $\lambda=4/3$ and $\nu=0$, the raw loss coefficient is $-0.2016887442$. One may connect all pads to the leaf with rates $p^7/(n-2)$ each. Their Laplacian has norm at most $2p^7$ and the mean lag is one, so the semigroup insertion formula bounds the change of \eqref{eq:profile1} by $4p^7$.
+Both partitions have \emph{positive} excess here. In the limit the coarse odd mode contrasts the two $C_i$ with the enlarged cell. The limiting vector in the even leg is $(e_{C_1}+e_{C_2})/\sqrt2$ up to sign. Its coupling to $a_\triangle$ at $R_0$ is nonzero, so exponential positivity is strict. This can also be checked by the five-site inverse, giving a limiting raw excess $0.01744\ldots$. The merge changes that value only at fourth order.
+
+In \ttt{rg_sparse.csv} the rule $n=\max(4,\lceil 4/(3p)\rceil)$ gives negative losses at all nine designated $p$ with and without connections, and none with $W$ fixed at $1.5$. The relative error against the fourth-order forecast at $p=2^{-20}$ is $3.43\,10^{-5}$ or less. Changing the weight by $\pm p$ gives just one negative case in nine per variant. Across $n=2^k$, $2\le k\le12$ and $p=2^{-j}$, $3\le j\le14$, there are $30/132$ negative losses at $W_c$ and $0/132$ at fixed weight. At $n=4,p=1/8$ explicit construction of the $21$ pair coordinates agrees within $4\,10^{-165}$. The degree approaches $31/6$ but can exceed six at the smallest sizes. The limit only asserts the cap asymptotically.
+
+After this comparison we specified a two-dimensional follow-up. At each $j=8,12,16,20,24,32$, take $\lambda=1/2,1,4/3,2,4,8,16$ (round $n$ up and use the actual $np$), $\nu=-50,-10,0,10,50$, plus $W=W_c+p$. All $252$ predicted signs agree. The maximum absolute discrepancy of the corresponding scaled values at $j=32$ is $1.63\,10^{-8}$ (\ttt{rg_profile_hub.csv}). The scale-dependent adjustment of a microscopic weight in this example motivates a different test.
+\subsection{Fixed-rate chain and a narrowing temporal window}
+We now keep \emph{all} microscopic rates fixed. Set
+\[
+ h=\tfrac1{12},\quad u=\tfrac14,\quad W=\tfrac38,\quad
+ Z=\tfrac98,\quad g=\tfrac1{24},\quad
+ \omega=\tfrac12,\quad \gamma=\tfrac14 .
+\]
+Weighted degrees are bounded by $9/4$, and $n$ counts the entire large cell consisting of the junction $x$ and the path. At $\ell=3/2$ the decay ratio is $q=1/3$, $r=3/2$ and $r'=-1/4$. The fixed value of $W$ was chosen to realize the limiting zero. It does not vary in the series below. All the other parameters are also prescribed once.
+
+Select the mean-one gaps $39/43,195/43$ with probabilities $38/39,1/39$. This second example was selected from the coefficient grid for large $-a(c_1+\sqrt{c_1^2-c_0c_2})/c_2$, which makes negativity possible at the spatial resonance below. This was a design choice after the first tests, before computing chain outcomes. The actual coefficients are
+\[
+ a=-\frac{1241}{3698},\quad c_0=\frac{1070277}{13675204},\quad
+ c_1=\frac{518448060}{6321363049},\quad c_2=\frac{1089229971609}{935056022208080}.
+\]
+Let $p=s/n+t/n^2$. Expansion of \eqref{eq:Wc} gives a term $[r(3u+\ell+W)+b_1s]/n$ with all coefficients evaluated at $\ell=3/2$, $b_1=-a u r'$. Cancel that term. Then
+\[
+ s=\frac{232974}{1241},\qquad
+ W_c=W+\frac{A_2+b_1t}{n^2}+O(n^{-3}),\qquad
+ A_2=-\frac{7749}{128},\quad b_1=-\frac{1241}{59168}.
+\]
+Thus \eqref{eq:profile} applies with $\lambda=s$, $\nu=-(A_2+b_1t)/s^2$. For example $M$ and $D_0$ follow by using the $4\times4$ hub inverse with a $3/4$ diagonal addition at $x$ for the tail. They are $2/5$ and $32\sqrt6/735$, respectively. Put
+\[
+ Q_*=\frac23\left(\frac{c_0}{s^2}-\frac{2c_1K}{s}+c_2K^2\right)<0,\quad
+ t_*=\frac{s^2H_0/D_0-A_2}{b_1},\qquad
+ b_*=\frac{s^2\sqrt{-(1-\gamma M)Q_*}}{|D_0 b_1|}.
+\]
+In particular $s=187.730862\ldots$, $t_*=5332.82485\ldots$, $b_*=115006.76826\ldots$. The signed curve for fixed $z\in\R$ is
+\begin{equation}
+  \boxed{\quad p=\frac{s}{n}+\frac{t_*+b_* z}{n^2}
+       \quad\Longrightarrow\quad
+       \left(\frac ns\right)^4\mathcal L_p\ \longrightarrow\ 
+        \gamma Q_*(1-z^2).\quad}\label{eq:parabola}
+\end{equation}
+The central amplitude $\gamma Q_*=-1.47995296\ldots\,10^{-5}$ is negative. The response is positive for fixed $|z|>1$ and sufficiently large $n$. The limit is at fixed $z$ and does not exclude other negative windows at other parameter scales. At each of $\pm1$ the displayed coefficient vanishes, so this law alone predicts no sign. For $p=\lambda/n$ with $\lambda>0$ fixed and $\lambda\ne s$, the distinct limit
+\[
+   n^2\mathcal L_p\longrightarrow \frac{\gamma D_0^2 b_1^2(\lambda-s)^2}{1-\gamma M}>0
+\]
+follows from the order-$p$ detuning formula. Thus the sign change lies in an order-$n^{-2}$ interval about a retention probability of order $n^{-1}$. A graph with twice the path length can be held fixed while $n$ varies over a range ending before the far boundary, with the remaining sites assigned to a separate cell. Exponentially small far-boundary effects suffice for the same result. This is a finite-resolution resonance, without a singularity of the exchange process.
+
+\subsection{Local computation, truncation error and independent checks}
+We give details since the largest $n$ is far beyond direct storage. Both matrices in \eqref{eq:profile1} have spectra in $[1/2,5]$. Put $c=11/4$, $r_0=27/8$ and $\widetilde F=(F-cI)/r_0$. On $|x-c|\le r_0$ one has $\Re x\ge-5/8$, $|x|\le49/8$. For $p\le1/256$ the two bounded gaps give
+\[
+ \left|\frac{1-f(px)}p-x\right|
+ \le p\,|x|^2 m_2\,e^{p|x|195/43}/2 <0.11.
+\]
+Thus $\Re\{1+(1-p)(1-f(px))/p\}>0.26$ and $|f_p(x)|<5$. Expand $f_p(c+r_0 z)$ about zero by series division. The degree-436 polynomial has absolute error at most $15(2/3)^{437}$ on the spectral interval since $\|\widetilde F\|\le2/3$. The unit exponential transform has the same bound. For coefficients $d_j$ the resulting loss is
+\[
+ -\frac{\gamma}{r_0}\sum_{j=1}^{436} d_j \sum_{i=0}^{j-1}
+   (a_\triangle^\top\widetilde Y^i v)(a_\triangle^\top\widetilde X^{j-1-i}v)
+\]
+up to twice this error. Since each power reaches at most one new bond, the expression is identical for the two long-path boundary conventions. The local powers use integer matrices $81\widetilde F$ and the integer vector $\sqrt6 a_\triangle$. We form the three convolutions in $1,1/n,1/n^2$ before normalizing, then use 100 and 153 decimal digits. Truncation bounds are analytic. The precision comparison tests arithmetic without claiming interval arithmetic.
+
+At $n=8,16,24$, $p=2^{-10}$, both boundary conventions were evaluated using the full finite matrices by a sparse Taylor iteration and by direct diagonalization. The maximum difference was below $4\,10^{-101}$. For each $n=2^j$, $j=18,22,26,30,34,38,42$, the subsequent check used the nine nonzero-limit predictions $z=0,\pm0.5,\pm0.75,\pm1.25,\pm2$, the two roots and $\lambda=s/2,2s$. All $77$ nonzero-limit signs agreed. We report the largest discrepancy over the thirteen evaluations relative to $|\gamma Q_*|$ on the profile, including the roots, or the respective limiting coefficient for off-window controls. The largest error in the scaled values drops from $0.06679$ at $j=18$ to $4.08\,10^{-9}$ or less at $j=42$, passing the locked $0.001$ endpoint tolerance. Changing precision altered no raw loss by more than $4\,10^{-106}$. Every exponential control remained positive.
+
+These checks appear in \ttt{rg_profile_constants.csv}, \ttt{rg_profile_check.csv} and \ttt{rg_profile_chain.csv}. At the center the actual loss changes from $-3.68\,10^{-18}$ to $-4.91\,10^{-47}$. These are deterministic mathematical diagnostics. The narrow window and very low amplitude make the chain a poor candidate for a laboratory detection claim. The six-site comparison serves a different purpose.
+\begin{figure}[ht]
+\centering
+\includegraphics[width=\linewidth]{../figures/rg_controls.pdf}
+\caption{Constructed devices and convergence. (a) With one leaf and $W$ set by \eqref{eq:Wc}, brick-colored squares mark negative merge loss, meaning that the observed excess increases. The dotted line is $np=1$. No fixed-$W$ case on this grid reversed. (b) At $p=2^{-32}$, actual diagonalizations (markers) and \eqref{eq:profile} (curves), for three values of $np$. (c) Relative error of the high-order coefficients in \eqref{eq:survive}, growing-rate sequence, for selected Laguerre orders. The dotted line is the predetermined $10^{-3}$ tolerance. All orders, including the two initial misses at $j=40$, are tabulated.}
+\label{fig:rgcontrol}
+\end{figure}
+\noindent The main-text comparison of the two powers uses the equal-merge construction at $k=1$ and the retuned connected leaf at $n=\lceil 4/(3p)\rceil$. In each case $C$ denotes the coefficient predicted for the raw loss, with the actual moment normalization in \eqref{eq:smallmom} for the equal merge. Neither the absolute magnitudes nor the reference graphs coincide. The fixed-chain profile uses a separate graph and clock.

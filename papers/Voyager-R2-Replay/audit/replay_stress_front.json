@@ -1,0 +1,49 @@
+{
+  "python": "3.11.15 | packaged by conda-forge | (main, Mar  5 2026, 16:59:26) [Clang 19.1.7 ]",
+  "tasks": [
+    {
+      "task": "stress/stress_design",
+      "seconds": 1.138
+    },
+    {
+      "task": "stress/stress_score --test",
+      "seconds": 1.026
+    },
+    {
+      "task": "stress/simulate",
+      "seconds": 3.115
+    },
+    {
+      "task": "stress/stress_score",
+      "seconds": 7.356
+    },
+    {
+      "task": "stress/stress_spill",
+      "seconds": 0.876
+    },
+    {
+      "task": "front/front",
+      "seconds": 0.984
+    }
+  ],
+  "inputs": [
+    "audit/stress_pre.sha256"
+  ],
+  "comparison": {
+    "identical": [
+      "results/front/audit.json",
+      "results/front/front.csv",
+      "results/stress/cases.csv",
+      "results/stress/decision.json",
+      "results/stress/differences.csv",
+      "results/stress/geometry.csv",
+      "results/stress/moments.csv",
+      "results/stress/paths.in",
+      "results/stress/scores.csv",
+      "results/stress/spill.json",
+      "results/stress/tests.csv"
+    ],
+    "different": [],
+    "new": []
+  }
+}

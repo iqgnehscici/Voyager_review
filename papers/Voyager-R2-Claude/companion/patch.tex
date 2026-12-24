@@ -1,0 +1,57 @@
+\section{A finite patch open to an unknown bath}
+Let $D$ be $k$ distinguished initial sites. Retain the permutation sign of these identities only when their set returns to $D$, assigning zero otherwise. Let $A_D(t)$ be the mean of this signed return. Refine $D$ into cells $D_a$ and define $F_D(t)$ in the same way requiring each group to return to itself. A positive $W_D=A_D-F_D$ is an excess of even changes among the returned assignments. In this section all passive rates are constant and symmetric. A four-line energy argument supplies a test without estimating the exterior bath.
+
+\begin{lemma}[Collision comparison]\label{lem:comp}
+Let $G$ be the positive sum of $k$ independent tracer generators on all ordered tuples and $L_k$ the positive interchange generator on distinct tuples. With $J$ the extension by zero from distinct tuples,
+\[
+ G\succeq JL_kJ\T,\qquad
+ J\T(s+G)^{-1}J\preceq(s+L_k)^{-1},\quad s>0.
+\]
+\end{lemma}
+\begin{proof}
+Every move to an empty site has the same conductance in both graphs. A swap of two marked entries leads from a tuple $x$ to $x'$ via two independent-walker paths, each of length two through one of the two possible duplicated tuples. On each path both conductances equal $w$, and its energy is at least $w(f(x)-f(x'))^2/2$ by the scalar quadratic inequality. An edge from a distinct to a duplicate tuple specifies the colliding entries, their old and new sites and thus the unique unordered swap. No such edge is spent twice. Duplicate vertices may be shared. Discard the remaining nonnegative terms and use inverse order and compression.
+\end{proof}
+For the allowed triangle substitutions $L_k$ becomes smaller in positive order. In any permutation representation, the removed swap terms minus the added rotation terms give $g_f$ times the alternating group-algebra sum on $S_3$, equal to $6g_f$ times the orthogonal projector onto the sign subspace. The collision bound on the generator therefore persists.
+
+\begin{theorem}[A safe random lag in an open patch]
+For pure swaps and an independent mixture of exponential waiting times $T$, allowing a separate atom at zero,
+\[
+ \E F_D(T)\ \ge\ \E\prod_a\det S_{D_aD_a}(T)
+             \ \ge\ \E\det S_{DD}(T)=\E A_D(T).
+\]
+\end{theorem}
+\begin{proof}
+Test the resolvent comparison against the normalized signed sum over within-group permutations of the initial tuple. The interchange matrix element is $F_D$ after the waiting-time average. The independent-walker element factorizes into principal determinants by expanding the antisymmetrizations. This proves the first inequality after multiplying by $s$ and averaging rates. Hadamard--Fischer for $e^{-tL}$ gives the second pointwise. Antisymmetrizing all entries on interchange gives $\wedge^k S$ for pure swaps since repeated rank-one increments vanish also for $k$ labels. The equality with $A_D$ need not persist under substitution.
+\end{proof}
+
+\paragraph{A sharp obstruction due to dead time.}
+Pure swaps can give a false positive at fixed lag. On edges 01,02,04,13,23 put rates 15,3,1,5,28. Take groups $4|23$ with exterior sites 0 and 1. At $\Delta=1/6$, exact uniformization with a rational tail certificate in \file{checks/leakage.json} gives $W_D>1.26\,10^{-6}$, $F_D<.000131$. Rescale the rates to put the positive value at the positive essential infimum $a$ of a specified delay's nonzero part. Choose a short interval $[a,a+\delta]$ of margin $c>0$, with mass $p>0$ on the first half. Add a separate spectator swap at rate $r$, tagging both its sites in a common group. Both signed returns acquire a factor $e^{-2rt}$. The integrated difference is at least
+\[
+ e^{-2r(a+\delta/2)}[cp-e^{-r\delta}] .
+\]
+It is positive for sufficiently large $r$. Add a sufficiently weak bridge by dominated convergence. A mass at zero has no effect. This holds for arbitrary laws with positive minimum delay across an unrestricted rate class. It is not a classification of all laws accumulating at zero.
+
+\paragraph{One connected host fools a family of camera clocks.}
+For the five-site case add sites 5,6 in the group containing 4, with rate 18 on 56 and a bridge 45 of rate $\epsilon=10^{-14}$. Without the bridge the new signed values are multiplied by $e^{-36t}$. For the regular representation write $G_0$ and $G_\epsilon$ for the positive generators. Duhamel bounds changes in $F_D$ and $W_D$ at $\Delta$ by $2\epsilon\Delta$ and $4\epsilon\Delta$. The unit signed vector $z$ for $F_D$ is orthogonal to constants and odd under 56. Denote the odd projector by $P$ and the spectral projector of $G_\epsilon$ below 32 by $Q$. Then $\|PQ\|\le 2\epsilon/(36-32)$. Indeed $PQ$ solves the Sylvester equation with right side $P(G_0-G_\epsilon)Q$ on the two invariant subspaces. Integrating this side between $e^{-tG_0|_P}$ and $e^{tG_\epsilon|_Q}$ from zero to infinity gives the asserted bound.
+
+Each permutation on seven letters uses at most six transpositions, each realized in at most eleven swaps along a simple path. Telescoping and Cauchy give $\|f-L_\pi f\|^2\le66^2\sum_e\|f-L_e f\|^2$. Averaging the left side over $\pi$ gives $2\|f\|^2$ for $f\perp\1$. The edge sum is at most $2\langle f,G_\epsilon f\rangle/\epsilon$, so the gap is at least $\epsilon/66^2$. Low spectral mass of $z$ is at most $(\epsilon/2)^2$. Sum the low modes using this gap and the high modes using $F_D(\Delta)$:
+\[
+ \sum_{j\ge2}F_D(j\Delta)
+ \le (\epsilon/2)^2\,6\cdot66^2/\epsilon+
+ \frac{e^{-6}(.000131)+2\epsilon\Delta}{e^{32/6}-1}
+ <1.7\,10^{-9}<e^{-6}(1.26\,10^{-6})-4\epsilon\Delta .
+\]
+Since $A_D(t)\ge0$ as a spectral diagonal, $\sum_{j\ge1}q^{j-1}W_D(j\Delta)>0$ for every $0\le q<1$. Thus a geometric number of frames with first time $\Delta$ fails on this same host, although the margin can vanish as $q\to1$.
+
+\paragraph{A finite-rate safe correction.}
+Round an independent exponential wait of rate $s$ up to the next frame of spacing $\Delta$. Write $u=s\Delta$, $q=e^{-u}$ and subscript $g$ for the resulting geometric average. The spectral diagonals are decreasing and convex. Hence
+\[
+ A_g\le A_{\rm exp}\le F_{\rm exp}\le F_g+
+ [1-(1-e^{-u})/u](1-F_g).
+\]
+To see the last inequality, interpolate within each bin. The conditional mean location in a bin of unit length is $1/u-q/(1-q)$. The two adjacent endpoint averages are $F_g$ and $1-q+qF_g$. With only the first $J$ bins known use the partial $A_g$ and replace $F_g$ by $F_{g,\rm partial}+q^J$ inside the interpolated upper bound. Common independent attenuation can conservatively use the upper bound one on the initial mean.
+
+For one fixed frame one may instead bound $g_u(x)=u/(u-\log x)$ with $x=e^{-\Delta\lambda}$, extended at zero. A spectral diagonal gives $\E x$ at one frame and $\E g_u(x)$ at the random time. Direct differentiation gives $g_u''=u(2-u+\log x)/[x^2(u-\log x)^3]$. The convex minorant equals $x$ for $u\ge1$. Otherwise use the line $ue^{1-u}x$ up to its tangency at $e^{u-1}$ and $g_u$ afterwards. The concave majorant is $g_u$ for $u\ge2$. Otherwise follow $g_u$ to $x=e^{-a}$ and the chord to one thereafter, with $u(e^a-1)=a(u+a)$, $a>2-u$. The single inflection and chord tangency give uniqueness. Two-point spectral mixtures attain the envelopes, allowing arbitrarily high rates at zero. These bounds concern separate scalar measures, not joint realizability on a graph.
+
+Protocol 09 checked 621 passive and 552 substituted settings. No passive safety implication failed. Only 24 substituted settings cleared the direct exponential criterion. Three survived the conservative rounding correction, two the finite truncation and two the single-frame envelope. Screening power is low on these particular views.
+

@@ -1,0 +1,88 @@
+\section{Which part of the triangle survives diffusion?}\label{sec:area}
+\subsection{An exact two-particle calculation}
+The space $\Lambda^2\R^n$ has orthonormal basis $e_i\wedge e_j$ for $i<j$. For a matrix $M$ define
+\[
+  (\Lambda^2 M)(v\wedge u)=Mv\wedge Mu,\qquad
+  A(v\wedge u)=Lv\wedge u+v\wedge Lu .
+\]
+Thus $\Lambda^2(e^{-tL})=e^{-tA}$. In general $A\ne\Lambda^2 L$. An individual swap matrix is $I-ww^\transp$ with $w=e_i-e_j$. In the exterior square the quadratic term in $ww^\transp$ vanishes, giving $I-\Lambda^2 T_{ij}$ equal to the additive lift of $ww^\transp$.
+
+In any orthogonal representation $\rho$ of the permutations the Poisson propagator is $\exp[-x\sum_\sigma w_\sigma(I-\rho(\sigma))]$. Replacing the three swaps adds the following term to the Markov generator (subtracts it from the positive generator)
+\begin{equation}
+       \sum_{\tau\in\g(f)}\sgn(\tau)\rho(\tau)=6\Pi_f.
+       \label{eq:alt}
+\end{equation}
+The orthogonal projection $\Pi_f$ selects vectors transforming by the sign of each permutation on the face. In the single-site and symmetric-pair representations the projection vanishes. Every basis site or unordered pair (including repeated sites) is fixed by an odd permutation of the face. In the exterior square the projection is rank one. With
+\begin{equation}
+ v=\frac{e_1-e_2}{\sqrt2},\qquad u=\frac{e_1+e_2-2e_3}{\sqrt6},\qquad
+ a=v\wedge u=\frac{e_1\wedge e_2+e_2\wedge e_3+e_3\wedge e_1}{\sqrt3}
+ \label{eq:a}
+\end{equation}
+we have $\Pi_f=aa^\transp$. In fact, components containing any outside site cannot support sign, and on the three internal pairs the coefficients are fixed up to a scalar by cyclic symmetry. It follows that
+\begin{equation}
+ \E_f P_\pi=\E_0P_\pi=e^{-xL},\qquad
+ \E_f\Lambda^2 P_\pi=e^{-xB_f},\qquad B_f=A-6aa^\transp\succeq0.
+ \label{eq:lift}
+\end{equation}
+Positivity follows independently by writing each pair of inverse turns as $2I-U-U^\transp$ with $U$ orthogonal. For simultaneous diversions replace $6aa^\transp$ by $6\sum_t g_t a_ta_t^\transp$ in common units.
+
+Let $T_s$ be the expected trace on the space of unordered \emph{distinct} pairs and $T_a$ the expected exterior trace. A fixed pair contributes $+1$ in both sectors if its two members are individually fixed. If the members exchange, the signs differ. Hence
+\begin{equation}
+ T_s=\E\binom{f_\pi}{2}+\tfrac12\E u_\pi,\qquad
+ T_a=\E\binom{f_\pi}{2}-\tfrac12\E u_\pi .
+ \label{eq:chars}
+\end{equation}
+This is a low-order instance of cycle recovery by interchange characters \cite{Alon,Berest}. Since $T_s$ and $b=\tr e^{-xL}$ agree under both laws,
+\begin{align}
+ \Delta_f&=\tr(e^{-x B_f}-e^{-x A})
+           =\var_f f_\pi-\var_0 f_\pi
+           =\E_0u_\pi-\E_f u_\pi, \label{eq:gap}\\
+ \var_0 f_\pi&=u_2+b-b_2,\qquad
+ u_2=T_s-\tfrac12(b^2-b_2).
+ \label{eq:uk}
+\end{align}
+The second line uses the elementary symmetric polynomial of degree two in the eigenvalues of $e^{-xL}$. All inputs here can be calculated from rates.
+
+\subsection{Diffusing probability vectors}
+Each of $e^{-tL}e_i$ is a probability vector. The squared area of the triangle formed by three such vectors, relative to its value at zero, is the squared norm of the exterior product of its transported orthonormal contrasts. At $t=x/2$ the ratio is
+\begin{align}
+ K_f(x)&=\|e^{-xL/2}v\wedge e^{-xL/2}u\|^2
+          =\IP{a}{e^{-xA}a} \nonumber\\
+       &=(v^\transp e^{-xL}v)(u^\transp e^{-xL}u)
+              -(v^\transp e^{-xL}u)^2 .
+ \label{eq:K}
+\end{align}
+The half-lag occurs because a squared norm acts with the propagator twice. This area is measured in the space of tracer probabilities. It has no dependence on an embedding of the graph.
+
+\begin{theorem}[Exact area response]\label{th:area}
+For every finite network and eligible face,
+\begin{equation}
+ \Delta_f=\sum_{j\ge1}6^j\frac{x}{j}K_f^{*j}(x),\qquad
+ 6xK_f(x)\le \Delta_f\le(e^{6x}-1)K_f(x),
+ \label{eq:area}
+\end{equation}
+where $*$ is time convolution on the positive half-line. In units in which each turn has rate $g$, replace $6$ by $6g$.
+\end{theorem}
+\begin{proof}
+Expand $e^{-xB_f}$ around $A$ by time-ordered insertions of $6aa^\transp$. At order $j$, trace cyclicity merges the first and last gaps, whose sum $s$ can be split in an interval of length $s$. Each of the resulting $j$ traced factors is $K_f$ at its own gap. By symmetry over the simplex of gaps the weight $s$ can be replaced by the average $x/j$. The expansion converges absolutely since $K_f\le1$. The spectral weights in $K_f$ give a probability distribution on nonnegative rates. For a random rate $Z$ with that law, $e^{-sZ}$ and $e^{-tZ}$ have nonnegative covariance. Thus $K_f(s)K_f(t)\le K_f(s+t)$. Iterating yields $K_f^{*j}(x)\le K_f(x)x^{j-1}/(j-1)!$. The first summand gives the lower bound.
+\end{proof}
+In particular $\Delta_f>0$ at every positive finite lag. The single value $K_f(x)$ bounds the response, while the \emph{curve} on $[0,x]$ gives the exact amplitude. We also use $\Delta_f\le6x$ by differentiating the trace along $A-6t aa^\transp$, $0\le t\le1$, and the bound $K_f(x)\ge\exp[-4x\max_i d_i]$ from $\|L\|\le2\max_i d_i$. A rank-one eigenvalue interlacing argument gives $\Delta_f\le1$ since $e^{-xs}$ decreases from one to zero.
+
+\block{An isolated triangle gives a direct probability check}
+Let all three pair rates equal one, with no other sites. The centered tracer space has eigenvalue three, so $K_f=e^{-6x}$. Equation~\eqref{eq:area} gives $\Delta_f=1-e^{-6x}$. Under the alternative, the three possible rotations including the identity form a three-state chain with unit rates to both other states. The probability of a nonidentity rotation is $2(1-e^{-3x})/3$. Since a rotation contributes three sites to $F$, subtracting $\Delta_f$ gives $\E_0 F=(1-e^{-3x})^2$. In either case a clean alarm requires a nonidentity rotation and distinct paints, the latter with probability $2/9$. Thus with $y=1-e^{-3x}$ the alarm probabilities are $2y^2/27$ under swaps and $4y/27$ under turns. Both mechanisms can give exactly the same alarm in one trial. Their leading powers at short times differ.
+
+\subsection{Addresses, Hodge structure and rate recovery}
+With site addresses retained, take two orthonormal centered contrast functions of a random paint. For example, let their values on the three colors be the two coordinates of
+\begin{equation}
+ \psi(1)=(\sqrt2,0),\quad
+ \psi(2)=(-1/\sqrt2,\sqrt{3/2}),\quad
+ \psi(3)=(-1/\sqrt2,-\sqrt{3/2}).
+ \label{eq:psi}
+\end{equation}
+For the pair $(i,j)$ take their two-by-two determinant divided by $\sqrt2$. The resulting variables for $i<j$ have identity covariance by independence and centering. Their two-time cross moments recover the matrix $\E\Lambda^2P_\pi$. A single contrast recovers $\E P_\pi$. In the binary-equivalent family the two propagators are symmetric positive definite at each finite lag. Their unique symmetric logarithms give the two generators. The off-diagonal entry of $A-B$ between oriented pairs $(i,j)$ and $(j,k)$ equals $2g_{\{i,j,k\}}$. Thus full spatial three-color data determine the rates in population, even at a single lag. The logarithm can be poorly conditioned. Pooling the colors into $D$ discards these matrix elements.
+
+An oriented pair can be regarded as an edge in the complete graph of possible pairs. The oriented boundary $\partial_2 f$ of a filled triangle is $\sqrt3\,a$ and $\partial_1 a=0$ for the edge-to-vertex boundary. In these coordinates
+\[
+             A-B=2\partial_2\diag(g_t)\partial_2^\transp .
+\]
+This is the face contribution to a weighted Hodge Laplacian \cite{Jiang}. It acts on a circulation space. The ambient pair set includes nonedges of $W$. The reference $A$ propagates that space by a lifted tracer semigroup. It need not be the one-form Hodge Laplacian of the physical graph. The coefficient of a boundary can matter even on a complex with no nontrivial first homology. Counting topological holes cannot replace measuring the rates.

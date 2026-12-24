@@ -1,0 +1,87 @@
+% Common notation for the independent technical manuscripts
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\usepackage[margin=24mm,headheight=14.5pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,booktabs,tabularx,array,longtable,multirow}
+\usepackage{graphicx,xcolor,caption,fancyhdr,titlesec,enumitem}
+\usepackage[sort&compress,numbers]{natbib}
+\usepackage{xurl}
+\definecolor{ink}{HTML}{123249}
+\definecolor{teal}{HTML}{006B70}
+\definecolor{clay}{HTML}{A83F22}
+\definecolor{graytext}{HTML}{42596B}
+\usepackage[colorlinks=true,linkcolor=teal,citecolor=teal,urlcolor=teal]{hyperref}
+\usepackage[capitalise]{cleveref}
+\renewcommand{\thesection}{\secmark\arabic{section}}
+\renewcommand{\theequation}{\secmark\arabic{equation}}
+\renewcommand{\thetable}{\secmark\arabic{table}}
+\renewcommand{\thefigure}{\secmark\arabic{figure}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\footnotesize\color{ink}\runningtitle}
+\fancyhead[R]{\sffamily\footnotesize\color{teal}\headkind}
+\fancyfoot[L]{\footnotesize\sffamily\color{graytext}Voyager \enspace /\enspace 15 December 2026 \enspace /\enspace Research draft}
+\fancyfoot[R]{\footnotesize\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{.25pt}
+\titleformat{\section}{\Large\sffamily\bfseries\color{ink}}{\thesection}{.62em}{}
+\titleformat{\subsection}{\large\sffamily\bfseries\color{teal}}{\thesubsection}{.62em}{}
+\titleformat{\subsubsection}{\normalsize\sffamily\bfseries\color{ink}}{\thesubsubsection}{.62em}{}
+\captionsetup{font=small,labelfont=bf,labelsep=period}
+\setlist{itemsep=.25em,topsep=.3em,leftmargin=1.7em}
+\setlength\parindent{1.2em}
+\setlength\parskip{1.8pt plus .35pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\tabcolsep}{5pt}
+\renewcommand{\arraystretch}{1.18}
+\setcounter{tocdepth}{1}
+\allowdisplaybreaks[1]
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{definition}[theorem]{Definition}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\Id}{\mathrm I}
+\newcommand{\clspan}{\overline{\operatorname{span}}}
+\newcommand{\aeq}{\mathrel{\mathop{\sim}\limits}}
+\DeclareMathOperator{\ran}{ran}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\sgn}{sgn}
+\DeclareMathOperator{\cov}{Cov}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\var}{Var}
+\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\sech}{sech}
+\DeclareMathOperator{\atanh}{atanh}
+\DeclareMathOperator{\sym}{Sym}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\Pois}{Pois}
+\DeclareMathOperator{\TV}{TV}
+\DeclareMathOperator{\Bin}{Bin}
+\DeclareMathOperator{\argmin}{arg\,min}
+\DeclareMathOperator{\dist}{dist}
+\newcommand{\dt}{\mathrm{d}}
+\newcommand{\ttt}[1]{{\small\path{#1}}}
+\newcommand{\dsm}{\mathcal D}
+\newcommand{\IP}[2]{\langle #1,#2\rangle}
+\newcommand{\block}[1]{\par\smallskip\noindent{\color{ink}\sffamily\bfseries #1.}\enspace}
+\newcommand{\cover}[3]{%
+\noindent{\sffamily\bfseries\color{teal}\MakeUppercase{#1}}\par\vspace{8pt}
+\noindent{\sffamily\bfseries\color{ink}\fontsize{22}{25}\selectfont #2\par}\vspace{7pt}
+\noindent{\sffamily\small\color{graytext}#3\par}\medskip
+\hrule height .7pt\medskip}
+\newcommand{\figfile}[2][1]{\includegraphics[width=#1\linewidth]{../figures/#2.pdf}}
+\newcommand{\ans}[1]{{\color{teal}\bfseries #1}}
+\graphicspath{{../figures/}}
+\makeatletter
+\renewcommand{\numberline}[1]{\hb@xt@2.65em{#1\hfil}}
+\makeatother
+\makeatletter\let\tableinput\@@input\makeatother

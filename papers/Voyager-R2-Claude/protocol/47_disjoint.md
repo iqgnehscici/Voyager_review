@@ -1,0 +1,11 @@
+# T47 | A retrospective consequence of G6 and a finite information obstruction
+
+20 December 2026 UTC. The cold and warm G6 measurements and their controls are known. This is a post-analysis identity, a new deterministic construction and a descriptive decomposition. It is not an independent confirmation, a fresh decision, a new confidence event or an adjustment to G7. No G7 outcomes enter this calculation.
+
+Call two distinct-site comparisons disjoint if the four site names are distinct. Split the regional variance W into identical-or-touching and disjoint terms by expanding the square of the sum of oriented vector changes. Compare the two terms in the original G6 grid across all 32 fixed starting configurations and all 24 main launches per start. Give the deterministic population consequence of the G6B lower limit at the simultaneous cutoff 120 (and wider count 940), separately from the descriptive shares. The two top cell sizes of each species and the original rounded star factors fix a bound. A provisional geometry calculation on the published grid gave an upper factor of 1.039748 at the cold setting. Preserve a failed lower-positivity argument if it fails.
+
+Check all two-order restrictions from sizes two through six with first order fixed and one canonical coloring per unlabelled partition, including all cells occupied by a single site. Compare the star squares with direct sums over overlapping edge pairs. Show the worst margins. On the 8r example with four integer ranges, check exact normalization, raw triple laws, one-site rank laws, variance on two nested partitions and the parity obstruction by enumerating signs. Count triple projections at r=1,2,3,4 and enumerate the two cell moments also for r=8,16,32. State what is and is not a low-input simulator.
+
+The physical claim concerns covariance of disjoint comparisons, which can arise from common driving or coordinated two-particle effects. Do not call it the connected fourth cumulant of raw scores, the number of particles in a force, an interaction range, or a measurement of the entire liquid phase. The sharp order-four statement concerns the uncapped expectation. The clipped statistic and finite-sample eligibility are separate questions.
+
+----GPT

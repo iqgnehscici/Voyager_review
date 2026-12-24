@@ -1,0 +1,346 @@
+{
+  "160": {
+    "n": 8,
+    "passed": 8,
+    "result": [
+      {
+        "arm": 0,
+        "tests": {
+          "early": {
+            "test": 2,
+            "side": "upper",
+            "B": 2022.9549566930514,
+            "score": "664336.85484200716626",
+            "passed": true,
+            "interval": {
+              "bound": true,
+              "lo": 1.18822,
+              "hi": 1.188221,
+              "e_lo": "159.99843574310725605",
+              "e_hi": "160.00011126293111041"
+            },
+            "above3": null
+          },
+          "cold": {
+            "test": 2,
+            "side": "lower",
+            "B": 2022.9549566930514,
+            "score": "206106448848171.70579",
+            "passed": true,
+            "interval": {
+              "bound": true,
+              "lo": 3.462449,
+              "hi": 3.46245,
+              "e_lo": "160.00018017594861240",
+              "e_hi": "159.99821035139840487"
+            },
+            "above3": true
+          },
+          "warm": {
+            "test": 3,
+            "side": "upper",
+            "B": 2022.9709871774721,
+            "score": "97859754.694489863010",
+            "passed": true,
+            "interval": {
+              "bound": true,
+              "lo": 1.678479,
+              "hi": 1.67848,
+              "e_lo": "159.99999640823908874",
+              "e_hi": "160.00167754230456193"
+            },
+            "above3": null
+          },
+          "gap": {
+            "at0": {
+              "delta": 0.0,
+              "certified": true,
+              "lower": "566830249254.88301704",
+              "worst_interval": [
+                3.81,
+                3.82
+              ],
+              "doublings": 0
+            },
+            "bound": true,
+            "best": {
+              "delta": 2.24,
+              "certified": true,
+              "lower": "161.43980465499256432",
+              "worst_interval": [
+                1.46,
+                1.47
+              ],
+              "doublings": 0
+            },
+            "next_test": {
+              "delta": 2.25,
+              "certified": false,
+              "lower": "145.84443738974235584",
+              "worst_interval": [
+                1.45,
+                1.46
+              ],
+              "doublings": 0
+            }
+          }
+        }
+      },
+      {
+        "arm": 1,
+        "tests": {
+          "early": {
+            "test": 2,
+            "side": "upper",
+            "B": 2022.9549566930514,
+            "score": "664361.21118893707710",
+            "passed": true,
+            "interval": {
+              "bound": true,
+              "lo": 1.188219,
+              "hi": 1.18822,
+              "e_lo": "159.99924468303918097",
+              "e_hi": "160.00092021592794896"
+            },
+            "above3": null
+          },
+          "cold": {
+            "test": 2,
+            "side": "lower",
+            "B": 2022.9549566930514,
+            "score": "333438517693070.09384",
+            "passed": true,
+            "interval": {
+              "bound": true,
+              "lo": 3.491653,
+              "hi": 3.491654,
+              "e_lo": "160.00145217734266183",
+              "e_hi": "159.99949938051940242"
+            },
+            "above3": true
+          },
+          "warm": {
+            "test": 3,
+            "side": "upper",
+            "B": 2022.9709871774721,
+            "score": "80469206.073646190500",
+            "passed": true,
+            "interval": {
+              "bound": true,
+              "lo": 1.699427,
+              "hi": 1.699428,
+              "e_lo": "159.99893042151066680",
+              "e_hi": "160.00061211080478896"
+            },
+            "above3": null
+          },
+          "gap": {
+            "at0": {
+              "delta": 0.0,
+              "certified": true,
+              "lower": "630137380057.80360611",
+              "worst_interval": [
+                3.84,
+                3.85
+              ],
+              "doublings": 0
+            },
+            "bound": true,
+            "best": {
+              "delta": 2.25,
+              "certified": true,
+              "lower": "161.87794631123884810",
+              "worst_interval": [
+                1.47,
+                1.48
+              ],
+              "doublings": 0
+            },
+            "next_test": {
+              "delta": 2.26,
+              "certified": false,
+              "lower": "146.28258068003673532",
+              "worst_interval": [
+                1.47,
+                1.48
+              ],
+              "doublings": 0
+            }
+          }
+        }
+      }
+    ]
+  },
+  "1100": {
+    "n": 8,
+    "passed": 8,
+    "result": [
+      {
+        "arm": 0,
+        "tests": {
+          "early": {
+            "test": 2,
+            "side": "upper",
+            "B": 2022.9549566930514,
+            "score": "664336.85484200716626",
+            "passed": true,
+            "interval": {
+              "bound": true,
+              "lo": 1.372406,
+              "hi": 1.372407,
+              "e_lo": "1099.9953051470563162",
+              "e_hi": "1100.0067873196462022"
+            },
+            "above3": null
+          },
+          "cold": {
+            "test": 2,
+            "side": "lower",
+            "B": 2022.9549566930514,
+            "score": "206106448848171.70579",
+            "passed": true,
+            "interval": {
+              "bound": true,
+              "lo": 3.312604,
+              "hi": 3.312605,
+              "e_lo": "1100.0028033741142288",
+              "e_hi": "1099.9880487527479117"
+            },
+            "above3": true
+          },
+          "warm": {
+            "test": 3,
+            "side": "upper",
+            "B": 2022.9709871774721,
+            "score": "97859754.694489863010",
+            "passed": true,
+            "interval": {
+              "bound": true,
+              "lo": 1.862046,
+              "hi": 1.862047,
+              "e_lo": "1099.9986774462366575",
+              "e_hi": "1100.0101985557932479"
+            },
+            "above3": null
+          },
+          "gap": {
+            "at0": {
+              "delta": 0.0,
+              "certified": true,
+              "lower": "566830249254.88301704",
+              "worst_interval": [
+                3.81,
+                3.82
+              ],
+              "doublings": 0
+            },
+            "bound": true,
+            "best": {
+              "delta": 2.05,
+              "certified": true,
+              "lower": "1153.7817202926890377",
+              "worst_interval": [
+                1.62,
+                1.63
+              ],
+              "doublings": 0
+            },
+            "next_test": {
+              "delta": 2.06,
+              "certified": false,
+              "lower": "1039.0661086672963489",
+              "worst_interval": [
+                1.61,
+                1.62
+              ],
+              "doublings": 0
+            }
+          }
+        }
+      },
+      {
+        "arm": 1,
+        "tests": {
+          "early": {
+            "test": 2,
+            "side": "upper",
+            "B": 2022.9549566930514,
+            "score": "664361.21118893707710",
+            "passed": true,
+            "interval": {
+              "bound": true,
+              "lo": 1.372404,
+              "hi": 1.372405,
+              "e_lo": "1099.9951272076036227",
+              "e_hi": "1100.0066094095838752"
+            },
+            "above3": null
+          },
+          "cold": {
+            "test": 2,
+            "side": "lower",
+            "B": 2022.9549566930514,
+            "score": "333438517693070.09384",
+            "passed": true,
+            "interval": {
+              "bound": true,
+              "lo": 3.340498,
+              "hi": 3.340499,
+              "e_lo": "1100.0099137570598687",
+              "e_hi": "1099.9952869740891920"
+            },
+            "above3": true
+          },
+          "warm": {
+            "test": 3,
+            "side": "upper",
+            "B": 2022.9709871774721,
+            "score": "80469206.073646190500",
+            "passed": true,
+            "interval": {
+              "bound": true,
+              "lo": 1.882934,
+              "hi": 1.882935,
+              "e_lo": "1099.9900891452190968",
+              "e_hi": "1100.0016138392662076"
+            },
+            "above3": null
+          },
+          "gap": {
+            "at0": {
+              "delta": 0.0,
+              "certified": true,
+              "lower": "630137380057.80360611",
+              "worst_interval": [
+                3.84,
+                3.85
+              ],
+              "doublings": 0
+            },
+            "bound": true,
+            "best": {
+              "delta": 2.06,
+              "certified": true,
+              "lower": "1154.4844503265106679",
+              "worst_interval": [
+                1.63,
+                1.64
+              ],
+              "doublings": 0
+            },
+            "next_test": {
+              "delta": 2.07,
+              "certified": false,
+              "lower": "1039.7628339242080775",
+              "worst_interval": [
+                1.62,
+                1.63
+              ],
+              "doublings": 0
+            }
+          }
+        }
+      }
+    ]
+  }
+}

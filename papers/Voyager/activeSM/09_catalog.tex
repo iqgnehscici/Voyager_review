@@ -1,0 +1,43 @@
+\section{A census, exact counterexamples and the four-site boundary}\label{a:cat}
+
+\subsection{How the orders were computed}
+The registration \ttt{protocol/ACTIVE_TIME.md} specified the two tests before this computation. A graph is one representative per isomorphism type in the NetworkX graph atlas, unweighted, connected, between three and six vertices and containing a triangle. Use \emph{every} partition into at least three nonempty cells on the labeled representative. Restricted growth strings fix the order of labels. Keep every possible triangle separately even when another is related by an automorphism. These are counts of mathematical cases. They do not estimate probabilities for any random graph ensemble.
+
+For order two use the additive exterior generator with integer differences of cell indicators or equivalent unnormalized incidence tests. For the full word use the symmetric integer sum of swap permutations. Replacing the positive generator by a scalar shift and sign reversal preserves the first contact depth. Starting at $e_z$ multiply by that sum, subtract the projections onto the current and preceding orthogonal vectors, clear denominators and divide out the common integer factor. The other vectors are orthogonal to the new product by symmetry and the three-term recurrence. A zero residual proves invariant-span closure. A nonzero signed sum over the six permutations proves a hit. A transposition of same-color twins preserving all rates gives a direct certificate of blindness. Repeat with explicit partial restriction when the two criteria disagree.
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{rrrrr}
+\toprule
+Sites & $q_f=2$ & $q_f=3$ & Blind & Total\\\midrule
+3 &1&0&0&1\\
+4 &34&0&15&49\\
+5 &1,276&7&445&1,728\\
+6 &56,366&659&11,546&68,571\\\midrule
+Total &57,677&666&12,006&70,349\\\bottomrule
+\end{tabular}
+\caption{All 112 unit-weight hosts, 16,465 graph--partition pairs. The last column counts face incidences. The additional positively weighted five-site host is separate.}
+\end{table}
+
+The order-two criterion never detects a face missed by the full test. Conversely all 666 exceptions are first resolved at order three. On 145 partitions the full-law serial exponent for ideal cost-free resets changes from one in the restricted order-two menu to two in the full menu. On another 86 partitions the order-two menu is empty and the full menu has an indirect face. The remaining counts for the pair of classifications (empty,empty), (one,one) and (two,two) are 782, 3,935 and 11,517. There were 451,914 face-level merge comparisons in the unweighted census. The weighted control contributed another 360 face incidences, with counts 266, 4 and 90 in the three visibility categories. The diamond calculation at $m=2,3,4,8$ gives the alternating classifications through all 38 stages including the initial ones.
+
+\block{Reconstruction}
+Use \ttt{code/active_atlas.py}, \ttt{code/active_moments.py} and \ttt{code/active_check.py}. The tables \ttt{act_hosts}, \ttt{act_part}, \ttt{act_depth}, \ttt{act_moments}, \ttt{act_orders}, \ttt{act_certs} and \ttt{act_diamond} are in \ttt{results/} with suffix \ttt{.csv}. Read partition strings and vertex tuples as text to preserve leading zeros. Negative depth means exact blindness.
+
+\subsection{Two equitable graphs at which order two gives the wrong answer}
+Take triangle $012$ with two leaves joined by $04,23$, cells $02|1|34$. Both sites of $02$ send a total of one into each exterior cell. Both leaves see one unit into $02$. At $s=1$ and $g_{012}=1/2$ the word-return excess is $3/4928$ and
+\begin{equation}
+ \Delta\E Z=\Delta\E\binom Z2=0,\qquad
+ \Delta\E\binom Z3=9/2464=\TV(\mathcal L_1(D),\mathcal L_0(D)).
+\end{equation}
+At $K_5$ with cells $01|23|4$ take unit rates except $w_{02}=w_{13}=2$. The projected tracer is still equitable. For $014$ at the same rate and strength the word-return excess is $15/577694$ and the third factorial excess in the binomial convention is $45/288847$. Face $234$ gives the same result. Face $012$ is blind at this resolution. The precise strengths, partitions, table distances, and checks at $s=1,2,7$ are in the 36 rational rows of \ttt{act_certs}.
+
+\subsection{Shared exterior sites as negative controls}
+The follow-up \ttt{ACT_ARMS.md} considered three centers $x$, three matched leaves $y$ and either one or two common sites $c$, with colors distinguished by group. Connect the central triangle and the three matched pairs at unit rate. Each $c$ connects to every $x$ with rate $a$ and every $y$ with rate $b'$, $a,b'\in\{1,2\}$. With two common sites include both presence and absence of their mutual link. A single common site gives blindness by symmetry. Three different colors on the centers force a repeated color among the three leaves. A simultaneous exchange of the corresponding arms then kills the sign. With two common sites and equal $a,b'$ the cross generator commutes with all permutations of $x,y$ together. The internal motion begins with only two colors, so a single terminal measurement stays blind. This argument allows intervening observations to change the conclusion.
+
+The four unequal-rate cases have $(q_f,j_{q_f,f})=(4,4)$ and power nine. At $s=1,g=1/2$ the full word-return change is only about $6.28\times10^{-13}$. The nine-site fork of Table~\ref{a:tab} and the version with twice the rate to the second leaf type both give $(4,2)$ and power five. The latter short-time coefficient increases fourfold, since the signed first contact contains one such swap and its norm is squared. This accounts for 14 cases in \ttt{act_arms}. The powers come from integer signed coefficients, not the floating simultaneous resolvent check.
+
+\subsection{Numerical stress of Sec.~\ref{a:transition}}
+For $d=0,2^{-8},2^{-7},\ldots,2^2$, $s=1/2,1,2,16$ and eight diversion vectors, direct rational solutions on all 24 permutations and on the 12 color words gave the same seven probabilities in 384 checks. They satisfy \eqref{a:seven} and the rank-one envelope. \ttt{active_cross.py} checks the direct path at $d=0$ and 66 additional choices at $b_*/2$, $b_*$ and $b_*+b_*^p$ for $p=1,3/2,2,3$. The increasing initial slope along the interpolation and endpoint coverage passed all tested positive increments. Bisection targets the response at the original maximizing setting, so the band maximum can be larger. No global monotonicity of a decision time is inferred.
+
+The grid $s=2^{j/4}$, $-16\le j\le240$, gives 21,331 simple-pair trials of the formula. Compute null probabilities directly at low rates, and at high rates by positive uniformization with 55 terms, where the ratio is at most $1/3$. Evaluate Hellinger using $(p-q)^2/(\sqrt p+\sqrt q)^2$ and the analytic numerator change. Independent 77-digit direct solves at six settings per pair give maximum relative discrepancies below $1.1\times10^{-14}$ for the reference and $5.2\times10^{-16}$ for the amplitude. For taxes $0,10^{-4},1$ and caps $2,256,\infty$ the ratio of a continuous sufficient-count cost on this grid to \eqref{a:uniform} ranges from $0.0071$ to $4.063$. Of 747 optima, 379 are at a boundary of the permitted grid. These are nonadaptive pairwise calculations. The graph-uniform constants and the composite lower bound follow from the proof. The raw tables are \ttt{act_rational}, \ttt{act_plan}, \ttt{act_series}, \ttt{act_precision}, \ttt{act_cost}.

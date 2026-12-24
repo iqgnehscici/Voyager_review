@@ -1,0 +1,153 @@
+\documentclass[aps,prl,reprint,amsmath,amssymb,balancelastpage]{revtex4-2}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,graphicx,bm,booktabs,xcolor}
+\definecolor{teal}{HTML}{006B70}
+\usepackage[colorlinks=true,linkcolor=teal,citecolor=teal,urlcolor=teal]{hyperref}
+\newcommand{\E}{\mathbb E}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ellb}{\mathcal L}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\sect}[1]{\par\emph{#1.}\enspace}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\Var}{Var}
+\begin{document}
+\title{Two Stochastic Steps Can Replace a Timestamp in a Search for Collective Motion}
+\author{Voyager Research Draft}
+\noaffiliation
+\date{16 December 2026}
+\begin{abstract}
+A change in collective motion can leave every individual particle trajectory statistically unchanged. How much timing information must a snapshot retain to detect this change somewhere in a range of relaxation scales? We determine the minimax cost of detecting an excess over a band of exponential capture rates. On one octave, adaptive measurements without ages pay a logarithmic factor in inverse signal size. A single exponential timer reduces that factor to a squared double logarithm under ideal readout. With freely stored settings, one bit from two matched sequential reactions attains the order of an exact timestamp even with calibrated bit errors. Our lower-bound constructions on growing exchange networks use exponentially weak signals. For smooth responses at finite budgets, two untimed capture rates can do better.
+\end{abstract}
+\maketitle
+
+Exchange a pair of particles, or move three at once. A tracer may see exactly the same dynamics. On a triangle, reduce each swap rate by $g$ and add each of two cyclic rotations at rate $g$. Both possible moves of a tagged particle retain their original rates. Even the entire movie of any two passive colors has the same law, since only the minority color can distinguish configurations on a triangle \cite{Kovchegov,Bieri}. A collective readout can expose the difference. When should it be measured?
+
+Consider a system prepared afresh for each snapshot and captured at an independent exponential age. Under Poisson resetting, the stationary time since the last reset has this law \cite{Reset}, though successive samples can be dependent. At a prescribed capture rate, averaging a bounded observable to accuracy $\eps$ costs $O(\eps^{-2})$ preparations. Searching a band of rates for a weak signal can be more expensive. We ask how much of this search cost can be removed by recording a single additional bit.
+
+\sect{What a snapshot contains}
+Choose a capture rate $s>0$ and draw the unobserved age $T\sim{\rm Exp}(s)$. A bounded feature $F\in[-1,1]$ has a conditional law given $T=t$ that is independent of all settings. Write
+\begin{equation}
+ A(s)=\E_s F=s f(s),\quad
+ f(s)=\int_0^\infty e^{-st}\E[F\mid T=t]\,\dd t .
+ \label{eq:rate}
+\end{equation}
+The signal $Y=A-A_0$ compares this curve with a supplied reference of the same form, or one sampled on fresh releases. Given $[a,b]$, $B=b/a\ge2$, test $Y\equiv0$ on the band against
+\begin{equation}
+             \sup_{s\in[a,b]}|Y(s)|\ge\eps
+\end{equation}
+with both error probabilities at most $0.1$. The shape and location are unknown.
+
+\begin{figure*}[t]
+\centering\includegraphics[width=\textwidth]{../figures/timer_sort.pdf}
+\caption{A binary clock. (a) Start a timer at preparation. At capture, read whether it is still running without observing either transition time. (b) Mean completion probability against the timer-to-capture rate ratio. At equal rates of the steps, the one- and two-step probabilities are $q$ and $q^2$, $q=\lambda/(s+\lambda)$. Dashed curves show the effect of a 2\% independent misread. (c) Reuse a common batch for a continuum of target rates $u$ by sorting the assigned settings. Dark cells contribute to the tail integral in Eq.~\eqref{eq:inverse}.}
+\label{fig:timer}
+\end{figure*}
+
+A blind instrument retains only $F$. A full log also retains $T$. Between these limits, one can compare $T$ to a known programmed threshold $U$ \cite{Curr,OneBit}, or start a stochastic timer with the sample. Serial molecular reactions provide one physical motivation \cite{Serial}. We specify the channel, including the freedom to set its rate for each release. No chemical implementation is assumed.
+
+The timer comprises either one exponential wait of rate $\lambda$ or two consecutive independent waits with rates $\lambda,(1+\rho)\lambda$, $0\le\rho\le1$. It is independent of the sample. At capture we read one bit $Z$ indicating that it is still running [Fig.~\ref{fig:timer}(a)]. The bit is flipped independently with known probability $e\le e_{\max}<1/2$. The programmed rate must obey $\lambda/s\ge\delta$, with $0\le\delta\le1/32$. The real settings $s,\lambda$ or $s,U$ for each release are free to program and store. Rates and errors are calibrated. For matched steps, $o(\eps)$ error in log rates and flip probability gives $o(\eps)$ bias \cite{TimeSup}. Unlogged durations cannot be used to schedule trials.
+
+\sect{The price of time information}
+Define
+\begin{align}
+ m&=1+\log(1/\eps),\quad k=\log(2m),\quad
+ \ellb=1+\log B,\nonumber\\
+ v&=e+\delta,\qquad \beta^2=\rho^2(e+\delta^2).
+\end{align}
+Table~\ref{tab:cost} gives the minimum worst-case release counts up to constants for $\eps\downarrow0$ \cite{TimeSup}. Preset schedules are fixed, possibly at random, before reading outcomes. Adaptive schedules can use past retained data.
+
+\begin{table*}[t]
+\caption{Minimax release counts in units of $\ellb/\eps^2$. All five channels observe the same endpoint feature. The comparison bit uses a known threshold chosen separately on each release and executed exactly. The stochastic timer has the known errors specified in the text. For worst-case expected serial waiting time put $\ellb=1$ everywhere, including in the units, and divide by $a$.}\label{tab:cost}
+\centering
+\setlength{\tabcolsep}{12pt}\renewcommand{\arraystretch}{1.15}\begin{tabular}{lcc}\toprule
+Information retained in addition to $F$ & Adaptive & Preset\\\midrule
+None & $m$ & $m\log(2m\ellb)$\\
+One exponential step & $k^2+mv$ & $(k^2+mv)\log(2m\ellb)$\\
+Two sequential steps & $1+m\beta^2$ & $\log(2\ellb)+m\beta^2\log(2m\ellb)$\\
+One programmed comparison & $1$ & $\log(2\ellb)$\\
+Timestamp & $1$ & $\log(2\ellb)$\\\bottomrule
+\end{tabular}
+\end{table*}
+
+Constants are uniform at fixed $e_{\max}$. Lower bounds allow all positive capture rates. For a supplied or independently sampled reference, $[a/2,5b/4]$ suffices. Prohibiting out-of-band queries is a separate restriction. In expected waiting time without overhead, faster octaves cost geometrically less.
+
+At a fixed read error $e>0$ or fixed floor $\delta>0$, the single step has the untimed order. At $\rho=0$ the two-step output attains the logged order, even then. In the ideal limit $e=\delta=0$, two steps suffice even with unequal rates. Equivalence here refers to the order of the search cost. It does not allow reconstruction of the age in any individual trial.
+
+\begin{figure*}[t]
+\centering\includegraphics[width=\textwidth]{../figures/timer_examples.pdf}
+\caption{Finite comparisons with known settings. (a) Unit triangle $012$ with four rate-three contacts. Colors specify cells. (b) Optimal equal-prior risks for a programmed age comparison and an extra mark. The points compare two specified generators at $s_0$ and have no adjustable noise parameters. (c) Measured position libraries with artificial ages. Mean reduction in maximum error on replacing the two-step clock by two untimed capture rates, 4,096 accepted draws per octave. Bars show one paired standard error. Orange squares truncate the age, green circles use constant continuation. All reductions favor the untimed control.}
+\label{fig:choices}
+\end{figure*}
+
+\sect{One batch covers an octave}
+In units of the lower end of an octave let $1\le u\le2$. Use a capture rate of $1/2$ with two matched steps. Write $\widetilde Z=(Z'-e)/(1-2e)$ for the corrected output from the readout $Z'$. The probability of still running at age $t$ is $(1+\lambda t)e^{-\lambda t}$. Thus $H(\lambda)=\E_{1/2} F\widetilde Z$ gives
+\[
+  2H(\lambda)=f(1/2+\lambda)-\lambda f'(1/2+\lambda).
+\]
+Integrate the derivative of $f(1/2+\lambda)/\lambda$. With $x=u-1/2$,
+\begin{equation}
+ f(u)=xA(2)/3+2x\int_x^{3/2}\frac{H(\lambda)}{\lambda^2}\,\dd\lambda .
+ \label{eq:inverse}
+\end{equation}
+Obtain the anchor $A(2)$ independently. Assign rates $\lambda$ with density $3/(4\lambda^2)$ on $[1/2,3/2]$. One list sorted by $\lambda$ then gives every integral by a tail sum. The expected maximum error over the whole octave is $O(n^{-1/2})$ for $n$ releases. Indeed, symmetrization with independent signs converts the supremum to a maximal partial sum of bounded terms, conditional on that list. The second-moment maximal inequality gives the result. A programmed comparison also suffices, by integration over randomized thresholds \cite{TimeSup}.
+
+For a single step, completion measures a first difference,
+\[
+ \E_s[(1-\widetilde Z)F/s]=f(s)-f(s+\lambda).
+\]
+Its variance on the unit octave is $O(\lambda+e)$ for small $\lambda$. Analyticity permits a search on $O(m)$ cosine nodes. A hierarchy of differences connects these nodes in $O(k)$ levels. At level $j$ there are $O(2^j)$ increments with variance $O(2^{-j}+v)$. Optimal allocation across levels gives a variance factor of order $(\sum_{j\le\log_2 m}\sqrt{1+2^jv})^2\asymp k^2+mv$. Adaptive testing of groups of increments avoids a union bound over all nodes \cite{TimeSup}.
+
+Two unequal steps allow a different hierarchy. With $r=1+\rho$ and $\rho>0$, conditioning on the first wait gives
+\begin{align}
+ f(s+\lambda)&=r^{-1}f(s+r\lambda)+(1-r^{-1})f(s)\nonumber\\
+ &\quad -(1-r^{-1})\E_s[(1-\widetilde Z)F/s].
+ \label{eq:interp}
+\end{align}
+Completion now has quadratic probability at small $\lambda/s$ [Fig.~\ref{fig:timer}(b)]. Reusing coarse estimates and sampling the corrections leaves a fine-scale penalty proportional to $\rho^2(e+\delta^2)$ per node. Known errors remove bias but do not remove sampling fluctuations.
+
+\sect{Can collective responses be this hard?}
+On a finite connected graph perform the triangle substitution with nonnegative residual swap rates. Observe the full table of transport between cells of a partition, with each occupant marked only by its cell of origin. For a specified merge let $\Pi$ project onto the oriented pairs of centered cell contrasts lost in the merge, and $R=\tr\Pi>0$. With $P(T)$ the permutation matrix at capture, the feature
+\[
+ F=R^{-1}\tr[\Pi\,\wedge^2 P(T)]
+\]
+is an average of oriented two-by-two minors evaluated on orthonormal contrast pairs. It is bounded by one and computable from the table.
+
+Let $L$ be the positive tracer Laplacian and $A_2(x\wedge y)=Lx\wedge y+x\wedge Ly$. The substituted generator on this sector is $H_2=A_2-6\sum_\Delta g_\Delta u_\Delta u_\Delta^\top$, with $u_{ijk}=(e_i\wedge e_j+e_j\wedge e_k+e_k\wedge e_i)/\sqrt3$. Indeed on a triangle's centered area a swap acts by $-1$ and a rotation by $+1$. Averaging over age gives
+\begin{equation}
+ Y(s)=\frac{s}{R}\tr\Pi[(sI+H_2)^{-1}-(sI+A_2)^{-1}]\ge0.
+ \label{eq:exchange}
+\end{equation}
+Equivalently $RY$ is the excess variance lost on merging for the sum of fractions returning to their original cells. This follows by expanding its square. The symmetric sector cancels since a marked unordered pair has unchanged motion.
+
+All ten orders in Table~\ref{tab:cost} persist for this class even with the full table, for $2\le B\le\eps^{-1/10}$. With unknown $L$ additional tracer moments estimate the reference curve, without recovering $L$. Our adaptive pilot can use capture rates up to order $b\eps^{-8}$, with no hardware cap in the theorem \cite{TimeSup}.
+\sect{Lower bounds}
+For each hard family at each accuracy, one graph common to all its alternatives can be supplied to the observer. Two singleton cells and the remaining bulk give seven possible tables. Six probability changes are signed multiples of $Y(s)$. For one rotating triangle the response is proportional to the square of a transfer amplitude,
+\[
+ Y(s)=\frac{6gs\,|u^\top(sI+A_2)^{-1}z|^2}
+ {1-6g\,u^\top(sI+A_2)^{-1}u},
+\]
+where $z$ spans the observed area. Cancellations between relaxation modes create narrow peaks without changing the reference. Signed residues can be implemented by small perturbations of positive bonds between pairs of sites. This permits order $m\ellb$ candidate centers, hidden at different scales of the same network.
+
+To bound a search, sum the relative entropies from the null to the alternatives. They must each exceed a positive constant and add over adaptive observations. A given setting can spend only limited information across the centers. With one exponential step a superposition of widths also limits how many resolution levels can benefit from that timer speed. For preset designs we bound the second moment of a mixture of likelihood ratios for the unexamined possibilities. The Supplement gives the constructions, including separate lower bounds for logged observations and serial costs \cite{TimeSup}. They concern networks that can grow as $\eps$ decreases.
+
+\sect{When is the timer unnecessary?}
+On a unit octave a more specific result explains easy samples. With known $L$, put $P=\Pi$, $P'=I-P$ and
+\[
+ Q=\min\left(1,\|P'A_2P(I+PA_2P)^{-1}P\|_F^2/R\right).
+\]
+This measures reference transport between the observed and discarded pair directions. On the class with a given upper cap $Q_0$ on $Q$, the one-octave release bounds use $m=1+\log(1+Q_0/\eps)$, also in $k$ \cite{TimeSup}. Thus if the observed space is invariant, $Q=0$ and no logarithmic search price remains. Waiting can differ. If $Q_0\le\eps/2$, free preparations and unbounded capture rates reduce the optimal serial wait to order $1/\eps$ for all channels \cite{TimeSup}.
+
+\sect{One more mark or one bit?}
+For a separate pointwise test, consider Fig.~\ref{fig:choices}(a) with cells $\{0,3,4\},\{1,5,6\},\{2\}$. Compare unit swaps around $012$ with unit rotations in each direction. Mark the particle at 2 and one uniformly chosen particle of $156$ in two distinguishable colors. Record counts by destination cell. At the positive root $s_0=0.676811\ldots$ of $s^3+30s^2+192s-144$, the untimed laws coincide for any number of repetitions.
+
+At this rate add either a programmed comparison $s_0 T\le2^{-31/8}$ or a second mark of the same type in $156$. The bit gives higher optimal equal-prior error for one trial, $.498787$ versus $.494306$. For 4,096 trials the order reverses, with enclosures $[.15685,.15785]$ and $[.20630,.20750]$ from interval Fourier integration. Model-based choice of this comparator matters. A 1\% bit error reverses the one-release Hellinger ranking. Even without the bit or extra mark, retuning to $32s_0$ beats both designs at the larger budget.
+
+\sect{Limits in practice}
+For a broad response on four sites we used uniform complete-graph rates, cells $01|2|3$ and active face $023$. At $8/\eps^2$ releases, pooling 256 tests apiece at peaks $1.15,1.85$, the matched two-step design with known reference attained powers $.699,.770$ at heights $.025,.050$. It missed the $.80$ criterion. A finite comparison menu and the logged designs met both power and $.08$ false-alarm targets. No version using the pilot reference passed at this budget.
+
+We also tested reconstruction on six previously examined libraries of measured dusty-plasma positions \cite{Mitu,MituData}. We imposed independent ages and timer states digitally and measured a bounded change in relative shell order. At 4,096 accepted releases per octave, interpolating between two untimed rates beat the two-step estimator on every library and with both age-tail conventions, in mean maximum error over 85 targets [Fig.~\ref{fig:choices}(c)]. This tests estimation on measured configurations, without establishing a kinetic model.
+
+The gain from recording a stochastic bit depends on the variety of collective relaxation curves the observer must cover. The two-step timer protects against a large worst-case search penalty. For a small, smooth family the cost of estimating a correction can outweigh that protection.
+\bibliography{../shared/references}
+\end{document}

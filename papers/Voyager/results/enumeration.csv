@@ -1,0 +1,5 @@
+n,total_nonidentity,excluded,survivors,rank_2,linear_null_2,positive_face_dimension_2,allowed_rank_2,rank_3,linear_null_3,positive_face_dimension_3,allowed_rank_3
+3,5,0,5,4,1,1,4,5,0,0,5
+4,23,9,14,13,10,4,10,22,1,0,14
+5,119,89,30,41,78,10,20,102,17,0,30
+6,719,664,55,131,588,20,35,512,207,0,55

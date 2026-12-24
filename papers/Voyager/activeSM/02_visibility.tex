@@ -1,0 +1,63 @@
+\section{A single scalar for an entire order of spatial information}\label{a:vis}
+
+Write $\word$ for the set of words with the same multiplicities as $z$. On $\word_q$ a partial word specifies the colors of $q$ sites, and assigns a wildcard $*$ elsewhere. It is enough to keep partial words obtained from words in $\word$. On the corresponding Euclidean spaces define the linear restriction map
+\begin{equation}
+ M_q e_w=\sum_{S\subseteq V,\ |S|=q} e_{w|S},\qquad x_q=M_q e_z .
+\end{equation}
+The coordinates for different \emph{site sets} are orthogonal even when they carry exactly the same colors. Restriction intertwines every site permutation because it sums over the whole family of sets. Hence $M_q\Aa=\Aa_q M_q$ and the same holds for $\Hh$ and $\Alt_f$. A pointwise count gives
+\begin{equation}\label{a:partial}
+ \IP{x_q}{M_q e_w}=\binom{\#\{i:w_i=z_i\}}q,\qquad
+ J_q(t)=\binom{Z(t)}q\big/\binom Nq .
+\end{equation}
+The formulas below also hold for a finite set of signed projections in place of the triangular ones whenever \eqref{a:rank} and the permutation structure hold.
+
+\begin{theorem}[Visibility]\label{a:th1}
+Fix $q$, a partition and any admissible $\bg$. The mean excess
+$F_q(s)=\E_{\bg,s}J_q(T)-\E_{0,s}J_q(T)$ is nonnegative at every $s>0$. The following statements are equivalent.
+\begin{enumerate}[label=(\roman*)]
+\item $F_q(s)$ vanishes throughout an interval of positive length.
+\item For each face with $g_f>0$, $\Alt_{f,q}\Aa_q^j x_q=0$ for every $j\ge0$.
+\item Every marginal on $q$ fixed sites has its reference distribution at every deterministic time.
+\item Every polynomial in the complete table $D$ of degree at most $q$ has its reference mean at every deterministic time.
+\end{enumerate}
+When one condition fails, one may choose any $s$ except a finite set to get a strictly positive $F_q(s)$. These assertions concern separate endpoints. They do not assert equality of all joint laws at several times.
+\end{theorem}
+
+\begin{proof}
+Let $R=(s\Id+\Aa_q)^{-1}$ and $U=(s\Id+\Hh_q)^{-1}$. Integrating the semigroup gives the exact identity
+\begin{equation}\label{a:green}
+ F_q(s)=\frac{s}{\binom Nq}\IP{x_q}{(U-R)x_q},\qquad
+ U-R=R C_q R+R C_q U C_q R .
+\end{equation}
+Insert the resolvent identity twice to get the second formula. The two terms are positive semidefinite. The first term in the quadratic form is
+$6\sum_f g_f\|\Alt_{f,q}R x_q\|^2$ before the common prefactor. Vanishing is equivalent to all the active projections annihilating $Rx_q$. These vectors have rational entries in $s$, with no poles on $s>0$. An interval of zeros gives the Laurent identities at infinity in (ii). A nonzero entry has only finitely many zeros. Conversely checking powers through $|\word_q|-1$ suffices by Cayley--Hamilton on the linear span of the partial words.
+
+From (ii), induction gives $\Hh_q^j x_q=\Aa_q^j x_q$. Each coefficient of the resulting semigroup vector is the probability of the corresponding pattern on its specified sites. This proves (iii). Expanding a table monomial into site indicators uses at most $q$ distinct positions. Summing over any superfluous assignments gives (iv). Finally $J_q$ is one polynomial in the trace of $D$, so integration gives (i).
+\end{proof}
+
+\block{A finite specification of the order}
+For each candidate define
+\begin{equation}
+ j_{q,f}=\min\{j\ge0:\Alt_{f,q}\Aa_q^j x_q\ne0\},\qquad
+ q_f=\min\{q:j_{q,f}<\infty\},\qquad\min\emptyset=\infty .
+\end{equation}
+A finite index means visible. Erasing one of the $q$ specified symbols in all possible ways is equivariant. Applied to $x_q$ it yields $(N-q+1)x_{q-1}$. Thus $j_{q,f}$ cannot increase as $q$ grows. For $q=N$, $J_N$ is precisely the indicator of return to the starting word. In fact $q=N-\max_a|C_a|$ suffices to decide \emph{whether} any order is visible. Project the restricted experiment onto the sector with every symbol except a largest color specified. Then that color and the wildcard are interchangeable. This sector is an exact copy of the full experiment. The degenerate one-cell experiment is blind by inspection.
+
+\begin{corollary}[Short-time power]\label{a:jet}
+If $j=\min_{f:g_f>0}j_{q,f}$ is finite, then
+\begin{equation}\label{a:jetform}
+ \E_{\bg}J_q(t)-\E_{0}J_q(t)
+ =\frac{6\sum_f g_f\|\Alt_{f,q}\Aa_q^j x_q\|^2}{\binom Nq(2j+1)!}
+ t^{2j+1}+O(t^{2j+2}).
+\end{equation}
+\end{corollary}
+\begin{proof}
+In the noncommuting expansion of $(\Aa_q-C_q)^k$ a term containing $C_q$ needs at least $j$ copies of $\Aa_q$ at each end to survive the contraction with $x_q$ on both sides. At equality $k=2j+1$ the unique surviving word with $C_q$ is $-\Aa_q^j C_q\Aa_q^j$. Its sign in the semigroup is positive. This argument fixes the coefficient without a small-$\bg$ approximation.
+\end{proof}
+
+\block{Quantitative equivalence on a fixed network}
+Put $G=\sum_{f:q_f<\infty}g_f$. If any such face exists, let $q_*=\max_{q_f<\infty}q_f$. For one common $s_*\in[1,2]$ choose a point where none of the corresponding projected reference resolvents vanishes at $q_*$. This setting depends only on the supplied model. Equations~\eqref{a:partial}--\eqref{a:green} imply
+\begin{equation}\label{a:visible}
+ cG\ \le\ F_{q_*}(s_*)\ \le\ d(\bg)\ \le\ C G .
+\end{equation}
+For the last inequality switch off all visible diversions. This restores the reference law of $D$ by the theorem. Couple common clocks by sharing their minimum rates. The total unmatched rate is bounded by $5G$ since one face modifies at most five clocks. The probability of a discrepancy up to $t$ is at most $5Gt$, and the mean age in the given band is at most one. In particular hidden diversions of arbitrary admissible strength cannot cancel the positive test on a visible face. If no face is visible there is no alternative at this resolution.

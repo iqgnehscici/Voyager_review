@@ -1,0 +1,33 @@
+\section{Reproduction and claim boundaries}\label{p:reproduce}
+\subsection{Running the analyses}
+Start at the root of the accompanying research package. The \ttt{protocol/} directory contains the chronological designs with SHA-256 sidecars. These hashes document the saved plans and do not establish external registration. The \ttt{code/} directory contains Python and C++17 sources. The main replay driver isolates new outputs from the reference \ttt{results/} and \ttt{figures/}. With the optical source in place use
+\begin{verbatim}
+python replay.py --dest .palette --stages palette brownian optical connected
+python replay.py --dest .palette --resume --only palette_plots
+\end{verbatim}
+Use a new destination for a clean run. For a fast rebuild of the two figures from supplied tables only, run \verb|python code/palette_plots.py|. The schematic comes from the permutations and the function $\exp(-2rx)$. The finite panels use the entrywise error bounds in \ttt{connected_arms.csv} and both arms of \ttt{connected_seq.csv}. Neither graph families nor $b$ values are removed. The order of the two Brownian calibration grids is fixed by their protocol files, regardless of dispatch order as they use different seeds. For the optical input see \ttt{literature/access/soliton_zip.json} for URL, checksum and member names, and \ttt{code/optical_source.py} for retrieval. If the archive is unavailable the empirical step remains unavailable. No synthetic replacement is valid.
+
+\begin{center}\small
+\begin{tabularx}{\linewidth}{@{}l >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}p{.37\linewidth}@{}}
+\toprule
+Location & Result and status & Main check or source\\\midrule
+S1--S4 & Exact color blindness, moment identities, two placements on one connected graph under specified clocks & Analytical proof and \ttt{connected_atlas.py}, \ttt{palette_counts.py}\\
+S5--S7 & Sharp expected count under an envelope, strict bounded-delay loss, one-sided concentrated obstruction & Analytical proof, finite tests in S9 and \mbox{\ttt{fast_law.py}}\\
+S8--S9 & Finite guarantees U and F under different assumptions, simulated arm risks and failed pilot & \ttt{connected_sim.py}, \ttt{connected_seq.py} and their C++ sources\\
+S10 & Fixed-delay information lower bounds, short-delay upper certificates and floating-point diagnostics & \ttt{palette_cert.py}, \ttt{palette_bit.py}, \ttt{fast_law.py}\\
+S11--S12 & Cost under independent spatial addition, one-change constant and error-channel orders & Analytical proof, \ttt{palette_misc.py} for algebraic examples\\
+S13--S15 & Color and lag thresholds, numerical alias examples, failed finite test & \mbox{\ttt{palette_law.py}}, \mbox{\ttt{palette_alias.py}}, \mbox{\ttt{palette_sampling.py}}\\
+S16 & Separate simulation of continuous paths, partial success at matched tracer mode & Python files starting with \mbox{\ttt{brownian_}} and \mbox{\ttt{trimer.cpp}}\\
+S17 & Measured endpoints and digital rebinning, underpowered parity test, nonsignificant primary stationarity check and failed frame prediction & \mbox{\ttt{soliton.py}}, \mbox{\ttt{sectors.py}}, \mbox{\ttt{optical_phase.py}}, \mbox{\ttt{optical_bounds.py}}\\
+\bottomrule
+\end{tabularx}
+\end{center}
+The supplied scripts retain negative results and secondary analyses. Executables, libraries and fonts are environment dependent. An identical pseudorandom seed does not guarantee bitwise identity across implementations of normal, binomial and other transformed draws. The verification ledger states the actual scope of replay.
+
+\subsection{Open boundaries}
+\begin{itemize}[leftmargin=*]
+\item We do not identify the sharp coefficient for concentrated arbitrary graphs or prove that the vanishing envelope is necessary. Constants for finite costs depend on the allowed experiment, including a fresh independent paint on each reset.
+\item The lattice proof concerns addition across independent regions. Interactions between regions require control of joint laws. No universal network exponent is inferred from the small-host checks.
+\item Exact identification assumes population distributions, stable site registration and independent protocol repetitions. A useful uniform conditioning theorem for reconstructing higher cycle activities from noisy traces remains open.
+\item The continuous test does not validate the jump clock, and the optical coordinates do not give reference labels for elementary collective events. A prospective material test would require independent kinetic calibration, an explicit observation error model, controlled repeat preparations and a rapid independent reference capable of resolving the ordered events.
+\end{itemize}

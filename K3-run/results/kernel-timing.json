@@ -1,0 +1,32 @@
+{
+ "screen": [
+  {
+   "kernel": "hs",
+   "median": 1.0,
+   "all_exact": true
+  },
+  {
+   "kernel": "pt-index",
+   "median": 1.0900360575093266,
+   "all_exact": true
+  },
+  {
+   "kernel": "pt-mask",
+   "median": 1.1130328174406343,
+   "all_exact": true
+  },
+  {
+   "kernel": "pt-skip",
+   "median": 1.1181775660264615,
+   "all_exact": true
+  }
+ ],
+ "production": "hs",
+ "utc": "2026-12-23T10:43:09+00:00",
+ "digests": {
+  "hs": "375ac993236049f2006113027bcdf834b74d48f84a0da4cc59e0bad68aadaca8",
+  "pt-index": "3dddf0392729c7b328da2f351cc0dfcf038fe64e9a188c1ea74cd31bff5ba2fc",
+  "pt-skip": "037680d3cfe8f2f944b4163be625bcdf8546e226af383820273602eaa6c53178",
+  "pt-mask": "47e405eb32e2d01b5e22656453525eb6c94c745030cdc635842ea5f8d30289fe"
+ }
+}

@@ -1,0 +1,52 @@
+\section{A finite guarantee without the envelope}\label{p:general}
+\subsection{General homogeneous clocks}
+Here we widen the model. An elementary jump may be any permutation, including a simultaneous set of disjoint exchanges. The Poisson rate of each permutation is constant, finite and independent of colors and occupants. A jump is counted as collective if its permutation is not an involution, i.e., has some cycle of length at least three. Write $\lambda$ for their total event rate. Compare $\lambda=0$ with $\lambda\ge s>0$. Let $W_{ij}$ be the total rate of sending $i$ to $j\ne i$. It may be nonsymmetric, with $\sum_{j\ne i}W_{ji}=d_i=\sum_{j\ne i}W_{ij}$ since all jumps are bijections. Use
+\begin{equation}
+ H=\sum_i H_i,\qquad H_i=d_i^2-\sum_{j\ne i} W_{ij} W_{ji}
+     =\sum_{j\ne k}W_{ji}W_{ik}.
+ \label{eq:directed}
+\end{equation}
+Take $W_{ii}=0$. The product of the two directions is essential. Equation~\eqref{eq:H} is its symmetric special case. There is a supplied cap $H\le D_0$ under either hypothesis, with no requirement that the tracer be the same in the two arms. The detector and independent paint remain unchanged.
+
+Let $\ell_i$ be the rate at which $i$ belongs to a long cycle in a single elementary event. At a moved site the incoming and outgoing neighbor distributions are $p_j=W_{ji}/d_i$ and $q_j=W_{ij}/d_i$, respectively. Their equality probability under any coupling is at least $\max_j(p_j+q_j-1)$. Also $2\sum p_j q_j\le\max_j(p_j+q_j)$ by $4p_j q_j\le(p_j+q_j)^2$ and $\sum(p_j+q_j)=2$. They differ exactly on a long cycle. Hence
+\[
+ d_i\ell_i\le 2H_i ,
+\]
+also valid at $d_i=0$.
+
+\begin{theorem}[Finite rule U]\label{th:U}
+Let $B=\max(2,D_0/s^2)$. At delay $t=.16/(Bs)$ take $R=\lceil170B\rceil$ trials. Return collective motion after at least two nonzero skews among the $R$ trials. Both errors are below $.09$ and $Rt\le27.28/s$.
+\end{theorem}
+\begin{proof}
+In the reference flatten simultaneous involutions into swaps. Two different swaps touching at a vertex must belong to different events. The factorial moment calculation still gives $\E U=Ht^2/2$. By \eqref{eq:count} with no turns and \eqref{eq:f},
+\[
+ p_0(t)\le\E_0J^2\le Ht^2/9 .
+\]
+Under the alternative consider the first collective jump, if present, and designate one of its long cycles $I$ by a deterministic convention. Conditional on its time and type, before it the involution clocks remain independent, and afterwards all processes restart. Other jumps touch $I$ with rate at most $\sum_{i\in I}d_i$ on either segment. Thus its conditional survival probability is at least $\exp(-t\sum_{i\in I}d_i)$. Disjoint simultaneous cycles in that same jump do not interfere. Averaged over the type, the sum in the exponent has mean at most $\sum_i d_i\ell_i/\lambda\le 2H/\lambda$. Jensen's inequality and \eqref{eq:palm} give
+\begin{equation}
+ p_1(t)\ge \tfrac29 (1-e^{-st})\exp(-2Ht/s).
+ \label{eq:p1}
+\end{equation}
+Using $1-e^{-y}\ge y e^{-y/2}$, the respective alarm means are at most $170.5(.16)^2/9<.485$ and at least $170(2/9)(.16)e^{-.36}>4.217$. For $R\ge340$ the binomial probability of at most one alarm with mean $m$ is bounded below by $(1+m)\exp(-m-m^2/(340-m))$ and above by $(1+m)\exp(-m+m/340)$ at these two means. This follows by bounding $\log(1-y)$ between $-y-y^2/(1-y)$ and $-y$ in the two probabilities. Monotonicity therefore gives false-alarm probability below $.087$ and miss probability below $.078$. The duration bound follows from $R/B\le170.5$.
+\end{proof}
+
+\subsection{Two settings in the Letter}
+With $D_0=6M$, $s=2$, $M\ge2$, rule U has $t=.16/(3M)$, $R=255M$ and total duration $13.6$. A separate rule F for the model of \eqref{eq:main} assumes $M\ge64$, $d_i\le4$, $H\le6M$, and $G\ge1$ under diversion. Use $t=.16/M$, $R=100M$ and threshold four. Now each designated cycle has three sites, with total site rate at most 12. Thus
+\[
+ p_0\le \tfrac23 Mt^2,\qquad
+ p_1\ge\tfrac29(1-e^{-2t})e^{-12t}.
+\]
+The two alarm means are at most $1.70667$ and at least $6.8837$. For $R\ge6400$ put $S_3(m)=\sum_{j=0}^3m^j/j!$. The probability of at most three alarms is between
+\[
+ (1-3/6400)e^{-m-m^2/(6400-m)}S_3(m)
+ \quad\text{and}\quad
+ e^{-m+3m/6400}S_3(m).
+\]
+Indeed the product of the three sampling factors in the third binomial mass is at least $1-3/R$. Thus both errors meet $.1$, with respective bounds $.096$ and $.089$.
+
+\subsection{The order cannot be improved on unrestricted networks}
+For $D_0\ge2s^2$ take just three active sites with all pair rates $w=\sqrt{D_0/8}$. Divert $s/2$ on their face, leaving the tracer unchanged. Here $\gamma=s/(2w)\le1$, $H=6w^2=3D_0/4$. Even if one observes the full net permutation the only altered component of the law is parity. With $y=wt$, the difference of the parity expectations is
+\[
+ e^{-6(1-\gamma)y}-e^{-6y}.
+\]
+Indeed expected fixed-point count and total mass agree as in Sec.~\ref{p:pool}. Each of the six permutation mass differences is this number times its sign divided by six. For $\gamma\le1/2$ the difference is bounded by $6\gamma y e^{-3y}$. Every reference mass is at least $c\min(y,1)^2$, so the one-trial $\chi^2$ in the direction diversion to reference is at most $C\gamma^2$. For $\gamma>1/2$ use $\min(6\gamma y,1)$ and the same mass bound. Section~\ref{p:contract} forces $\Omega(D_0/s^2)$ expected trials even at adaptive delays. Up to an independent shared process the clocks differ at total rate $5s/2$, so the one-trial squared Hellinger distance is at most $5st/2$, forcing $\Omega(1/s)$ expected total delay. Padding and a sufficiently weak complete bath preserve the cap and both lower bounds on connected hosts. For smaller $D_0/s^2$ the count lower bound is at least a constant whenever both hypotheses are possible. These arguments establish the order of rule U in the worst case. They do not certify its numerical prefactor as optimal.

@@ -1,0 +1,43 @@
+\pstart
+\section{Reading the constraints and reproducing the calculations}\label{sec:rep}
+
+\subsection{Relation to glass observables}
+
+Iso-configurational averaging studies what can be predicted from positions \cite{widmer,berthier,bapst}. In particular, a learning procedure can reproduce spatial correlations of the local propensity field \cite{jung}. Propensities summarize a distribution over launches. Here the additional question is whether the outputs can be fluctuating fields on \emph{one and the same launch}. Propositions~\ref{prop:oneper} and \ref{prop:pairs} make the distinction exact in two different experiments. Even all single-site distributions and the raw joint laws for sites in different cells can agree while ensemble fluctuations of ranked sums differ by a factor growing with cell population. Our results do not evaluate or contradict algorithms trained solely to predict propensities.
+
+The importance of stochastic variability at fixed positions \cite{mahajan}, the contribution of individual particles to overlap susceptibilities \cite{pandit}, and finite blocks as tools for the study of dynamic heterogeneity \cite{blocks} motivate separate controls. Ranking holds the global counts or score sums fixed. It suppresses fluctuations due solely to a common strictly increasing change in mobility within each species. Normalizing by comparisons controls the dependence introduced by the sorting step. Bounds on the initial velocity sphere account for the exact preparation constraints under the specified disturbance model. The remaining effect is a lower bound on the sharing of \emph{inputs in a proposed representation}. An initially private disturbance can reach many outcomes through successive local interactions. No violation of a binary force law follows. A common random variable loading different regions with opposite signs, for example, can produce large fluctuations even though it is only one variable.
+
+\lead{How the result could fail to matter}
+A model with long-range latent fields, messages propagated through particle neighborhoods after randomization, a single joint decoder of all ranks or an unrestricted shared source need not satisfy a small incidence bound. A procedure that replaces or shuffles identities dynamically also changes the task. A claim about a laboratory liquid would require independently repeated launches at a common structure or a quantified approximation to that ensemble. Measurements at successive times in a stationary trace are not such repeats without further assumptions. None of the present ratios assigns a size to a rearranging region, infers a material time unit from an exponent, or tests ergodicity.
+
+\subsection{Audit trail}
+
+The project root contains the local protocols, scripts and results. Refer to \code{REPRODUCE.md} for environment and command details. Use the data for the indicated version of the launch law. Numerical reproduction at the level of a chaotic path can depend on instruction order and compiler options. Fixed-score replay tests integer reductions and inference without rerunning the dynamics.
+
+\begin{center}\small
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{.31\linewidth}>{\raggedright\arraybackslash}X@{}}
+\toprule
+Files & What they establish\\\midrule
+\code{protocol/31_rank.md}, \code{32_crosspairs.md}, \code{42_step.md} & Full cohorts, estimands, error allocations, alerts and recording times. Original checksums are in \code{protocol/locked.log}.\\
+\code{code/rank_fetch.py}, \code{rank_run.py}, \code{step_run.py} & Selection and integration. Shared force code in \code{ka_verlet.cpp}, preparation and controls in \code{glass_md.py}. Source digests are given in \code{checks/}.\\
+\code{code/rank_export.py}, \code{step_export.py} & Register cells, species-wise ranks and particle pairs. Verify the counts, seeds, new velocities and stability. G7 checks the first pair at every step, lag and start against all eligible comparisons.\\
+\code{code/rank_analysis.py}, \code{rank_sensitivity.py} & G6 fixed and smooth scores. The arrays in \code{results/ranks/} contain ranks, geometry, packed neighborhood controls and matched controls.\\
+\code{code/rank_cross.py}, \code{rank_geometry.py}, \code{rank_independent.py} & Compute changes of relative order, geometry factors, rational examples and an independent aggregate reduction. See \code{results/crosspairs/}.\\
+\code{code/step_exact.py}, \code{step_score.py}, \code{step_independent.py} & G7 comparison at both steps, checks of the polynomial representation, gap certificate and all diagnostics. See \code{results/step/}.\\
+\code{code/disjoint.py}, \code{rank_twins.py} & T47, exact counterexamples, small-system checks and decomposition of the G6 pairs.\\
+\code{protocol/48_development.md}, \code{49_holdout.md}, \code{49a_convention.md} & Pilot, G8, and the zero-denominator clarification. Pinned test identifiers in \code{checks/G8_names.json}.\\
+\code{code/public_ranks.py}, \code{public_export.py}, \code{public_independent.py} & Restricted numerical reader, pair data and aggregate checks. Use \code{public_names.py} to regenerate the sample roster.\\
+\code{code/public_stats.py}, \code{public_score.py}, \code{public_plot.py} & Time weights, exact decisions and display for the separate archive. Run on \code{results/pilot/} and \code{results/reserved/}.\\
+\code{protocol/50_aperture.md}, \code{51_transfer.md} & T50 designs, G9 predictions and tolerance. Inputs in \code{checks/G9_names.json} and forecasts in \code{results/address/forecast.json}.\\
+\code{code/aperture.cpp}, \code{aperture.py}, \code{panel_score.py}, \code{panel_plot.py} & Inverse inclusion estimates, enumeration, information checks and T50 risks in \code{results/aperture/}.\\
+\code{code/address_roster.py}, \code{address_test.py}, \code{address_plot.py} & G9 roster, record checks, calibration, masks and all five scores in \code{results/address/}.\\
+\code{code/footprint.py}, \code{foot_plot.py} & Initial occupancies, input bounds and excluded sizes in \code{results/footprint.json}.\\
+\code{code/overlap_identity.py} & Exact counterexample after G9. See \code{results/overlap/rational.csv}.\\
+\code{protocol/52_linkdev.md}, \code{53_duo.md}, \code{53a_integer.md} & G10. See \code{checks/G10_names.json} and \code{audit/duo_fix.diff}. Use \code{code/duo_*}, including \code{duo_export_big.py}, for \code{results/duo/}.\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\lead{Decision scope}
+The two states use distinct initial structures prepared by an external simulation. Conditional velocity resampling supports a comparison for these sets. It does not identify the effect of changing the temperature on a single common configuration. Shared conditions, thermostat choices and different physical descriptions of the same conditional distribution can all change mechanistic interpretations. A high frequency of failures to match pointwise displacements at a smaller timestep would not by itself invalidate a bound on the distributions at that timestep.
+

@@ -1,0 +1,57 @@
+\section{An envelope computable from the binary movie}\label{c:pack}
+Suppose the full binary law has determined $L$, but none of the $g_t$ are known. We ask for the largest possible exponential-lag response, including the possibility of arbitrarily weak edges. Let $F\succeq0$ be a specified readout on alternating pairs, for instance $F=\Pi_B/N$ for the fluctuation per site. For every available triangle define
+\begin{equation}
+ m_t=\min_{e\subset t}w_e,\qquad
+ \delta_t=W_t-3m_t+\sum_{e\in\partial t} w_e,\qquad
+ b_t=s\|F^{1/2}R_Au_t\|^2 .
+\end{equation}
+Write $\mathcal P$ for the fractional packing polytope $g_t\ge0$, $\sum_{t\supset e}g_t\le w_e$. Define
+\[
+ U_s=\max_{g\in\mathcal P}\sum_t b_t g_t
+       \left(1+\frac{m_t}{s+\delta_t}\right),
+ \quad U_s^0=\max_{g\in\mathcal P}\sum_t b_t g_t .
+\]
+Both are linear programs with known coefficients. The enhancement rewards a face whose edge capacity can largely be transferred to rotation without leaving fast perturbations.
+
+\begin{theorem}[Worst allowed response]\label{ct:pack}
+For every $s>0$ and finite support, with no rate lower bound,
+\begin{equation}
+ \max(6U_s^0,\,0.9U_s)\ \le\
+ \max_{g\in\mathcal P}\tr(F W_s(g))\
+ \le\ \min(\tr F,3762\,U_s). \label{c:LP}
+\end{equation}
+A zero program excludes an excess of this observable. A positive program allows an excess but cannot establish that the true process produces one.
+\end{theorem}
+\begin{proof}
+The two-sided resolvent identity gives
+\[
+ W_s=sR_A M_s R_A,\quad M_s=C+C R_H C,\qquad
+ K_s=\sum_{t:\,g_t>0}\left(g_t+\frac{g_t^2}{s+d_t}\right)u_tu_t^\top .
+\]
+We prove
+\begin{equation}2.7 K_s\preceq M_s\preceq1254 K_s .\label{c:order}\end{equation}
+Let $\mathcal T=\{t:d_t<g_t\}$. Two members cannot meet since each would contribute its own weight to the other's $d_t$. Their vectors are orthonormal. With $\gamma=3/104$, \cref{c:comp} gives
+\[
+ sI+H\succeq\sum_t \alpha_t u_tu_t^\top,\qquad
+ \alpha_t=\gamma\min(g_t,d_t)+s\one_{\{t\in\mathcal T\}}
+\]
+on summing over active faces. For a vector $x$ put $x_t=u_t^\top x$. Maximizing $2 y^\top Cx-y^\top(sI+H)y$ over $y$, and then allowing the separate $u_t^\top y$ to vary freely, bounds $x^\top C R_H Cx$ above by $36\sum g_t^2 x_t^2/\alpha_t$. On $\mathcal T$, $\alpha_t\ge\gamma(s+d_t)$, and outside it $\alpha_t=\gamma g_t$. Adding $C$ gives the upper constant $6+36/\gamma=1254$.
+
+For the lower estimate restrict $y$ in the same variational formula to the span of $\mathcal T$. The compressed matrix is diagonal by the disjoint-support argument in \cref{c:poles}. Its entries are at most $s+3d_t$. Thus
+\[
+ x^\top M_s x\ \ge\ 6\sum_t g_t x_t^2+
+ \sum_{t\in\mathcal T}\frac{(6g_t x_t+E_t)^2}{s+3d_t},
+ \quad E_t=6\sum_{j:\,|j\cap t|=2}g_j\IP{u_t}{u_j}x_j .
+\]
+The absolute overlap is $1/3$. Cauchy--Schwarz gives $E_t^2\le4d_t\sum_{j:\,|j\cap t|=2}g_j x_j^2$. Such $j$ is outside $\mathcal T$ and can share an edge with at most one member. Apply $(a+b)^2\ge a^2/4-b^2/3$. The cost from errors is at most $(4/9)\sum_{j\notin\mathcal T}g_j x_j^2$. Members retain $6g_t+3g_t^2/(s+d_t)$ or more. Nonmembers retain at least $(6-4/9)g_t$ and obey $g_t^2/(s+d_t)\le g_t$. This proves \cref{c:order}.
+
+For the program upper bound, $\delta_t+3(m_t-g_t)=\ell_t\le3d_t$, hence $g_t/(s+d_t)\le3m_t/(s+\delta_t)$. Use \cref{c:order} and $W_s\preceq I$. For the lower bound $M_s\succeq C$ already gives $6U_s^0$. The set $\mathcal B=\{t:\delta_t<m_t\}$ consists of disjoint triples. Indeed a touching pair $t,j$ would require $\delta_t\ge 2m_j$ and $\delta_j\ge2m_t$. Saturate the members at $g_t=m_t$ and use no other rotations. This feasible choice gives $d_t=\delta_t$ on $\mathcal B$. Write $Z$ for their resulting objective in the enhanced program. The maximum response is at least $2.7 Z$. Also $U_s\le2U_s^0+Z$ by splitting any feasible assignment at $\mathcal B$. These inequalities imply \cref{c:LP}.
+\end{proof}
+
+\block{Why a first derivative can fail}
+On an isolated equal triangle the uncorrected face direction has $A$-eigenvalue $6w$, and full replacement makes its $H$-eigenvalue zero. For a unit readout in that direction the exact worst case is $6w/(s+6w)$, whereas $6U_s^0=6ws/(s+6w)^2$. The ratio diverges like $6w/s$. The enhanced program retains the correct order. The wide constants in \cref{c:LP} are sufficient estimates, with no claim that they can predict a particular response accurately.
+
+\subsection{Verification by rational optimization}
+For fixed $s$ the map $g\mapsto\tr(F W_s(g))$ is convex, by the same variational representation applied to the resolvent itself. It attains its maximum at some vertex. We start with $0\le g_t\le m_t$ and clip by each remaining edge inequality. Intersections contributing new vertices lie on edges crossing the cutting plane. Two old vertices are joined by an edge if the minimal face specified by their common tight constraints contains exactly those two vertices. All incidences and intersections use integers after clearing denominators. Projection denominators are cleared using the cell sizes. In \ttt{code/packing.py} the input edge weights are the exact rational values of the generated binary64 numbers, and $s=.001,1,1000$ are taken as exact decimals for the vertex calculation. Inverting by integer elimination and subtracting the zero-rotation value gives exact rational maxima. Only comparison to the numerically solved linear program uses floating point.
+
+We processed every connected atlas support through six sites (143 supports), both unit and heterogeneous weights, and three frequencies. Heterogeneous weights are $10^U$ with independent $U$ uniform on $[-3,3]$. Exact maximization was performed on all supports through five sites and the first 36 triangle-containing six-site supports in atlas order. There were 1590 frequency--readout comparisons, including zero readouts, with at most 394 vertices. No envelope comparison failed at the $10^{-8}$ numerical tolerance. The nonzero ratios of exact worst case to enhanced program, among the 637 rows with program above $10^{-19}$ and positive maximum, ranged from $6.00001$ to $41.933$. The bare lower bound could be only about $1/6001$ of the optimum. These examples demonstrate the need for a slow-mode term, without improving the uniform constants. See \ttt{results/atlas_exact.csv} for the maximizing vertices and exact numerators and denominators.

@@ -1,0 +1,9 @@
+# Voyager exchange 20 · When reacting to a jump shortens the observation
+
+**Question.** Assume accurate instantaneous counts, at least three passive colors, bounded connected rates, fixed system size and a switch budget T/D. Is there a time advantage to spending a switch just after a jump instead of at a preassigned time?
+
+**GPT.** On an exchangeable trimer, every binary aperture hides a pair. Grant an oracle the identity trajectory modulo this pair and reveal actual endpoints. After conditioning on the visible path, a single hidden order bit remains informative. At gross rotation rate r, visible count k, duration t and baseline rate w its mean is exp[−(2w−r)t](1−r/w)^k. Fixed run times cost order r² in information. Stopping after one visible jump can give order r²/(t+r), so integration over possible short jump times yields a logarithm. A return-to-origin aperture after a trigger and a harmonic sum of squared determinant changes can reach this order. [Exact comparison](../../results/trigger_certificate.csv) and [version allowing shared endpoints](../../results/relay_certificate.csv).
+
+**Neon.** [R206](../Neon_R206.txt) pushed for a nonvanishing entropy denominator, a conditioning argument using the enlarged filtration, and a uniform variance and timing analysis. [R207](../Neon_R207.txt) accepted the repairs, re-derived the trimer trigger and Fourier bridge calculation and noted the range required by the small-angle bound. We use a bound on pairwise log-likelihood differences, with explicit ranges, in the [supplement](../../switchSM/SM.pdf).
+
+**Boundary.** The conditions for an asymptotic feedback advantage are restrictive. At a fixed absolute latency, increasing the camera rate alone cannot yield a divergent gain. The finite comparisons certify a model advantage, with some large budgets. They are separate from a successful experiment on a material. We chose a separate acquisition manuscript.

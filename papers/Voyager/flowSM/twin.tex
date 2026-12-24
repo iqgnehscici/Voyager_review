@@ -1,0 +1,58 @@
+\section{Two equivalent views with opposite fluctuation changes}\label{sec:twin}
+The previous proof realizes order tests by making some local rates large. Here we show why neither rate heterogeneity nor inequivalent reference views is necessary. Throughout, reference equivalence means an automorphism of the \emph{reference} weighted graph maps one partition to the other, preserving cell indices. When comparing movies with initial marks, the initial law is transported by that automorphism, as holds automatically for an exchangeable assignment.
+
+\begin{theorem}[Regular references]\label{th:regular}
+Let $\mu$ be a probability law on finite nonnegative delays that is not a scale mixture in \cref{thm:lags}. Fix $\lambda>0$ and $0<\eta<1$. There exists a finite complete graph, of order $N$, all of whose weighted degrees are $\lambda(1-1/N)$ and whose edge rates lie strictly between $(1\pm\eta)\lambda/N$. There are two reference-equivalent partitions $P,Q$ into three cells of equal sizes and one face $\Delta$, split two-to-one in both partitions. For every sufficiently small $g_\Delta>0$ with no other substitutions,
+\[
+             X_P[\mu]<0<X_Q[\mu].
+\]
+Both effects compare with the \emph{same} reference distribution. The fully resolved excess is strictly positive.
+\end{theorem}
+
+\begin{proof}
+\block{Step 1. Conditional order is enough}
+Put $f(x)=\E e^{-xT}$, $K(x,y)=-f[x,y]$ and $x_0=2\lambda$. Off the diagonal this is $(f(y)-f(x))/(x-y)$, and $K(x,x)=-f'(x)$. We need a negative form on vectors summing to zero, with all arguments very close to $x_0$. Suppose instead that for each list length there is some open neighborhood in which every such form is nonnegative. Use $x(v)=x_0(1+v)/(1-v)$, which maps the open complex unit disk into the right half-plane. The kernel $k(v,w)=K(x(v),x(w))$ is holomorphic on the open bidisk, including the removable diagonal. The mixed Taylor coefficient matrix $(k_{ij})_{1\le i,j\le M}$ is positive semidefinite for every $M$. Indeed each derivative of positive order at the origin is a limit of linear combinations of evaluations on the same real mesh $0,h,\ldots,Mh$ with coefficients summing to zero, including the factorial divisor. The neighborhood may shrink with $M$.
+
+Absolute convergence on compact subdisks gives positivity on real points of
+\[
+     k(v,w)-k(v,0)-k(0,w)+k(0,0)
+       =\sum_{i,j\ge1} k_{ij}v^i w^j.
+\]
+Thus $K$ is conditionally positive for all positive arguments. Adjoin a point $R$ with coefficient minus the sum of any prescribed coefficients. Let $R\to\infty$. Cross terms vanish by boundedness of $f$, and $0\le K(R,R)\le1/(\mathrm eR)$. This gives unrestricted positivity. L\"owner's criterion and \cref{thm:lags} contradict the hypothesis.
+
+Consequently for some $m$ and arbitrarily close distinct $x_i$ near $2\lambda$ there is a real $c^-$ with $\sum_i c^-_i=0$, $\sum_i|c^-_i|=1$, $(c^-)^\top K c^-<0$. Repeated arguments may be combined. On the very same list take $c^+=(1,-1,0,\ldots)/2$. This gives a strictly positive form. To see why, set $a_c(t)=\sum c_i e^{-x_i t}$. Then
+\begin{equation}
+ c^\top K c=\E_T\int_0^T a_c(v)a_c(T-v)\,\dt v .\label{eq:insert}
+\end{equation}
+For $c^+$ the integrand is positive in every nonempty open interval $0<v<T$. For a single prescribed $T=t_0>0$, an explicit negative test uses
+$e^{-x_0t}(1-e^{-\delta t})(e^{-\delta t}-e^{-\delta t_0/2})$. The two factors in \eqref{eq:insert} then have opposite signs except at the midpoint and endpoints.
+
+\block{Step 2. Embed both tests in normalized spatial cell vectors}
+Take a core of $b\ge2m+2$ sites, $6\mid b$. Partition into three equal sets $U,V,W$. Fix $i,j\in U$, $i\ne j$, and $k\in V$. Let $\xi$ be the unit centered contrast of $U$ against the rest. Write $y_-$ for the unit contrast of $V$ against $W$. Interchange half of $V$ and half of $W$, leaving $k$ in $V$, to make $y_+$ orthogonal to $y_-$. Put $a=(e_i-e_j)/\sqrt2$. In $\xi^\perp\cap\one^\perp$ choose $2m$ orthonormal vectors $v_{l,\pm}$ so that
+\[
+ y_\pm=\sum_l\sqrt{|c_l^\pm|}\,v_{l,\pm},\qquad
+ a=\sum_{l,\sigma=\pm}\sgn(c_l^\sigma)\sqrt{|c_l^\sigma|/2}\ v_{l,\sigma}.
+\]
+The three prescribed coefficient rows are orthonormal by the zero sums and unit absolute masses. Orthogonal completion therefore suffices. Let $E$ have eigenvalue $x_l-2\lambda$ on $v_{l,\pm}$ and zero on the remainder. Then
+\[
+ a^\top e^{-tE}y_\pm=2^{-1/2}\sum_l c_l^\pm e^{-(x_l-2\lambda)t}.
+\]
+
+\block{Step 3. Equalize degrees and install a reference symmetry}
+Use two copies, each containing two layers of the core. With $S$ the $2\times2$ exchange matrix, set $N=4b$ and
+\[
+ L=\lambda(I-\one\one^\top/N)
+        +\diag(E\otimes S,E\otimes S).
+\]
+The perturbation annihilates constants and has zero diagonal. Its norm is at most $\max_l|x_l-2\lambda|$, which can now be chosen strictly below $\eta\lambda/N$. The copy interchange preserves $L$. In $P$ use $y_-$ in copy one and $y_+$ in copy two, in both layers, joining all cells of the same index. In $Q$ interchange the copies. Put the face on $i,j,k$ of the first layer in the first copy, in the laboratory frame.
+
+The normalized contrasts $X,Y$ for either view equal $\xi/2$ and the respective $y_\pm/2$ on each sheet. Only $z=X\wedge Y$ remains in the centered pair space. Since $E\xi=0$ and $\xi_i=\xi_j$,
+\[
+ u_\Delta^\top e^{-tA}z=\frac{\xi_i-\xi_k}{4\sqrt3}
+              \sum_l c_l^\pm e^{-x_l t}
+\]
+up to the orientation sign. In particular it vanishes at $t=0$. Differentiation at $g_\Delta=0$ by one insertion of $6u_\Delta u_\Delta^\top$ gives $6(\xi_i-\xi_k)^2/48$ times \eqref{eq:insert}. The signs persist for all sufficiently small positive $g_\Delta$. The trace without projection is strictly positive since at least one ordered eigenvalue decreases strictly and $f$ is strictly decreasing. This proves the claim.
+\end{proof}
+
+\block{Magnitude and finite precision}
+The embedding constrains signs, with no uniform margin. For $b=12$, $\lambda=1$, $t_0=1$, and equally spaced $x_l=2,2+\delta,2+2\delta$, the regular $48$-site construction in \ttt{twin_analytic.py} was checked at $\delta=0.0005,0.005$. All relative edge changes are below $2.49\%$ and $24.9\%$, respectively. At $g=0.01$ the first negative signal lies between $-3.28\,10^{-21}$ and $-8.48\,10^{-22}$ under the analytic perturbation estimate. The corresponding positive signal exceeds $5.82\,10^{-13}$. The calculation illustrates the danger of subtracting ordinary double-precision traces. See \ttt{twin_analytic.csv} and \cref{sec:tests} for the remainder calculation. The six-site examples in the Letter are separate, much larger effects.

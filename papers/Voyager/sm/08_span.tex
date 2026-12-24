@@ -1,0 +1,92 @@
+\subsection{Two requirements on the same correlation}\label{sec:span}
+A frame can be far away without costing another argument. Conversely, many arguments can be close together. Impose \emph{both} constraints. Define $f_{K,m}$ as in \cref{eq:frac}, with each term restricted to readings whose last and first times differ by at most $mh$. Different terms still use all possible translations over a long movie. Write $f_{\infty,m}$ when only the span is limited. Here $m$ is a window in increments, not the record length $n$.
+
+\begin{theorem}[Order and temporal span]\label{thm:joint}
+With unknown rates, at any $t,\eta>0$ in the weak experiment and $m\ge2$,
+\begin{equation}
+ f_{\infty,m}=1-H^{m-2}[1+(m-2)(1-H)].
+ \label{eq:span}
+\end{equation}
+For $K\ge4$, $m\ge3$ and sufficiently small $t,\eta>0$,
+\begin{equation}
+ f_{K,m}\asymp\min\{1,(K\delta)^2,(mt\delta)^2\}.
+ \label{eq:order_span}
+\end{equation}
+In the limit of \cref{thm:order} with $mt\delta\to u\in[0,\infty]$, the two limits in \cref{eq:limit} become $F_j(4\min\{x/\kappa,u\})$, $j=2,3$, respectively.
+\end{theorem}
+\begin{proof}
+The endpoint decomposition of \cref{sec:order} preserves the span constraint. A centered pair at $i,j$ requires a word covering increments $i$ through $j$. It spans $j-i+1=L+2$ steps. Conversely every function of these increments uses only frames from $i-1$ to $j$. The only change is to discard $L>m-2$ before the nuisance projection. With no order limit the efficient score is already orthogonal to the nuisances at each length. Summing \cref{eq:gamma} through $m-2$ gives \cref{eq:span}. No score remains at smaller spans. The exact cutoff in length and the concentrating cutoff in order both act on the same scaled length $(1-H)L$. Its limiting density has no atoms at either boundary. This proves the two limiting curves, with the same numerator and denominator conventions as in \cref{thm:order}.
+
+For finite scales, \cref{eq:order,eq:span} give the upper bound. For $K\ge6$, keep the constructive lower projection of \cref{sec:limit} through the smaller of $m-2$ and $\lfloor c_1\lfloor(K-4)/2\rfloor/t\rfloor$. Summing the length weights proves the lower bound. For $K=4,5$ use the same strided zero-weight statistic with stride
+$d_*=\min\{\lfloor m/3\rfloor,\lceil t_0/t\rceil\}$.
+The new gap $t'=d_*t$ has order $\min(1,mt)$. As $t'\to0$, its slope divided by $e^2$ tends to $12(t')^3$ in ratio, and the variance per retained step of the leading influence is
+$(2P')^2\|B'\|_{p'}^2\sim18(t')^3$, with primes denoting the new grid. Thus per dimensionless time it gives $8(t')^2$ in leading information after dividing by $e^4$. The compact-gap bound in \cref{sec:limit} covers the remaining choices. Division by the unrestricted rate gives \cref{eq:order_span}.
+\end{proof}
+
+\block{Observation cost}
+For a finite collection of translated bounded statistics with fixed lags the finite-state central limit theorem gives a joint Gaussian shift. At the same leading local power and size, the exposure multiplier relative to the full efficient statistic is the reciprocal of the retained squared slope per variance. This follows by matching the noncentralities in \cref{thm:Fisher}. One can approach the projection with finite lag sums, first taking the movie long and then enlarging the set of allowed lags. At $t=\eta=1/64$, \cref{eq:transfer} gives $f_4\le .007627$. Even with all delays the cost is at least $131$ times the exposure for such regular methods. By \cref{thm:tables} this also bounds any decoder of a fixed-span pooled table. Compare the best attainable power uniformly over local rate shifts in each instrument, using its own least favorable direction. Also, attaining half the information needs at least $876$ gaps per admissible span even at unlimited order. At $1/4096$ this minimum is $3\,520\,681$ gaps. The separate order and span thresholds are necessary. Saturating both separate thresholds need not suffice at finite parameters. A high order is no prescription to store or enumerate the corresponding products. The recursion in \cref{eq:stream} uses two filter variables.
+
+\subsection{The window cost of estimating the hidden rate}\label{sec:windowrate}
+Calibration from the same series is a separate estimation task. At $\rho=0$ let $w$ and $e$ be nuisances, and consider estimating $\eta$. For the moment keep $\rho$ fixed. At each $t,\eta>0$ the centered logarithm used after \cref{eq:returns} permits $(a,b,\eta)$ as local coordinates at small nonzero $e$. The partial derivative of $y$ in $\eta$ at fixed $(a,b)$ is $-2ty+O(e^2)$, by evenness of the logarithm's diagonals in $f$. The derivatives in $a,b$ remain bounded as $e\to0$ at these fixed parameters. They do not affect the leading $a,b$ scores, because the $y$ score is of order $b$. Thus the $\eta$ score to leading order is $2tbN_1/P^2$. Denote by $\bar L$ the $H^L$-weighted mean of $L=0,\ldots,m-2$ and put
+\[
+ V_m=\sum_{L=0}^{m-2}(L-\bar L)^2 H^L .
+\]
+Within the unrestricted-order, span-$m$ correlations, removing $N_0$ centers this length. The marginal nuisance is orthogonal. The best information per dimensionless time divided by $e^4$ in the tangent is
+\begin{equation}
+ I_\eta(m)=4t k^4 G^2 V_m
+ \sim \frac{16}{12}t^3 m(m-1)(m-2)\qquad(mt\to0,\ m\ge3) .
+ \label{eq:eta}
+\end{equation}
+Indeed $H^L=1+O(mt)$ uniformly at bounded $\eta$ and $\sum_{L=0}^{m-2}(L-(m-2)/2)^2=m(m-1)(m-2)/12$. For fixed span in frames this cubic penalty differs from the quadratic penalty on detecting the collective rate.
+
+If $\rho$ is also unknown, project out its \emph{whole} remaining score after centering $N_1$. The parallel part has squared norm proportional to $A_m=(J/H)^2V_m$, and the orthogonal part to $B_m=(U-J^2/H)\sum_{L=1}^{m-2}L H^{L-1}$, with the same multiplier. Projecting the centered length score off their sum multiplies \cref{eq:eta} by $B_m/(A_m+B_m)$. This is the linear nuisance convention, also conservative for the one-sided boundary. Direct summation gives $A_m/B_m\sim mt/12$ for $mt\to0$. At unlimited span $V_\infty=H/(1-H)^3$ and $A_\infty/B_\infty\sim1/(8\delta)$ as $\eta,t\to0$. Rate uncertainty becomes especially costly for large windows.
+\subsection{How to calibrate without discarding the fine movie}\label{sec:coarselag}
+Let $d_*$ now denote a calibration stride. Use all origins in estimating $A_j=\E\cos(2\pi[X(i+jd_*)-X(i)]/3)$, $j=1,2,3$, in frame indices. Write
+\begin{equation}
+ D=A_2-A_1^2,\qquad
+ Y=\frac{A_3-2A_1A_2+A_1^3}{D},\qquad
+ M_*=\begin{pmatrix} A_1&\sqrt D\\ \sqrt D&Y\end{pmatrix}.
+ \label{eq:matrixcal}
+\end{equation}
+For $e\ne0$, \cref{eq:returns} gives the population matrix at gap $d_*h$ up to the sign of its off-diagonal. The $22$ entry of $M_*^{1/d_*}$ recovers $y$. With $R=-\log M_*$ the ratio $(3R_{22}/R_{11}-1)/2$ recovers $\eta$ exactly, because the two diagonal rates in this basis are $3w$ and $(1+2\eta)w$. No choice of the sign is required. Near symmetry $D$ can be extremely small.
+
+\begin{proposition}[The cost of three returns]\label{prop:variance}
+At the pure swap null first take the long-record limit for each $e\ne0$. Use the smooth interior delta-method variance of \cref{eq:matrixcal}, \emph{before} finite-sample rejection. Write $V_\eta(t,d_*)$ for its asymptotic variance for $\eta$, multiplied by $e^4 nt$ and then taken at $e\to0$. At fixed $\eta>0$,
+\begin{equation}
+ V_\eta(t,1)\sim\frac5{4t^3},\qquad
+ 0<\lim_{t\to0,\ d_*t\to\tau}V_\eta(t,d_*)<\infty
+ \quad(0<\tau<\infty).
+\end{equation}
+At fixed $0<|e|<1$ the adjacent coefficient $5/4$ in the scaled variance is replaced by $(5+3e^2)/4$. A raw ratio at finite $n$ can even be undefined. None of these expressions assigns it a finite mean squared error.
+\end{proposition}
+\begin{proof}
+Put $u=d_*t$, $a_*=\exp(-3u)$, $y_*=\exp[-(1+2\eta)u]$, $k_*=k(u)$ as in \cref{sec:tangent}, and $\lambda=(a_*^2+2a_*y_*,-2a_*-y_*,1)$. The exact numerator of the differential of $Y$ is $(3A_1^2-2A_2+2A_1Y,-2A_1-Y,1)\,\dt A$. It limits to $\lambda\,\dt A$. Since $D=3e^2 k_*^2+O(e^4)$, only this ratio has a singular derivative in the logarithm and root. The diagonal entries of analytic matrix functions are even and analytic in $\sqrt D$, including at coincident eigenvalues. At zero imbalance the derivative in $Y$ of the recovered $\eta$ is $-1/(2uy_*)$, and of the recovered $y$ it is $y/(d_*y_*)$.
+
+Let $S$ denote $n$ times the asymptotic covariance of the empirical returns at zero imbalance. This limit of the covariance follows also from a finite-state central limit theorem for bounded windows. Disjoint windows give independent return indicators, since a return only asks whether the relative permutation fixes site 0. For window lengths $l,m$ in $\{d_*,2d_*,3d_*\}$ and overlap $j$, the covariance is
+\[
+ c_j=\tfrac12\big(a^{l+m-2j}+a^{l+m-j}\big)-a^{l+m}
+\]
+by multiplying cosines and using the independent increments on the three-letter group. Hence $S_{l,m}=(|l-m|+1)c_{\min(l,m)}+2\sum_{j=1}^{\min(l,m)-1}c_j$, with rows and columns indexed by window length. It follows that
+\begin{equation}
+ V_\eta(t,d_*)=\frac{\lambda S\lambda^\top}{36t\,d_*^2 y_*^2 k_*^4}.
+ \label{eq:Vlag}
+\end{equation}
+For $y$ the scaled variance is $(2ty)^2 V_\eta$. This distinction matters when interpreting absolute errors of the tuning weight.
+
+For $d_*=1$, put $U_i=\exp(2\pi\mathrm i d_i/3)$. Up to constants and endpoints the influence numerator at $e=0$ is the real part of
+\[
+ (U_i-a)U_{i+1}(U_{i+2}-a)-y(U_i-a)(U_{i+1}-a).
+\]
+The two endpoint types and their translates are orthogonal. Since $\E|U-a|^2=1-a^2$ and $\E(U-a)^2=a-a^2$,
+\[
+ \lambda S\lambda^\top
+ =\tfrac12[(1-a^2)^2(1+y^2)+(a-a^2)^2(a+y^2)]\sim45t^2 .
+\]
+This gives the first claim. Compared with \cref{eq:eta} at $m=3$, the three adjacent returns cost a factor of ten in leading variance even among estimators confined to those three gaps.
+
+For $d_*t\to\tau$, $S/d_*$ tends to a finite $S_\infty$ by Riemann sums. In particular in $c_j$ replace all frame lengths by their ratios to $d_*$, $a$ by $\exp(-3\tau)$, the coefficient $|l-m|+1$ by the absolute difference of the ratios, and the sum by an integral. The limit of \cref{eq:Vlag} is $\lambda_\tau S_\infty\lambda_\tau^\top/(36\tau y_\tau^2 k_\tau^4)$. To see strict positivity, project the summed return contrasts onto two centered slots separated by $s\in[9d_*/4,5d_*/2]$. Only the longest lag contributes. Each interior pair has coefficient $(3d_*-s)a^{3d_*-2}$ of order $d_*$ on a centered real product of variance $[(1-a^2)^2+(a-a^2)^2]/2$ of order $d_*^{-2}$. Distinct pairs are orthogonal. Summing over order $nd_*$ pairs and dividing by $n$ proves the claim.
+
+Finally fix $e\ne0$ and $d_*=1$, now using the exact $a,b,y$. The numerator in the adjacent calculation gains $-6b(U_i-a)$ inside the real part, since $A_2=a^2+3b$. The resulting real functions depend only on relative permutations in their three slots. A change of the initial three colors sends every increment character to itself or to its complex conjugate. Hence disjoint triples are independent. In each of the two pair terms the leading square comes from one visible swap in each specified endpoint interval, of probability $4t^2+O(t^3)$. With probability $(1+e^2)/2$ the swaps use the same edge, giving opposite signs and real product $3$. Otherwise the real product is $3/2$. Distinct pairs sharing slots contribute $O(t^3)$, since they need a third jump or a factor $1-a=O(t)$ at a missing jump. Terms with $b=O(t^2)$ are higher order. The numerator's long-run variance is consequently $(45+27e^2)t^2+O(t^3)$. Expand $-\log M_*$ around the identity. In $(A_1,D,Y)$ the $Y$ derivative of the rate ratio is $-1/(2t)+O(1)$ and the other two derivatives are $O(1/t)$. The latter multiply empirical quantities of bounded long-run variance and are negligible here. Using $D\sim3e^2t^2$ gives the stated finite-$e$ coefficient.
+\end{proof}
+
+Choosing the nearest positive integer to $-1/\log a$ uses $d_*t\to1/3$ at weak imbalance. At a fixed gap away from a rounding tie the sample version is consistent for that choice. At a tie the proposition is for deterministic strides. The practical test uses the rounded, guarded estimate described in \cref{sec:tuningtests}. All fine increments are retained for the subsequent inference.

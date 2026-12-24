@@ -1,0 +1,13 @@
+Traceback (most recent call last):
+  File "code/duo_export.py", line 72, in <module>
+    if __name__=='__main__':run()
+                            ^^^^^
+  File "code/duo_export.py", line 57, in run
+    for v in ['last','speed']:check_dense(arr,v,order,r[v,4])
+                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "code/duo_export.py", line 35, in check_dense
+    check(N*sum(int(x)**2 for x in np.ptp(Z,axis=0))<2**63)
+  File "code/glass_io.py", line 14, in check
+    if not condition: raise ValueError("Unexpected schema in numeric input")
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: Unexpected schema in numeric input

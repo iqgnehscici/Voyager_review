@@ -1,0 +1,48 @@
+\section{Exact order of first detection on a weighted graph}\label{sec:depth}
+
+The instrument reports $\mathcal O(x)$, for example the table of color counts in each cell of a partition. A reading is made at a deterministic time. Observing a waiting time also certifies the absence of intervening events, so it is a different datum. Let $M_y$ be multiplication by $\one_{\{\mathcal O=y\}}$ on functions on $\Omega$, and let $d=|\Omega|$. Define a sequence of finite-dimensional spaces
+\begin{equation}
+ \mathcal R_0=\operatorname{span}\{\one\},\quad
+ \mathcal F_{j+1}=\sum_y M_y\mathcal R_j,\quad
+ \mathcal R_{j+1}=\sum_{k=0}^{d-1}Q^k\mathcal F_{j+1}.
+ \label{eq:depth}
+\end{equation}
+Observation words and reachability spaces are standard in equivalence tests for probabilistic automata \cite{Tzeng}. Here stationarity, reversibility and the \emph{sign} of the generator difference determine how many readings suffice.
+
+\begin{theorem}[Mirrored words]\label{thm:depth}
+Let $j$ be the first index with $D\mathcal R_j\ne0$. Among the joint distributions at prescribed times, the lowest distinguishing order is $2j$. The first nonzero derivative of some such probability with respect to $r$ at zero is already linear. There exist suitable positive real gaps. There also exist suitable gaps on any specified grid of step $h>0$, allowing arbitrary skips. If the spaces stabilize without a hit, the entire observed processes coincide for every feasible $r$. An observation coarsening can only raise this order, with infinity allowed.
+\end{theorem}
+
+\begin{proof}
+For a future word of $j$ observations starting now, the conditional probability given the hidden state is a product
+$M_{y_1}e^{u_1Q}M_{y_2}\cdots e^{u_{j-1}Q}M_{y_j}\one$.
+The span of such vectors for words of length at most $j$ equals $\mathcal F_j$. Indeed $Q$ is self-adjoint. For every subspace $\mathcal F$ the span obtained by applying $Q^k$, $0\le k<d$, equals the span obtained by applying $e^{khQ}$, $1\le k\le d$, by interpolation at the distinct positive numbers $e^{h\lambda}$. The spaces are increasing since $\sum M_y=\Id$. Equality of consecutive $\mathcal R$ spaces is permanent.
+
+Until the first hit, every $\mathcal R_i$ with $i<j$ is invariant under both generators and the two restrictions agree. It follows that the conditional vectors in $\mathcal F_j$ are common to both laws. For a word of length $m<2j$, telescope the difference of its transition products. At each inserted difference, one side contains fewer than $j$ readings. In the stationary inner product that side, read forwards or backwards, is propagated identically by the two semigroups. Every term vanishes.
+
+Choose $f\in\mathcal F_j$ and the smallest $k$ for that vector with $DQ^k f\ne0$. Reverse one copy of the word combination giving $f$, insert an unobserved gap $u$, then use the forward copy. By symmetry the difference of these combinations of probabilities is
+\begin{equation}
+ \IP{f}{(e^{uQ_r}-e^{uQ})f}=
+ \frac{r u^{2k+1}}{(2k+1)!}\IP{Q^k f}{D Q^k f}+O(u^{2k+2}).
+ \label{eq:mirror}
+\end{equation}
+An occurrence of $D$ must have at least $k$ copies of $Q$ between the outermost occurrence on either side and its endpoint. This gives exactly the displayed coefficient, strictly positive since $D\succeq0$. The argument also applies to the derivative at $r=0$. Hence at least one actual word distinguishes. The function of $u$ is a sum of at most $2d$ real exponentials. Its first variation at $r=0$ is in the span of $e^{u\lambda}$ and $u e^{u\lambda}$ for the reference eigenvalues. Ordinary or confluent Vandermonde inversion at $u=h,\ldots,2dh$ gives a nonzero grid witness in either case. Equivalently the sequence of samples satisfies a linear recurrence of order at most $2d$ with invertible shift. Vanishing on that many consecutive samples would give identically zero coefficients.
+
+If no hit occurs, all words coincide. Right-continuous finite-state paths are determined by their rational-time evaluations. Finally an observation coarsening replaces the $M_y$ by sums and hence nests the corresponding spaces.
+\end{proof}
+
+\block{A computable criterion}
+Test each $D_\Delta$ separately. For nonnegative weights in \cref{eq:sign}, $D$ kills a subspace if and only if each active summand does, since the quadratic forms add. Thus the minimum visible order among active triangles is the order for their mixture. The bound from dimension can be large. A space spanned by words is built by exact multiplication by observation projectors followed by a Krylov closure. The implementation \ttt{code/cert.py} uses modular arithmetic only as specified in \cref{sec:tests}, with rational checks on exclusions. Differences of order $10^{-16}$ cannot be classified reliably by ordinary floating point.
+
+\block{A nested example}
+Take edges $01,02,12,03,14,25,36,46,56$, all at rate one, positive fixed counts $(3,2,2)$ and rotate $012$. The strings in \cref{tab:depth} list the cell identifier at sites $0,\ldots,6$. Counts are given for all cells. Block $0000001$ singles out site 6 within the connected graph. The three identical arms at the readout are part of a symmetry that suppresses the four-reading term. Grouping all sites leaves only the conserved totals.
+\begin{table}[ht]
+\centering\small
+\caption{First distinct joint law under successive mergers. A separate one-site readout at site 5 gives order six.}\label{tab:depth}
+\begin{tabular}{@{}lcccc@{}}\toprule
+Partition & $0123456$ & $0000012$ & $0000001$ & $0000000$\\\midrule
+First order & 2 & 4 & 8 & $\infty$\\
+First hit $j$ & 1 & 2 & 4 & none\\\bottomrule
+\end{tabular}
+\end{table}
+There is no claim that a merger increases the order strictly. Small generic weight perturbations can reduce it while leaving the coefficient very small. The criterion characterizes equality in law, without an accuracy guarantee.

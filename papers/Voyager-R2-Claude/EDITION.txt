@@ -1,0 +1,4 @@
+Reading edition. Selected results only. Use the separate replay package for computation.
+Original coordination files stay in the local author tree. Home directory strings in portable notes are replaced with /LOCAL_USER. The file review/portable_paths.tsv records both hashes. review/turns.tsv contains the original hashes and review/portable.tsv covers the path-masked transcript. Version manifests for superseded drafts are historical records. Final PDF and TeX bytes are unchanged.
+No raw simulation archives, coordinate files, or agent transport envelopes are distributed. Technical sign-offs are opinions about specific versions, not external replication. ZIP entry times are normalized. Internal dates and hashes are not an external timestamping service.
+Check this bundle with python3 code/verify_round.py --compact from its top-level directory.

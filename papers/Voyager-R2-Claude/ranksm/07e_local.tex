@@ -1,0 +1,70 @@
+\pstart
+\subsection{The role of unusually large fluctuations}\label{sec:intermittent}
+
+In $d$ equal cells of size $m\ge4$, suppose additionally for $1\le L\le m$ that
+\begin{equation}\label{eq:fourthcap}
+ \frac{1}{d}\sum_b\E y_b^4\le 100 L m^2 .
+\end{equation}
+This is a local condition. Bounding only the variance of $W$ would not rule out that the response is usually confined to a few cells.
+
+\begin{prop}[Controlling large events]\label{prop:burst}
+Under Eq.~\eqref{eq:fourthcap} and $w\le1$, in the same accuracy and readout ranges,
+\[
+ K_U\asymp \delta^{-2}\left(L+\frac{dm^2}{q^2}\right),\qquad
+ K_A\asymp \delta^{-2}\left(L+\frac{m^2}{q^2}\right).
+\]
+\end{prop}
+
+\begin{proof}
+The fourth moment bounds $\E W^2/N^2$ by $100L$ by Cauchy--Schwarz. It bounds the first second-moment term of the focal design by $100L$ as well. Absorb the remaining cross terms with $2x\le1+x^2$ and use $H=m(1-1/d)$.
+
+Use one sign per cell in Eq.~\eqref{eq:maskSlope}. For the readout lower bounds take $\rho=48\delta/m$ versus zero. Since $(1-1/d)(1-1/m)\ge3/8$, the difference in $w$ is at least $2.25\delta$. The divergence estimates give both terms involving $q$. For the common term switch between the null and $\rho=L/m$, with activation probabilities $.02/L$ and $(.02+48\delta)/L$. This gives the same gap, and the divergence of the switches is at most $(48\delta)^2/(.0196 L)$. All these laws satisfy $w\le1$ by Eq.~\eqref{eq:maskSlope}.
+
+It remains to check Eq.~\eqref{eq:fourthcap}. Conditional on all switches and latent signs, the individual raw scores of both releases are independent. Changing one inside the cell changes $y_b$ by at most 1, and changing one outside by at most $m/N$, by counting reordered comparisons. The sum of squared bounds over both releases is at most $3m$. The bounded differences inequality therefore gives two-sided tail $2\exp(-2t^2/(3m))$ for the conditionally centered part. Integrating against $4t^3$ gives fourth moment at most $9m^2$. The conditional mean shift for one release is $m\sqrt\rho(S_b-\bar S)/4$. Its difference for two releases is bounded by $m\sqrt\rho$, and for the switch examples is zero unless at least one switch fires, with probability at most $2/L$. Thus the fourth moment of that difference is at most $2Lm^2$ in both constructions. Use $(a+b)^4\le8(a^4+b^4)$ to finish.
+\end{proof}
+
+\pstart
+\subsection{Why fewer than four names can be insufficient}
+
+This separates the order of a joint measurement from the number of independent repetitions. Let $d$ be even and $m\ge64$. Divide the cells into two halves A and B. Put $t=\lceil .6m^{3/4}\rceil$ active names per cell in each of the four intervals in Proposition~\ref{prop:four}. This fits since $.6m^{3/4}+1\le m/4$. Give the other sites separated higher scores. Use the same four signs across all cells. Tiny independent continuous perturbations in disjoint subintervals preserve order and all triple matches. The number of sites of each half in an interval is $dt/2$. Each reversal contributes $t(dt/2)/N=t^2/(2m)$ to the score of one A cell and the negative to each B cell. Consequently
+\[
+ w=\frac{t^4}{2m^3}\,p,\qquad
+ |y_b|\le t^2/m ,
+\]
+where $p$ is the probability that the four signs have positive product. Taking $p=0,1$ gives a difference of at least $.0648$ with both $w\le1$ and the fourth-moment condition even for $L=1$. All triple marginals agree. The argument for adaptive choices in Sec.~\ref{sec:four} applies, including choices that use the history of other launches, by factoring each fixed transcript into constraints on at most three names per launch. No number of repetitions suffices uniformly. This is a family of counterexamples. We make no assertion of impossibility on every partition.
+
+\lead{What coarse-graining changes}
+Let $P_j=\sum_b p_b^j$. The scalar $H/N=P_2-2P_3+P_2^2$ changes under merging two cells of shares $a,b$ by exactly
+\[
+  \Delta(H/N)=2ab\{1-3(a+b)+2P_2+2ab\}.
+\]
+For $(.4,.3,.2,.1)$ it rises from $.19$ to $.2196$ upon joining the two smallest cells and falls to $.1276$ upon joining the two largest. For a covariance of cell indicators the exact matrix update for merging with matrix $C$ is $P\mapsto CPC^t$. The scalar alone cannot propagate arbitrary merges. This is an exact relation between observations. It neither specifies a closed dynamics of the cell variables nor guarantees a monotone finite-size risk. The rates in Eq.~\eqref{eq:mask} have unspecified absolute constants.
+
+\lead{Scope}
+Global ranks of two sites already determine their contribution to the regional second moment. The four-name obstruction concerns raw scores without that full-system side information. Strictly increasing common transformations of scores on each release are harmless to both estimators. Their repetition counts require independent preparations of one structure. A stored trajectory with many time points supplies a different statistical experiment.
+
+\pstart
+\subsection{Exact estimators on panels of distinct names}\label{sec:panelHT}
+
+Inverse inclusion weighting is classical \cite{ht}. As in graph motif estimation from sampled vertices \cite{kluwu}, products with different numbers of distinct endpoints have different inclusion probabilities. The estimation target and the designs here differ from counting fixed subgraphs. Our variance is an average over releases, and our information bounds allow arbitrary joint score laws.
+
+\lead{Uniform}
+Write $\iota_j(n,q)=(q)_j/(n)_j$, using falling factorials. Compute $K,A,B$ from Sec.~\ref{sec:disjoint} on only the observed names, without dividing by $N$. Let $W_0$ be the sum of squares of the unscaled restricted divergence sums by cell. The estimate of $w$ for one pair is
+\[
+ \frac1{N^3}\left[
+ \frac{2K}{\iota_2(N,q)}+
+ \frac{A+B-4K}{\iota_3(N,q)}+
+ \frac{W_0-A-B+2K}{\iota_4(N,q)}\right].
+\]
+Indeed the three numerators sum products with two, three and four distinct names. The full expression is unbiased for $W/N$ given the two releases.
+
+\lead{Focal}
+Pick $b$ with weight $\pi_b$ as before and set
+$a=\min\{n_b,\max\{\lfloor q/2\rfloor,q-(N-n_b)\}\}$. Sample $a$ distinct names from $b$ and $q-a$ from outside it independently. Let $T$ be the rectangular matrix of observed $d_{ij}$, with rows inside. Write $J$ for its squared Frobenius norm, $A'$ and $B'$ for the sums of squares of its row and column sums, and $C'$ for the square of its grand sum. The four terms
+\[
+ J,\qquad A'-J,\qquad B'-J,\qquad C'-A'-B'+J
+\]
+correspond to $(u,v)=(1,1),(1,2),(2,1),(2,2)$ distinct row and column names. Divide each by $\iota_u(n_b,a)\iota_v(N-n_b,q-a)$, omitting impossible patterns. Sum and divide by $N^3\pi_b$. This estimates $y_b^2/(N\pi_b)$ conditional on the two releases and $b$.
+
+Both formulas are conditional averages of the product estimators. Given the equality pattern of the with-replacement draws, each fixed tuple of distinct names is sampled from the visible names with probability inflated by its inverse inclusion probability. Sum over patterns and the two independent batches. The focal design has room for both sets of at most $2s$ distinct symbols, or all members of a side when that side has fewer. These conditional averages cannot increase variance. Negative estimates are retained. A gain in sample cost for one target need not apply to another target such as the ratio $\Xi$ or the upper confidence curve for a capped quantity.
+

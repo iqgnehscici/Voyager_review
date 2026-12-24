@@ -1,0 +1,155 @@
+{
+  "scope": "Cached reductions only. No new simulation or network fetch. A program that validates existing arrays may leave their modification times unchanged. Only rewritten files are counted below.",
+  "tasks": [
+    {
+      "task": "molecular_build --exact",
+      "seconds": 2.466
+    },
+    {
+      "task": "glass_analyze 1_044 1_04685 1_050 1_056 2_050 2_056 2_04685 3_050 4_050",
+      "seconds": 135.66
+    },
+    {
+      "task": "colors test",
+      "seconds": 0.673
+    },
+    {
+      "task": "colors 2",
+      "seconds": 25.128
+    },
+    {
+      "task": "colors 4",
+      "seconds": 30.875
+    },
+    {
+      "task": "conditional_correlation test",
+      "seconds": 0.466
+    },
+    {
+      "task": "conditional_correlation 2",
+      "seconds": 0.743
+    },
+    {
+      "task": "conditional_correlation 4",
+      "seconds": 6.993
+    },
+    {
+      "task": "glass_summary --seal",
+      "seconds": 25.892
+    },
+    {
+      "task": "record_cards --export",
+      "seconds": 2.253
+    },
+    {
+      "task": "pooled_integer",
+      "seconds": 2.429
+    },
+    {
+      "task": "score_replay",
+      "seconds": 0.09
+    }
+  ],
+  "comparison": {
+    "same": [
+      "checks/paint.json",
+      "checks/pooled_exact.json",
+      "checks/score_replay.json",
+      "results/KA/G1_044_bets.csv",
+      "results/KA/G1_044_cells.csv",
+      "results/KA/G1_044_controls.csv",
+      "results/KA/G1_044_shells.csv",
+      "results/KA/G1_044_stats.csv",
+      "results/KA/G1_044_sub0_raw.npz",
+      "results/KA/G1_044_tests.csv",
+      "results/KA/G1_04685_cells.csv",
+      "results/KA/G1_04685_controls.csv",
+      "results/KA/G1_04685_shells.csv",
+      "results/KA/G1_04685_stats.csv",
+      "results/KA/G1_050_cells.csv",
+      "results/KA/G1_050_controls.csv",
+      "results/KA/G1_050_shells.csv",
+      "results/KA/G1_050_stats.csv",
+      "results/KA/G1_056_cells.csv",
+      "results/KA/G1_056_controls.csv",
+      "results/KA/G1_056_shells.csv",
+      "results/KA/G1_056_stats.csv",
+      "results/KA/G2_04685_cells.csv",
+      "results/KA/G2_04685_controls.csv",
+      "results/KA/G2_04685_shells.csv",
+      "results/KA/G2_04685_stats.csv",
+      "results/KA/G2_050_bets.csv",
+      "results/KA/G2_050_cells.csv",
+      "results/KA/G2_050_controls.csv",
+      "results/KA/G2_050_shells.csv",
+      "results/KA/G2_050_stats.csv",
+      "results/KA/G2_050_sub0_raw.npz",
+      "results/KA/G2_050_sub1_raw.npz",
+      "results/KA/G2_050_tests.csv",
+      "results/KA/G2_056_cells.csv",
+      "results/KA/G2_056_controls.csv",
+      "results/KA/G2_056_shells.csv",
+      "results/KA/G2_056_stats.csv",
+      "results/KA/G3_050_cells.csv",
+      "results/KA/G3_050_controls.csv",
+      "results/KA/G3_050_shells.csv",
+      "results/KA/G3_050_stats.csv",
+      "results/KA/G4_050_bets.csv",
+      "results/KA/G4_050_cells.csv",
+      "results/KA/G4_050_stats.csv",
+      "results/KA/G4_050_sub0_average.npz",
+      "results/KA/G4_050_sub0_iid.npz",
+      "results/KA/G4_050_sub0_raw.npz",
+      "results/KA/G4_050_sub0_waves.npz",
+      "results/KA/G4_050_sub0_y.npz",
+      "results/KA/G4_050_tests.csv",
+      "results/colors/G2_detail.csv",
+      "results/colors/G2_raw_q2.npz",
+      "results/colors/G2_raw_q3.npz",
+      "results/colors/G2_seeds.csv",
+      "results/colors/G2_shared.npz",
+      "results/colors/G2_signed.csv",
+      "results/colors/G2_statistics.csv",
+      "results/colors/G2_tests.csv",
+      "results/colors/G4_detail.csv",
+      "results/colors/G4_iid_q2.npz",
+      "results/colors/G4_iid_q3.npz",
+      "results/colors/G4_raw_q2.npz",
+      "results/colors/G4_raw_q3.npz",
+      "results/colors/G4_seeds.csv",
+      "results/colors/G4_shared.npz",
+      "results/colors/G4_signed.csv",
+      "results/colors/G4_statistics.csv",
+      "results/colors/G4_tests.csv",
+      "results/colors/G4_waves_q2.npz",
+      "results/colors/G4_waves_q3.npz",
+      "results/depth/G2_curve.csv",
+      "results/depth/G2_limits.csv",
+      "results/depth/G2_stat.npz",
+      "results/depth/G4_curve.csv",
+      "results/depth/G4_limits.csv",
+      "results/depth/G4_stat.npz",
+      "results/replay/G2_binary.npz",
+      "results/replay/G4_binary.npz",
+      "results/replay/first_pair.csv",
+      "results/replay/scales.csv",
+      "results/summary/cell_end.csv",
+      "results/summary/cell_times.csv",
+      "results/summary/color_signed.csv",
+      "results/summary/color_statistics.csv",
+      "results/summary/controls.csv",
+      "results/summary/decisions.csv",
+      "results/summary/endpoint.csv",
+      "results/summary/halfstep.csv",
+      "results/summary/paired.csv",
+      "results/summary/paired_cells.csv",
+      "results/summary/shared.csv",
+      "results/summary/shells.csv",
+      "results/summary/subscales.csv",
+      "results/summary/times.csv"
+    ],
+    "json_key_order": [],
+    "different": [],
+    "extra": []
+  }
+}

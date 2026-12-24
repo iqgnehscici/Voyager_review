@@ -1,0 +1,22 @@
+{
+  "group_error": 4.050093593832571e-13,
+  "triple_error": 2.219167072325945e-10,
+  "early_error": 0.0011621990267181026,
+  "min_clip": 7.254281810276098e-05,
+  "fixed": {
+    "min": 9.812574921449555e-19,
+    "max": 1.361137529303278,
+    "sign_misses": 0,
+    "unresolved": 29,
+    "decreases": 0,
+    "concave": 0
+  },
+  "expo": {
+    "min": 7.254281810276098e-05,
+    "max": 0.6425535042289994,
+    "sign_misses": 0,
+    "unresolved": 0,
+    "decreases": 0,
+    "concave": 0
+  }
+}

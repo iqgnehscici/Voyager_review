@@ -1,0 +1,72 @@
+\pstart
+\section{The optimal error with only a few marked carriers}\label{sec:restriction}
+
+\begin{thm}[Four-mark information at any uniform depth]\label{thm:marks}
+In the calibrated pair with fixed $\rho>0$ take $h\ge1$ additional uniform crossings and terminal observations of $k$ distinct uniformly sampled carriers per independent release. Keep their paired cell labels. For $k\le3$ the error is exactly $1/2$ for any number of releases. For $4\le k\le N$, along any sequence of compatible sizes with $N\to\infty$,
+\begin{equation}
+ L\ell_n^{2h}\frac{(k)_4}{(N)_4}\longrightarrow t
+ \quad\Longrightarrow\quad
+ P_e^*\longrightarrow \Phi(-\sqrt3\,\rho^2\sqrt t/2),
+ \label{eq:marks}
+\end{equation}
+where the right side is zero for $t=+\infty$. No data from earlier stages are used.
+\end{thm}
+
+\subsection{Why the factor counts distinct quadruples}
+At equilibrium consider $L^2$ functions of a uniform permutation $P$. Write $A_k$ for conditional expectation given an ordered random sample of $k$ distinct input sites and their images. On laws uniform conditional on their tables, the resulting densities depend only on the paired sample table. This follows by the two independent cell symmetries. We can thus work on all permutations to analyze a measurement made only by cells. Under equilibrium conditional expectation followed by its adjoint gives a positive contraction $A_k^*A_k$ on full functions. Concretely, choose a $k$-set and resample the permutation uniformly on the complement keeping its images of the chosen sites fixed. The resulting convolution is the average of subgroup projections over conjugates of $S_{N-k}$. It is central.
+
+We recall the two elementary representation results used here \cite{sagan,ellis}. Partitions $\lambda$ of $N$ index the irreducible representations of $S_N$. Their dimensions $f^\lambda$ count standard Young tableaux. Restriction from $S_j$ to $S_{j-1}$ removes any one admissible outside corner once. Thus the trace of the projection onto $S_{N-k}$ invariants equals $f^{\lambda/(N-k)}$, the number of ways of adding $k$ boxes to a row of length $N-k$ to obtain $\lambda$. By centrality the operator acts on each such irreducible component by
+\begin{equation}
+ p_\lambda(k)=f^{\lambda/(N-k)}/f^\lambda.
+\end{equation}
+If $d=N-\lambda_1>k$ this is zero. The space spanned by degree at most $j$ polynomials in the entries of $P$ consists exactly of the components with $d\le j$. Indeed, their monomials are indicators of specified images on up to $j$ sites. Summing over completions reduces them to matrix coefficients of the ordered $j$-site permutation action. This action is induced from the trivial representation of $S_{N-j}$ and contains precisely those shapes by restriction. Its coefficients span their full matrix-coefficient spaces.
+
+Let $\bar\lambda$ be $\lambda$ without its first row and let $\bar\lambda'_j$ be the height of column $j$ there. The hook-length formula gives
+\begin{equation}
+ f^\lambda=\binom Nd f^{\bar\lambda}
+ \prod_{j\le\lambda_2}
+ \left(1+\frac{\bar\lambda'_j}{N-d-j+1}\right)^{-1}.
+ \label{eq:hook}
+\end{equation}
+The lower rows give the dimension factor of $\bar\lambda$. The displayed factors are the hook corrections to the top row. If $N-k\ge\lambda_2$, none of its remaining boxes shares a column with a lower box, giving $f^{\lambda/(N-k)}=\binom kd f^{\bar\lambda}$. Write $B_k=(k)_4/(N)_4$, distinct from the pre-crossing parameter $b_k$ in S9. Uniformly for $k\ge4$,
+\begin{equation}
+ p_\lambda(k)=B_k(1+O(N^{-1}))\quad(d=4),\qquad
+ p_\lambda(k)\le C B_k\quad(d\ge4).
+ \label{eq:branch}
+\end{equation}
+For $d=4$ and $k>N-4$ squeeze between $p_\lambda(N-4)$ and one, using monotonicity of the invariant subspace dimension. For the second bound $k>N/4$ is immediate for large $N$. Otherwise only $4\le d\le k$ can contribute and the product in \eqref{eq:hook} is at least $\exp[-d/(N-2d+1)]\ge e^{-1/2}$. Also $(k)_d/(N)_d\le B_k$. These bounds include shapes of growing depth below the first row.
+
+\subsection{Exact orthogonality and the observed score}
+After at least one flat crossing the output law is symmetric under permuting the output cells. Conditional on the full table, the probability of any list of at most three specified compatible images, after the two cell randomizations, is a polynomial of degree at most three in $K$. Explicitly a list with cell counts $c_{ai}$ has probability
+$\prod_{ai}(K_{ai})_{c_{ai}}/[\prod_a(n)_{c_{a+}}\prod_i(n)_{c_{+i}}]$.
+Averaging that polynomial over output permutations leaves only single-row terms and a constant by S10. It therefore has zero signed expectation. This proves exact blindness for $k\le3$. The same argument applies to $\pi D_0$. In particular both $g_h$ in Eq.~\eqref{eq:score} and $D_0$ are orthogonal to every component with $d<4$. The latter has degree at most four and is therefore purely at $d=4$. For all $k\ge4$,
+\begin{align}
+ \|A_k g_h-\tfrac12\rho^2 A_kD_0\|_2&=o(\sqrt{B_k}),&
+ \|A_kD_0\|_2^2&=(12+o(1))B_k .
+ \label{eq:scoreA}
+\end{align}
+This follows by applying \eqref{eq:branch} \emph{after} removing the lower degrees. An unrestricted contraction on $L^2$ would lose the rate for fixed $k$.
+
+\subsection{Uniform integrability, even for fixed small samples}
+We show $\E|A_kD_0|^4\le C B_k^2$ under equilibrium. For $k\ge N/2$ this follows from Jensen and the bounded fourth moment of $D_0$. For $k<N/2$, condition on the observed table $c$. A polynomial of degree four in the full table can be expanded in falling factorials. Expand each falling power into terms using observed and remaining entries. With remaining row and column sums $r_i=n-c_{i+}$ and $s_j=n-c_{+j}$, the expectation for a product of remaining falling factorials with exponents $d_{ij}$ and total $r$ is
+\[
+ \frac{\prod_i(r_i)_{d_{i+}}\prod_j(s_j)_{d_{+j}}}{(N-k)_r}
+\]
+for $r\le N-k$, and zero otherwise. This is a uniform matching count. Hence $A_kD_0$ is a polynomial in $c$ of degree at most \emph{eight}. Degree four would not follow directly, since both sets of margins vary.
+
+For bounded $k$ the limiting iid word law has strictly positive mass at every word, so the ratio of fourth to second norms is bounded. For $k\to\infty$, pass to a subsequence $k/N\to\alpha\le1/2$. Under equilibrium the input sample is without replacement from the balanced source population, and the output sample independently without replacement from the destination population. Equivalently begin with independent pairs of iid uniform colors and condition the entire input and output margins separately on balance. The density correction at the first $k$ draws is a product of the two completion ratios. For input occupancy $c_{+j}$, for example, its factor is
+\begin{equation}
+ \frac{(N-k)!\,3^{-(N-k)} / \prod_j(n-c_{+j})!}
+ {N!\,3^{-N}/(n!)^3}
+\end{equation}
+when feasible, and zero otherwise. By Stirling at the multinomial maximum this is bounded by $C N/(N-k)$. On compact sets of the centered table divided by $\sqrt k$, the same expansion gives a positive constant times a Gaussian weight on the margin coordinates, tending to one if $\alpha=0$. The output factor is identical with transposed indices. Thus on the eight free coordinates the limiting law is a nonsingular Gaussian. All moments through order 32 converge by the bounded density ratios and iid bounded-letter tails. The Gram matrices of the monomials of degree at most eight then converge to positive definite matrices. Their fourth moments stay bounded. Consequently fourth and second norms on that polynomial space are uniformly equivalent, even for changing coefficients. A subsequence contradiction proves uniformity for all $k$. This proves the fourth-moment claim by \eqref{eq:scoreA}.
+
+\subsection{Conclusion for the likelihood}
+The exact reference density in the observation space relative to equilibrium is $A_k(r_h/\pi)=1+o(1)$ uniformly. The density difference is $\ell_n^h A_k g_h$. After division by $\ell_n^h\sqrt{B_k}$ the squared relative scores have mean tending to $3\rho^4$ and are uniformly integrable by \eqref{eq:scoreA} and the fourth-moment estimate. In detail put $X_n=A_k g_h/\sqrt{B_k}$ and $Y_n=\rho^2 A_kD_0/(2\sqrt{B_k})$. The bound $X_n^2\le2Y_n^2+2(X_n-Y_n)^2$ gives uniform integrability, since the first term has bounded second moment and the other converges to zero in $L^1$. Dividing by the reference density $1+o(1)$ preserves this property. Use
+\[
+ |2(\sqrt{1+x}-1)-x|\le |x|\min(1,|x|),\qquad x\ge-1,
+\]
+with $x=\ell_n^h\sqrt{B_k}\, X_n/A_k(r_h/\pi)$. The scale is at most $\ell_n\to0$. Truncation at bounded $|X_n|$ followed by uniform integrability gives the square-root expansion with remainder $o_2(\ell_n^h\sqrt{B_k})$ and Lindeberg as in S12. The information tends to $3\rho^4t$. Equation~\eqref{eq:lan} gives \eqref{eq:marks}. For $t\to\infty$ use the product affinity. For finite $n$ and any $h$, the signed fourth moment is exactly $\ell_n^h d_4(\Delta)\ne0$ and the factorial argument in S10 gives strictly positive information at four marks.
+
+At fixed target error and fixed $\rho>0$ the total number of sampled carriers is thus of order $\ell_n^{-2h}N^4/k^3$ for $k\ge4$. Before any added crossing, for sparse $k=o(N)$ it is of order $N^2/k$ at fixed $\rho$ by S9. Both statements count new independent releases. Repeated camera frames of one realization do not supply such independence. These cost orders give no finite-size monotonicity theorem for cost per carrier.
+

@@ -1,0 +1,22 @@
+{
+ "utc": "2026-12-23T21:13:42+00:00",
+ "phase": "training",
+ "structures": 160,
+ "streams": 26800,
+ "init_and_thermostat_keys": 24160,
+ "calibration": 48,
+ "unique_launches_including_calibration": 2640,
+ "numerical_pairs": 384,
+ "NVT_collisions": 675104998505,
+ "NVE_collisions": 433392326857,
+ "NVT_wall_task_hours": 104.73983543452886,
+ "NVE_wall_task_hours": 68.12388370538861,
+ "worst_energy": 4.196643033083092e-14,
+ "worst_com": 2.593316176804906e-15,
+ "separate_age_thermostat_keys": 0,
+ "separate_age_velocity_pairs": 0,
+ "manifest": [
+  "847b39ac1f1f8d1a78dc3857b79745926cb1d177f20b5f7aea9885d7ec8835b6",
+  "435e8dfcbca424308b87eea31d4317c5cc0222e6d9cc0f5417922df24c25cddf"
+ ]
+}

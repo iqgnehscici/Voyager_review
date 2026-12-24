@@ -1,0 +1,154 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amsthm,amssymb,booktabs,microtype,xcolor,geometry}
+\geometry{a4paper,margin=24mm}
+\definecolor{navy}{HTML}{153856}
+\usepackage[colorlinks=true,allcolors=navy]{hyperref}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\norm}[1]{\left\Vert #1\right\Vert}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\ee}{\varepsilon}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\emergencystretch}{2em}
+\begin{document}
+\begin{center}
+{\small\color{navy}\bfseries VOYAGER-R2 \quad / \quad STATISTICAL NOTE}\\[8pt]
+{\LARGE\bfseries\color{navy}How much timing information must a release retain?}\\[6pt]
+Independent, network-blind sampling with a finite time alphabet\\[5pt]
+{\small Research draft \quad 20 December 2026}
+\end{center}
+\begin{abstract}
+Independent releases are recorded at random delays drawn before a network is known. Each record is a full endpoint permutation plus a label taking at most $M$ values. We bound the number of records required to recover the rates of triangular rotations at fixed relative accuracy over a scale range $[1,R]$. The minimax cost in this experiment is of order $\ee^{-2}\max\{D,D^2/M\}$, $D=1+\log R$. A triangle gives the lower bound even if the single-particle generator is disclosed after sampling. The upper bound uses smooth spectral inverses of empirical first- and second-exterior moments and no disclosed network scale. In finite simulations the estimator used for the proof is substantially worse than a simple pooled alternative on an important slice. The theorem concerns a restricted observation protocol; it does not imply an engineering advantage at attainable sample sizes.
+\end{abstract}
+
+\section{The experiment}
+On $V\ge3$ sites start with the identity permutation. Independently swap $i,j$ at constant rate $w_{ij}\ge0$, except that for each candidate triangle $f$ we remove $g_f\ge0$ from its three edge rates and add each orientation of the cycle at rate $g_f$. Assume every remaining rate nonnegative. Write $L$ for the original positive weighted Laplacian, $A=L^{[2]}$ for its additive exterior lift, $\gamma_f=6g_f$ and
+\[
+ H=A-\sum_f\gamma_f u_f u_f^\top,\qquad
+ u_{ijk}=(e_i-e_k)\wedge(e_j-e_k)/\sqrt3,\qquad
+ \Lambda=\|A\|_{\rm op}\in[1,R].
+\]
+Here $A(x\wedge y)=Lx\wedge y+x\wedge Ly$. For an endpoint permutation matrix $P$ at delay $t$, the first two means are
+\[
+ \E[P\mid t]=e^{-tL},\qquad \E[\wedge^2 P\mid t]=e^{-tH}.
+\]
+Indeed, a transposition is a rank-one perturbation of the identity, so its multiplicative lift minus identity is the additive lift of its increment. On a triple the substitutions preserve the first moment. The only affected area is that of the centered plane of the three sites. A transposition reverses it, while each rotation preserves it. Thus the positive area generator is reduced by $6g_f u_fu_f^\top$. Both generators are positive semidefinite by inverse symmetry. In particular $0\preceq H\preceq A$ and $\|L\|\le\Lambda$.
+
+The statistician knows $R$, the sites and the list of $r\ge1$ candidate faces, which may be all triples. Pick one joint distribution of $(T,J)$ independent of the rates, with $T\ge0$ finite almost surely and $J$ taking at most $M$ values. Repeat the experiment independently, recording only $(P,J)$. No ordering, metadata, memory of settings or sample index reveals additional timing information. The design is allowed to use the number of sites and the list, but cannot adapt to the graph or to previous outcomes. A prespecified binning of the time before deleting it has the same status. Independent release count is the resource; it excludes the waiting time inside a release, the cost of measuring a permutation and the storage of its identities.
+
+\begin{theorem}
+For sufficiently small $0<\ee<\ee_0$, the worst-case number of independent releases to achieve
+\[
+ \Prob\{\|\widehat\gamma-\gamma\|_2\le\ee\sqrt r\,\Lambda\}\ge .9
+\]
+on all the above systems is $\Theta(\ee^{-2}\max\{D,D^2/M\})$, $D=1+\log R$. The worst case is over graph sizes and candidate lists as well as rates. The upper constants are independent of size. No assertion is made for adaptive designs or the case where a deterministic sequence of settings is known to the decoder.
+\end{theorem}
+
+\section{A hard experiment on a triangle}
+Take the complete graph on three sites with $w=\lambda/6$ on every edge and $\lambda=\Lambda$. Compare $\rho=g/w=1/4$ with $\rho'=1/4+3\ee\le1/2$. The allowed Euclidean errors are disjoint even if $\lambda$ is disclosed to the decoder. Put $x=\lambda t$. For the identity, each individual transposition and each individual three-cycle, respectively, the probabilities are
+\[
+ \frac{1+4e^{-x/2}+e^{-(1-\rho)x}}6,\quad
+ \frac{1-e^{-(1-\rho)x}}6,\quad
+ \frac{1-2e^{-x/2}+e^{-(1-\rho)x}}6 .
+\]
+To derive them, the two orientations and all swaps are equivalent within their classes. Use total mass, expected permutation sign $e^{-(1-\rho)x}$, and expected number of fixed points $1+2e^{-x/2}$. The latter comes from the tracer. All probabilities are at least $c(1-e^{-x/4})$ with a universal $c>0$. For a turn use $(1-e^{-x/2})^2+e^{-x}(e^{\rho x}-1)$ in the numerator and split at $x=1$. Differences in any probability are bounded by $C\ee x e^{-x/2}$ by differentiation.
+
+Let $h$ denote the square root of one minus affinity. For a tag $j$ of probability $\pi_j>0$ put $W_j=\E[1-e^{-x/4}\mid J=j]$ and let a prime denote differentiation in $\log\lambda$. If $W_j=0$ the tag gives no separation. Otherwise
+\[
+ h_j\le C\ee\, W'_j/\sqrt{W_j},\qquad
+ h^2=\sum_j\pi_j h_j^2 .
+\]
+This uses the difference of square roots and $W'_j=\E[xe^{-x/4}/4\mid j]$. The derivative is bounded even with unbounded delays. Hence over $[0,\log R]$ the integral of $h$ is at most $C\ee\sum\sqrt{\pi_j}\le C\ee\sqrt M$ by integrating $2(\sqrt{W_j})'$. For the second bound reveal the full time. Marginalization can only reduce squared Hellinger distance, by Cauchy--Schwarz within the mixing measure. At a fixed scaled time it is at most
+\[
+ C\ee^2 x^2 e^{-x}/(1-e^{-x/4}) .
+\]
+At zero use its limiting value. The order near zero is $O(\ee^2 x)$, since a rare turn has probability linear in $x$. For every $t>0$ this is integrable against $dx/x$ over $(0,\infty)$ uniformly in $t$, so $\int h^2\,d\log\lambda\le C\ee^2$. Combining the two bounds on the minimum gives some scale with
+\[
+ h^2\le C\ee^2\min\{D^{-1},M D^{-2}\}.
+\]
+Here $\log R<1$ uses the direct uniform bound. For $n$ releases the product affinity is $(1-h^2)^n$ and total variation is at most $\sqrt{1-(1-h^2)^{2n}}$. Success for both rates would give total variation at least .8. This proves the lower bound. Neither knowing the tracer after acquisition nor estimating only one strength removes it.
+
+\section{A blind design}
+Use $J_*=\min\{M,\max(1,\lfloor\log R\rfloor)\}$ equiprobable bands of width $W=\max\{1,\log R/J_*\}$. In band $j=0,\ldots,J_*-1$ let $a=e^{jW},b=e^{(j+1)W}$, draw a rate log-uniformly on $[a,b]$ and then an exponential delay of that rate. Keep only $j$ and the permutation. For either $K=L,H$ use $U=P,\wedge^2P$ respectively. Writing $\operatorname{sym} U=(U+U^\top)/2$,
+\[
+ B=W(I-\operatorname{sym} U),\quad 0\preceq B\preceq 2WI,\quad
+ Y=\E[B\mid j]=y(K),\qquad y(x)=\log\frac{1+x/a}{1+x/b}.
+\]
+This follows by integrating $s/(s+x)$ over the band. The inverse below $W$ is $x(y)=a(e^y-1)/(1-e^{y-W})$.
+
+Let $\chi$ be smooth increasing, zero through $1/2$ and one from 1 onward. Use
+\[
+ l_j(x)=\chi(x/a),\qquad r_j(x)=1-\chi(x/b),\qquad f_j(x)=x l_j(x)r_j(x).
+\]
+Replace $l_0$ by 1, and replace the last $r_j$ by $1-\chi(x/(2b))$. Since $b/a\ge e$, the adjacent transitions fit and $\sum_j f_j(x)=x$ on $[0,R]$. Define
+\[
+ F_j(y)=a g_j(y)(e^y-1),\qquad
+ g_j(y)=\frac{l_j(x(y))r_j(x(y))}{1-e^{y-W}}
+\]
+where the right cutoff is active, extending by zero above its support. We use $F_j(Y)=f_j(K)$. For the bottom band extend $g_j$ smoothly to a compact interval to the left of zero, agreeing at and above zero. All these functions have uniform sup norms for $g_j$, and $\|g_j'\|_2+\|g_j''\|_2\le C$. In fact on $x\le2b$ the denominator is at least $(1-e^{-W})/3$. The ratio $x/a$ or $x/b$ has bounded first two $y$ derivatives on the corresponding unit transition interval, by the inverse formula. For example the last cutoff maps $[b,2b]$ to width $\log[(4+2e^{-W})/(3+3e^{-W})]$ in $y$. In the interior the derivatives are bounded by $C e^{y-W}$. These estimates are independent of the length of the band.
+
+Take four independent groups of equal size $m$ within each sufficiently populated band, discarding a remainder of fewer than four. Let $Y_i$ be the empirical means of $B$ in these groups, $i=0,\ldots,3$. Let $\eta$ be smooth, in $[0,1]$, zero for $y\le .06$ and one above .20. For $j>0$ we have $\eta(Y)f_j(K)=f_j(K)$ since $y(a/2)\ge\log[(3/2)/(1+1/(2e))]>.20$. Estimate $f_j(K)$ by
+\[
+ \widehat F_j=\eta(Y_1)\eta(Y_2)\eta(Y_3) F_j(Y_0),
+\]
+omitting the gates for $j=0$. For functional calculus at $y\ge W$ put the cutoff inverse equal to zero. Each matrix in this display is symmetric but their product need not be. Use the product in the displayed order.
+
+\section{Why the estimate does not pay a dimension factor}
+All following root mean squares are taken on one fixed deterministic unit vector $v$. They do not bound a simultaneously chosen operator norm. For $E=Y_0-Y$, centering and independence give $(\E\|Ev\|^2)^{1/2}\le2W/\sqrt m$. For a smooth multiplier $g$ with the derivative bounds above, Fourier inversion with Duhamel's formula for unitary exponentials yields
+\[
+ (\E\|(g(Y_0)-g(Y))v\|^2)^{1/2}
+ \le C\frac{W}{\sqrt m}\int |\omega|\,|\widehat g(\omega)|\,d\omega
+ \le C'\frac{W}{\sqrt m}.
+\]
+Indeed $e^{i\omega Y_0}-e^{i\omega Y}$ has the centered error between a unitary on the left and a deterministic unitary on the right, integrated over an interval of length $|\omega|$. The second bound uses Cauchy--Schwarz with $(1+\omega^2)^{-1}$ and Plancherel for $g'$ and $g''$. For $\eta$ extend smoothly to zero past $2W+1$ on an interval of length one; its values on all empirical spectra are unchanged.
+
+\begin{lemma}
+If $m\ge C W^2$, then
+\[
+ \E\|(e^{Y+E}-e^Y)v\|^2\le
+ e^{2\|Y\|}\{[\exp(4W/m)-4W/m]^m-1\}
+ \le C' e^{2\|Y\|} W^2/m .
+\]
+\end{lemma}
+\begin{proof}
+The term of order $p\ge1$ in the Duhamel expansion integrates products of $p$ errors separated by exponentials of nonnegative fractions of $Y$ summing to one. Its simplex has volume $1/p!$. Expand the squared norm as a double sum of orders $p,q$. Each error is a mean of $m$ independent centered matrices of norm at most $2W$. Any index occurring precisely once vanishes by conditioning even for noncommuting products. At total length $l=p+q$, the number of remaining words is $l![z^l](e^z-z)^m$, by assigning each index either zero or at least two positions. The simplex factors sum to at most $2^l/l!$. Absolute convergence permits summation of the norm bounds. Substituting $z=4W/m$ yields the first inequality. The second uses $\log(e^z-z)=O(z^2)$ on a fixed neighborhood of zero.
+\end{proof}
+
+The order of multiplication matters. Use
+\[
+ F_j(Y_0)-F_j(Y)
+ =a\,g_j(Y_0)(e^{Y_0}-e^Y)+a(g_j(Y_0)-g_j(Y))(e^Y-I).
+\]
+The vector fed into either difference is fixed. Since $ae^{\|Y\|}\le\min(a+\Lambda,b)$, the root mean squared error is at most $C\min(a+\Lambda,b)W/\sqrt m$. Insert the three contractions by telescoping against the deterministic target $f_j(K)$, obtaining the same order. Summing over $a\le2\Lambda$ costs at most $C\Lambda W/\sqrt m$ because the endpoints grow geometrically and only a bounded number straddle $\Lambda$.
+
+When $a>2\Lambda$, $f_j(K)=0$. Since $\eta(y)^2\le Cy$ for $y\ge0$, for every fixed input $w$,
+\[
+ \E\|\eta(Y_i)w\|^2\le C\langle w,Yw\rangle\le C(\Lambda/a)\|w\|^2 .
+\]
+Condition from right to left on the independent blocks. Each such band costs at most $Ca W(\Lambda/a)^{3/2}/\sqrt m$, which is summable. Three gates suffice for this argument; no necessity is claimed.
+
+For a band with count below $n/(2J_*)$ use zero. Otherwise $m\ge c n/J_*$ for $n/J_*$ large. Conditional on counts, samples have the specified within-band laws. A missing band has probability at most $\exp(-c n/J_*)$ by a binomial tail bound. Sum its root mean square contribution only over $a\le2\Lambda$, since the other targets vanish. The sum is bounded by $C\Lambda e^{-c'n/J_*}$ without any union over dimensions. Adding all terms gives $C\Lambda W\sqrt{J_*/n}$ for either matrix on each fixed vector.
+
+Finally, for $i<j<k$,
+\[
+ \gamma_{ijk}=3[-L_{ik}-H_{ij,jk}].
+\]
+The two lifted indices belong to the same unique triangle and $A_{ij,jk}=-L_{ik}$. Add the squared entry bounds over faces and use Markov's inequality. Taking $n=C\ee^{-2}J_*W^2$ proves the theorem, since $J_*W^2\asymp\max\{D,D^2/M\}$. This proof can require storing high-dimensional spectral matrices and many samples per tag.
+
+\section{Finite evidence and scope}
+Protocol 12 used $R=\exp d$ with $d=2,4,8$, $M=1,2,4,8$ and full endpoint distributions on three fixed networks of sizes 3, 5 and 6. It compared parameter values within bands and on boundaries. There were 621 settings and 100 seeds each. The exact triangle check reached $1.14\,10^{-15}$ and population inversion $1.04\,10^{-13}$. These test conventions and implementation, not the minimax proof. For $d=M=8$, $n=32,768$ the following are pointwise 90th-percentile normalized errors, then aggregated across networks and scales.
+\begin{center}
+\begin{tabular}{lrr}
+\toprule Estimator & Median across settings & Worst setting\\\midrule
+Four independent groups & .1793 & .5977\\
+Pooled within tag & .0857 & .3517\\
+Ignore tags & .0264 & .0994\\
+Scale oracle, one relevant band & .0430 & .0596\\\bottomrule
+\end{tabular}
+\end{center}
+The no-tag control uses the same delays. On this slice it often outperformed the proof estimator. Neither the finite simulations nor the theorem rank all finite estimators by tag count. The tested graphs have few faces and could be easier than the minimax family. In particular the theorem does not justify discarding freely available timestamps. Exact recording, experimental schedules known by index and adaptive learning use other experiments. See \texttt{code/metadata.py}, \texttt{results/metadata/frames.csv}, and the full settings and random-seed conventions in \texttt{protocol/12\_metadata.md}. The derivation has been reviewed by AI only.
+\end{document}
+

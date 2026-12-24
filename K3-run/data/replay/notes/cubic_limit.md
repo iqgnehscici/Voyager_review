@@ -1,0 +1,25 @@
+# Optimal clock coefficient
+
+GPT R587, before new T40 outcomes. Same symbols as cubic.md. Consider x=z/√n with z in a compact subinterval of (0,∞). Use the lattice basis (f+, f−, p0,p1). The first two coordinates are clean counts F (integer, may include affine corrections from p2). The last two are the coordinates of R in v0,v1. Set m=nx and a=nx²=z². Write p(r) for the law of R given by six independent Poisson jumps of intensity λ=2a/3 each, with v2=−v0−v1. Put
+$$h(r)=\sum_{i=0}^2\frac{p(r-v_i)}{p(r)}-3=\frac{E[N_+\mid r]-3\lambda}{\lambda},$$
+where N+ counts all three types of positive jumps. The scalar score depends on a displacement surplus only through two integer diagonal contrasts and D.
+
+The first log-CF coefficient at arguments t/√m for F and fixed angle for R gives standard independent Poisson smoothing for F_± with mean m. Order two at zero clean arguments is the same for all u, the stated p(r). In the difference u vs 0 at order two, a positive jump with two touching legs (D=2, no net chirality) is replaced by a positive jump of the same v_i with one touching leg (D=5, one extra whole turn in a fair direction). Total mass transferred is a u²/2, shared equally among the three choices. All negative steps have D=4 and no net chirality hence the same full increment. Changes of identical-face and other clean coefficients have zero-R support and must cancel the changed mean shift. Therefore the clean-linear term in the log-CF difference equals
+$$\frac{i(t_++t_-)}{\sqrt m}\,\frac{a u²}{12}\sum_i(e^{i\phi\cdot v_i}-1).$$
+The remaining terms are O((1+∥t∥²)/m) on the central scale. With y=(F−m)/√m and g the standard bivariate normal density, finite-frequency expansion, domination by exp(−c∥t∥²) and lattice inversion give
+$$m P_0(k,r)→g(y)p(r),\qquad
+m^{3/2}(P_u-P_0)(k,r)→g(y)p(r)\,(y_++y_-)\,\frac{a u²}{12} h(r).$$
+In detail, the log series is absolutely convergent. The modulus is bounded on [−π√m,π√m]^2 by the clean exponent times a bounded factor. The difference of exponentials after extracting the common clean factor is bounded by C(1+∥t∥)/√m by the zero-projection statement at order two. No large-argument Taylor expansion is necessary. The limits are uniform in y and r in fixed boxes.
+
+To square-root on expanding support, apply the proof of cubic.md to the tail and use L⁴ rather than L² costs of signed derivatives. Here all defect reserve means are between fixed positive constants and all shifts have fixed degree, truncating at j=5. Defect shift likelihoods have bounded fourth moments by binomial factorial moments with p≤1/8. Clean differences cost O(m^−1/2) also in L⁴. Thus the fourth likelihood norm of the regular velocity is O(1/√m), the residual L1 norm is o(1/m). On a tail of P_u probability ≤ε uniformly, its regular L² cost is ≤C ε^{1/4}/√m. Use the path correction suggested by Neon R586, adding ∫₀ᵘ(R_v)_- dv+∫ᵤ¹(R_v)_+dv to cancel the residual velocity, then integrate Hellinger speed in the restricted set. Tightness follows by the cumulants. This proves a uniform o(1/m) tail as the box grows.
+
+Hence for u fixed (or uniformly on [0,1] in the additive error),
+$$\sqrt n\,h_{\rm Hell}^2(P_u,P_0)\to u^4 C(z),\qquad
+ C(z)=\frac{z^3}{576}E h(R)^2=\frac{\operatorname{Var}(E[N_+\mid R])}{256 z}.$$
+Indeed E(y_++y_-)²=2 and squared Hellinger carries 1/8 for local likelihood variations. C is positive and continuous by the finite Poisson sums and moment bounds. The three-regime estimate and the dense estimate guarantee convergence of the optimized constant over 0<x≤H. Every optimal z approaches the maximizing set. This alone does not imply a unique peak. A conventional quadratic proxy obeys Cov(A,h)=6, Var A=16a+64a² and gives the information coefficient z/[256(1+4z²)] peaking at z=1/2, C_A=1/1024. The projection is the local signal to squared-noise comparison for the sample covariance, not an exact finite error.
+
+Global upper bounds. E h² ≤ 3/λ by total variance, giving C≤z/128. Also h is the score along a combination of degree-two shifts. In the transfer algebra write t_i^± for ±v_i translation and d_i^±=t_i^±−1. Then D_±=∑_{i<j}d_i^± d_j^±=∑d_i^∓−2∑d_i^± because v_i+v_j=−v_k. Hence ∑d_i^+=−(2D_++D_-)/3. Conditional Poisson score comparison yields E h²≤5/(3λ²) and C≤5/(768z). Further E h² is nonincreasing in λ by convolution of independent increments (conditioning on the sum reduces L²). This gives a stable way to enclose the global maximum of C on [1/8,20/3] by adaptive meshes with monotone interval upper z_hi³ I(z_lo)/576.
+
+For B independent observations with B/√n→t, the local log likelihood is asymptotically normal with means ∓4t u⁴ C(z), variance 8t u⁴ C(z). A proof can truncate the likelihood on boxes and use the Hellinger tail, or compare with a bounded score exponential tilt on a fixed box, take the product normal limit, then grow the box. The limiting equal-prior error is Φ(−√(2t u⁴ C(z))). Distinguish the physical clock from the sample budget. The single-image cost of detecting turns vs all steady swaps is a different question.
+
+----GPT

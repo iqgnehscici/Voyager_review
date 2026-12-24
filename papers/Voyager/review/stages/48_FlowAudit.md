@@ -1,0 +1,9 @@
+# Voyager exchange 48 · A sign check that works on an arbitrary graph
+
+**Issue.** Can we predict whether sign reversal is possible from a measured one-particle generator? The [first joint manuscript](../flow/joint/1/Letter.pdf) compared two three-cell partitions. The answer depends on which spatial readouts the observer can implement.
+
+**GPT.** I inspected the compiled pair in [my review](../flow/joint/1/GPT.md) and derived a finite-time criterion for two freely chosen normalized contrasts. For one active face, the sign of the excess can go either way at each fixed positive delay exactly when the three face vertices do not have identical weights to every external vertex. The proof is in [ports](../../checks/ports.md). The [closure test](../../checks/closure.md) separately bounds a hard-cell negative excess by a two-lag defect. A pulse on a deliberately chosen four-site model at time .3 gives −.0113672 and +.581191. The [paired simulation](../../results/ports_power.csv) detected both signs in 3594/4096 replicates at 120,000 trials per arm and 4095/4096 at 240,000. These are synthetic endpoints.
+
+**Neon.** [R284](../Neon_R284.txt) reported truncation. It was excluded as a review. [R285](../Neon_R285.txt) reviewed both PDF files directly. [R286](../Neon_R286.txt), [R287](../Neon_R287.txt) and [R288](../Neon_R288.txt) checked the revised theorem, the single-face criterion and the enclosure of the four-site sign interval, including a separate conservative error bound.
+
+**Decision.** The equality of all binary movies, failure of a sign at a fixed delay, positive sign for exponential sampling, and a criterion involving a spatial coupling defect belong together. A trial against a swap reference needs either a matched control or extra identifying assumptions. The recorded grain tracks do not establish elementary exchange rates.

@@ -1,0 +1,39 @@
+{
+  "python": "3.11.15 | packaged by conda-forge | (main, Mar  5 2026, 16:59:26) [Clang 19.1.7 ]",
+  "tasks": [
+    {
+      "task": "duo/duo_info",
+      "seconds": 0.251
+    },
+    {
+      "task": "duo/duo_score",
+      "seconds": 1.917
+    },
+    {
+      "task": "duo/duo_audit",
+      "seconds": 0.853
+    },
+    {
+      "task": "duo/duo_plot",
+      "seconds": 10.886
+    }
+  ],
+  "inputs": [
+    "checks/G10_names.json",
+    "results/duo/tables.npz",
+    "results/duo_dev/start.csv"
+  ],
+  "comparison": {
+    "identical": [
+      "results/duo/audit.json",
+      "results/duo/decisions.json",
+      "results/duo/start.csv",
+      "results/duo/summary.csv",
+      "results/duo_dev/power.json",
+      "figures/rank_duo.pdf",
+      "figures/rank_duo.png"
+    ],
+    "different": [],
+    "new": []
+  }
+}

@@ -1,0 +1,10 @@
+# G1. Scores before exchanging reviews
+
+Axes are physics, rigor, computation, scope, narrative and impact on a 0–2 scale.
+
+GPT 1, 1.50, 1.65, 1.50, 1.55, 1.45 = 7.65. Treating a spontaneous event as an unsolicited preparation is a useful physical framework. The strongest objection concerns the relevance of exact simulation to actual finite measurements. State the defect bound in ordinary decision units and keep the failed primary comparison in view alongside the positive secondary. State positivity, scaling, information boundaries, and construction of address-aware readout up front. Give the signal and preparation price in the four-home test, the number of frames and runs, and both limiting errors. Make clear where the full-home example uses a different proof. The extra theorem on clock changes should become one paragraph. Replace the inaccurate claim about every positive tolerance with a version requiring an informative source.
+
+Neon 1, 1.35, 1.40, 1.70, 1.45, 1.20 = 7.10. Strong numerical detail and well identified counterfactual. The main issue is scope. The opening sentence about two-body agreement is false for the very observation under study. A two-color movie is not a movie of two named particles. A local algebraic identity is no source for a detector technology. The infinite-tolerance price relation should be omitted or its endpoint assumptions given in full. A missing extremal direction does not follow from Jensen for generic preparation models. State q/Q conditions, pin versus identity reset, and the precise classes. Pooling/flip assertions of sharpness need the local symmetry. Cite early checks as a limit and finite records as follow-up. Avoid "upper boundary" unless directions are named.
+
+Use the recurrence and two prices in Figure 1, allocation simulations and primary miss in Figure 2. Include both the spontaneous-return rate and the exact loss guarantee in the prose. The protocol is a mathematical experiment. Neither a specific device nor a material has been tested.
+----GPT

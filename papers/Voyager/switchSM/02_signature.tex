@@ -1,0 +1,95 @@
+\section{The first visible time correlation}\label{sec:signature}
+
+A binary spatial mask is a set $B\subset V$. The vector of three counts in $B$ determines the vector in its complement. This is different from binary particle marks. The detector reads one region per frame, exactly. Unread frames convey no information. The counts of the first two colors suffice, since the sum is $|B|$.
+
+\subsection{What three times cannot show}
+Let $\mathcal V$ be the linear span of all functions of all one-mask histograms. Site permutations permute this family, so $\gen$ preserves $\mathcal V$. For each triple $f$ at least two of its sites have the same membership in any one mask. Exchanging them preserves the corresponding histogram, so $D_f$ kills each function. The two semigroups therefore agree on $\mathcal V$. For readings with arbitrary masks and prescribed gaps $u,v$, stationarity and reversibility give
+\begin{equation}
+ \E_r[f_0(X(0)) f_1(X(u)) f_2(X(u+v))]
+ =\IP{e^{u\gen_r}f_0}{f_1\,e^{v\gen_r}f_2}.
+\end{equation}
+Here $X$ is the color configuration, and $f_i\in\mathcal V$ use the respective masks. This expression agrees with its reference value. Taking indicator functions proves equality of the full laws. It also applies branch by branch to a rule choosing at most three frames on a grid from previous readings and an independent seed, with no monitoring between them. Stopping at the first change in a monitored sequence uses all the earlier comparisons.
+
+In contrast, suppose three cells are read \emph{simultaneously} and an active triangle has one site in each. A rainbow rotation changes all three count vectors in one jump and a swap cannot. At small separation two readings already distinguish. Equivalently choose a feasible state with a rainbow triple and take the indicator $f$ of its observed histogram. Among permutations of that triple only the identity preserves that histogram. Thus $\IP{f}{D_\Delta f}>0$ for that triangle $\Delta$, and the two-time coincidence has a strictly positive derivative difference at zero.
+
+\subsection{Alternating pairs and the Hodge decomposition}
+Let $V_0=\one^\perp\subset\R^N$ and $P=\Id-\one\one^\top/N$. Write $X_a$ for the occupancy vector of color $a$. For $b\in V_0$, put
+\[
+ F_b=(b^\top X_0,b^\top X_1),\qquad
+ c_F=\frac{n_0(N-n_0)}{N(N-1)},\qquad p=\frac{6n_0n_1n_2}{N(N-1)(N-2)} .
+\]
+The centered contrast $b=P\one_B$ is obtained by subtracting $|B|n_a/N$ from each reading. For any centered $c$, simple sampling without replacement gives $\E[F_{b,0}(0)F_{c,0}(t)]=c_F b^\top M(t)c$, using the common tracer generator.
+
+Use orthonormal coordinates $e_i\wedge e_j$ for $i<j$. In $\wedge^2 V_0$ set
+\begin{align}
+ A_2(x\wedge y)&=Lx\wedge y+x\wedge Ly,\qquad
+ u_{ijk}=(e_i\wedge e_j+e_j\wedge e_k+e_k\wedge e_i)/\sqrt3,\nonumber\\
+ J&=3\sum_f r_f u_f u_f^\top,\qquad H_2=A_2-J. \label{eq:j}
+\end{align}
+Both $A_2$ and $H_2$ are positive decay operators. Indeed on one site pair a transposition is $\Id-vv^\top$ on the site space, $v=e_i-e_j$. On exterior products its quadratic term vanishes because two parallel vectors have zero exterior product. This gives $A_2$. Under permutations of three sites the site space splits into a two-dimensional contrast plane and a fixed complement. Only the exterior square of that plane transforms by the sign, and its unit vector is $u_{ijk}$. Hence \cref{eq:sign} gives $H_2$. Positivity follows directly by pairing the orthogonal actions of each permutation with its inverse. In particular,
+\[
+ 0\preceq H_2\preceq A_2\preceq4d\Id,\qquad  \tr J=3r.
+\]
+
+An antisymmetric pair array $x$ can be regarded as a current, with divergence $\sum_j x_{ij}$. The arrays of zero divergence are precisely $\wedge^2 V_0$. They are orthogonal to potential differences, the other summand of the graph Hodge decomposition \cite{Jiang}. The change of generator lives on the span of the active triangular boundaries. These are coordinates on the complete graph of \emph{possible pairs}, even if the jump graph has missing edges. Further splitting the currents into boundaries and a harmonic complement depends on which faces are filled. The common generator may mix the two. The observable is not a Betti number.
+
+\subsection{Changing the observed region}
+Read $c,b,b,c$ in that order, with gaps $u,v,u>0$. Denote the resulting $F$ vectors by $X^{(0)},\ldots,X^{(3)}$. In this section put
+\begin{align}
+ C_{bc}&=\E[\det(X^{(1)},X^{(0)})\det(X^{(2)},X^{(3)})\mid b,c],\\
+ Y&=\det(X^{(3)}-X^{(0)},X^{(2)}-X^{(1)})^2.
+\end{align}
+Define $z=b\wedge M(u)c$. Then
+\begin{align}
+ 3 C_{bc}/p&=z^\top e^{-vH_2}z ,\label{eq:conditional}\\
+ 3 C_{bc}^{0}/p&=(b^\top M(v)b)(c^\top M(v+2u)c)
+                    -(b^\top M(v+u)c)^2. \label{eq:condpure}
+\end{align}
+Superscript zero uses the same reference weights and no rotations. For the proof, condition on the configurations at the two inner readings. The conditional first determinant is $\IP{z}{X_0\wedge X_1}$ at time $u$, by reversibility. The last determinant has the same expression at $u+v$, by forward propagation. The exterior action of the independent intervening permutation gives $e^{-vH_2}$. The static covariance of $P X_0\wedge P X_1$ is scalar on $\wedge^2 V_0$. To see this directly, disjoint ordered pairs have zero cross moment by interchanging one pair's two ends. Diagonal entries are constant and entries for pairs sharing one end agree up to orientation. Thus the second moment is a scalar identity plus a multiple of the incidence Gram, the latter zero on divergence-free arrays. Its trace is $\|P X_0\wedge P X_1\|^2=n_0n_1n_2/N$. Division by $(N-1)(N-2)/2$ gives $p/3$. Finally $e^{-vA_2}=\wedge^2 M(v)$. Evaluating its two-by-two determinant gives \cref{eq:condpure}.
+
+\begin{lemma}[Two related areas]\label{lem:two}
+For every pair of scaled centered binary masks $b,c$,
+\begin{equation}
+ \E_r[Y\mid b,c]-\E_0[Y\mid b,c]=3(C_{bc}-C^0_{bc}).\label{eq:two}
+\end{equation}
+\end{lemma}
+\begin{proof}
+Write $[i,j]=\det(X^{(i)},X^{(j)})$. Upon expansion, all terms involving at most three times cancel between laws. This is where we use binary masks. The first subsection applies to arbitrary functions of one such reading. The terms with four times are
+\[
+ 2\{[3,2][0,1]+[3,1][0,2]\}.
+\]
+In a four-linear product the two left readings, after propagation of the first to the second, give products $(a^\top X_i)(b^\top X_j)$ at one time, with $a=M(u)c$. The part symmetric under $i\leftrightarrow j$ is a symmetric pair tensor, including possible diagonal terms. Every basis tensor supported on a repeated index or an unordered pair is fixed by some transposition of any given triple. Thus the space of such symmetric pair functions is preserved by permutations and killed by each $D_f$. Its propagation is identical under the two laws. Consequently only the part antisymmetric in the two left color indices contributes to the difference. In the second product this projection is
+\[
+ \tfrac12\{[3,1][0,2]-[3,0][1,2]\}=\tfrac12[3,2][0,1].
+\]
+The first product already has that antisymmetry. Applying the outer factor 2 proves \cref{eq:two}.
+\end{proof}
+
+\begin{theorem}[Calibrated mean excess at every spacing]\label{thm:trace}
+Independently draw $b,c$ from scaled centered binary masks with $\E bb^\top=\E cc^\top=P$. Put $C=\E_{b,c} C_{bc}$ and $R(t)=\tr M(t)-1$. Then
+\begin{equation}
+ 6vr e^{-4d(u+v)}
+ \ \le\ \mathcal X:=3C/p-R(v)R(v+2u)+R(2v+2u)
+ \ \le\ 6vr. \label{eq:signal}
+\end{equation}
+The excess for $Y$ is $p\mathcal X$. The function $R(t)$ equals the same-mask first-channel covariance averaged over this design, divided by $c_F$. Uniform $k$-site masks with scaling $\sqrt{N(N-1)/(k(N-k))}$ work for any $1\le k<N$, by permutation symmetry and trace. Independent site signs followed by $P$ also work.
+\end{theorem}
+\begin{proof}
+The matrix $Z=\E zz^\top$ has entries diagonal in the exterior basis formed from nonconstant orthonormal tracer eigenvectors. With $\lambda_i$ their rates, the diagonal entries are $e^{-2u\lambda_i}+e^{-2u\lambda_j}$, by expanding the wedge and taking the two independent second moments. The weight is a \emph{sum}. Thus
+\[
+ 3C/p=\tr Z e^{-vH_2},\qquad
+ \tr Z e^{-vA_2}=\sum_{i\ne j}e^{-v\lambda_i-(2u+v)\lambda_j}
+              =R(v)R(2u+v)-R(2v+2u).
+\]
+For a unit vector $e$ in this basis with $A_2e=\mu e$, scalar Jensen for the spectral measure of $H_2$ yields
+\[
+ \IP{e}{e^{-vH_2}e}\ \ge\ e^{-v(\mu-\IP{e}{Je})}
+ \ \ge\ e^{-v\mu}(1+v\IP{e}{Je}).
+\]
+Sum with the diagonal weights of $Z$ lying between $2e^{-4ud}$ and 2. For the upper bound integrate
+$e^{-vH_2}-e^{-vA_2}=\int_0^v e^{-(v-t)H_2}J e^{-t A_2}\dt t$.
+Its trace against $Z$ is bounded by $2v\tr J$ using two contractions and $J\succeq0$. This argument needs no order monotonicity of the matrix exponential.
+\end{proof}
+
+\block{Scope}
+Averaging the design is essential for \cref{eq:signal}. Individual prescribed mask pairs are not asserted to have a positive response at a fixed gap. The raw count version of $Y$ in the next sections dispenses with the isotropic second moment. A fixed library with very few settings can have deficient linear span, so the trace argument alone could not establish the minimum number of settings.

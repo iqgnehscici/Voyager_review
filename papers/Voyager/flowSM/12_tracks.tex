@@ -1,0 +1,82 @@
+\section{A test on recorded grain positions}\label{c:data}
+\subsection{The observable and why it matters}
+A cluster may rotate nearly as a rigid body or rearrange internally. A permutation inferred by fitting the endpoints at a single convenient angle can confuse the two. Our measured question is whether \emph{every} alignment allowed by a spatial tolerance forces at least one cycle longer than a swap. This identifies a feature of two endpoints, also measured by the squared-current identity of \cref{c:excess}. It leaves the number and timing of the underlying jumps unknown.
+
+\block{Provenance} Mitu and coauthors studied microparticle trajectories in driven strongly coupled dusty plasma \cite{Mitu,MituData}. We used the public position arrays \ttt{data1.xlsx} and \ttt{data2.xlsx} as $x,y$ following the authors' plotting conventions. SHA-256 and Git blob digests are checked in \ttt{plasma_io.py}. Both sheets have 1,426 rows and 76 columns including a numeric header row, which we exclude from the held groups. We treat the common row index as a frame and the same column within a series as a persistent particle, conditional on the source's tracking and file layout. There is no independently verified identity channel, simultaneous optical staining or calibrated laboratory time in our analysis. All relative angular measurements below are derived from those coordinates.
+
+\block{A failed first test}
+The first nine and final ten columns were discovery sequences. For disjoint tiles with successive lags $15,30,60,120$, centered least-squares endpoint registration gave 4 of 11 and 11 of 14 admitted tiles with a long cycle. Chaining successive rotations from adjacent registrations gave 0 of 10 and 0 of 10 among admitted tiles. The ten-particle sequence had a displacement of $0.490$ in nearest-neighbor units, above the $0.30$ integrity threshold. The strong interpretation of the original test failed. We retained \ttt{plasma_summary.csv}, \ttt{plasma_audit.csv} and the angular audit \ttt{angle_envelope.csv}. Subsequent analysis addressed a different question with different columns.
+
+\subsection{From coordinates to a reference label}
+Subtract the centroid in each frame and identify a planar position with a complex number. For initial positions $x_i$ let $s_i=\min_{j\ne i}|x_i-x_j|$, $r_i=\zeta s_i$, $\zeta=0.45$. Open disks of these radii are disjoint. At the endpoint $y_j$ accept a rotation $\theta$ if all rotated particles fit the disks bijectively,
+\[
+ |x_i-e^{\mathrm i\theta} y_{\pi(i)}|<r_i\qquad\text{for all }i.
+\]
+For each feasible pair the arc is centered at $\arg(x_i\bar y_j)$ with half-width
+\begin{equation}
+ \omega_{ij}=\arccos\frac{|x_i|^2+|y_j|^2-r_i^2}{2|x_i||y_j|}.
+ \label{c:angle}
+\end{equation}
+Test full or empty arcs and zero radii directly. Sort the finitely many boundary angles modulo $2\pi$, then test one midpoint of every open sector. Strict inequalities imply an admissible permutation is realized on an open set. Endpoints of the arcs introduce no extra matching. This finite algorithm in \ttt{alignment.py} uses floating coordinates. Define
+\begin{equation}
+ M_{\min}=\min_{\pi\ {\rm admitted}}\#\{i:\pi^2(i)\ne i\}.
+\end{equation}
+A pair with no admitted alignment lies outside coverage. The reference label for a covered pair is $M_{\min}>0$. The minimization uses column identities even though registration geometry does not. Tracked and anonymous analyses thus share the same positions. A positive label certifies a long endpoint cycle at this tolerance, conditional on identity integrity.
+
+\subsection{Predicting the label without using track identity}
+On ideal concentric rings with two inner and $m=N-2$ outer sites, pure shell rotations and order-preserving same-shell matches, every matching is a cyclic shift on each shell. The inner shift is always an involution. An outer shift is an involution only at zero or, for even $m$, half a turn. Subtract the two shell angles. The relative-angle centers compatible with an involution are precisely the multiples of $\pi$, for both parities of $m$. For a site of radius $R_i$ a rotation through angle $\alpha$ moves it by $2R_i|\sin(\alpha/2)|$. Hence the two acceptable ranges for a common registration overlap for an involution precisely when
+\begin{equation}
+ d=\dist(\Delta\theta_{\rm out}-\Delta\theta_{\rm in},\pi\mathbb Z)<H,\quad
+ H=\sum_{U={\rm in,out}}\min_{i\in U}
+        2\arcsin\!\left(\min\{1,r_i/(2R_i)\}\right).
+ \label{c:phase}
+\end{equation}
+Thus conditional on coverage $M_{\min}=m\,\one_{\{d\ge H\}}$ in this ideal case. The rule is only a prediction in deformed clusters. It cannot be applied from a single anonymous pair without resolving phase wraps.
+
+\block{Lifting an unordered sequence} In each centered snapshot take the two smallest radii as the inner shell, the rest as outer. Set $Z_b=b^{-1}\sum_{j\in U_b}e^{\mathrm i b\theta_j}$ for $b=2,m$. For $l=\operatorname{lcm}(2,m)$ set $W=Z_m^{l/m}\overline{Z_2}^{\,l/2}$. Accumulate the principal adjacent increments $\arg(W_{t+1}\overline W_t)/l$ and reduce the total difference to distance from $\pi\mathbb Z$. The products remove arbitrary common rotations, and radial sorting uses no identity. Principal-angle increments can alias genuine subframe movement.
+
+\block{Transfer protocol} The six middle groups have zero-based column intervals $[9,18)$, $[18,27)$, $[27,36)$, $[36,46)$, $[46,56)$, $[56,66)$. Only shapes and nonmissing ranges were used before fixing \ttt{protocol/PHASE.md}. The groups are held out relative to our discovery analysis. Neither the original publication nor this analysis supplies evidence for independent random sampling of physical systems. We used the common initial complete runs without interpolation. Require at least $90\%$ of frames to satisfy simultaneously $\max R_{\rm in}<.7\min R_{\rm out}, |Z_2|>.7, |Z_m|>.5$. Also require nonzero harmonics, no duplicates, and all lab-frame displacements less than $.30$ times the preceding nearest-neighbor spacing. Unwrap the two lab harmonics separately and require every relative step multiplied by $l$ to have magnitude below $.75\pi$. The last two checks can exclude records with possible tracking or angular ambiguity. Passing does not exclude an unobserved rotation between rows.
+
+\begin{table}[htbp]
+\caption{All held groups. Cols.\ 4--6 give the joint shape fraction, maximum scaled phase step in units of $\pi$, and maximum relative step. $+$ denotes an accepted group. All tiles are shown for transparency. The primary score includes only the four accepted groups.}
+\centering\small
+\begin{tabular}{crrrrrrrl}\toprule
+Group & sites & frames & shape & phase & motion & covered & forced & gate\\\midrule
+A &9&362 &1.000&.252&.060&7&1&$+$\\
+B &9&1424&1.000&.467&.121&26&5&$+$\\
+C &9&1001&.927&7.869&.624&17&3&phase, motion\\
+D &10&1336&1.000&.052&.032&23&0&$+$\\
+E &10&1129&1.000&.100&.069&19&1&$+$\\
+F &10&967&.890&2.359&.092&18&3&shape, phase\\\bottomrule
+\end{tabular}
+\label{ctab:gates}
+\end{table}
+
+The nonoverlapping tiles begin at zero. Cycle through lengths $15,30,60,120$ in row differences, starting one row after each previous endpoint. Discard an incomplete final tile. Four accepted records and 75 covered tiles meet the minimums of three records, 30 covered tiles and five in each class. The preregistered thresholds were area under the receiver-operating curve (AUROC) $\ge.85$ for $d$, Matthews correlation coefficient $\ge.50$, sensitivity and specificity $\ge.75$, and a gain of $.05$ in AUROC over both comparators. At $\zeta=.45$ the frozen phase decision identified all seven positives and all 68 negatives. Each score equals one. The time shift (roll the phase sequence by half a file) gave AUROC $0.811$ and lag alone $0.709$. Group B supplies five positives and group D has none. Dropping B leaves only two positives. We make no independent-trial significance claim. See \ttt{transfer_scores.csv} and \ttt{transfer_tiles.csv}.
+
+\begin{figure}[htbp]
+ \centering\figfile{flow_tracks}
+ \caption{Measured positions, with retrospective digital colors. (a) Group B, rows 47 to 107 after the header, numbered from zero. Coordinates are centered and divided by the initial mean outer radius. All five accepted matchings require seven particles in long cycles. (b) Points within each group are spread horizontally by rank for visibility. The shapes use the tracked reference, and the height uses the anonymous score. (c) Descriptive errors on \emph{overlapping} intervals. Rates condition on each reference class. D has no positive interval.}
+ \label{cf:tracks}
+\end{figure}
+
+\block{One reproducible example} For the tile in \cref{cf:tracks}(a) the distance is $1.365359$ and the slack $1.223979$ radians. The five permutations in slot-to-final-occupant notation from \ttt{paint_tiles.csv} are
+\[
+ \mathtt{174563082},\quad \mathtt{241573860},\quad
+ \mathtt{467583201},\quad \mathtt{608325417},\quad \mathtt{820315746}.
+\]
+For example the first sends $0\to1\to7\to8\to2\to4\to6\to0$ and interchanges 3 and 5. All have mass seven. This statement is invariant under taking the inverse permutation.
+
+\subsection{Where the diagnostic breaks}
+At $\zeta=.35,.49$ the main groups gave respectively $9/12$ and $5/6$ true positives, no false positives. Overlapping windows use every start for lags $15$ to $\min(240,\lfloor F/3\rfloor)$ with $F$ frames. At $.45$, the 823,686 covered windows of the four accepted groups include 124,324 forced cycles, 21,859 misses and 1,053 false alarms. Thus perfect classification does not extend to the full recorded time grid. The source of uncertainty can be bounded geometrically, after seeing the results.
+
+Assign each tracked position to the nearest integer angular slot on its shell using the lifted shell harmonic. On a stable bijective assignment and coincident lifts, with cross-shell matches impossible even radially, let $e_U$ be the sum of the two endpoint maximum angular deviations within shell $U$. Take $\omega^-_U,\omega^+_U$ as the minimum and maximum same-shell half-widths in \eqref{c:angle}, assigning zero to empty arcs. Put
+\[
+ H_-=\sum_U(\omega^-_U-e_U),\qquad H_+=\sum_U(\omega^+_U+e_U).
+\]
+Set $H_-=0$ if any summand is nonpositive. For a regular same-shell shift, each endpoint arc contains the ideal arc shortened by $e_U$ and is contained in the one widened by $e_U$. Thus $d<H_-$ admits an involution, and $d>H_+$ excludes every involution provided that admissible permutations preserve angular order within each shell. The latter holds for the recorded accepted windows by the all-angle enumeration. In numerical comparisons we left $10^{-10}$ radians of clearance. All observed errors lie among 152,310 windows in the ambiguous band. The diagnostic uses identities and was developed after the outcomes. It cannot replace the anonymous predictor in a prospective test.
+
+\subsection{One digital stain for the whole movie}
+An exploratory alternative uses particle identity at preparation. Choose any outer sentinel at frame zero and mark it 0. Mark the next $\lfloor(m-1)/2\rfloor$ outer occupants in angular order 1, and all other occupants 2. Carry the marks throughout the trajectory. At each registration compare the number of $0\to1$ and $1\to0$ substitutions. For a pure outer shift by $j$ slots the difference is the indicator that $j$ lies in the marked arc minus the indicator for $-j$. It is nonzero exactly for the noninvolutive shifts. A nonzero value certifies a long cycle even without that prior because a permutation of order two gives a symmetric table. To certify against every rotation require a nonzero result on every admitted permutation. Under angular-order preservation, identifying the sentinel alone also determines a shift once the registered sites are known. We claim no unconditional optimality for three colors here.
+
+On the retained films, one such frame-zero choice, checked also for all anchors, gave all seven primary positives, compared with expected $0.97$ certificates for iid uniform trits (enumerate $3^N$ colorings). It also captured all 124,324 overlapping positives in the four accepted groups. In the two excluded groups it missed 30,419 and 23,610 respectively. These are retrospective computations from the recorded positions and assignments, not a new staining experiment. The shift model helps explain their success and failure. Nothing about this endpoint observation alone distinguishes one direct rotation from two unresolved moves.

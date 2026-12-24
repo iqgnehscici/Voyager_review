@@ -1,0 +1,52 @@
+\pstart
+\section{A counterexample to a linear variance comparison}\label{s:front}
+
+Can one replace the modulus of S12 by a constant $C$ such that $\Var H\le C\Var T$ on all networks? No. A sharp front can make the color that arrives at a site differ almost always from the class that takes its original label. This effect occurs at a single shared contact, even though all edge rates are steady and symmetric. Here we use $d_*$ as a graph parameter unrelated to the loss rate.
+
+\subsection{A crossing to a bath}
+
+Put color $A$ at one site. Connect it by a single bridge of weight $\rho$ to the root of a connected bath containing only classes $B,C$. When the bridge never fires, both $H$ and $T$ vanish by conservation. Given one firing at time $t$, let $X_*$ be the origin color arriving at $A$ and $Y_*$ the destination color of the original $A$ label. With $p(t)$ the probability of a tag from the bath root lying in $B$ at time $t$ under the bath alone,
+\[
+ \Prob(X_*=B\mid t)=p(t),\qquad
+ \Prob(Y_*=B\mid t)=p(1-t).
+\]
+The portions of the schedule are independent and the tag kernel is symmetric. Whenever the $A$ particle leaves its singleton class, $H^2=\one\{X_*\ne Y_*\}$ and $T^2=\one\{X_*=Y_*\}$. To check this without any restriction on internal exchanges use the table margins. If a $B$ arrives at $A$ and $A$ goes to $C$, one more $C$ goes to $B$ than $B$ to $C$ and the two deficits are equal. If both belong to $B$ the $B$ deficit exceeds the $C$ deficit by one. Interchanging $B,C$ gives the other cases. Thus $|H|,|T|\le1$ for all histories.
+
+Given exactly one firing $t$ is uniform. Write
+\[
+ r_*=\int_0^1[p(t)p(1-t)+(1-p(t))(1-p(1-t))]\dd t .
+\]
+Since $\E H=0$ and $|\E T|\le1-e^{-\rho}$, if $p_1=\rho e^{-\rho}$, $p_+=1-e^{-\rho}$, $p_2=p_+-p_1$, then
+\begin{align}
+ p_1(1-r_*)\le\Var H&\le p_1(1-r_*)+p_2,\notag\\
+ p_1r_*-p_+^2\le\Var T&\le p_1r_*+p_2 .\label{eq:bridge}
+\end{align}
+No assumption of rare changes inside the bath appears.
+
+\subsection{Explicit heat fronts}
+
+Use the binary hypercube in dimension $d_*$ with unit edge weights and root the origin. Give color $B$ to Hamming weights through $\floor{d_* p_*}$, $p_*=(1-e^{-1})/2$. Then
+\[
+ p(t)=\Prob\left\{\Bin\left(d_*,(1-e^{-2t})/2\right)\le\floor{d_*p_*}\right\}.
+\]
+For $t\ne1/2$ the two probabilities at $t$ and $1-t$ approach opposite endpoints. Therefore $r_*\to0$. At $t=1/2+y/\sqrt{d_*}$ the binomial limit gives $\Phi(-y/[{\rm e}\sqrt{p_*(1-p_*)}])$. A Hoeffding bound supplies an integrable $C\exp(-cy^2)$ bound on the integrand in the scaled variable. Using $\int_{\R}2\Phi(t)\Phi(-t)\dd t=2/\sqrt\pi$ gives
+\begin{equation}\label{eq:front}
+ \sqrt{d_*}\,r_*\longrightarrow\frac{2{\rm e}\sqrt{p_*(1-p_*)}}{\sqrt\pi}.
+\end{equation}
+The integral is the expected absolute difference of two independent standard normals by Fubini. With $\rho=1/d_*$, \eqref{eq:bridge} implies that $\Var H/\Var T$ diverges at order $\sqrt{d_*}$. The bath has a macroscopic number of sites contributing to $L$. This is compatible with the vanishing normalized ratio $\Var H/L$.
+
+The construction can have maximum degree three. Use a binary tree of depth $4d_*$ with each edge weight $d_*$ and give color $B$ to levels through $\floor{d_*/2}$. Apart from reflection at the root and the leaves, the root distance evolves as the difference of Poisson processes with rates $2d_*$ and $d_*$. Up to time one, reaching a leaf has probability at most $\Prob(\Pois(3d_*)\ge4d_*)$. The root correction for the unconstrained walk is the running negative minimum of the biased difference, whose tail at level $j$ is at most $2^{-j}$ by the elementary biased walk hitting probability. At fixed $t$ the distance divided by $d_*$ tends in probability to $t$. This proves the same violation without high degree. It completes the proof of Theorem~\ref{th:angle}.
+
+On the scale $t=1/2+y/\sqrt{d_*}$, the radial limit for $p(t)$ is $\Phi(-y/\sqrt{3/2})$. For a direct dominated-convergence argument, use the Poisson exponential tail for deviations by $|y|\sqrt{d_*}/2$ from the radial drift and the geometric bound for a root correction of that size. On $|y|\le\sqrt{d_*}/2$ this gives an integrable $C\exp(-c|y|)$ bound on the matching probability, including the negligible leaf probability. Thus the counterpart of \eqref{eq:front} is $2\sqrt{1.5/\pi}$.
+
+\lead{Deterministic checks}
+In this example one need not construct exponentially many sites. Uniformize the radial tree process with rate $3d_*$. Step outward with probability $2/3$, inward with probability $1/3$, waiting if the chosen step would leave the tree. Let $b_j$ be the probability of lying in $B$ after $j$ attempts. Given $k$ attempts the independent bridge falls uniformly into one of $k+1$ slots. Hence the contribution to $r_*$ is the probability of $k$ attempts times
+\[
+ \frac{1}{k+1}\sum_{j=0}^k[b_j b_{k-j}+(1-b_j)(1-b_{k-j})].
+\]
+The omitted mass is bounded by the Poisson tail. The same formula for the cube uses rate $d_*$ and outward probability $(d_*-j)/d_*$ at radius $j$. This offers an independent check on the binomial integral. The single-bridge counterexample only excludes a linear bound. It does not prove a logarithmic lower bound.
+
+\lead{T46 results}
+Using $d_*=4^j$, $j=1,\ldots,9$ on the cube and $1,\ldots,5$ on the tree, the last values of $\sqrt{d_*}r_*$ were $1.426136$ and $1.381977$. The respective limits are $1.426078$ and $1.381977$. At these sizes and $\rho=1/d_*$, evaluating the ratio bounds from \eqref{eq:bridge} gives $[357.76,358.51]$ and $[21.90,22.68]$, rounded outward. Both the estimates and checks below use floating point. They are not certified intervals. The large ratio accompanies $\Var H\sim 1/d_*$, so it can occur even while the absolute fluctuations vanish.
+
+The two cube quadratures, of orders $64$ and $128$ on intervals split at distances $0,1,4,10,30$ times $1/\sqrt{d_*}$ from the center, differed by less than $4\times10^{-16}$. Stop at the endpoint if closer. For the tree the Poisson tail was below $8\times10^{-15}$, the weight sum defect below $3\times 10^{-12}$. Radial matrix exponentials at $d_*=4,16$ agreed with the corresponding convolutions to within $3\times10^{-15}$. The conservation identity was checked on 4096 assignments with a singleton $A$ and one through eight remaining sites.

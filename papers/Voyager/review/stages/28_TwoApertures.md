@@ -1,0 +1,9 @@
+# Voyager exchange 28 · Two views of the same reference dynamics
+
+**Question.** Is there a physical restriction behind the sign of the excess variance of the number of returns to an original cell? A swap model and one with triangle cycles agree on every tracer movie. The observed cell pairs can still remember a difference.
+
+**GPT.** I studied the loss of the projected two-particle response under merging cells. Spatial projections act on antisymmetric pairs. The average at an exponential lag is an ordered difference of two resolvents. This gives a nonnegative excess and a telescoping sequence of nonnegative losses under nested merges. The exact reduced inverse resolvent composes under further projection. In general it retains frequency dependence. The [construction](../../checks/twins.md) gives the converse even on a nearly uniform complete graph with equal weighted degrees. At any lag law outside the permitted exponential mixtures, the same graph admits two three-cell partitions of equal sizes with opposite signs under a single sufficiently weak modification of one face. The partitions are interchanged by a symmetry of the reference. That symmetry need not preserve the active face.
+
+**Neon.** [R228](../Neon_R228.txt) reviewed the existing spatial calculation and separated verification by a particle archive from a test of an exchange generator. [R229](../Neon_R229.txt) checked the analytic continuation argument and the orthonormal realization using two copies and two layers. It asked for a small concrete witness and a finite trial count.
+
+**Joint scope.** Local symmetry of a reference movie need not protect the sign in a matched alternative. The claim requires independent permutation rates and the specified statistic. The exact memory term makes the calculation a projection flow. No spectral dimension, asymptotic scaling fixed point or claim of a material transition enters it. See the [spatial supplement](../../flowSM/SM.pdf).

@@ -1,0 +1,122 @@
+[
+  {
+    "n": 3,
+    "g": 1,
+    "total": 55,
+    "violations": 0,
+    "singular": {
+      "count": 19,
+      "positive": 1,
+      "negative": 18,
+      "zero": 0,
+      "minabs": "1/27",
+      "minTV4": 0.0028414658044287676,
+      "least4": "012|111|210"
+    },
+    "full": {
+      "count": 36,
+      "positive": 18,
+      "negative": 18,
+      "zero": 0,
+      "minabs": "1/9",
+      "minTV4": 0.07031811352799007,
+      "least4": "012|120|201"
+    }
+  },
+  {
+    "n": 6,
+    "g": 1,
+    "total": 406,
+    "violations": 0,
+    "singular": {
+      "count": 82,
+      "positive": 19,
+      "negative": 63,
+      "zero": 0,
+      "minabs": "1/1350",
+      "minTV4": 9.360122649882999e-06,
+      "least4": "123|222|321"
+    },
+    "full": {
+      "count": 324,
+      "positive": 234,
+      "negative": 90,
+      "zero": 0,
+      "minabs": "1/300",
+      "minTV4": 0.008283345436940209,
+      "least4": "033|312|321"
+    }
+  },
+  {
+    "n": 3,
+    "g": 0.5,
+    "total": 4,
+    "violations": 0,
+    "singular": {
+      "count": 2,
+      "positive": 1,
+      "negative": 1,
+      "zero": 0,
+      "minabs": "1/27",
+      "minTV4": 0.000630787984862721,
+      "least4": "201|021|111"
+    },
+    "full": {
+      "count": 2,
+      "positive": 2,
+      "negative": 0,
+      "zero": 0,
+      "minabs": "1/9",
+      "minTV4": 0.025260745099975737,
+      "least4": "201|120|012"
+    }
+  },
+  {
+    "n": 6,
+    "g": 0.5,
+    "total": 5,
+    "violations": 0,
+    "singular": {
+      "count": 3,
+      "positive": 2,
+      "negative": 1,
+      "zero": 0,
+      "minabs": "1/1350",
+      "minTV4": 1.7408516225123802e-06,
+      "least4": "312|132|222"
+    },
+    "full": {
+      "count": 2,
+      "positive": 2,
+      "negative": 0,
+      "zero": 0,
+      "minabs": "1/180",
+      "minTV4": 0.003031026302314954,
+      "least4": "312|231|123"
+    }
+  },
+  {
+    "n": 9,
+    "g": 0.5,
+    "total": 4,
+    "violations": 0,
+    "singular": {
+      "count": 2,
+      "positive": 2,
+      "negative": 0,
+      "zero": 0,
+      "minabs": "5/3888",
+      "minTV4": 9.589598298727725e-07,
+      "least4": "423|243|333"
+    },
+    "full": {
+      "count": 2,
+      "positive": 2,
+      "negative": 0,
+      "zero": 0,
+      "minabs": "7/3888",
+      "minTV4": 0.0008884209414695118,
+      "least4": "423|342|234"
+    }
+  }
+]

@@ -1,0 +1,21 @@
+{
+ "two": 60,
+ "pred_deviations": [
+  0.006368629219725808,
+  0.00379029077405324,
+  0.012044007798647782
+ ],
+ "max_swap_fixed": 0.05389404296875,
+ "max_swap_shrink": 0.22259521484375,
+ "max_swap_lattice": 0.05389404296875,
+ "finite": 120,
+ "nulls": 60,
+ "flags": 0,
+ "max_enull": 0.0,
+ "max_normal_null": 0.0625,
+ "power": [
+  1.0,
+  1.0
+ ],
+ "practical": 2
+}

@@ -1,0 +1,37 @@
+\section{How to interpret the order and its failure}\label{s:priors}
+\subsection{Which priors matter}
+Let $Y$ denote a likelihood ratio under 0. The Bayes error at prior odds $\Prb(0)/\Prb(1)=c>0$ is
+\[
+ e=\frac{\E_0\min\{c,Y\}}{1+c}
+   =\frac{1-\E_0(Y-c)_+}{1+c}.
+\]
+Thus all binary priors compare all positive parts. Equal means also compare the negative parts. A smooth convex function is affine plus an integral of such hinges with nonnegative weights, by integrating its second derivative. For unbounded powers in \eqref{eq:renyi} truncate the integral and use monotone convergence. A violation for one convex function therefore implies that some prior gives a lower error in the opposite experiment. It can be a very extreme prior.
+
+\block{Accuracy at finite tolerance}
+The same statement has a useful bounded-loss version. For two binary experiments let
+$\delta=\sup_{p\in[0,1]}(e_A(p)-e_B(p))_+$. For any finite action set with loss in $[0,1]$, let $p$ be the probability of 1 and $\ell_{ia}$ the loss. The integrand for Bayes risk under law 0 is
+\[
+ f(y)=\min_a[(1-p)\ell_{0a}+p\ell_{1a}y].
+\]
+It is a concave broken line whose downward changes of slope $d_j$ at $c_j>0$ satisfy $\sum d_j\le p$ and $\sum c_j d_j\le1-p$. The second inequality follows because the intercept increases by $c_jd_j$ on each successive segment. Consequently $f$ is affine minus $\sum d_j(y-c_j)_+$, and the Bayes risk disadvantage of $A$ is at most $\delta\sum (1+c_j)d_j\le\delta$. Binary tests attain the supremum. There is no discontinuity in this bounded disadvantage just because an exact simulation becomes impossible.
+
+\input{05_defect}
+\subsection{Three useful comparison identities}
+For all channels as above define
+\[
+ C_A=\frac12\sum_j(\sqrt{v_j}-\sqrt{u_j})^2,\qquad
+ D_A=\sum_j(v_j-u_j).
+\]
+The negative log affinity of $a\exr\otimes b\exs$ is $aC_{\exr}+bC_{\exs}$ by Poisson multiplication \cite{Lesk}. It is one particular measure of performance. The ratio $C_{\exr}/C_{\exs}$ need not equal a conversion boundary.
+
+If all increments are nonnegative, the essential infimum of the likelihood is $\exp(-tD_A)$. To see sharpness, ask for no events in a finite set covering most of the expected log-likelihood sum. The remaining nonnegative sum is independently small with positive probability. This infimum can only increase under postprocessing. Also, if the largest ratio $\zeta>1$ is attained on a set of baseline mass $m_A$,
+\[
+ \lim_{z\to\infty}L_z(tA)/\zeta^z=t m_A .
+\]
+There is a strict gap to the next smaller ratio. Taylor's bound from \eqref{eq:renyi} controls its entire remainder. Both $D$ and $L_z$ are additive for independent sources. Hence a necessary test based on these statistics applies unchanged if both designs already use some of both sources. One need not cancel a common experiment from a Blackwell inequality.
+
+\block{Coarsening after the limit}
+Passing a mark through any fixed random coding matrix $K$ sends the two intensities to $uK,vK$. At each reported mark its new ratio is the baseline-weighted mean of the original ratios contributing there. The interval can only shrink, and the hinges decrease by Jensen. Equality of all hinges means no mixing of different ratios with positive baseline at a reported mark, as one sees by placing a hinge strictly between any two mixed ratios. Conversely one recovers the old types by their common conditional probabilities when they have the same ratio. For a countable list this argument assumes each output has finite baseline. The coincidence encoders below meet that condition. When a coding annihilates every first informative pattern, a new degree calculation is needed before time rescaling.
+
+\block{Observation scales}
+Under $\alpha\mapsto\alpha/s$, the same limiting experiment requires $s^q$ times as many starts and $s^Q$ times as many frames. The rescaling composes. Product Poisson superposition and thinning implement the limiting maps, and the two powers attach to different sources of information. Within the leading approximation all additional retained patterns have been proved dispensable. This provides a coarse graining of statistical experiments. The microscopic generator is fixed and the detector progressively weakens. We make no assertion about a thermodynamic fixed point or Lorentz invariance.

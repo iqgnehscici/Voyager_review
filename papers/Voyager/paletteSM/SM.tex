@@ -1,0 +1,45 @@
+\documentclass[11pt,a4paper]{article}
+\newcommand{\secmark}{S}
+\newcommand{\headkind}{Supplemental Material}
+\newcommand{\runningtitle}{Timing anonymous observations of exchange}
+\input{../shared/layout}
+\fancyfoot[L]{\footnotesize\sffamily\color{graytext}Voyager \enspace / \enspace 16 December 2026 \enspace / \enspace Research draft}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\KL}{D_{\mathrm{KL}}}
+
+\newcommand{\HH}{\mathsf H}
+\newcommand{\Poi}{\mathrm{Pois}}
+
+\newcommand{\al}{\alpha}
+\newcommand{\F}{\mathcal F}
+\newcommand{\est}{\widehat}
+\newcommand{\rr}{\mathcal R}
+\newcommand{\nZ}{\mathbb Z}
+\begin{document}
+\cover{Supplemental Material}{When Fast Exchanges Hide\\Collective Motion}{Anonymous tables, fixed and adaptive delays, error controls and physical scope}
+Each measurement compares registered sites in two frames. The observer loses the site coordinates after producing a table of color changes. The inference problem is to separate a single event involving at least three sites in a cycle from a succession of ordinary exchanges. Our sharp cost statements specify what is supplied to the observer, whether the observation time is tunable, and which systems occur in the worst case.
+{\small\setlength{\parskip}{0pt}\tableofcontents\par}
+\block{How to use this supplement}
+S1--S7 derive the prices and the stopping rule. S8--S10 give finite rules and their prospective checks. S11--S14 treat the effect of spatial addition, background events, and what could be identified with exact population laws. S15--S17 keep finite measurement, continuous trajectories and optical data distinct. The final section is a guide to reproducing the results. Physical rates in the clock models are specified inputs. The simulations and archive have no part in proving the asymptotic theorems.
+\clearpage
+\input{01_model}
+\input{02_trace}
+\input{03_pool}
+\input{04_host}
+\input{05_lower}
+\input{06_pilot}
+\input{07_fast}
+\input{08_general}
+\input{09_trials}
+\input{10_finite}
+\input{11_integer}
+\input{12_floors}
+\input{13_characters}
+\input{14_lags}
+\input{15_precise}
+\input{16_brownian}
+\input{17_optical}
+\input{18_reproduce}
+\bibliographystyle{apsrev4-2}
+\bibliography{../shared/references}
+\end{document}

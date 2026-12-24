@@ -1,0 +1,55 @@
+\section{A failed forecast and its independent retest}\label{sec:trials}
+The checks here use event simulations on single connected weighted hosts. There is no decomposition into autonomous four-site cells. We know the fixed rate matrix and the tested location. Every diagnostic is conditional on the selected graph, not averaged over a population of graphs.
+
+\subsection{Test D. Hosts and calibration}
+Use $x=.25$, $n=16,32,64,128,256$, placements $j=0,1$ on the first or last triple. Construct the three families below with PCG64 seed $161212000+1000n+10t$, $t=1,2,3$ in order. Weights for repeated edges add.
+\begin{enumerate}
+ \item A ring with unit nearest and $.35$ second-neighbor weights.
+ \item Five consecutive groups with sizes differing by at most one, larger groups first. Within each group join a cycle of weight $.65$. Each vertex draws a rate uniformly in $[.05,.65]$ and then another vertex of its group uniformly to receive that edge. Join the first vertices of the five groups in a cycle with weight $.12$. Draw $\lfloor n/4\rfloor$ pairs uniformly with replacement from the lexicographic list of all intergroup pairs and add $.16$ to each.
+ \item Draw independent uniform positions in the unit square. Use the undirected union of four nearest neighbors and the minimum spanning tree. For Euclidean length $d$ the rate is $.6\exp(-\sqrt n\,d)+.08$.
+\end{enumerate}
+Add two unit triangles on the first and last triples. Change only one at a time. The precise edge lists are retained.
+
+Compute $b,b_2$ and $\Delta_f$ from $L$, with the scalar algorithm above and a small-size comparison to the lifted trace. Approximate only $u_2$ by $2^{18}$ independent reference permutations per host. At $n\le32$ compare to the direct unordered-pair trace. The largest discrepancy was 1.61 standard errors or less. The analogous check for $b$ across all sizes, unused for calibration, gave at most 2.46. Propagate the estimate of $u_2$ to \eqref{eq:V} and the threshold. For the effect of the nuisance error on the reference mean of $Q$ at fixed coefficients, note $\partial V/\partial u_2=(3,1,1,-1)$. We save the corresponding one-standard-error shift divided by $\In_f$ in \ttt{area_forecast.csv}. No test history enters these inputs.
+
+\subsection{Paired event histories and error control}
+Use \texttt{mt19937\_64} seeds $182600000+100000n+10000t+1000s+100j$, with stages $s=0,1,2$ for calibration, validation of shifts, and error cohorts. Stage zero uses $j=0$ once. Draw exponentially spaced events with the total hazard. For a pair of histories share every residual swap, use three further unit clocks for reference swaps and two independent unit clocks for alternative rotations, and share the fresh paints. Each marginal is correct. Coupling reduces the noise of a difference and is never available to a decision rule.
+
+Archive the input graphs, calibrated moments and thresholds and check their SHA-256 digests before running the test. At stage one take $2^{18}$ independent pairs per host and location. Compare predicted mean shifts of $F,J^2,Q$ with the paired estimates. A normal-reference screen at family level $.01$ uses $\Phi^{-1}(1-.005/90)$ standard errors, with no formal coverage claim for nonnormal tails. Save marginal 95\% normal intervals as well. None of the 90 discrepancies exceeded the screen, maximum $|z|=2.726$ rounded. For the variance prediction the ratios were as follows.
+\begin{center}\small
+\begin{tabular}{rrr}\toprule
+$n$ & $\In_f/\widehat{\var}_0 Q$ & $\In_f/\widehat{\var}_f Q$\\\midrule
+16&.345--.500&.333--.480\\
+32&.536--.629&.510--.611\\
+64&.618--.746&.585--.736\\
+128&.762--.866&.747--.859\\
+256&.857--.928&.842--.927\\\bottomrule
+\end{tabular}
+\end{center}
+All six final reference values were inside $[.8,1.2]$. At $n=16$ the approximate variances are too small. A correct mean shift cannot compensate for this.
+
+For stage two at $n=16$ generate 4096 independent paired cohorts per graph and site choice. Use $R=\lceil4\crit^2/\In_f\rceil$ with the midpoint threshold, including the estimated $u_2$. Estimate the two error probabilities separately. For $j_*$ errors in $M_*=4096$ cohorts the endpoints are the $\alpha_*/2$ and $1-\alpha_*/2$ beta quantiles with parameters $(j_*,M_*+1-j_*)$ and $(j_*+1,M_*-j_*)$ respectively, with endpoints zero or one at the extremes. Here $\alpha_*=.01/12$ gives simultaneous coverage at least $.99$ by the union bound under binomial sampling. Pairing across the two hypotheses does not invalidate it. Success requires all intervals inside $[.05,.15]$, rejection requires at least one interval wholly outside it. Other outcomes are inconclusive. Every one of the twelve intervals lay above $.15$. Estimates ranged from $.1853$ to $.2344$, with the smallest lower endpoint above $.165$. We retain this failure.
+
+\begin{figure}[htbp]
+ \centering\figfile{area_check}
+ \caption{Two distinct checks. (a) Full-law divergence divided by the leading prediction on the connected network of Section~\ref{sec:witness}. Lines give the average over four designated alternatives, shading spans their range. (b) D2 uses six new graph--location pairs on irregular networks. At each pair the two side-by-side sets of points are false detection and miss. Bars give simultaneous 99\% binomial intervals within each rule. The band is the prescribed acceptance region. R, G, S denote ring, grouped and spatial hosts. The two placements are distinguished by 1 and 2.}
+ \label{fig:held}
+\end{figure}
+
+\subsection{Test D2. A forecast fixed on new hosts}
+After the failure we fixed \ttt{AREA_FOURTH.md} and \eqref{eq:R4}. Retain $n=16$ and $x=.25$. Use independent host seeds $161312000+1000n+10t$. On the ring multiply each base edge rate by an independent uniform factor in $[.8,1.2]$ in lexicographic order before adding the two protected triples. All three hosts changed. Compute $u_2$ and both variances from the specified rates. The maximum discrepancy of \eqref{eq:charsfour}, the quadratic mean and variance and the permutation check versus enumeration on four through six sites was $7.68\times10^{-15}$ or less, normalized as in test A. Store the predictions and hashes before sampling. The comparator uses the very same exact nuisance value and quadratic score, but the original budget and midpoint threshold. Use seeds $282700000+10000t+100j+h$ with $h=0,1$ for comparator and corrected rule. Generate 4096 paired cohorts separately for each. The simultaneous interval criterion applies separately to each rule.
+
+\begin{table}[htbp]\centering
+\caption{Independent D2 cohorts. Each count has denominator 4096. FP is false detection and FN is a miss. Each row uses a known possible location, not a search over a network.}
+\begin{tabular}{llrrr rrr}\toprule
+&&\multicolumn{3}{c}{Original variance}&\multicolumn{3}{c}{Four-particle variance}\\
+Host & Triple & $R$&FP&FN&$R$&FP&FN\\\midrule
+Ring & First &10,597&715&714&21,437&411&386\\
+&Last &14,760&729&755&29,777&418&418\\
+Groups &First &5,320&917&912&15,413&410&404\\
+&Last &4,019&947&955&11,714&408&368\\
+Spatial &First &881&854&932&2,291&406&356\\
+&Last &2,173&874&857&5,513&410&393\\\bottomrule
+\end{tabular}\label{tab:d2}
+\end{table}
+The comparator again failed all twelve error checks, with estimates $.1743$--$.2332$. This rules out nuisance Monte Carlo error as a sufficient explanation. The finite-variance rule passed all twelve, with estimates $.0869$--$.1021$ and every simultaneous interval contained in $[.0728,.1188]$. The largest absolute standardized discrepancy in the cohort mean check was below $1.79$. In both columns, using the finite moment calculation as a diagnostic, the predicted to observed cohort-variance ratios ranged from $.9568$ to $1.0541$ to outward rounding. D2 used 154,624,000 comparator and 352,849,920 corrected paired releases. The test validates the stated tolerance for a particular approximation on these simulated systems. Values above $.10$ are visible in the corrected column. A finite guarantee for a prescribed error would require an additional bound such as \eqref{eq:berry} or direct tail control.

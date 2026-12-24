@@ -1,0 +1,18 @@
+2026-12-23T13:32:12+00:00 HS55 dev 1 synthetic panels
+2026-12-23T13:32:28+00:00 HS55 dev 11 synthetic panels
+HS55 dev half_n2_1 [('cage', 0.73103), ('group', 0.66293), ('raw', 4.20313)]
+HS55 dev half_n2_2 [('cage', 0.72418), ('group', 0.66141), ('raw', 2.84026)]
+HS55 dev half_n2_4 [('cage', 0.70422), ('group', 0.66327), ('raw', 0.84552)]
+HS55 dev jump_2.5 [('cage', 6.02811), ('group', 1.36341), ('raw', 3.59317)]
+HS55 dev jump_4.0 [('cage', 11.14508), ('group', 2.03473), ('raw', 7.82926)]
+HS55 dev private [('cage', 0.73209), ('group', 0.66293), ('raw', 0.66925)]
+HS55 dev strong_n2_4 [('cage', 0.95388), ('group', 0.62525), ('raw', 1.58627)]
+2026-12-23T13:32:33+00:00 HS58 dev 1 synthetic panels
+2026-12-23T13:32:48+00:00 HS58 dev 11 synthetic panels
+HS58 dev half_n2_1 [('cage', 0.73508), ('group', 0.66183), ('raw', 4.30314)]
+HS58 dev half_n2_2 [('cage', 0.73056), ('group', 0.6622), ('raw', 2.84612)]
+HS58 dev half_n2_4 [('cage', 0.70906), ('group', 0.66272), ('raw', 0.84251)]
+HS58 dev jump_2.5 [('cage', 6.13926), ('group', 1.38936), ('raw', 3.66147)]
+HS58 dev jump_4.0 [('cage', 11.19786), ('group', 2.04324), ('raw', 7.846)]
+HS58 dev private [('cage', 0.73851), ('group', 0.66183), ('raw', 0.66788)]
+HS58 dev strong_n2_4 [('cage', 0.95045), ('group', 0.63438), ('raw', 1.58042)]

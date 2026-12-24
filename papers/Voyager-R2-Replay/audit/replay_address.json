@@ -1,0 +1,39 @@
+{
+  "python": "3.11.15 | packaged by conda-forge | (main, Mar  5 2026, 16:59:26) [Clang 19.1.7 ]",
+  "tasks": [
+    {
+      "task": "address/address_test first",
+      "seconds": 0.942
+    },
+    {
+      "task": "address/address_test last",
+      "seconds": 47.669
+    },
+    {
+      "task": "address/address_plot",
+      "seconds": 12.221
+    }
+  ],
+  "inputs": [
+    "results/address/T044_first.npz",
+    "results/address/T044_last.npz",
+    "results/address/T056_first.npz",
+    "results/address/T056_last.npz",
+    "results/aperture/population.csv",
+    "results/aperture/risk.csv"
+  ],
+  "comparison": {
+    "identical": [
+      "results/address/batches.csv",
+      "results/address/calibration.csv",
+      "results/address/decisions.csv",
+      "results/address/forecast.json",
+      "results/address/forecast.sha256",
+      "results/address/starts.csv",
+      "figures/rank_transfer.pdf",
+      "figures/rank_transfer.png"
+    ],
+    "different": [],
+    "new": []
+  }
+}

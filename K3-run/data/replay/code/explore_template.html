@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="zh-Hans"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<title>从三颗球到一杯玻璃 · Voyager-R2</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f7f6f1;color:#112d40;font:16px/1.64 -apple-system,BlinkMacSystemFont,"PingFang SC","Noto Sans SC",sans-serif;--line:#cedad8;--ink:#112d40;--text:#415869;--teal:#006c68;--rust:#b64220;--sky:#335c98;--gold:#dfa333;font-variant-numeric:tabular-nums}main{width:min(1080px,93%);margin:auto;padding:18px 0 40px}header,.between,.choices,nav,.legend,.key{display:flex;align-items:center;gap:10px;flex-wrap:wrap}header,.between{justify-content:space-between}header{border-bottom:1px solid var(--line);padding:5px 0 14px}header strong,small,.eyebrow{font-size:13px;letter-spacing:.055em}header strong{letter-spacing:.15em}a{color:var(--teal);text-decoration:underline;text-underline-offset:3px}nav{margin:21px 0 28px}nav button{font-weight:600;padding:9px 18px}.slab{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:start}.box,.read{background:white;border:1px solid var(--line);border-radius:12px;padding:22px}.read{background:#e5f1ed;border-color:#c2dbd5}.read p:last-child,.box p:last-child{margin-bottom:0}h1,h2,h3,p{margin:0 0 12px}h1{font-family:"Songti SC","Noto Serif CJK SC",serif;font-size:clamp(26px,3.8vw,39px);line-height:1.3;font-weight:700;letter-spacing:-.02em}h2{font-size:19px}h3{font-size:16px}.eyebrow{font-weight:700;color:var(--teal);margin-bottom:10px}.lead{max-width:880px;margin-bottom:24px;color:var(--text);font-size:17px}button,select{cursor:pointer;background:white;border:1px solid #c5d2d2;color:inherit;font:inherit;font-size:14px;border-radius:7px;padding:7px 13px;text-align:center}button[aria-pressed=true],.action{background:var(--ink);color:white;border-color:var(--ink)}button:hover{box-shadow:0 0 0 2px #91b2b0}button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #cf732a;outline-offset:4px}select{max-width:100%}input[type=range]{accent-color:var(--teal);width:100%;margin:8px 0 3px}.choices{gap:6px;margin:0 0 17px}.desc,details,.src,footer{color:var(--text);font-size:14px}summary{font-weight:600;cursor:pointer;color:var(--ink)}details,.src,footer{border-top:1px solid var(--line);padding:15px 0 0;margin-top:18px}details[open] summary{margin-bottom:10px}footer{font-size:13px}.nums{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;padding:0 0 4px;margin:12px 0}.nums b{font-size:clamp(22px,2.9vw,32px);display:block;color:var(--teal);letter-spacing:-.035em;line-height:1.4}.nums span{font-size:13px;color:var(--text)}.rule{border-top:1px solid var(--line);margin:21px 0}.legend,.key{gap:18px;font-size:13px;color:var(--text)}i.mark{display:inline-block;width:11px;height:11px;border-radius:2px;vertical-align:middle;margin-right:5px;background:var(--teal)}i.turn{background:var(--rust)}.hero{color:var(--teal);font-weight:600;margin-top:7px}.fine{font-size:13px;color:var(--text)}.balls{display:flex;gap:5px;align-items:center}.balls span,.tile{display:inline-grid;place-items:center;width:26px;height:26px;line-height:1;font-size:13px;font-weight:600;color:white;border-radius:30px}.A{background:#a83f20}.B{background:#285693}.C{background:#00736d}.D{background:#54697a}.stacks{margin:10px 0}.probrow{display:grid;grid-template-columns:auto 1fr 62px;gap:12px;align-items:center;border-top:1px solid #e8ebea;padding:9px 0}.probrow:last-child{border-bottom:1px solid #e8ebea}.track{position:relative;background:#eef3f3;height:9px;border-radius:2px;margin:3px 0}.fill{height:100%;min-width:0;background:var(--teal);border-radius:2px}.turnfill{background:var(--rust)}.right{text-align:right;color:var(--teal);font-size:13px;line-height:1.5}.right span{color:var(--rust)}.space{margin-top:20px}.mini{display:flex;gap:6px;align-items:center;margin:8px 0}.mini small{min-width:40px;color:var(--text);font-weight:500}.tile{width:33px;height:33px;border-radius:6px;font-size:14px}.formula{font:500 16px/1.5 Georgia,serif;border-left:2px solid var(--teal);padding:5px 0 5px 15px;overflow-wrap:anywhere}.gridbox{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:10px 0}.matrixCell{display:flex;align-items:center;justify-content:center;padding:7px;border:1px solid #dbe8e3;border-radius:6px;font:16px Georgia,serif}.chip{color:#a73818;font-size:13px;font-weight:650;background:#fff2e9;padding:1px 8px;border-radius:5px}.hint{padding:12px 0;font-size:14px;color:var(--text)}.scorechart{display:grid;gap:4px;margin-bottom:11px}.srow{position:relative;display:grid;grid-template-columns:68px 1fr 69px;width:100%;align-items:center;gap:8px;font-size:14px;text-align:right;padding:6px 10px;border:1px solid transparent;background:transparent}.srow[aria-pressed=true]{color:var(--ink);background:#e5f1ed;border-color:#bad8d0}.srow .track{height:13px;background:#e5ebec}.srow .track:after{content:"";position:absolute;left:3.333%;top:-3px;bottom:-3px;border-left:1px dashed #bd5024}.cells30{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;margin:12px 0}.dot{border-radius:5px;text-align:center;background:#f1f4f3;padding:7px 1px 4px;color:#32495a;font-size:13px;border:1px solid #e1e9e6}.dot.win{border:2px solid var(--teal);padding:6px 0 3px;background:#e0f2ed;color:#005451}.dot.truth{outline:2px dashed var(--rust);outline-offset:-5px;font-weight:700}.dot .meter{display:block;margin:6px 4px;position:relative;height:6px}.meter:before{content:"";position:absolute;top:-2px;bottom:-2px;width:1px;background:#8e9fa6;left:50%}.meter i{height:6px;position:absolute;display:block;top:0;background:var(--teal)}.meter i.minus{background:#8095a6}.navnum{display:flex;gap:7px;align-items:center}.navnum button{font-size:17px;padding:2px 10px}.navnum select{padding:5px}.center{color:var(--teal);font-weight:bold}.reading{max-width:850px}.unit{padding-top:6px}output{font-weight:bold;color:var(--teal)}.slot{font-size:13px;color:#435967}.sectiontag{display:inline-block;font-size:14px;background:#ddecdf;color:#095650;border-radius:5px;padding:3px 9px}noscript{color:#9e3510}section[hidden]{display:none!important}
+@media(max-width:800px){.slab{grid-template-columns:1fr;gap:15px}main{width:min(640px,93%);padding-top:8px}.box,.read{padding:17px}header strong,header a{font-size:12px}nav{margin:15px 0 20px;gap:5px}nav button{font-size:13px;padding:6px 9px}.lead{font-size:15px}.eyebrow{font-size:12px}.nums{gap:5px}.nums b{font-size:24px}.nums span{font-size:12px}.probrow{gap:6px;grid-template-columns:auto 1fr 62px}.balls span{width:21px;height:21px}.balls{gap:3px}.tile{width:28px;height:28px}.mini{gap:4px}.srow{grid-template-columns:59px 1fr 68px;gap:5px;padding:6px}.choices{gap:5px}.choices button{padding:6px 10px}}
+</style></head>
+<body><main>
+<header><strong>VOYAGER　/　R2</strong><a href="START.html">返回研究目录</a></header>
+<nav aria-label="切换演示"><button data-tab="dye" aria-pressed="true">01　改颜色</button><button data-tab="cells">02　换分区</button><button data-tab="glass">03　找配对</button></nav>
+<noscript>本页在本地计算，需要启用 JavaScript。也可以直接打开<a href="guide/Guide.pdf">中文精读讲义</a>。</noscript>
+<section id="dye">
+<div class="eyebrow">01　/　可手算的三位置模型</div>
+<h1>录像里看不出的差别，一张照片能看见吗？</h1>
+<p class="lead">初始三颗球依次排成 A、B、C。第一组每次交换两颗。第二组把部分交换换成等概率的顺转和逆转。在两组中单独追踪一颗球，看到的轨迹分布完全相同。试试把 B 和 C 区分开。</p>
+<div class="slab"><article class="box">
+<h2>你允许相机记录什么？</h2>
+<div id="dyec" class="choices"><button data-v="2">只认 A，另外两颗同色</button><button data-v="3">三种颜色同时可见</button></div>
+<label for="lag" class="between"><strong>等待时间 wt</strong> <output id="lagv" for="lag"></output></label>
+<input id="lag" type="range" min="0" max="200" value="60" step="1"><div class="between fine"><span>刚放开</span><span>2 个时间单位</span></div>
+<div class="space between"><label for="rho"><strong>替换比例</strong></label><select id="rho"><option value="1">全部轮转</option><option value=".5">一半轮转</option><option value="0">不替换</option></select></div>
+<div class="read space" aria-live="polite"><small>两组等可能时，一张照片的最小误判率</small><div class="nums" style="display:block"><b id="risk"></b></div><div id="why"></div></div>
+</article><article class="box">
+<div class="between"><h2>可能拍到的顺序</h2><small>每根条最长为 100%</small></div>
+<div class="legend"><span><i class="mark"></i>普通交换</span><span><i class="mark turn"></i>替换后</span></div>
+<div id="laws" class="stacks"></div>
+<p class="desc" id="caption"></p>
+</article></div>
+<details><summary>概率怎么算？为什么这里和论文的 0.86% 不一样？</summary>
+<p>每条边的交换率为 w。换掉比例 ρ 后，边上的剩余速率为 (1−ρ)w，两个方向的轮转各以 ρw 发生。令 a = exp(−3wt)，b = exp(−6(1−ρ)wt)。初始顺序的概率为 (1+4a+b)/6，每个交换顺序的概率为 (1−b)/6，每个轮转顺序的概率为 (1−2a+b)/6。相机若分不清 B 和 C，就把相应两行相加。两种机制的 b 项完全抵消。</p>
+<p>若 p、q 为相机观测的两组分布，则最小误判率为 ½∑ min(pᵢ,qᵢ)。本例只有三颗球。论文的 0.8614% 来自另一个有 144 个位置、包含前后洗牌的特定程序，比较的是已知普通交换和已知纯轮转。不能直接从这里的三颗球外推该数字。</p>
+</details>
+<p class="src"><a href="stats/TimeTags.pdf">三位置公式</a>　·　<a href="mixing/Mixing.pdf">主稿 M3</a>　·　<a href="mixsm/MixingSM.pdf">144 个位置的有限求和</a></p>
+</section>
+
+<section id="cells" hidden><div class="eyebrow">02　/　M3 定理中的一次空间重分组</div>
+<h1>面积都消失了，为什么实验代价还能差这么多？</h1>
+<p class="lead">每个旧格先单独洗匀。把三个旧格中的位置重新分给三个等大的新格，只保留一次终点转移表。每行的六块代表六份等量位置，字母标出原来的格子。</p>
+<div class="slab"><article class="box">
+<h2>新格怎么取位置？</h2>
+<div id="cellc" class="choices"><button data-v="0">原样</button><button data-v="1">少量交叉</button><button data-v="2">只保留一格</button><button data-v="3">均匀交叉</button></div>
+<div id="slots"></div>
+<div class="rule"></div><h3>交叠矩阵 M <small class="desc">　行是新格，列为原来的 A、B、C</small></h3>
+<div class="gridbox" id="matrix"></div>
+<div class="between"><label for="celln">旧格容量 n</label><select id="celln"><option>6</option><option>12</option><option>24</option><option selected>48</option><option>96</option><option>192</option></select></div>
+<p class="hint" id="portions"></p>
+</article><article class="box">
+<div class="nums" id="cost" aria-live="polite"></div>
+<div id="costnote" class="read"></div><div class="rule"></div>
+<h3>三个数字各自回答什么？</h3>
+<p class="desc">有向面积增益是交叠矩阵在去均值平面上的行列式。最低阶数告诉我们，至少要同时看几颗，才可能在每次制备中观察到差别。代价阶计算的是达到固定误差所需的独立制备次数。</p>
+<p class="desc">相同的零面积增益有两种来源。保留一条方向和抹掉两条方向后，最早出现差别的都是四阶统计量，衰减却不同。这里每次只保留改分区后的转移表，仍保存原始身份时问题就变了。</p>
+</article></div>
+<details><summary>这里怎样体现粗粒化和重整化的思想？</summary><p>每次重分组都诱导一个对转移表概率分布的精确变换。若先洗匀再换格，连续两次操作要把两个概率转移核相乘。只把两张交叠矩阵相乘会漏掉每步无放回抽取产生的涨落。三个旧格人数之和固定，去掉这个方向后剩两个空间差。重分组留下的独立方向数就是中心化秩。</p><p>代价结论限于一次固定有理比例的交叉、相容的格容量序列、已校准的两种假设和固定的非平凡误判目标。表里的 n²、n⁴ 不是恢复时间、物理量纲或有限样本最优次数。这里也未论证任意系统的 Wilson 固定点。</p></details>
+<p class="src"><a href="guide/Guide.pdf">讲义第 7 章</a>　·　<a href="mixsm/MixingSM.pdf">M3 补充材料第 11、12 节</a></p></section>
+
+<section id="glass" hidden><div class="eyebrow">03　/　K3 · G10　公开分子动力学档案的留出检验</div>
+<h1>只看 A 类粒子，能找回同一轮里的 B 类吗？</h1>
+<p class="lead">从同一份 4,096 粒子的位置出发，换初速度重复 30 次。把两类粒子分别按移动快慢排序，汇总成空间图。打乱 B 图的编号。每张 A 图在 30 张 B 图里独立选出得分最高的一张。改变格子大小，看看结果。</p>
+<div class="slab">
+<article class="box">
+<div class="between"><h2>全部留出记录</h2><div id="tempc" class="choices"><button data-v="044">冷组 0.44</button><button data-v="056">暖组 0.56</button></div></div>
+<div class="between desc"><span>全盒格子总数</span><span>点击一行，查看同位置配对率</span></div>
+<div id="scales" class="scorechart"></div>
+<p class="fine">虚线是随机猜中的 1/30。每组有 32 份独立起点，每份 30 次查询。配对率对并列第一的候选按均匀随机选择计分。</p>
+<h3>在每边 4 格的原定尺度做对照</h3>
+<div id="ctlc" class="choices"><button data-v="last_4_none">同位置</button><button data-v="last_4_near">B 平移一格</button><button data-v="last_4_far">B 对角移半盒</button><button data-v="speed_4_none">只看初速</button></div>
+<div id="overall" class="read" aria-live="polite"></div>
+<p class="hint" id="whyglass"></p>
+</article>
+<article class="box">
+<div class="between"><h2>自己核对一次选择</h2><span class="chip" id="panelid"></span></div>
+<div class="between"><span id="now" class="desc"></span><div class="navnum"><button id="prev" aria-label="上一张 A 图">‹</button><select id="launch" aria-label="要查询的 A 图"></select><button id="next" aria-label="下一张 A 图">›</button></div></div>
+<p class="space desc">下面是 30 张匿名 B 图的编号。条形从中心向右为正分，向左为负分。单行按最大绝对值缩放。<strong>点任意编号查看原始内积。</strong></p>
+<div class="cells30" id="candidates"></div>
+<div class="between"><span class="desc">实框标第一名，虚框标揭晓的答案</span><button id="reveal" class="action">揭晓答案</button></div>
+<div class="space hero" id="judge" aria-live="polite"></div>
+<p class="desc" id="point"></p><p id="single" class="fine"></p>
+</article>
+</div>
+<details><summary>这次能说明什么？为什么最细的格子反而失效？</summary>
+<p>每一类粒子都在自己的种类中按位移平方排名，按初始位置分到 m × m × m 个格子。对每个格子的排名之和，减掉 30 次制备的平均值，再将两类的格图取内积。表中保存了同一正倍数放大后的整数分数。每行只挑最高分，不需要凑成一一对应。由另外保留的答案表判定对错。采用公布的面板顺序，每组固定展示首份起点，左侧统计始终使用全部 32 份。</p>
+<p>取同一起点的任意两次制备，把每格两类粒子百分位名次的总和相减，各格的差平方后相加，再对所有制备对取平均，得到 W。随机重新配对保留了每一类各自的全部记录，去掉了两类在同一轮中的联系。损失比例用所有面板的损失之和除以原 W 之和。</p><p>只分一格时，全部名次之和不变。分得很细时，同一小格里可能根本没有两类粒子，内积失去作用。因为格子边界和算法都规定好了，这只能说明此内积读法的局限，不能用来证明更精细的观测本身丢掉了信息。细粒度原始记录仍可重新汇总。</p>
+<p>主检验使用每边 4 格的同位置图。平移、初速与其他分区是对照，不能事后选出最高的一行来替换主检验。这里选择的都是资料提供方按面板确定的延迟。论文的信息下界针对可能的整套时间网格，已计入选时成本。配对成功不证明某一种分子作用力，也没有验证前两页的交换模型。</p>
+</details>
+<p class="src"><a href="ranking/Rank.pdf">玻璃研究 K3</a>　·　<a href="ranksm/RankSM.pdf">证明与数据来源</a>　·　<a href="review/stages/45_pairing.md">全部判据与对照</a></p></section>
+<footer>Voyager-R2 · 离线讲解。第一屏是三位置模型，第二屏为渐近定理，第三屏使用已公布的模拟记录。演示没有重新拟合或选择检验条件。<details><summary>数据校验</summary>完整复现包中 results/duo/tables.npz 的 SHA-256 为 <span style="overflow-wrap:anywhere">@@DIGEST@@</span>。使用 code/make_explorer.py --verify 可重新核对 1,280 张表的得分与 40 份演示矩阵。</details></footer>
+</main>
+<script>
+'use strict';
+const g10=@@PAYLOAD@@;
+const el=id=>document.getElementById(id);
+const set=(id,x)=>{el(id).textContent=x};
+const html=(id,x)=>{el(id).innerHTML=x};
+const pick=(id,v)=>el(id).querySelectorAll('[data-v]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.v===String(v))));
+const buttons=(id,f)=>el(id).querySelectorAll('[data-v]').forEach(b=>b.addEventListener('click',()=>f(b.dataset.v)));
+const pct=x=>(100*x).toFixed(2)+'%';
+const nfmt=x=>Number(x).toLocaleString('en-US',{maximumFractionDigits:2});
+const tabs=['dye','cells','glass'];
+function display(tab){
+ if(!tabs.includes(tab))tab='dye';
+ tabs.forEach(v=>{el(v).hidden=v!==tab});
+ document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.tab===tab)));
+}
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{display(b.dataset.tab);location.hash=b.dataset.tab;window.scrollTo(0,0)});
+window.addEventListener('hashchange',()=>{display(location.hash.slice(1));window.scrollTo(0,0)});
+let color=2;
+const words=['ABC','ACB','BAC','CAB','BCA','CBA'];
+function prob(t,rho,c){
+ const a=Math.exp(-3*t),b=Math.exp(-6*(1-rho)*t),s=(1-b)/6,q=(1-2*a+b)/6;
+ return c===2?[(1+2*a)/3,(1-a)/3,(1-a)/3]:[(1+4*a+b)/6,s,s,q,q,s];
+}
+function strip(v,cl){return '<div class="track"><div class="fill '+cl+'" style="width:'+Math.max(0,100*v)+'%"></div></div>'}
+function repaint(){
+ const t=+el('lag').value/100,r=+el('rho').value;
+ const p=prob(t,0,color),q=prob(t,r,color);
+ const risk=p.reduce((z,v,j)=>z+Math.min(v,q[j]),0)/2;
+ set('lagv',t.toFixed(2));set('risk',pct(risk));pick('dyec',color);
+ const labels=color===2?['ADD','DAD','DDA']:words;
+ html('laws',labels.map((word,i)=>'<div class="probrow"><div class="balls">'+[...word].map(ch=>'<span class="'+ch+'">'+(ch==='D'?'·':ch)+'</span>').join('')+'</div><div>'+strip(p[i],'')+strip(q[i],'turnfill')+'</div><div class="right">'+pct(p[i])+'<br><span>'+pct(q[i])+'</span></div></div>').join(''));
+ set('caption',color===2?'两颗灰球代表相机无法区分的 B 和 C。每一行都包含两种可能的真实排列。':'每一行是一个明确排列。第一行没有改变顺序，第四、五行是循环排列。');
+ set('why',color===2?'两组的每一行概率都相同。即使换成完整的双色录像，最优判断仍然等同于猜硬币。':!t?'时间为零，谁也没有动。':!r?'不替换时两组机制完全相同。':(r===1?'纯轮转不可能单独对调两颗球。普通交换则可能，所以三种颜色同时可见就能区分两组。':'两组都可能对调两颗球，只有频率不同。延迟很长时，这个小系统的两组都会趋近平衡。'));
+}
+buttons('dyec',v=>{color=+v;repaint()});el('lag').oninput=repaint;el('rho').onchange=repaint;
+const divs=[
+ [[6,0,0],[0,6,0],[0,0,6]],
+ [[4,2,0],[0,4,2],[2,0,4]],
+ [[6,0,0],[0,3,3],[0,3,3]],
+ [[2,2,2],[2,2,2],[2,2,2]]
+];
+const names=['A','B','C'];
+let idx=2;
+function matInfo(k){
+ const a=divs[k];
+ const det=a.reduce((v,row,i)=>v+row[0]*(a[(i+1)%3][1]*a[(i+2)%3][2]-a[(i+1)%3][2]*a[(i+2)%3][1]),0);
+ const rank=det!==0?2:a.some(row=>row.some(x=>x!==2))?1:0;
+ return {rank,det:det/216};
+}
+function redraw(){
+ const n=+el('celln').value,M=divs[idx],v=matInfo(idx);
+ pick('cellc',idx);
+ html('slots',M.map((r,i)=>'<div class="mini"><small>新格 '+(i+1)+'</small>'+r.map((count,j)=>('<span class="tile '+names[j]+'">'+names[j]+'</span>').repeat(count)).join('')+'</div>').join(''));
+ html('matrix',M.flat().map(x=>'<div class="matrixCell" style="background:rgba(0,108,104,'+(x*.043)+')">'+['0','1/6','1/3','1/2','2/3','5/6','1'][x]+'</div>').join(''));
+ set('portions','每个色块代表 '+(n/6)+' 个原位置。新格 1 分得 A、B、C 的位置数为 '+M[0].map(a=>a*n/6).join('、')+'。');
+ html('cost',[['面积增益',v.det===1/3?'1/3':v.det],['最低阶数',v.rank===2?'二阶':'四阶'],['代价阶',['n⁴','n²','常数'][v.rank]]].map(pair=>'<div><span>'+pair[0]+'</span><b>'+pair[1]+'</b></div>').join(''));
+ const note=['两条独立的位置差都保留，所以面积不变。','两个方向仍在，面积只剩三分之一。达到同一精度时，常数可能变大。','两条中心化方向只剩一条，测不到面积。四阶信号按 1/n 的量级衰减。','两条方向都消失。此处一个四阶模式的准确传递系数为 2/[9(n−1)²]。当 n = '+n+' 时约为 '+(2/(9*(n-1)**2)).toPrecision(4)+'。'][idx];
+ html('costnote','<strong>还剩 '+v.rank+' 条独立的位置差</strong><p>'+note+'</p><p>若 n 翻倍，单看主导幂因子，代价变为原来的 '+[16,4,1][v.rank]+' 倍。这只展示指数，不给出有限规模的实际次数。</p>');
+}
+buttons('cellc',v=>{idx=+v;redraw()});el('celln').onchange=redraw;
+
+let temp='044',view='last_4_none',u=0,revealed=false;
+const sizes=[1,2,4,8,16,32,64];
+const original='last_4_none';
+const control={'last_4_none':'64 格 · 同位置','last_4_near':'64 格 · 平移一格','last_4_far':'64 格 · 对角移半盒','speed_4_none':'64 格 · 初始速率平方'};
+function describe(v){
+ return control[v]||nfmt((+v.split('_')[1])**3)+' 格 · 同位置';
+}
+function overview(){
+ const record=g10[temp].records,now=record[view];
+ pick('tempc',temp);pick('ctlc',view);
+ html('scales',sizes.map(m=>{
+  const k='last_'+m+'_none',p=record[k].good/960;
+  return '<button class="srow" data-p="'+k+'" aria-pressed="'+(k===view)+'"><span>'+nfmt(m**3)+'</span>'+strip(p,'')+'<span>'+pct(p)+'</span></button>'
+ }).join(''));
+ el('scales').querySelectorAll('button').forEach(b=>b.onclick=()=>{view=b.dataset.p;revealed=false;overview()});
+ const isTie=now.ties>0;
+ html('overall','<small>'+describe(view)+'</small><div class="between"><strong>'+nfmt(now.good)+' / 960'+(isTie?'（含并列期望）':'')+'</strong><strong>'+pct(now.good/960)+'</strong></div><span class="fine">合计 '+nfmt(now.ties)+' 行出现并列第一。</span>');
+ set('whyglass',view==='last_1_none'?'一格包含全部粒子。每次的名次之和固定，所有分数都为零。':
+ now.overlap===0?'本组在这个分区下，两类粒子没有占据同一个格子。每个内积都为零，完全靠猜。':
+ view==='speed_4_none'?'只比较初始速率平方的名次，跳过位移的演化。配对接近随机基准。':
+ view==='last_4_far'?'把 B 的格图沿三个轴各移动一半盒长。两组各自的图都还在，原位置关系被破坏了。':
+ view==='last_4_near'?'只沿 x 方向移动一个格子。检验原始信息有多少依赖局部对齐。':
+ view===original?'预定的主检验。随机重配两类记录，区域排名涨落量 W 的平均损失占原总量的 '+pct(now.loss)+'。这与认出配对的百分比是两个量。':
+ '这是分区对照。格子边长改变后，格内的信号可能被汇总冲淡，也可能缺少另一类粒子。');
+ set('panelid','起点 #'+g10[temp].start);set('now',describe(view));drawRow();
+}
+function inspect(j){
+ const val=g10[temp].records[view].S[u][j];
+ set('point','B '+(j+1)+' 的整数分数为 '+nfmt(val)+'。符号和大小用来比较同一行内的候选。');
+}
+function drawRow(){
+ el('launch').value=String(u);
+ const rec=g10[temp].records[view],row=rec.S[u];
+ const top=Math.max(...row),vmax=Math.max(1,...row.map(Math.abs)),right=g10[temp].truth[u]-1;
+ const wins=row.map((x,j)=>x===top?j:-1).filter(j=>j>=0);
+ html('candidates',row.map((x,j)=>{
+  const winner=x===top&&wins.length!==30;
+  const truth=revealed&&j===right;
+  const w=Math.abs(x)*49/vmax;
+  return '<button title="内积 '+nfmt(x)+'" aria-label="B '+(j+1)+(winner?'，最高分':'')+(truth?'，真实配对':'')+'" data-col="'+j+'" class="dot'+(winner?' win':'')+(truth?' truth':'')+'">'+(j+1)+'<span class="meter"><i class="'+(x<0?'minus':'')+'" style="left:'+(x<0?50-w:50)+'%;width:'+w+'%"></i></span></button>'
+ }).join(''));
+ el('candidates').querySelectorAll('button').forEach(b=>b.onclick=()=>inspect(+b.dataset.col));
+ const result=wins.length===30?'30 张图全部并列。':wins.length>1?wins.length+' 张图并列最高。':'最高分是 B '+(wins[0]+1)+'。';
+ const match=wins.includes(right);
+ const add='正确的是 B '+(right+1)+'。'+(match?(wins.length===1?'这次配对成功。':'本次按 1/'+wins.length+' 计分。'):'这次配错了。');
+ set('judge',result+(revealed?add:'请选择「揭晓答案」核对。'));
+ set('reveal',revealed?'隐藏答案':'揭晓答案');
+ inspect(wins[0]);
+ set('single','示范起点的 30 次查询合计得 '+nfmt(rec.single)+' 分。这份起点按名单顺序选取，仅用于读表。');
+}
+buttons('tempc',v=>{temp=v;revealed=false;overview()});
+buttons('ctlc',v=>{view=v;revealed=false;overview()});
+html('launch',Array.from({length:30},(_,i)=>'<option value="'+i+'">A '+(i+1)+'</option>').join(''));
+function choose(q){u=(q+30)%30;revealed=false;drawRow()}
+el('launch').onchange=()=>choose(+el('launch').value);
+el('prev').onclick=()=>choose(u-1);el('next').onclick=()=>choose(u+1);
+el('reveal').onclick=()=>{revealed=!revealed;drawRow()};
+repaint();redraw();overview();display(location.hash.slice(1));
+</script></body></html>

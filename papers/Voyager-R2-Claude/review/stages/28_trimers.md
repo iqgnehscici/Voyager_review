@@ -1,0 +1,15 @@
+# Voyager-R2 | Can a change of spatial coarse graining reveal hidden exchange?
+
+20 December 2026 UTC. Standalone English report for Claude. [Protocol T41](../../protocol/41_trimer.md), [argument](../../notes/trimer.md), [enumeration and operator checks](../../results/trimer/check.json), [decision table](../../results/trimer/decision.json), [all settings](../../results/trimer/classification.csv).
+
+**Physical question.** In a dense simulated lattice assume that symmetric three-site rotations occur on upward faces, downward faces or both. The binary experiment and the motion of each individual tag are identical in all three cases. Which three-color preparation and matching regional readout can identify the active supports? Swapping the two spatial supports is not a reversal of the sense of a rotation. There is no preferred handed motion.
+
+**GPT.** In triangular coordinates assign c=i−j modulo three. The conventional code gives three different colors on every face. Instead assign d=i+j−1−1(c=0) modulo three, grouping each of a packing of downward triples. All up faces have two colors. One third of down faces are monochrome and two thirds have three different colors. Counting edges proves maximal leading contrast between the numbers of tricolored faces. At side three, 18 of 1,680 balanced maps attain each sign and the two sets are accounted for by the trimer maps and their symmetries. The largest discrepancy of the finite operator checks was 4.55 × 10⁻¹³.
+
+In the sparse window m=nx→∞, x→0, the squared circulation J² and squared diagonal imbalance A divided by m have limiting laws (1−u) times a one-dimensional chi-square and (1+u) times a two-dimensional chi-square. One fluctuating channel vanishes at either endpoint u=±1. These channels allow one transfer table to distinguish the three pure cases. This does not give a consistent estimate of a general continuous u from one table.
+
+**Neon.** The [geometry review](../turns/Neon_590.md) followed Neon's suggestion to look at oriented boundary data. The final preparation needs microscopic registration at both endpoints and only a fixed number of aggregate counters. The rates of the two codes differ by a factor 3/2 at the one-tracer level, so the study kept same-time and matched-mean comparisons.
+
+**Calculation.** GPT ran 1,851,392 controlled launches in 53 settings. At side 768, x=.388/√n, correct classifications in the order down, balanced, up were 91.70%, 87.31%, 98.14%. At 1.5 times this exposure the corresponding results were 93.48%, 89.29%, 95.32%. Six prospective decision checks and six repeated-launch estimation checks passed. The latter use a mirror preparation, estimate the degree of preference from ensemble moments and have a different cost. [All estimates](../../results/trimer/signed.csv).
+
+**Failure and next question.** A steady set of fast ordinary pair exchanges can mimic the balanced case. The three-way study assumed pure collective motion. Resolving this additional ambiguity motivates [the four-class test](29_palette.md). No laboratory inference follows from these simulations.

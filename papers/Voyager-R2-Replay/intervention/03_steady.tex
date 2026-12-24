@@ -1,0 +1,75 @@
+\pstart
+\section{What a single exposure can establish}
+
+Now use the same three equal spatial bins to assign initial colors and tally destinations. There is no midpoint control or return sweep. Write $V$ for the $3n\times3$ indicator matrix, $W=VB$, $K=V\T P_{\rm ran} V$, $M=B\T K B$ with $P_{\rm ran}$ the realized permutation. Define
+\[
+ D=3n-\tr K,\quad J=\frac{1}{\sqrt6}\sum_{i=0}^2(K_{i+1,i}-K_{i,i+1}),
+ \quad R_i=K_{ii}-\tr K/3,\quad A=3\sum_i R_i^2 ,
+\]
+reading the indices modulo three. Here $D$ counts changes of \emph{bin} and $J$ is a signed excess. It is unrelated to the matrix $J_0$ except for the identity $J=\tr(J_0\T M)/\sqrt2$.
+
+\subsection{A finite inequality for steady swaps}
+
+The identity
+\[
+ 2\det M=(2n-D)^2/2+J^2-A
+\]
+is immediate on the two-dimensional contrast plane. The symmetric traceless part has squared norm $A$. Apply \eqref{eq:wedge} and subtract the same equation for the mean matrix. For a fixed swap calendar,
+\begin{equation}\label{eq:area}
+ 3\tr\Cov(R)=\Var J+\tfrac12\Var D .
+\end{equation}
+Steady or palindromic swap clocks have $\E J=0$. For these clocks there is also a sharp finite floor
+\begin{equation}\label{eq:floor}
+ \E(A-J^2)\ \ge\ \frac{\E D^2}{2(6n-1)} .
+\end{equation}
+For the proof write $P_{\rm ran}=R_2 R_1\T$ with $R_1,R_2$ independent copies of the forward half, using the transpose if necessary to match chronological order. Then $2n-D$ is the inner product of two independent copies of $Y=\operatorname{vec}(R_1\T W)$. If $\Sigma$ is its covariance and $\mu$ its mean,
+\[
+ \Var D=\tr \Sigma^2+2\mu\T\Sigma\mu,\qquad
+ \tr\Sigma=2n-\|\mu\|^2=\E D .
+\]
+Each of the two columns is orthogonal to the constants, so $\rank\Sigma\le6n-2$. Hence $(6n-2)\Var D\ge(\E D)^2$. Use $\E D^2=\Var D+(\E D)^2$ and \eqref{eq:area}. A uniform permutation gives equality: the mean vanishes on the plane, the two columns each have covariance $n/(3n-1)$ times projection off constants, and their cross-covariance is zero. The statement persists under mixtures of palindromic clocks by linearity. A prearranged directed sequence need not satisfy \eqref{eq:floor}.
+
+\subsection{Sharp consistency against a composite null}
+
+Allow distinct unordered triples $f$ with one vertex of each color. Include at each a weight $b_f$ on \emph{each} pair and $y_f$ on \emph{each} cyclic sense over the exposure. Clocks are independent and steady. Multiple clocks on an identical face can be merged. Write
+\begin{align}
+ x_f&=b_f+y_f,\quad x_i=\sum_{f\ni i}x_f\le H_*,\qquad
+ M_0=\sum_f x_f,\quad S=\sum_f b_f,\quad G_*=\sum_f y_f,\\
+ O_*&=\sum_{f\ne f':\,f\cap f'\ne\emptyset}x_fx_{f'},\quad
+ V_2^{\rm site}=\sum_i x_i^2,\quad \lambda=G_*+V_2^{\rm site}.
+\end{align}
+The sum for $O_*$ is ordered. $H_*$ is a fixed finite constant independent of the system size. The number of faces through a site can grow. Matched swaps obtained by setting every $b_f=x_f,\ y_f=0$ agree exactly in all binary path laws: on each triangle the minority site is the only degree of freedom for a nonconstant binary marking.
+
+\begin{thm}[One photograph]\label{th:one}
+For a specified alternative sequence as above, test against every steady Poisson transposition system on the same sites, with no upper rate bound for the null. A rule using only one table can have both its miss probability and its worst false-alarm probability tend to zero if and only if
+\begin{equation}\label{eq:one}
+ M_0\to\infty,\qquad S+O_*=o(M_0).
+\end{equation}
+If exactly $k$ entries in the underlying list of $3n$ origin/destination class pairs are observed by simple random sampling without replacement, with no individual identities, one additionally needs and suffices to have $k/(3n)\to1$.
+\end{thm}
+
+The specified alternative can supply the scale $M_0$ and center $\E R$. Equal loads at every site make the center zero because every tag sees equal total rates to the other two colors. Without that condition an error $o(\sqrt{M_0})$ with a known envelope suffices, by enlarging the accepted interval accordingly. Under a composite alternative one would have to justify those inputs.
+
+\subsection{Control of variance under heterogeneous motion}
+
+In the alternative each directed pair of colors has total instantaneous tag weight $M_0$ on the unit interval. An isolated attempt sending one to the other contributes to the corresponding off-diagonal count. The sum of weights at a site is bounded by a constant depending on $H_*$. The probability of no interfering attempt at the at most three incident vertices is bounded below by $e^{-9H_*}$. By inserting the isolated attempts this gives $\E K_{ij}\asymp_{H_*} M_0$ for $i\ne j$, with the upper bound from total attempts. In particular $L=\E D\asymp_{H_*} M_0$. The symmetric tag generator has diagonal $-2x_i$, so
+$\E K\succeq n e^{-4H_*} I$ by the single-tag semigroup. All linear table entries have variance $O_{H_*}(M_0)$ by the conditional mean martingale: a jump contributes at most a constant and the total rate is $O(M_0)$.
+
+Here are three more precise comparisons:
+\begin{align}
+ \tr\Cov(R)&=O_{H_*}(S+O_*),\qquad \Var J=O_{H_*}(\lambda),\\
+ |\Var J-L/2|&\le C_{H_*}(S+O_*).\label{eq:ref}
+\end{align}
+To see this, set $\delta_f=\sum_{g\ne f:g\cap f\ne\emptyset}x_g\le3H_*$. The conditional-mean martingale for a linear reading propagates its deterministic destination profile backward by the tag semigroup. Restricted to $f$ each terminal centered color vector is multiplied by $e^{-3x_f t}$ over remaining time $t$ in the single-face comparison. Its discrepancy in the full graph is $O(\delta_f)$ by coupling up to the first incident external move. Before an inserted turn on $f$, the chance of an external incident attempt or a swap within $f$ is $O(\delta_f+b_f)$. On the complementary history the occupants are in cyclic order, and another turn in an isolated triplet changes none of the diagonal differences. The squared jump of such a contrast in the full martingale is then $O(\delta_f^2)$. Integrating the jump squares over turn clocks, and bounding swap jumps by a constant, proves the first estimate. Similarly a swap acting alone has zero skew. For its endpoints $i,j$ the change in the backward coefficients and the probability of previous disturbance are at most $C(x_i+x_j)$. Weighting by the swap rates gives the $O(V_2^{\rm site})$ contribution. Turn attempts cost $O(G_*)$.
+
+For the last estimate compare each term in the martingale isometry of $J$ with an isolated all-turn triple of weight $x_f$ per sense. The coupling above bounds the error in expected squared jump per unit intensity by $C_{H_*}(\delta_f+b_f)$. Replacing the intensity and including the omitted swaps costs another $O(S)$. The analogous comparison for $L$ follows by integrating the expected drift of the actual bin-change count using the same forward coupling. In an isolated all-turn triple $D$ equals 3 on either nonidentity permutation and $J^2=3/2$ there. Both vanish at identity, and $\E J=0$. Summing proves \eqref{eq:ref}. This comparison is per summand in the isometry, not an assertion that distinct, overlapping triples can be observed separately.
+
+\subsection{A test}
+
+Under \eqref{eq:one}, $D/L\to1$ in probability, $\E J=0$, and $J/\sqrt L\Rightarrow\mathcal N(0,1/2)$ by the linear normal limit in Sections 7--8. Use $a_n,b_n\to0$ with $(S+O_*)/M_0=o(b_n)$, $b_n=o(a_n)$ and $a_n b_n M_0\to\infty$. These choices exist by increasing the two tolerances sufficiently slowly. Allow collective motion only on
+\begin{equation}\label{eq:onecut}
+ L/2\le D\le2L,\qquad J^2>a_n L,\qquad
+ 3\|R-\E_{\rm alt}R\|^2\le b_n L .
+\end{equation}
+The alternative passes with probability tending to one. For any steady null write $v=3\tr\Cov(R)$. If $v\le L\sqrt{a_n b_n}$, \eqref{eq:area} and $\E J=0$ make the skew cutoff improbable. Otherwise a unit projection of $R$ has variance at least $v/9\to\infty$. The allowed interval is $o(\sqrt v)$, irrespective of the null mean. By Section 7 its probability tends to zero. Applying this argument to any sequence violating uniformity proves the upper result. The same size argument works for a fixed calendar with zero expected skew. We prove the two converses next.
+

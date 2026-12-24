@@ -1,0 +1,6 @@
+2 cuda
+reconstruction 2.980232238769531e-07 logp 0.0038771561812609434
+spline jacobian and inverse PASS
+3 cuda
+reconstruction 3.5762786865234375e-07 logp -0.002617145422846079
+spline jacobian and inverse PASS

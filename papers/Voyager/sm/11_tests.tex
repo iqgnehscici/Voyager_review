@@ -1,0 +1,146 @@
+\section{Independent calculations, numerical methods and failure cases}\label{sec:tests}
+The checks below are algebraic or synthetic. Some are designed after seeing earlier examples. The dated records in \ttt{protocol/} separate those layers. Local hash files document file contents, not an externally certified registration. All physical rates in simulations use $w=1$ on the trimer. The graph tests use the edge units stated below. Times have no imposed conversion to seconds.
+
+\subsection{From small words to an atlas}
+We independently construct the generator directly by moving the three colors on every fixed-count word. At equilibrium, for prescribed readings $a_0,\ldots,a_k$ its probability is
+\begin{equation}
+ |\Omega|^{-1}\one^\top M_{a_0} e^{\Delta_1 Q}M_{a_1}\cdots e^{\Delta_k Q}M_{a_k}\one ,
+\end{equation}
+where $M_a$ is a diagonal readout indicator and each $\Delta_i$ is a time gap. We repeat with $Q+rD$. Among 204 combinations of graph, site and gaps (\ttt{port_words.csv}), the largest absolute total variations through three readings are below $2.1\,10^{-15}$, whereas four-time variation reaches $4.02\,10^{-4}$. The trimer comparison uses a difference, avoiding ratios at zero denominator. The 336 four-time checks of the exterior formula include spatial weights and independently randomized lags. The maximum absolute discrepancy is below $2.1\,10^{-15}$. For 24 tests with rational rates, replace each kernel by its unit-exponential average $(I-Q)^{-1}$ and compare exactly in rational arithmetic. The two outer lags are drawn independently. Sharing their randomness would change a product of two means into a mean of products.
+
+\block{First differing order}
+On every connected triangle-bearing support of the NetworkX atlas through six sites take the sector as evenly divided as possible into three colors. Activate one face at a time. In addition to single-site readouts take two and three consecutive approximately equal cells in atlas vertex order. The weights are one or the fixed integers $1+[(113i+37j^2+5j+19)\bmod 211]$ for atlas index $i$ and zero-based edge index $j$ in the archived order. These particular heterogeneous weights are a deterministic perturbation, not a random sample of weighted brains or crystals. The 7,182 settings in \ttt{depth.csv} count face/readout combinations, so they are not independent trials. The file codes blind by zero and uses \texttt{depth} for $2j$.
+
+Generate row bases from the constants, mask on the readout classes and close under powers of $Q$. To reduce cost, \ttt{cert.py} finds a basis modulo $10^9+7$, lifts its pivot-normalized rows by rational reconstruction, and clears a common denominator $d$. A nonzero modular minor is a lower bound on rational rank. For the upper bound with lifted matrix $B$ and pivot selector $E$, verify $BE=dI$, $(BQE)B=dBQ$, and the same projection equality for every masked seed. These checks certify an invariant space of the claimed rank. An unlucky reconstruction triggers direct rational closure. The detection test evaluates the signed sum of the six permutations of three distinct marks with every outside configuration. There is no floating threshold for blindness.
+
+\begin{center}\small
+\begin{tabular}{lrrrr}
+\toprule
+One-site camera & Order 4 & Order 6 & Blind & Total\\\midrule
+Unit rates&990&76&1,611&2,677\\
+Fixed nonuniform rates&2,677&0&0&2,677\\\bottomrule
+\end{tabular}
+\end{center}
+
+\block{A nested example}
+For triangle $012$, attach $03,14,25$ and connect site 6 either to $3,4,5$ or to $0,1,2$. All rates are one and counts are $(3,2,2)$. After seeing high orders we enumerated all 877 set partitions of each graph, exploiting the symmetry that permutes the arms. Both admit the nested sequence of \cref{sec:depth}. In the first graph the singleton at 5 needs six readings and the singleton at 6 needs eight. For the latter, with independent exponential gaps of rate 5 and $r=3/2$, the largest probability increase among the 81 mirror words is $4.036\,10^{-16}$ on a base probability about $.001334$. The exact fractions in \ttt{mirror_witness.csv} avoid cancellation. Signed increments of specific mirror events are separate from total variation. An eight-reading witness need not be a feasible experiment.
+
+\subsection{Exact inversion and conditioning}
+The 288 population settings in \ttt{volume.csv} cross $N=3,\ldots,8$, a trimer with a tail or a complete graph, unit or independent seeded uniform rates in $[.25,2]$, two sites, gaps $.3,1$, and fractions $0,.1,.5$ of maximum uniform triangle allocation. Rescale the maximum weighted degree to one before the allocation. Counts are balanced except $(5,2,1)$ at eight sites. We compute the four volume matrices in two ways, from all words and from the single-particle and exterior operators. The largest entrywise disagreement was below $7.3\,10^{-15}$. We also reconstructed the exterior matrices at 105 decimal digits for all 144 nonuniform instances. Absolute rate errors were below $5\,10^{-25}$. This is a check of exact correlations.
+
+Direct double-precision inversion gave no cases with all four matrices positive definite among the nonuniform eight-site examples. The median of the maximum infinity-norm condition number there was $1.076\,10^{30}$. If a positive matrix $G$ of dimension $d$ is measured to operator error $\epsilon<\lambda_{\min}$, its absolute log-determinant error is bounded by $\sum_i-\log(1-\epsilon/\lambda_i)$ by the symmetric eigenvalue perturbation bound. Sum these bounds with the absolute coefficients from \cref{thm:volume}. We varied the interval in \ttt{volume_sensitivity.csv}. A bound reported as infinite means that certification failed. The companion arrays in \ttt{interval.csv} compare resolvent certificates at 1,584 settings. They use a numerical singular-value cutoff and include deficient subspaces. Subspace inclusion in exact arithmetic is different from thresholding two noisy matrices separately.
+
+\begin{figure}[htbp]
+\centering\figfile{inversion}
+\caption{Two forms of instability. (a) Maximum infinity-norm condition number of four exact-correlation volume matrices per heterogeneous setting, decimal logarithm. The dark ticks mark medians and the dashed line the analytic lower bound on the first Gram. It applies here since symmetry gives $\kappa_\infty(G_0)\ge\kappa_2(G_0)$. Horizontal displacement separates observations. (b) Exact single-site excess on the trimer at $\eta=.5$, $\rho=.125$ with all three gaps equal. This signal vanishes quadratically in the imbalance although the ratio in \cref{eq:ratio} stays constant for a given gap.}\label{fig:inv}
+\end{figure}
+
+\subsection{Event tests and frame tests}
+The event score implementation differentiates \cref{eq:event} on the simulated path under the null. It averages the conditional Fisher matrices before taking Schur complements. With 96 independent streams per cell, each of 32,768 visible jumps after a 256-jump burn-in, we varied $\eta=.4,1,2$ and $e=.4\,2^{-j}$ for $j=0,\ldots,5$. The event rate $\lambda$ is fixed for these information calculations. At $e=.0125$ the estimated coefficients per jump after removing $e^4$ are
+\begin{center}\small
+\begin{tabular}{rrrrr}
+\toprule
+$\eta$ & Projected & Limit & Calibrated & Limit\\\midrule
+.4&$1.5634\pm .0070$&1.5625&$2.5405\pm.0135$&2.5391\\
+1&$.2496\pm.0011$&.2500&$.3125\pm.0015$&.3125\\
+2&$.0624\pm.0004$&.0625&$.0702\pm.0004$&.0703\\\bottomrule
+\end{tabular}
+\end{center}
+Errors are one simulation standard error (SE), using deletion of a replicate for the nonlinear projection. At $(e,\eta)=(.4,.4)$ the ratios to the predicted weak coefficients fall to $.705$ and $.578$. The table \ttt{port_kl.csv} retains the corresponding relative-entropy comparisons with $\rho=.1,.025,.00625$ for fixed and shifted nuisance rates.
+
+For finite tests take $\eta=.5$ and $\varepsilon=.1$ in \cref{eq:eventclock}. We simulate until this deterministic duration and use the available visible events. The $Y$ tests standardize the sum by $2\theta/\sqrt{m}$ and compare it with $z_{.1}$. The matched score takes $\theta=\eta$ and true $\lambda$. The preset takes $\theta=1$ and the observed jump frequency. The adaptive statistic also estimates $\theta$, clipped to $[.15,3]$, reverting to one if either estimated adjacent correlation has the wrong sign. A simple-pair likelihood knows the exact two hypotheses. The four-reading comparison samples the path at spacing $.15$. Across the $2\times2$ combinations of $e=.25,.5$ and $\rho=.125,.25$ we used 1,024 replicates per class, with the alternative hidden parameter either fixed or reduced by $\rho/2$. An additional shifted case $e=.2,\rho=.08$ used 512 per class. In that case the adaptive event rule had equal-prior risk $.1221\pm.0102$, the four-reading rule $.4795\pm.0104$. These cameras have different data. This observation motivated the following matched comparison.
+
+\block{Same sampled movie}
+For the frame experiments, every detector receives the identical increments in each replicate. At a fixed $h$, \cref{eq:parityfilter} generates one increment per independent uniform draw and evaluates the log-likelihood ratio for the proposed pair of kernels. Equivalence to the six-state generator is checked separately. In a preliminary analytical check the squared-mean term in \cref{eq:R} had the wrong sign. This was corrected before simulated decisions. The 162 resulting population comparisons give absolute discrepancy below $10^{-15}$. Both sign conventions are retained in \ttt{checks/filtered.original.md} and \ttt{checks/filtered.md}. Only the plus sign is used for the square.
+
+At $\eta=.5$ use $(e,\rho)=(.25,.125),(.5,.25),(.2,.08)$ with both nuisance choices. Choose the continuous-time budget at gaps $.04,.15,.40$ and also the weak finite-frame budget $n=4 z_{.1}^2/(e^4\rho^2 I_{\rm eff})$ at $.15$, adding $.04$ for the first pair. Round up to complete batches. Of 26 designs, six above three million increments were excluded by the stated computational cutoff. Below 400,001 increments we used 512 replicates per class, otherwise $\max(128,\lfloor 180\,000\,000/n\rfloor)$. In all, 14,740 movies were generated. Gaps are simulated separately. Seeds in \ttt{frame_movies.csv} also reproduce the identical paths for the later stride comparison, checked by equality of the original decisions.
+
+The raw determinant at equal lag compares $-\overline{d_i d_{i+2}}$ with $3(\hat g_1\hat g_3-\hat g_2^2)$, where $\hat g_j$ is the empirical return frequency at $j$ steps minus $1/3$. The other statistics estimate \cref{eq:R} with $v=0,a,a^{2/3}$ in the last paragraph of \cref{sec:filter}. The last value assumes the nominal hidden ratio $.5$ in the symmetric tangent. Estimate $a$ by the empirical change fraction and clip to $[.0001,.9999]$. There were no clips here. The strided follow-up uses $v=0$ after subsampling by the integer step maximizing the analytic weak slope squared per elapsed time over gaps up to 2. Its lag is chosen using the nominal $\eta$. It does not optimize over general order-four moments.
+
+Each moment rule rejects when its estimated contrast exceeds $z_{.1}$ times its estimated SE. Use 48 consecutive batches, or fewer if fewer than twelve increments per batch fit. Apply the derivative of the pooled functional to each batch vector, including the empirical change fraction and the derivative of the two filter weights. With $m$ batch influences $I_i$, the SE is $\{\sum_i(I_i-\bar I)^2/[m(m-1)]\}^{1/2}$. The filter state runs across batch boundaries. Determinant products use complete triples within a batch. This normal approximation is diagnostic. It does not guarantee size $.1$. The likelihood compares the summed log ratio with zero. Report equal-prior error $(p_{\rm FP}+p_{\rm FN})/2$ with SE $\sqrt{\sum_p p(1-p)/(R-1)}/2$ for $R$ independent movies per class. For a paired difference replace the two variances by within-class variances of error differences.
+
+\begin{table}[htbp]
+\centering\small
+\caption{One matched setting. $e=.25$, $\rho=.125$, $\eta_0=.5$, $\eta_1=.4375$, $t=.04$, $wT=105605.76$, 128 independent movies per class. The likelihood is a simple-pair reference. The other cuts use a nominal one-sided level.}\label{tab:compare}
+\begin{tabular}{lrrrr}\toprule
+Rule & False positive & Miss & Error & SE\\\midrule
+Consecutive determinant &.0938&.8906&.4922&.0189\\
+Zero interior weight &.1094&.8047&.4570&.0224\\
+Same rule at stride three &.0859&.7656&.4258&.0225\\
+Preset filter &.1172&.1484&.1328&.0213\\
+Nominal tuning &.1016&.1250&.1133&.0199\\
+Likelihood &.0859&.1094&.0977&.0186\\\bottomrule
+\end{tabular}
+\end{table}
+The error difference between the strided comparator and the preset filter in \cref{tab:compare} is $.2930\pm.0294$ by pairing. The full comparison includes unfavorable runs. Across the 20 executed settings the preset risk ranges from $.0918$ to $.5000$ and nominal tuning from $.0791$ to $.5089$. Consecutive determinant false positives range from $.0781$ to $.1955$. Neither a universal finite-sample advantage nor an empirical bound on all possible four-reading procedures follows from the table.
+\block{Long-run extension}
+After closing the first panel we ran the six excluded cells separately under \ttt{protocol/LONG.md}. They use the original parameters and reserved seeds, 128 replicates per class, with as many as 22,529,329 frames in one movie. Each strided replay exactly reproduced both the zero-weight and the preset decisions on individual movies. Across these six settings preset errors range from $.0977$ to $.2969$ and strided errors from $.3789$ to $.4844$. The combined 26-cell total is 16,276 simulated movies. This is a completion of the grid after an initial resource cutoff, so the second panel is distinguished in \cref{tab:panel}.
+
+\begin{table}[p]
+\centering\small
+\caption{Every matched sampled-movie comparison. F keeps $\eta$ fixed and S uses $\eta_1=\eta-\rho/2$. E denotes the event budget, G the finite-grid budget. Error columns refer to consecutive determinant, local zero weight, strided zero weight, preset $v=a$, nominal $v=a^{2/3}$, and informed likelihood (LR). Errors above half reflect the specified decision rule with Monte Carlo variation. Replicate counts, separate class errors and SE for every entry are in the \texttt{frame\_decisions}, \texttt{stride}, \texttt{long\_decisions} and \texttt{long\_stride} CSV files. Each class has at least 128 movies per setting, so the plug-in SE is at most $.0314$.}\label{tab:panel}
+\begin{tabular}{@{}rrcrc|rrrrrr@{}}\toprule
+$e$&$\rho$&Alt.&$t$&Time&Det.&Local&Stride&Preset&Nominal&LR\\\midrule
+\tableinput cohorts.inc 
+\bottomrule\end{tabular}
+\end{table}
+For clarity, in extension row 4 the nominal rule erred on 20 of 256 movies and LR on 12. A paired replay (\ttt{revisit.py}) puts nominal minus LR at $.03125\pm.01544$. It reuses the same seeds and provides no new samples.
+
+\subsection{Bounds on order and the continuum approximation}
+We computed two supplemental finite bounds alongside \cref{eq:finite}. Their intersection improves a few coarse-grid results.
+\begin{enumerate}
+ \item Expand $g$ in the even basis of constant and centered functions used in \cref{sec:limit}. With $v_0=1-(ay)^2/H$ and a count $j$ of centered slots, the squared pure mass is $H^L\Bin(L,v_0)(j)$. The ratio of inserted to pure amplitudes in \cref{eq:nuisance3} is $(Lv_0-j)/\sqrt{Hv_0(1-v_0)}$ in this orientation. Weighting lengths by $(1-H)H^L$ gives $j$ geometric with ratio $\lambda'=Hv_0/(1-H+Hv_0)$ by binomial summation. Given $j$, $L-j$ has negative-binomial probabilities $\binom{L}{j}c'^{\,L-j}(1-c')^{j+1}$ with $c'=H(1-v_0)$. For $j\le m=\lfloor(K-4)/2\rfloor$ call the truncated mean and variance of $j$ $\mu,V$. The residual variance of $j$ after linear regression on $(1,L)$ is $Vc'(1+\mu)/(V+c'(1+\mu))$, using the conditional mean and variance of $L$. Multiplication by $(1-H)(1-\lambda'^{m+1})/[Hv_0(1-v_0)]$ gives a lower fraction by global nuisance subtraction. For $K=4$ the strided moment of \cref{sec:limit} supplies an additional lower fraction, maximizing
+ \[
+   \frac{t}{t'}\,\frac{k(t')^4G(t')^2\|V_\perp(t')\|^2}{I_{\rm eff}(t)}
+ \]
+ over integer multiples $t'\in[t,2]$, with $\eta$ fixed.
+ \item Embed each character as $\sqrt a|*\rangle+\sqrt{1-a}|s\rangle$, including the frequency zero. Ignoring a star can only reduce the number of changes. The endpoint directions emit independent fair signs. For an interior vector $C+\lambda_1 q$, its four real amplitudes are $\sqrt a(C+\lambda_1 q)(0)$ and $\sqrt{1-a}$ times its three Fourier coefficients. Let $w_i$ be the products of these amplitudes at two formal variables $\lambda_1,\lambda_2$. In state order $0,+,-$, set $F_{ij}=\one_{i=j}w_*+w_j z^{\one_{i\ne j}}$. Then
+ \[
+ (1-H)^2[\lambda_1\lambda_2]\,
+ (0,\tfrac12,\tfrac12)(I-F)^{-1}(z,(1+z)/2,(1+z)/2)^\top
+ \]
+ generates the inserted mass with the exposed frequencies. It sums all lengths and ignores nuisance constraints. Cumulative mass through $K-2$ is an upper bound. The variables $\lambda_1,\lambda_2$ select the one insertion in each copy of the tensor.
+\end{enumerate}
+For numerical stability we evaluate cancellation-prone one-slot expressions at 50--60 decimal digits and expand the generating functions by scalar recurrences, scaling each pole by $1-H$ before forming the Schur complement. We took $s=2^{-j}$, $j=2,\ldots,12$ and $(t,\eta)=(s,s),(s^2,s),(s,s^2)$. Table~\ref{tab:bounds} gives selected values. For the sharper result of \cref{eq:transfer} we used two implementations. One applies the transfer in scaled coordinates with $q$ multiplied by $\sqrt{1-H}$, counting lengths, entries with one insertion and entries with two insertions. It computes the Taylor coefficients by expanding only in the change count. Direct summation of lengths through $\lceil50/(1-H)\rceil$ in nine moderate settings differed by less than $4.8\times10^{-16}$ for the first 12 coefficients of the scaled Gram. The 63 checks below include the improved finite upper bound. Dense Gram projections for the two separate restrictions in \cref{sec:neutral} agreed with their pointer probabilities up to the stated endpoint inequalities in 21 cases, with numerical discrepancies below $8.3\times10^{-14}$.
+
+The second implementation in \ttt{interval_prices.py} uses 280-bit ball arithmetic with independent unscaled recurrences at $t=\eta=2^{-j}$ for $3\le j\le12$. To certify each lower endpoint $k$ of an order bracket, the containing projection at $k-1$ is strictly below the required fraction. At the upper endpoint the constructed projection exceeds it. We also checked the span thresholds at successive integers. For the order-four lower bound it suffices to certify a chosen stride. At $1/64$ the upper bound is $.007626900064$ or less, giving a necessary exposure multiplier above $131.11$. The intervals certify these bounds, not the precise optimum. Figure 2 in the Letter uses the tighter of applicable bounds across the grid, including floating-point values at $j=2$ and along the curves.
+
+\begin{table}[htbp]\centering\small
+\caption{Outward-rounded analytic bounds in the weak experiment with unknown rates. The integer intervals enclose the least order for the indicated fraction at unrestricted span. The last column is the exact half-information span at unrestricted order.}\label{tab:bounds}
+\begin{tabular}{rrrrrr}\toprule
+$t=\eta$ & $f_4$ lower & $f_4$ upper & $K_{.5}$ & $K_{.9}$ & $m_{.5}$\\\midrule
+$1/8$&.01119&.27140&6--9&11--15&17\\
+$1/16$&.001749&.09424&10--14&19--25&59\\
+$1/32$&.0003408&.02796&17--22&35--45&224\\
+$1/64$&$7.55\,10^{-5}$&.007627&30--39&67--84&876\\
+$1/256$&$4.30\,10^{-6}$&.000510&114--140&260--318&13,809\\
+$1/1024$&$2.63\,10^{-7}$&$3.24\,10^{-5}$&446--543&1,031--1,251&220,219\\
+$1/4096$&$1.63\,10^{-8}$&$2.032\,10^{-6}$&1,777--2,154&4,115--4,986&3,520,681\\\bottomrule
+\end{tabular}
+\end{table}
+
+As an independent check for eight readings, form the tensor Gram of all increment frequencies on a given endpoint interval, sort columns by \cref{eq:switch}, use Cholesky orthogonalization and sum projected inner products with their translation multiplicities before nuisance subtraction. For $t=.04,.15,.35$, $\eta=.1,.5,1.5$ and $K=2,\ldots,8$ all 63 dense projections lay between the corresponding finite bounds within $10^{-6}$. The largest consistency residual of the direct tensor checks was below $3.2\,10^{-13}$. The \texttt{nuisancefree} column of \ttt{order_exact.csv} omits the last orthogonalization on the \emph{efficient target}. It is not the calibrated-rate experiment. In 18 cross-checks of the generating series, a direct sum through $L=700$ initially missed a $10^{-7}$ tolerance. Summing through 2,000 reduced the maximum first-eight-coefficient discrepancy to $4.5\,10^{-15}$. All sums over separation in the published brackets use the rational generating functions, without that truncation.
+
+For five steps and lengths 1 through 7 the dense pure tensor probabilities respected both concatenation inequalities. Independently, for 24 choices of $R,t$ we simulated 32,768 signed Poisson paths each and compared the squared loss to the exact value $2-2(g^\top v)^{R/t}$, where $v=(e^{-4t}+2e^{-t}, e^{-4t}-e^{-t}, e^{-4t}-e^{-t})/3$. Indeed $v_d=\E[(-1)^{N_t}\one_{X_t=d}]$ by the Poisson characteristic function. These are checks on the representation, not an empirical estimate of $\kappa$.
+
+\begin{figure}[htbp]
+\centering\figfile{regimes}
+\caption{The correction for nonvanishing imbalance. (a) Stationary differential equations (lines) and the new $\delta=1/1024$ simulations (open symbols). Three cadence splits overlap at each $\xi$. (b) Absolute relative deviations of the two ratios from their limiting values. Circles use unknown rates and squares use known rates. The dashed line marks the 8\% tolerance. No fitted scales are used.}\label{fig:reg}
+\end{figure}
+\subsection{Testing the simultaneous-limit attenuation}
+Initial frame-score simulations differentiate the exact parity filter on every frame. In the subsequent 54 settings of \ttt{skip.csv} we instead generate independent geometric gaps and update the sign at changes using \cref{sec:joint}. For each parameter cell we average information matrices over 64 independent streams, using $\lceil20/\delta\rceil$ changes as burn-in and $\max(4096,\lceil400/\delta\rceil)$ further changes. The geometric information is analytic. Differentiation is checked against centered finite differences. The first 50 settings vary $e^2/\delta=.001,.01,.1,.5,1$ with $t=\eta=2^{-j}$, $3\le j\le10$ or $\delta=1/32$ and $t/\delta=.1,.9$. The four remaining points connect to $\eta=.5$ at $t=.04,.15$, $e=.2,.05$. The finite loss at order-one $e^2/\delta$ motivated \cref{sec:joint}. These points cannot test the new prediction independently.
+
+\block{Prediction and new samples}
+Before solving \cref{eq:ODE}, we froze a new grid (\ttt{protocol/OSC.md}) using $\xi=.03,.25,2,4$, $t/\delta=.1,.5,.9$, and $\delta=1/128,1/1024$, with 96 new streams per setting. The comparison divides the exact-filter rates by the respective weak-imbalance predictions at the \emph{same} $(t,\eta)$, namely $e^4 I/t$ from \cref{eq:info}. These denominators agree to leading order with \cref{eq:ODElaw}. The diagnostic accepts a coefficient if relative deviation from the limiting prediction is below $.08$ or the absolute deviation is below four Monte Carlo SE. SE is computed by omitting one stream at a time and repeating the projection. It does not include finite-step bias, burn-in uncertainty or uncertainty in the model. This is a check of numerical adequacy, not a hypothesis test for real particles.
+
+Use the divergence form $\mathcal L=(\xi/2)\pi^{-1}\partial_\ell(\pi\partial_\ell)$ and reflecting endpoints $\pm\operatorname{asinh}(a_0\sqrt\xi)$. On a uniform mesh the conductance on a bond is $(\xi/2)\pi(\ell_{\rm mid})/\Delta\ell^2$, divided by the local weight $\pi_i$ with half weight at each endpoint. Solve the three resulting tridiagonal systems and integrate with the same weights. On 122 values spanning $\xi=10^{-4}$ to 40 the maximum changes were $1.16\,10^{-8}$ from 8,000 to 16,000 intervals at $a_0=8$, and $1.94\,10^{-9}$ going to 24,000 intervals at $a_0=10$. These are convergence diagnostics, not a rigorous bound on discretization.
+
+\begin{center}\small
+\begin{tabular}{rrrrr}\toprule
+ &\multicolumn{2}{c}{Projected}&\multicolumn{2}{c}{Calibrated}\\
+$\delta$ & Within criterion & Worst rel.\ error & Within criterion & Worst rel.\ error\\\midrule
+$1/128$ &12/12&4.73\%&9/12&10.95\%\\
+$1/1024$&12/12&2.32\%&12/12&2.01\%\\\bottomrule
+\end{tabular}
+\end{center}
+All three misses are at $\xi=4$. Some smaller discrepancies are statistically resolved despite meeting the relative tolerance. At $\xi=1$ the limiting multiplicative factors are about $.4318$ and $.2150$. The measurements in this subsection test the full information, not the simultaneous-limit efficiency of a restricted correlator.

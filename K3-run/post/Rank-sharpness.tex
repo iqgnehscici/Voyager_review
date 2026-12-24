@@ -1,0 +1,102 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[margin=23mm,top=23mm,bottom=23mm,headheight=15pt,headsep=13pt,footskip=24pt]{geometry}
+\usepackage{amsmath,amssymb,mathtools,booktabs}
+\usepackage{newtxtext,newtxmath}
+\usepackage[scaled=.94]{sourcesanspro}
+\usepackage{microtype,fancyhdr,xcolor,hyperref}
+\definecolor{ink}{HTML}{142C3A}\definecolor{teal}{HTML}{086659}
+\definecolor{graytext}{HTML}{435C6A}\definecolor{pale}{HTML}{EBF4F2}
+\definecolor{alert}{HTML}{973F21}
+\hypersetup{colorlinks=true,urlcolor=teal,linkcolor=teal,pdftitle={Two total orders attain the spatial bound},pdfauthor={Independent K3 study}}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=15\fi
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\bfseries\color{teal}K3\quad / \quad INDEPENDENT GLASS TEST}
+\fancyhead[R]{\small\sffamily\color{graytext}SHARPNESS AND INTERPRETATION}
+\fancyfoot[L]{\small\sffamily\color{graytext}Post-result analysis\quad / \quad24 December 2026}
+\fancyfoot[R]{\small\sffamily\bfseries\color{ink}\thepage\quad / \quad 2}
+\renewcommand{\headrulewidth}{.55pt}\renewcommand{\footrulewidth}{.4pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt plus .2pt}
+\setlength{\abovedisplayskip}{6.8pt}\setlength{\belowdisplayskip}{6.8pt}
+\newcommand{\bigtitle}[1]{{\color{ink}\fontsize{20}{23}\selectfont #1\par}\vspace{2pt}}
+\newcommand{\smalltitle}[1]{\par\vspace{2pt}{\sffamily\large\bfseries\color{teal}#1\par}\nobreak\vspace{-2pt}}
+\newcommand{\boxtext}[1]{\par\begingroup\setlength\fboxsep{9pt}\colorbox{pale}{\parbox{\dimexpr\textwidth-2\fboxsep\relax}{\sffamily #1}}\par\endgroup}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\Id}{\mathrm{Id}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\bvec}{\mathbf}
+\newcommand{\norm}[1]{\lVert#1\rVert}
+\newcommand{\source}[2]{\href{#1}{\underline{#2}}}
+\raggedbottom
+\begin{document}
+\color{ink}
+\bigtitle{Two total orders attain the spatial bound}
+\boxtext{\textbf{A short addition to the K3 supplement.} On page S8, Sec.~S1.6 of Voyager R2, the equal-cell example gives the exact norm of a matrix of comparisons. The following construction attains that norm with actual rankings. It also explains why the fourth-order diagnostic answers a different question from the variance ratio.}
+
+\smalltitle{Statement and proof}
+Take one class of $n=dm$ units in $d\ge2$ cells with $m$ units per cell. Each unit has a real score. The sum $Y_c$ of normalized ranks $(R_i-1/2)/n$ in a cell uses its original membership. Let $W$ be the squared distance between two independent launch maps $Y,Y'$ and $D=K/n$, where $K$ counts unordered, cross-cell comparisons reversing between launches. The equal-cell star normalizer is one.
+
+\textbf{Claim.} Suppose scores are functions of independent inputs, each with a fixed set of at most $r$ possible recipients per cell, $1\le r\le m$. The largest possible $\Xi=\E W/\E D$ over such representations with $\E D>0$ is $2r-r^2/m$.
+
+\textbf{Upper bound.} Expand each comparison in orthogonal components on subsets of independent inputs. For any nonconstant component choose an input in its subset. Only comparisons incident on its possible recipients can contribute. Extend its recipients to $r$ units in each cell. The resulting incidence Gram on cells is a complete-graph Laplacian with edge weight $(2mr-r^2)/n$. Its norm is $d(2mr-r^2)/n$. Apply that norm to each component and add by orthogonality, as in Ranks SM, Proposition 3.
+
+\textbf{Attainment.} Split the cells into two nonempty sets $A,B$ of sizes $a,b$. Mark $r$ units in every cell. Keep all unmarked scores fixed. A single fair bit sets the marked scores as follows.
+\begin{center}
+\renewcommand{\arraystretch}{1.14}
+\begin{tabular}{lrrrr}
+\toprule
+ & Marked in $A$ & Fixed in $A$ & Marked in $B$ & Fixed in $B$ \\
+\midrule
+Bit zero & 0 & 4 & 5 & 1 \\
+Bit one  & 3 & 4 & 2 & 1 \\
+\bottomrule
+\end{tabular}
+\end{center}
+Ties are resolved by immutable IDs. Distinct offsets in $(0,1/4)$ give strictly ordered scores with the same changes. No order within either side changes. Across the sides, every pair with a marked endpoint reverses in the same direction. Between any $A$ and $B$ cells this gives exactly $g=2mr-r^2$ reversals. When the bits differ, each $A$ cell gains $bg/n$ and each $B$ cell loses $ag/n$. Thus
+\[
+ W=ab(a+b)\frac{g^2}{n^2},\qquad D=ab\frac{g}{n},\qquad
+ \frac{\E W}{\E D}=\frac{dg}{n}=2r-\frac{r^2}{m}.
+\]
+Identical bits contribute zero to both. The same construction works for the projected group measurement. A score $s\ge0$ can be realized by any displacement in the group residual subspace with Frobenius norm $3\sqrt s$. These are admissible score laws. No claim about a collision trajectory is needed.
+\newpage
+
+\bigtitle{What the projected ratio can and cannot decide}
+For the measured geometries the group counts $m_i$ are unequal. Put $n=\sum_i m_i$ and use the original upward-rounded star normalizer $\lambda$. The exact union of incident comparisons for one marked unit in every cell has edge weight $(m_i+m_j-1)/(n\lambda)$. Write $u_i=m_i-1/2$. For a vector $x$ with zero sum the quadratic form of this Laplacian is
+\[
+ x^TLx=\frac{(\sum_i u_i)\norm{x}^2+d\sum_i u_i x_i^2}{n\lambda}
+ \le \frac{1+d(\max_i m_i-1)/n}{\lambda}\norm{x}^2.
+\]
+Every smaller recipient set gives a positive semidefinite subgraph bound. The simple upper bound is at most 2.006 across the dense roster. The original general bound 2.15036 remains the one in the locked records.
+
+\smalltitle{A legal ratio match constructed after the result}
+On every measured geometry take the first 13 cells in index order for $A$, the remaining 14 for $B$, and mark one unit per cell. At each marked unit independently choose the common fair bit with probability $t$ or a private fair bit otherwise. Only the common bit can reach multiple groups, and its possible recipients include exactly one group per cell. Use the page-one scores. The resulting ratio of aggregate means is continuous in $t$ with positive denominator. For the 80 dense test geometries it moves between 0.54664 at $t=0$ and 1.84913 at $t=1$.
+\begin{center}
+\renewcommand{\arraystretch}{1.14}
+\begin{tabular}{lrrr}
+\toprule
+Source & $W$ & $D$ & $W/D$\\
+\midrule
+Projected molecular dynamics & 35.595 & 30.850 & 1.15382\\
+Construction with $t=0.694285$ & 7.449 & 6.456 & 1.15382\\
+\bottomrule
+\end{tabular}
+\end{center}
+\boxtext{\textbf{Interpretation.} I chose $t$ to match the observed ratio. The example misses both totals by about 79\%. It disproves a deduction from the ratio alone. It neither fits the joint law nor proves that no other allowed generator could fit the two totals. It supplies no validation evidence.}
+
+\smalltitle{Exact calculation without simulation}
+Encode the resulting bits as signs $s_i$. For any distinct set of $k$ marked units, the expected product is zero for odd $k$ and $t^k$ otherwise, by conditioning on the shared sign. Each comparison is a multilinear polynomial of degree at most two in these signs. Its coefficients follow from four Boolean evaluations. For an oriented comparison $e$, let $4H_e=a_e+u_es_i+v_es_j+c_es_is_j$. Put $x=t^2$. Then
+\[
+ \E D=\frac{\lambda}{8n}\sum_e(a_e+c_ex)(4-a_e-c_ex).
+\]
+In $4nY$, denote the coefficient vectors of $s_i$ and $s_i s_j$ by $B_i$ and $C_e$. With $T=\sum_e\norm{C_e}^2$ and $S=\sum_i\norm{\sum_{e\ni i}C_e}^2-2T$, the sign moments give
+\[
+ 8n^2\E W=(1-x)\sum_i\norm{B_i}^2+x\norm{\sum_i B_i}^2+(1-x^2)T+(x-x^2)S .
+\]
+{\small\color{graytext}The check in \texttt{post/sharpness.py} verifies 1,620 balanced geometries and splits, enumerates the full launch-pair law for 15 small cases, then evaluates the polynomials with rational coefficients on the supplied counts. The target was the recorded dense projected ratio.}
+\end{document}
+

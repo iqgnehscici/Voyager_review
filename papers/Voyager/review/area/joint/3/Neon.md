@@ -1,0 +1,17 @@
+**Accessibility.** I examined both frozen PDFs directly in the read-only viewer: `Letter.pdf` (pp. 1–4) and `SM.pdf` (pp. 1–47), inspecting the rendered page images alongside their extracted text layers. No `.txt` fallback, external source, hash computation, or code execution was used.
+
+**Verification of outstanding changes and key claims.**
+
+1. **Generator sign (S2).** In `SM.pdf` p. 4, Eq. (S6) correctly states that replacing the three swaps adds $\sum_{\tau\in\mathfrak{S}(f)}\operatorname{sgn}(\tau)\rho(\tau)=6\Pi_f$ to the Markov generator and subtracts it from the positive generator, matching $B_f=A-6aa^\top\succeq 0$ in Eq. (S8), the exterior-square sign in `Letter.pdf` p. 2, and the group-algebra derivative in `SM.pdf` p. 6 (Theorem S3.1).
+
+2. **Random-pilot tails (S9.4).** In `SM.pdf` pp. 20–22 (Theorem S9.2), the proof pre-generates independent pilot batches $N_j=2^j N_0$ and applies the unconditional fourth-moment bound $\Pr(A_j\le a/2)\le C/(N_j^2 a^4)$ for all $j\ge j_*$, including the first late index $j=j_*$. Early stops satisfy $d^{-4}<N_j<(4/a)^4$, late stops with $A_j\ge a/2$ satisfy $d^{-4}\le(4/a)^4$, and late stops with $A_j<a/2$ contribute at most $C/(N_j a^4)$, giving the unconditional bounds in Eq. (S55). Since $d=A_j/2\le 1/2$, the $O(d^{-4}G(u))$ bound covers the $u\le 1$ branch as well, and pilot independence yields Eq. (S52).
+
+3. **Budget comparisons and scope (`Letter.pdf`).** The Letter accurately frames its comparisons and caveats: the abstract (p. 1) names the 64-site model and specifies a fixed-budget reduction in inverse rotation-rate units; p. 2 clarifies that seeing red twice at a site does not certify that the same particle returned; Fig. 2(b) (p. 3) and p. 4 explicitly contrast the ideal-read, known-location II lower bound at $x=1/4$ ($\ge 33\,642\,231\,304$, `SM.pdf` Table S3, p. 34) against the unknown-error, unknown-location three-output rule at $x=1/64$ ($R=33\,600$, errors $<.09608$ and $<.08935$, `SM.pdf` Theorem S17.1, p. 38, ratio $>1\,001\,250$, p. 40). The blind-point paragraph (p. 4) separates the asymptotic sequential rule (requiring full color totals, unspecified constants, and no termination guarantee at $e=2/3$) from the finite three-output calculation. The closing paragraph (p. 4) scopes the comparison to preparation counts and second-frame placement, noting reset-cost dependence and independent material checks (detailed in `SM.pdf` S19.2, pp. 43–44).
+
+4. **S17 visual and technical checks.** On `SM.pdf` p. 39, the stochastic-order domination step appears explicitly, and Figure S1(a) places the "Same chance" label clear of both curves. On `SM.pdf` p. 40, the rendered PDF visibly displays both parentheses in Eq. (S79), $|g''(z)|\le(R/2)(\sqrt{2}\,I+\|\ddot{p}\|_1)$, even though the text layer drops the opening delimiter. Different fixed matrices $M_{\mathrm{i}}, M_{\mathrm{f}}$ (`Letter.pdf` p. 2; `SM.pdf` p. 6) and stationarity/site-independence assumptions (`SM.pdf` pp. 18, 38) are consistently stated.
+
+**Sign-off.** No fatal mathematical or scope defect was found within the stated model assumptions. I endorse both manuscripts on their factual scope as AI-reviewed working research, using the supplied identifiers without claiming an independent hash check, numerical replay, publication acceptance, or human proof audit:
+- `054dced6249f0f8a12ca110587c64e6b6de67d2988f930eb3a5a6077f272a48b  Letter.pdf`
+- `9882f6780056efee45132f088ad3e32373d59788cb053b5e3bd79e0cea0edeac  SM.pdf`
+
+----Gemini Neon

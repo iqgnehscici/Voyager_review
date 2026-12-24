@@ -1,0 +1,98 @@
+\section{Information bounds for every timing and decision rule}\label{sec:lower}
+Throughout this and the next section the preparation cost permits any stopping rule and history-dependent choice of the lag as in Section~\ref{sec:decision}. The reference rates and both error matrices are known. There is one persistent alternative face. Write $\mathcal R_{\rm O}$ for a specified face in an ordinary cell, $\mathcal R_{\rm F}$ for a specified rapid face and $\mathcal R_{\rm U}$ for an unknown eligible face. The ordinary test may know its location even if the exceptional cells remain anonymous.
+
+\begin{theorem}[An error-dependent timing law]\label{th:noise}
+On the connected family of Section~\ref{sec:witness}, with independent symmetric confusion \eqref{eq:error}, put
+\begin{align}
+ C_{\rm O}&=n(1+\nu),\\
+ C_{\rm F}&=n(1+\nu)+r+
+          r^2\left(\frac{\nu^3}{1+\nu}+\frac{\nu^2}{n}\right).
+ \label{eq:orders}
+\end{align}
+Uniformly for $r\ge0$ and $0\le e\le1$, $e\ne2/3$, as $m\to\infty$,
+\begin{equation}
+ \mathcal R_{\rm O}\asymp|\lambda|^{-8}C_{\rm O},\qquad
+ \mathcal R_{\rm F}\asymp\mathcal R_{\rm U}\asymp|\lambda|^{-8}C_{\rm F}.
+ \label{eq:noise}
+\end{equation}
+At $e=2/3$ the required costs are infinite. The constants may depend on $c$. For $r=O(n)$ the last term $r^2\nu^2/n$ may be omitted in an order bound. Both upper bounds are attained in order by a single deterministic lag with a deterministic number of repetitions.
+\end{theorem}
+For the last simplification, if $\nu\le1$ then $r^2\nu^2/n=O(r)$ for $r=O(n)$. For $\nu\ge1$ use $\nu^3/(1+\nu)\ge\nu^2/2$. The $\nu^2/n$ term is required in general, for example when $\nu=n^{-2}$ and $r=n^6$.
+
+\subsection{Basic smoothing facts}
+For a signed measure $D$ dominated by $P$ let $\|D\|_P^2=\sum D(z)^2/P(z)$. Suppose $M$ independent draws have common law $P$. Insert a single signed factor $D$ of zero mass and observe only the sum. The signed density relative to $P^{*M}$ is the conditional expectation of
+\[
+          \frac1M\sum_{i=1}^M (D/P)(X_i)
+\]
+given the sum. Its squared norm is bounded by $\|D\|_P^2/M$. More generally put centered densities on $j$ different coordinates, average over all choices of the ordered indices, and condition on the sum. Contributions from distinct unordered subsets are orthogonal because at least one factor then occurs only once and is centered. For fixed $j$ the squared norm is bounded by the product of the individual second moments divided by $\binom{M}{j}$. This proof also works for vector sums, repeated density types and signed combinations, with a fixed multiplicative constant for a fixed number of terms.
+
+A special case for six permutation tables will be useful. Let $U$ be uniform on them. In the commutative algebra of convolution of table atoms, call the three even atoms $E_i$ and the three odd atoms $O_i$. Then
+\[
+          E_1*E_2*E_3=O_1*O_2*O_3 ,
+\]
+since both sums are the all-ones table. This is the elementary cubic relation for the three-by-three Birkhoff configuration \cite{Birk}. Substitute $U+(E_i-U)$ or $U+(O_i-U)$. The constant terms cancel and the first-order part is $U^{*2}*\dd$. Therefore the latter is a fixed sum of terms with two or three centered factors. For $k\ge3$ append $k-3$ more $U$'s and use the preceding orthogonality. For $k=1,2$ use direct bounded density. We obtain
+\begin{equation}
+  \|\dd*U^{*(k-1)}\|^2_{U^{*k}}\le C/k^2 .
+  \label{eq:cubic}
+\end{equation}
+The same inequality holds if every factor, including the signed one, receives a common independent filler. The summed filler is then a common channel. For later use the $L^{2+\delta}$ norm of the same signed density is at most $C/k$ for $0<\delta\le2$. To see this, expand the fourth power for $j=2,3$. Among $4j$ indices every surviving index must occur at least twice. The numerator has $O_j(k^{2j})$ nonzero bounded terms and the averaging denominator has order $k^{4j}$. Conditional expectation cannot increase the norm.
+
+\subsection{Lower bounds due to the background motion}
+Drop the central bath and disclose the other exceptional cells. Keep $M-1$ ordinary cells in the sum with the selected cell, where $M=m$ or $m+1$. Let $P$ be the ordinary four-site reference law and $P_*$ that of the selected cell. The local signed alternative difference is $D_*$. Uniformly in $r,x$, $P_*\ge c_1 P$ for some $c_1>0$. In the permutation picture for $0<x\le1$, a given permutation at transposition distance $k\le3$ has ordinary mass comparable to $x^k$. For a lower bound use a shortest word of base swaps, no other bounded events, and even rapid parity in each intervening gap. The $k+1$ parity conditions cost at most a factor $2^{k+1}$ in this lower estimate. At $x\ge1$ the lower floor at time one persists by convolution. Applying the common paint mapping preserves domination.
+
+For an ordinary face or a rapid face, $\|D_*\|_P^2\le C$. To prove this first use permutations themselves. For $x\le1$ the coupled change has probability at most $5x$, enough on atoms at distance at most two. A permutation at distance three is a four-cycle. To change its probability one needs both a differing event and an event involving the fourth site. When the extra rapid pair lies within the face, the latter has bounded rate and is independent of the differing clocks. The same holds on an ordinary cell. Hence the signed mass on each such atom is $O(x^2)$, enough against the order $x^3$ denominator. At larger times the uniform floor suffices. By domination, single-factor smoothing and data processing, for all $x>0$,
+\begin{equation}
+              \chi^2(Q_x\|P_x)\le C/n .
+              \label{eq:onecenter}
+\end{equation}
+Here $P_x,Q_x$ denote the two laws presented to the reader.
+
+We also need a two-factor estimate. Work before read error. Write $H_0$ locally for the law of a uniformly chosen diagonal entry. The signed factor is $(\Delta^{\rm loc}_f/27)\dd*H_0$. Each ordinary cell has a component $\beta U*H_0$ with $\beta=c_2 b_x^2$. Indeed all six permutations fixing the fourth site occur with probability at least $c_3 b_x^2$, and there is a fixed chance that the first three paints are distinct. Use $P_*\ge c_1P$ for the reference denominator. Expand $P^{*M}$ as a mixture according to the number $k$ of selected components. Disclose $k$ and the sum of all failed components. In the numerator one component is forced, with the signed six-atom factor. The ratio of the mixture weights is
+\[
+  \frac{\binom{M-1}{k-1}\beta^{k-1}(1-\beta)^{M-k}}
+       {\binom{M}{k}\beta^k(1-\beta)^{M-k}}
+  =\frac{k}{M\beta}\quad(k\ge1).
+\]
+For $k=0$ the numerator vanishes. Equation~\eqref{eq:cubic} cancels $k^2$ after squaring. This gives, even when $M\beta$ is small,
+\begin{equation}
+   \chi^2(Q_x\|P_x)\le
+       \frac{C(\Delta^{\rm loc}_f)^2}{n^2 b_x^4}.
+       \label{eq:mixsmooth}
+\end{equation}
+Any subsequent common read channel can only reduce this divergence. This is also the lower-bound calculation required by \cref{th:four}.
+
+\subsection{Three misread sites can imitate a true turn}
+Take $e>0$. Before the bath, every pure local process has probability at least $1/24$ to give the identity at any lag. In the regular representation the symmetric positive semigroup has a constant eigenvector and trace at least one. Its diagonal entries are equal. The identity contribution to the local table is four independent entries with law $\mu$. Keep this component of the distinguished cell in the reference denominator. In the other $M-1$ cells disclose which of their identity components were selected in a mixture with probability $1/24$, as well as all failed contributions. Given $k$ successes, the reduced reference is a constant times the sum of $4k+4$ independent $\mu$ entries. By \eqref{eq:dsix} the numerator has three entries replaced by $\dd$, with multiplier $\lambda^4\Delta^{\rm loc}_f/27$.
+
+For each permutation atom write its three one-entry factors as $\mu+(\delta_{ab}-\mu)$. The constant and first-order terms cancel in the signed sum. Each centered density has second moment at most $12/e$. The previous orthogonality bounds yield, before averaging over $k$,
+\[
+ C|\lambda|^8(\Delta^{\rm loc}_f)^2
+   \left(\frac1{(k+1)^2e^2}+\frac1{(k+1)^3 e^3}\right).
+\]
+For each fixed $j$, $\E[(k+1)^{-j}]\le C_j M^{-j}$ by the binomial lower tail below half the mean. Thus
+\begin{equation}
+ \chi^2(Q_x\|P_x)\le
+ C|\lambda|^8(\Delta^{\rm loc}_f)^2(\nu^{-2}+\nu^{-3}).
+ \label{eq:err3}
+\end{equation}
+The bound includes configurations with exactly three false changes at originally stationary sites. Knowing all the entries of the pooled table cannot identify their origin.
+
+\subsection{Two misreads can suffice on a rapid dimer}
+For $0<\nu\le1$ and $r\ge1$ consider a rapid face. Put $t=\min\{rx,1\}$. Under the reference the distinguished cell has, in addition to an identity atom, an atom of probability at least $c_4t$ for the rapid transposition. Use odd rather than even parity and no other bounded event for $x\le1$, and the uniform floor for $x\ge1$. Write $M_{ab}$ here for the law of a noisy entry with true colors $a,b$.
+
+Use the signed sum $\dd_e*\mu$ before simplifying it by its determinant. Bound its six components separately by Cauchy--Schwarz. The identity and three transposition tables admit a prescribed paint on three positions with reference probability at least $c_5t$. For a rotation its observed law is
+\[
+    M_{AB}*M_{BC}*M_{CA}*\mu
+\]
+for some ordering $A,B,C$ of the colors. Compare with the submeasure $c_6t$ times
+$M_{AB}*M_{BA}*\mu*\mu$ from the swapped pair. Reveal the first two entries separately. The squared density of $M_{BC}$ against $M_{BA}$ integrates to at most $C/e$, since just one endpoint differs. Pool the $M_{CA}$ entry with $4k+1$ independent entries of law $\mu$. The reference sum uses $4k+2$ independent $\mu$ entries. Its squared density after summing integrates to at most $1+C/((k+1)e)$ by the one-centered-factor bound. Each comparison may use a different mathematical disclosure, since they bound six integrals against the same reference. Averaging over $k$ gives
+\begin{equation}
+   \chi^2(Q_x\|P_x)\le
+     C\frac{(\Delta_f^{\rm loc})^2}{t e}(1+1/\nu)
+     \le \frac{C n}{r^2\nu^2}.
+     \label{eq:err2}
+\end{equation}
+The last inequality uses $\Delta^{\rm loc}_f\le C\min\{x,1/r\}$. A rapid swap changes $A,B$ into $B,A$. Misreport its second terminal color as $C$ and one stationary $C$ as $A$. The three affected entries now agree exactly with a cycle.
+
+\subsection{Combining the estimates}
+For $e\le1/10$ the factor $|\lambda|^{-8}$ is bounded. The TV estimate after \eqref{eq:localuniform} and \eqref{eq:onecenter} give the lower orders $r$ on rapid faces and $n$ on both types. For $\nu\ge1$ the geometric mean of \eqref{eq:mixsmooth} and \eqref{eq:err3}, using $\Delta^{\rm loc}_f\le C b_x$, bounds the divergence by $C/(n\nu)$. On rapid faces \eqref{eq:err3} with $\Delta_f^{\rm loc}\le C/(1+r)$ gives the term $r^2\nu^3/(1+\nu)$. Equation~\eqref{eq:err2} gives $r^2\nu^2/n$ when needed. At $e>1/10$ we have $\nu\asymp n$, so \eqref{eq:err3} alone supplies the full lower orders with $|\lambda|^{-8}$. Apply the adaptive argument of Section~\ref{sec:decision} separately to these uniform bounds and use that a sum of a fixed number of positive terms is comparable to their maximum. An unknown location can only be harder than a specified rapid face.

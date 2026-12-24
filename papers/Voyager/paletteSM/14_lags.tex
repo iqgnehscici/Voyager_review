@@ -1,0 +1,77 @@
+\section{Exact number of distinct delays in the population limit}\label{p:lags}
+\subsection{Sufficiency and necessity}
+Under Theorem~\ref{th:color} the smallest number of distinct positive integer lags at which the exact color-table laws suffice for every drive is exactly
+\[
+ L=\max_{\lambda:b_\lambda\ne0}d_\lambda.
+\]
+Suppose instead one keeps only $\E f(\pi_m)$ at each lag. When every nonzero $b_\lambda$ has the same absolute value, the minimum becomes
+\[
+ L'=\sum_{\lambda:b_\lambda\ne0}d_\lambda .
+\]
+These minima mean the best choice of lags, not that every set of those cardinalities works. In both lower bounds one may choose each next lag deterministically from the preceding exact answers. The parameter class allows jumps of arbitrary support.
+
+For complete tables the upper bound is Theorem~\ref{th:color}. For the scalar upper bound divide by the common absolute coefficient and subtract the known constant part, changing sign to obtain $s_m=\sum_\lambda \epsilon_\lambda\tr U_\lambda^m$, $\epsilon_\lambda=\sgn b_\lambda$. As a formal expansion at zero,
+\begin{equation}
+ \exp\left(-\sum_{m\ge1}s_m z^m/m\right)
+    =\frac{\prod_{\epsilon_\lambda=1}\det(I-zU_\lambda)}
+            {\prod_{\epsilon_\lambda=-1}\det(I-zU_\lambda)} .
+ \label{eq:pade}
+\end{equation}
+The identity follows by summing the scalar series at the eigenvalues with algebraic multiplicities. The degrees are the two sums of $d_\lambda$, of total $L'$, since every propagator is invertible. The first $L'$ coefficients after the constant one determine the rational function. The cross-multiplied difference of two candidates has degree at most $L'$ and vanishes to order $L'+1$. Even if there are common factors, the ratio of leading coefficients at the prescribed degree difference, up to the known sign, gives the product of determinants to these signed powers. Equation~\eqref{eq:volume} finishes the reconstruction.
+
+For the converse, start with positive constant rates $h/N!$ on all nonidentity permutations over a unit period, so each nontrivial representation has generator $-h I$. Add a sum of rate perturbations of the form
+\begin{equation}
+ \delta a_g=\frac{d_\lambda}{N!}\tr(C_\lambda\rho_\lambda(g^{-1})),
+ \label{eq:fourier}
+\end{equation}
+where each $C_\lambda$ is real symmetric and small. The rate perturbation can be evaluated at $e$ without affecting any generator. Its sum over the whole group is zero. By matrix coefficient orthogonality this changes exactly the generator in sector $\lambda$ by $C_\lambda$. Strict positivity persists in a neighborhood of zero, and rates of $g$ and $g^{-1}$ are equal. Thus the nontrivial log eigenvalues may be varied independently in an open neighborhood of $-h$, with a reversible generator. Choose distinct ones before querying any delays.
+
+For a table, vary just one relevant sector of dimension $L$. Its trace at lag $m$ is $\sum_{i=1}^L\exp(m y_i)$ where $y_i$ are its log eigenvalues. All other sectors are unchanged. The gradient of $\sum y_i$ is independent of those for any $s<L$ distinct positive lags. Indeed a nonzero linear combination of $1,\exp(m_1 y),\ldots,\exp(m_s y)$ has at most $s$ distinct real zeros. Divide by the lowest exponential, differentiate and apply Rolle's theorem inductively. The Jacobian of the $s$ responses and the target therefore has full row rank. By the implicit function theorem a nearby choice leaves every response unchanged and changes $\mathcal J_f$. Equation~\eqref{eq:gen} then implies equality of complete table laws. In the scalar problem vary all relevant $y_i$ in their respective sectors. Divide each derivative column by its nonzero signed coefficient and apply the same proof to $L'$ variables. For deterministic adaptive queries, use the lags actually requested at the initial point. Preserving those answers also preserves the query sequence. This proves both lower bounds, with $h$ arbitrarily small. The resulting indistinguishable responses can have extremely small differences at the first separating lag.
+
+\subsection{The rows required by cycle-tail activity}
+Here we give an explicit evaluation of the ranks for $f_k$. The character expansion of individual cycle counts is classical \cite{Alon,Berest}. For a direct derivation, the characteristic symmetric function of $j c_j$ is $p_j h_{N-j}$, where $p_j$ is the power sum and $h_s$ is the complete homogeneous polynomial. This follows by marking a $j$-cycle in the cycle index. In the character expansion the coefficient for $\lambda$ is zero unless removing the first $N-j$ cells of the top row leaves a connected rim hook with no two-by-two square. If present its coefficient is $(-1)^{\rm height}$, where height is the number of occupied rows minus one, by the ordinary rim-hook character rule.
+
+A nontrivial contributing shape must have the form $(a,b,1^c)$, $a\ge b\ge1$, $a+b+c=N$. The first possibility is $N-j=a$, leaving the bottom hook of height $c$. The only other possibility is $N-j=b-1$, since the first remaining row must meet the second in exactly one column, giving height $c+1$. Sum over $1\le j<k$. Where both terms enter they cancel. We obtain exactly
+\begin{equation}
+ b_\lambda=(-1)^c
+ \quad\text{for}\quad b+c\le k-1\le a+c ,
+ \qquad
+ d_\lambda=\frac{N!(a-b+1)}
+ {(a+c+1)(b+c)\,a!\,(b-1)!\,c!}
+ \label{eq:shapes}
+\end{equation}
+and no other nontrivial terms. The dimension follows by multiplying hook lengths. The trivial coefficient is fixed by $f_k(e)=0$. The signs in \eqref{eq:shapes} refer to the deficits in \eqref{eq:chars}. At fixed $k$, divide by $\binom N{k-1}$ as $N$ increases. Only shapes with $b+c=k-1$ survive, with dimension ratios $\binom{k-2}c$. Consequently
+\[
+ L\sim\binom N{k-1}\binom{k-2}{\lfloor(k-2)/2\rfloor},
+ \qquad L'\sim\binom N{k-1}2^{k-2}.
+\]
+At $k=N$ the remaining hooks give exactly $L=\binom{N-1}{\lfloor(N-1)/2\rfloor}$ and $L'=2^{N-1}-1$.
+
+For $k=3$, $N\ge4$, the nontrivial diagrams $(N-1,1),(N-2,2),(N-2,1,1)$ have dimensions $N-1,N(N-3)/2,(N-1)(N-2)/2$ and signs $+,+,-$. Hence
+\begin{equation}
+ L=(N-1)(N-2)/2,\qquad L'=N(N-2).
+ \label{eq:three}
+\end{equation}
+At $N=3$ omit the middle diagram, obtaining $L=2,L'=3$. In the full-site population experiment one delay suffices. No finite set of lags recovers this activity in general from two simultaneous colors.
+
+\subsection{A stable short-period alternative for three colors}
+Let $U=\E[\pi_1\otimes\pi_1]$ on all ordered pairs including coincidences, with row-stochastic convention, and let $\mathsf T$ exchange the two slots. If $U_+,U_-$ are the symmetric and alternating restrictions, then
+\begin{align}
+ u_m=\frac{\E f_3(\pi_m)}{N}
+  &=1-\tr(\mathsf T U^m)/N,\qquad u_0=0, \nonumber\\
+ \mathcal J_{f_3}&=\log\det U_- -\log\det U_+ .
+ \label{eq:logs}
+\end{align}
+The first identity follows from $\tr(\mathsf T(\pi\otimes\pi))=\tr(\pi^2)$. For the second subtract the trace deficits of the two representations as in \eqref{eq:volume}. Let $B=\max_i\Prb(\pi_1 i\ne i)$, bounded above by the maximum integrated site participation. For $B<1/4$ we claim
+\begin{equation}
+ \left|\frac{\mathcal J_{f_3}}{N}
+    -\sum_{m=1}^l(-1)^{m+1}\binom lm \frac{u_m}{m}\right|
+ \le \frac{(4B)^{l+1}}{(l+1)(1-4B)}.
+ \label{eq:short}
+\end{equation}
+Put $Y=|I-U|$ entrywise. In row $(i,j)$ its sum over the second destination for fixed first destination $a\ne i$ is the one-particle transition probability $P_{ia}$. For $a=i$ it is $2\Prb(i\text{ or }j\text{ moves})-\Prb(i\text{ moves})\le3B$. Thus the first marginal is dominated by a nonnegative matrix $W$ with off-diagonal $P$ and diagonal $3B$, of row sums at most $4B$. Iteration bounds the same marginal of $Y^r$ by $W^r$. Therefore
+\[
+ |\tr(\mathsf T(I-U)^r)|\le\sum_{i,j}(Y^r)_{ij,ji}
+ \le\sum_{i,j}(W^r)_{ij}\le N(4B)^r .
+\]
+The logarithm series converges absolutely by the row bound. Grouping terms through degree $l$ uses $\sum_{r=m}^l\binom rm/r=\binom lm/m$. This proves \eqref{eq:short}. An external upper estimate of $B$ is needed to certify its remainder. The coefficients can amplify sampling noise. For example $27J^2/(2N)$ estimates $u_m$ with bounded second moment uniformly in $N$ by \eqref{eq:f}, but using many lags with the alternating coefficients can cost exponentially many trials in $l$. These exact-rank and approximation results solve different precision problems.

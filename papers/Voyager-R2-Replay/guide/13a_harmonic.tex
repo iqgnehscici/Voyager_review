@@ -1,0 +1,44 @@
+\pstart
+\subsection{只换一次名次，合并后为什么多了一项调和能量？}
+
+把四颗粒子编号为 $1,2,3,4$。比较两次释放，从小到大的排列分别为
+\[
+ (1,3,2,4)\qquad\text{与}\qquad (3,1,2,4).
+\]
+只有 1 和 3 换了先后。现在规定只有位于\textbf{不同格子}的粒子需要比较，凡是三条边都保留的三角形都填入一个面。先让每颗粒子各占一格，接着把 1 和 2 合并，最后把 3 和 4 也合并。看看比较图发生了什么。
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\foreach \k/\captiontxt in {0/四格，四个面,1/三格，两个面,2/两格，没有面}{
+ \begin{scope}[shift={({5.05*\k},0)}]
+ \coordinate (a) at (0,0);\coordinate (b) at (2,-1.8);
+ \coordinate (c) at (2,0);\coordinate (d) at (0,-1.8);
+ \ifnum\k<2
+ \fill[teal!12] (a)--(c)--(d)--cycle;
+ \fill[teal!12] (b)--(c)--(d)--cycle;
+ \draw[teal!65,thick] (c)--(d);
+ \fi
+ \ifnum\k=0\draw[navy!55,thick] (a)--(b);\fi
+ \draw[navy,thick] (a)--(d)--(b)--(c);
+ \draw[clay,line width=1.95pt] (a)--(c);
+ \foreach \pt/\num in {a/1,b/2,c/3,d/4}
+ \node[circle,inner sep=1pt,minimum width=6mm,draw=navy,fill=white] at (\pt) {\num};
+ \node[font=\small] at (1,-2.55) {\captiontxt};
+ \end{scope}}
+\end{tikzpicture}
+\end{center}
+橙线是唯一发生翻转的比较。对角线的交叉处没有粒子。第一图把四个三角面都算入，图中只画出投影。第二图少了边 $12$。第三图又少了边 $34$，剩一个四边形。
+
+\para{手算最后一行。}沿编号由小到大给边定向后，$d_{13}=-1$。顶点净变化为 $v=(-1,0,1,0)^\top$。两格的总变化是 $(-1/4,1/4)$，格间能量为 $(1/16+1/16)/2=1/16$。减去每格内的平均值，四个偏差都是 $\pm1/2$，格内梯度能量为 $4(1/2)^2/[4(4-2)]=1/8$。总能量是 $1/4$，剩下 $1/16$ 无法用面边界表示。它就是调和项。
+
+\begin{center}\small
+\begin{tabular}{lrrrrr}
+\toprule
+分格 & 格间梯度 & 格内梯度 & 面边界 & 调和 & 总计\\ \midrule
+$1\mid2\mid3\mid4$ &4&0&4&0&8\\
+$12\mid3\mid4$&3&2&3&0&8\\
+$12\mid34$&2&4&0&2&8\\ \bottomrule
+\end{tabular}
+\end{center}
+表中每单位是 $1/32$。前两列加起来才是 Hodge 分解的第一项。三行的 $W$ 却都是 $1/8$，涉及四颗不同粒子的乘积也都为零。调和项的出现告诉我们，粗粒化改变了哪些环可以用三角面拼起来。单靠这一点还推不出物理粒子在绕圈运动。
+\src{\file{ranksm/02_geometry.tex}，S3.1。手算例，与分子模拟测量分开。}

@@ -1,0 +1,18 @@
+{
+  "code/glass_io.py": "4013943bf79cc2d9d3fccb029109587dea028dc411a841ec498adc2172847101",
+  "code/ka_verlet.cpp": "b0889319f2e662ea20e441dee014857f563c145a5f540f9c7f8c27a895bd26b6",
+  "audit/rank_outputs.json": "392938493aa1cc91ecb55adec74fbf9b41f228a6315b4c60d01d69333a9bc7b5",
+  "checks/KA_G6starts.json": "0c138f00c285b29f198a33b2d6afa87129277a60a4b03200da11b1e896621e92",
+  "checks/rank_geometry.json": "17a3865ac8748d86aeed3e0c3616d4424f5dc5e1b3b8692207e43512d9044cfa",
+  "checks/G8_names.json": "96805763c3af218d236f88de0778d99aebe80909ddf79558cf7c5eb3c181dc85",
+  "checks/reserved_receipt.json": "ba15d9ba0f99e0948c135b22e012772b680e143eb3f50d0f4ea7efd1f27f934b",
+  "checks/G10_names.json": "6f919b52d4e796970a4cfbd6dc71b114f8fa5b2401d3529b7d0e14663a9f1112",
+  "checks/duo_receipt.json": "682b6ad58a90bbb8360ac8e103475528dbaaa4feb7b502eaf1cbb77a71ecd284",
+  "results/reserved/inference.json": "6aa61b035e359d4eaf07726436633f24239ec26d9f7e581655df6ee62391f8d7",
+  "results/KA/inputs_G1.json": "1f5129e2e4303b530a8b787d211bdd54cd7518b9f7fda907e6ca5ca93200762f",
+  "results/duo/start.csv": "8bca5e5c5abb4db289eeca097c0090a3e19c3f65e3d0d65d30301155ee2eba49",
+  "results/reserved/T044.npz": "feefb2f60dec3e9ebbcc9f31a521f36bb9644994dd4b1550f8911edfb14730a5",
+  "results/reserved/T056.npz": "f909c78e543266a22b30d7f9b481c009f49f5d72f209bf5e708ce21d168c917e",
+  "results/ranks/T04685.npz": "6bbb76d444af3bee1e3892c54fd0f9395313ccce634b155607c864a5f2892199",
+  "results/ranks/T056.npz": "112e565ea114955b1a13958d3da1547bb72dd2083f2eec53fec9439776eb63c1"
+}

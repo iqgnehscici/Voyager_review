@@ -1,0 +1,112 @@
+\pstart
+\section{Proof by heat propagation on a general graph}\label{s:heat}
+
+This section proves the uniform upper bound in Theorem~\ref{th:angle}. All graphs are finite, with arbitrary nonnegative symmetric edge rates and no requirements on the signs of eigenvectors. Relabel bins $2,0,1$ as $A,B,C$ respectively. Use the same letters for their indicator functions. Thus $H=K_{AB}-K_{BA}$ and $T=D_B-D_C$. Write $\mathcal L$ for the positive graph Laplacian with weights $w_e$, $P_s=\exp(-s\mathcal L)$ for the single-tag semigroup and
+\[
+ g_F(s,e)=\nabla_e P_s F,\quad
+ \mathcal E(f)=\langle f,\mathcal L f\rangle=\sum_e w_e|\nabla_e f|^2,\quad
+ \Gamma(f)_i=\sum_j w_{ij}(f_i-f_j)^2 .
+\]
+The orientation of each unordered edge in the gradient is immaterial. In this section $L=\E D$ and all absolute constants are denoted by $C_*$ or $c_*$ and may change between estimates.
+
+\subsection{Which variance can pay for the other?}
+
+For any indicator $F$ of one bin, spectral calculus gives
+\begin{align}
+ \int_0^1\mathcal E(P_s F)\dd s
+ &=\tfrac12\langle F,(I-P_2)F\rangle
+ \le \langle F,(I-P_1)F\rangle\le L,\label{eq:ener}\\
+ \mathcal E(P_z F)&\le C_* L/\epsilon,\qquad
+ \mathrm{Re}\,z\ge\epsilon,\quad 0<\epsilon\le1.\label{eq:complex}
+\end{align}
+For the last bound compare $\lambda e^{-2\epsilon\lambda}$ with $(1-e^{-\lambda})/\epsilon$ on either side of $\lambda=1$. At actual time $t=1-s$ let $p_{AB}(t,e)$ be the probability that the endpoints of $e$ presently carry $A$ and $B$ in either order, and likewise for the other two pairs. Apply the conditional-mean martingale isometry of S7 to these linear readings, propagating the terminal bin indicators through the remaining time $s$. With integration against $\sum_e w_e\dd s$, their variance densities are
+\begin{align}
+ T:\quad & p_{AB} g_B^2+p_{AC}g_C^2+p_{BC}g_A^2,\label{eq:tden}\\
+ H:\quad & p_{AB} g_C^2+p_{AC}g_B^2+p_{BC}g_A^2 .\label{eq:hden}
+\end{align}
+For instance the coefficients for $H$ on an $A$ or a $B$ label are $-P_s B$ and $P_s A$. Their gradient difference is $g_C$ up to sign.
+
+Bound the first term for $H$. The second follows on exchanging $B,C$. On $|g_B|\ge |g_C|/2$ its cost is at most four times the first term of \eqref{eq:tden}. Else $|g_A|\ge|g_C|/2$. If $p_{AC}+p_{BC}\ge\delta$, the cost is then at most $4/\delta$ times \eqref{eq:tden}. In the remaining case write $u=P_t C$. Negative covariance of $C$ occupations gives
+\[
+ p_{AC}+p_{BC}\ \ge\ u_i(1-u_j)+u_j(1-u_i)
+ \qquad(e=ij).
+\]
+For $\delta<1/8$, both values must be at most $2\delta$ or both at least $1-2\delta$. Indeed the right side dominates $\min(u_i,1-u_i)$ and its counterpart at $j$, and opposite extremes are impossible. In the high case $p_{AB}\le2\delta$, at total cost at most $2\delta L$. We now treat the low case, where the remaining-time gradient of $C$ might be large although its present density is small.
+
+\subsection{Interior times and analytic reflection}
+
+Fix $0<\eta<1/4$. For each edge $e$ let $E_e$ be the set of times $s\in[\eta,1-\eta]$ with both $P_{1-s}C$ values at most $2\delta$. With $\psi'(a)=\min(a,2\delta)$ on $[0,1]$, differentiate $\sum_i\psi((P_t C)_i)$ and use the graph Dirichlet form. Every edge contributes nonnegative dissipation. On $E_e$ the two factors of its contribution are equal. Thus
+\begin{equation}\label{eq:entropy}
+ \sum_e w_e\int_{E_e}|g_C(1-s,e)|^2\dd s
+ \le 2\delta\|C-P_1 C\|_1\le4\delta L .
+\end{equation}
+We need the gradient at $s$, not $1-s$. The following quantitative reflection uses only holomorphicity and a bound on the family of gradients. Let $M_e$ be the supremum of $|g_C(z,e)|$ on the closed disk with center $1/2$ and radius $(1-\eta)/2$. The area mean-value inequality on balls of radius $\eta/4$ and \eqref{eq:complex} on the larger disk of radius $1/2-\eta/4$ give
+\[
+ \sum_e w_e M_e^2\le C_*\eta^{-3} L .
+\]
+For each $M_e>0$ normalize $g_C/M_e$ on the first disk and map to the unit disk, obtaining a holomorphic $f$, $|f|\le1$. The interior times map to $z(s)=(2s-1)/(1-\eta)$, $|z(s)|\le1-\eta$, and reflection maps $z$ to $-z$.
+
+Take $a>0$ small, $\eta=c_*a^3$ and $\lambda=a^{11}$. If
+$\int_{E_e}|f(z(s))|^2\dd s\ge\lambda$,
+then $|E_e|\ge\lambda$ and there is a point $z_*$ in the interval with $|f(z_*)|\ge\sqrt\lambda$. Factor out the Blaschke factors for all zeros $\zeta$ with $|\zeta|\le1-\eta/2$, counting multiplicity. The quotient is still bounded by one by the maximum principle. Each factor at $z_*$ has squared modulus
+\[
+ 1-\frac{(1-|z_*|^2)(1-|\zeta|^2)}{|1-\bar\zeta z_*|^2}
+ \ \le\ 1-\eta^2/8 .
+\]
+There are at most $8\eta^{-2}\log(1/\lambda)$ such zeros. Write $N_0$ for their count. On the smaller disk of radius $1-\eta/2$ the negative log modulus of the quotient is nonnegative harmonic. The Harnack inequality from $z_*$ to the center and then from the center to a real point of the interval costs at most $(4/\eta)^2$. Hence the negative log modulus there is at most $8\eta^{-2}\log(1/\lambda)$.
+
+Discard times for which $-z(s)$ lies within $\lambda/[8(N_0+1)]$ of the real part of any removed zero. At least $\lambda/2$ of the time measure remains, and each factor is at least $\lambda/[16(N_0+1)]$ in modulus. Consequently
+\[
+ \int_{E_e}|f(-z(s))|^2\dd s
+ \ \ge\ \exp[-C_*\eta^{-2}\log^2(1/a)] .
+\]
+For edges failing the forward threshold the integrated original gradients cost at most $C_*\eta^{-3}\lambda L=O(a^2)L$. For the others \eqref{eq:entropy} bounds their total cost by $4\delta L\exp[C_*\eta^{-2}\log^2(1/a)]$, since the normalized forward integral is at most one. With $\delta=\exp(-a^{-7})$ this is $o(a)L$. Times $s>1-\eta$ contribute at most $C_*\eta L$ by \eqref{eq:complex}.
+
+\subsection{Near zero remaining time}
+
+Here the backward gradient need not have bounded energy density uniformly in the graph. Set $F=A$ and $w_t^*=(P_t F)(1-P_t F)$ pointwise. For arbitrary Bernoulli occupations at two sites,
+\[
+ p_{AB}(t,ij)\le 2\big[w_t^*(i)+w_t^*(j)+g_F(t,e)^2\big]
+\]
+by separating the variance and squared mean of the difference. For $0\le s\le\eta$ the gradient term costs $O(\eta)L$ by $|g_C|\le1$ and $t\ge1-\eta$. Apart from a constant the remaining term on the low set is bounded by
+\[
+ \int_0^\eta\!
+ \big\langle w_{1-s}^*\one_{\{P_{1-s}C\le2\delta\}},\,\Gamma(P_s C)\big\rangle\dd s.
+\]
+Set $r_0=1-\eta$. The product rule for the Markov evolution gives
+\begin{equation}\label{eq:duhamel}
+ w_t^*=P_{t-r_0}w_{r_0}^*+\int_{r_0}^t P_{t-v'}\Gamma(P_{v'} F)\dd v'.
+\end{equation}
+Drop the low-set restriction on the nonnegative source term. For fixed $v'$ the reversed integral contains
+\[
+ \int_0^{1-v'} P_{1-v'-s}\Gamma(P_s C)\dd s
+   =(P_{1-v'} C)(1-P_{1-v'} C)\le1 ,
+\]
+by the same identity started at zero. The source contribution is therefore at most $\int_{r_0}^1 2\mathcal E(P_{v'} F)\dd v'=O(\eta)L$.
+
+Write $w=w_{r_0}^*$, $g=w\one_{\{w\ge a,\,P_{r_0}C\le\sqrt\delta\}}$. On $P_t C\le2\delta$, the first term of \eqref{eq:duhamel} is at most $a+2\sqrt\delta+P_{t-r_0}g$, by Markov's inequality applied to $P_{r_0}C$ under the kernel $P_{t-r_0}$. The constant costs at most $2(a+2\sqrt\delta)L$ by \eqref{eq:ener}. The remaining integral without the indicator is at most $\langle g,P_\eta C\rangle$ by the same product identity. We have
+\[
+ \|w\|_1\le2L,\quad \mathcal E(w)\le C_* L,\quad
+ \langle g,P_{r_0} C\rangle\le2\sqrt\delta L .
+\]
+Indeed $\sum_i w_i=\langle F,(I-P_{2r_0})F\rangle$ and $x\mapsto x(1-x)$ is a contraction on $[0,1]$.
+
+\subsection{An overlap cannot disappear at arbitrary speed}
+
+Suppose $\langle g,P_\eta C\rangle\ge aL$. Put
+$h=(P_{\eta/2}g)(P_{\eta/2}C)$.
+It has mass at least $aL$. At most $C_*\eta L/a^2$ of this mass can lie where $w<a/2$. To reach there from $\supp g$ the value of $w$ must change by at least $a/2$, and
+\[
+ \sum_{ij}P_{\eta/2}(i,j)(w_i-w_j)^2
+     =2\langle w,(I-P_{\eta/2})w\rangle\le\eta\mathcal E(w).
+\]
+Choose the absolute constant $c_*$ in $\eta=c_*a^3$ sufficiently small. The remaining mass is at least $aL/2$ on at most $4L/a$ sites. Thus $\|h\|^2\ge a^3L/16$. The product bound on edge differences, \eqref{eq:complex} and $\|g\|^2\le2L$ give $\mathcal E(h)\le C_* L/\eta$. By positivity $h$ is bounded by either of its factors, so spectral Jensen gives
+\[
+ 2\sqrt\delta L\ \ge\ \langle g,P_{r_0} C\rangle
+ \ \ge\ \langle h,P_{r_0-\eta}h\rangle
+ \ \ge\ \|h\|^2\exp[-\mathcal E(h)/\|h\|^2]
+ \ \ge\ \tfrac{a^3 L}{16}\exp[-C_* a^{-6}].
+\]
+For $\delta=\exp(-a^{-7})$ this fails for small $a$. Hence $\langle g,P_\eta C\rangle<aL$ as required.
+
+Summing the two symmetric estimates in \eqref{eq:hden} and using \eqref{eq:tden} to bound the integral of $p_{BC}g_A^2$ by $\Var T$ shows $\Var H/L\le C_* a$ whenever $\Var T/L\le\delta^2$ for sufficiently small $a$. Take $a=[2/\log(1/v)]^{1/7}$ for $v>0$. If $v=0$ apply the result for every sufficiently small $a$. This proves the positive assertion of Theorem~\ref{th:angle}. \hfill$\square$

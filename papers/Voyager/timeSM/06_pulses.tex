@@ -1,0 +1,103 @@
+\section{Localized alternatives and the remaining lower bounds}\label{sec:pulse}
+\subsection{Rational profiles with arbitrary centers}
+A localized frequency response must be compatible with a bounded time signal. We give a family with simple real poles. Its coefficients also explain the small physical amplitudes encountered in numerical work.
+\begin{lemma}[A unit profile]\label[lemma]{lem:pulse}
+For every sufficiently large integer $n$ and $z\in[1,2]$ there is a nonnegative rational function $Y_{n,z}$ with $Y_{n,z}(z)=1$ and
+\begin{align}
+ |Y_{n,z}(x)|+n^{-1}|xY_{n,z}'(x)|
+ &\le \frac{C E(x)}{(1+n|x-z|)^2},\qquad E(x)=\min(x,1/x),\quad x>0,\label{eq:env}\\
+ Y_{n,z}(x)&=\sum_{j=1}^{2n+3}c_j\,\frac{x}{x+b_j},
+ \quad b_j\in[2,7/2],\quad
+ \sum c_j=0,\quad\sum |c_j|\le e^{C n} . \nonumber
+\end{align}
+\end{lemma}
+\begin{proof}
+Take $a_j=2+j/(2n)$ for $0\le j<n$ and form
+\[
+ Q(x)=\prod_j(x+a_j),\quad
+ \widetilde Q(x)=\prod_j(x+a_j+1/(4n)),\quad
+ \theta(x)=\sum_j2\arctan\sqrt{a_j/x}.
+\]
+Set $s_z=\sin\theta(z)$, $c_z=\cos\theta(z)$ and
+\[
+ F_z(x)=s_z\cos\theta(x)-c_z\sqrt{x/z}\sin\theta(x),\qquad
+ R_z(x)=\frac{F_z(x)}{(x-z)F_z'(z)} .
+\]
+In $\exp(i\theta(x))=\prod_j(x-a_j+2i\sqrt{a_jx})/Q(x)$ the real numerator uses even powers of $\sqrt x$ and the imaginary one odd powers. Hence $QF_z$ is a polynomial of degree at most $n$. Its value vanishes at $z$ and
+\[
+ F_z'(z)=-\theta'(z)-c_zs_z/(2z),\qquad
+ -\theta'(z)=\sum_j\frac{\sqrt{a_j/z}}{z+a_j}\asymp n .
+\]
+The removable value $R_z(z)$ is one. Define $Y_{n,z}$ by normalizing to one at $z$ the function
+\begin{equation}
+ \frac{x R_z(x)^2 Q(x)}
+      {\widetilde Q(x)(x+3)(x+13/4)(x+7/2)}.
+ \label{eq:unit}
+\end{equation}
+The normalization is bounded in both directions. The ratio $Q/\widetilde Q$ is between $\exp(-1/8)$ and one on the positive axis, and its logarithmic derivative with respect to $\log x$ is bounded by summing the differences of the fractions $x/(x+a_j)$.
+
+On $[1/2,4]$ the first two derivatives of $F_z$ are $O(n),O(n^2)$. Use the integral of $F_z'$ from $z$ to $x$ within distance $1/n$, and bounded $F_z$ elsewhere. This gives $|R_z|+n^{-1}|xR_z'|\le C/(1+n|x-z|)$ there. Outside this interval $|F_z|+n^{-1}|xF_z'|\le C(1+\sqrt x)$ by the displayed phase. The corresponding bound on $R_z$ acquires at most the factor $1+\sqrt x$. The three extra poles absorb its square and give \cref{eq:env}.
+
+After division of \cref{eq:unit} by $x$, the denominator is $Q\widetilde Q$ times the three extra factors, with simple poles separated by at least $1/(4n)$. The numerator is a constant times the square of $(QF_z)(x)/(x-z)$ divided by $F_z'(z)^2$. At negative poles its magnitude is bounded by $C^n$ by the product expression and $|-b_j-z|\ge3$. Ordering the poles, the absolute denominator derivative at the $j$th is at least
+$(4n)^{-(2n+2)}(j-1)!(2n+3-j)!$.
+The reciprocal grows at most exponentially by the factorial bound. Partial fractions give the asserted residue sum bound. Their signed sum vanishes since $Y_{n,z}(x)\to0$ as $x\to\infty$.
+\end{proof}
+
+\block{Centers, octaves and amplitude}
+Fix $M=\lfloor c_*m\rfloor$ for a sufficiently small absolute $c_*>0$. Take $M$ equally spaced centers $z_l$ in each octave $d[1,2]$ with $d=a,2a,4a,\ldots\le b/2$. Use alternatives with response $\eps Y_{M,z_l}(s/d)$, or averages over dyadic widths described below. Each has peak at least $\eps$ in the required band. The number of poles per alternative is $O(M)$ including the multiscale construction, by geometric summation. The absolute residue mass times $\eps$ is at most $\eps^{1/2}$ for small $\eps$ after choosing $c_*$. This satisfies \cref{eq:spin}, with independent pairs for repeated poles. No unit-height pulse is assumed to be itself physically realizable.
+
+\subsection{Blind observations and a timer with a floor}
+For unit width parameter $M$, summing the envelope over the equally spaced $z_l$ costs a constant at each given $x$. Also $\sum_d E(s/d)\le C$. Thus
+\begin{equation}
+ \sum_{d,l}|\eps Y_{M,z_l}(s/d)|\le C\eps\qquad\text{at every }s>0.
+ \label{eq:overlap}
+\end{equation}
+There are $P\asymp M\ellb$ alternatives, with the same fair-sign null. Blind releases satisfy $D_1,D_2\le C\eps^2$, giving both blind lower bounds by \cref{lem:test}.
+
+Write $h=\lambda/s$ in this calculation. For an alternative with mean $Y(s)$ let $b_*$ denote the mean signed response transmitted jointly with the uncorrupted survival bit. It is
+\[
+ \frac{Y(s+\lambda)}{1+h}\quad\text{or}\quad
+ \frac1\miss\left[
+ (1+\miss)\frac{Y(s+\lambda)}{1+h}
+  -\frac{Y(s+(1+\miss)\lambda)}{1+(1+\miss)h}\right],
+\]
+for one step or two unequal steps. The observed signed shifts on survival and completion are $eY+(1-2e)b_*$ and its complement in $Y$. Each splits into two opposite probability changes of half the magnitude for the two signs. Under the null the probabilities are half the respective flag probabilities.
+
+For $h\le1$, completion probability after readout is bounded below by $c(e+h)$ or $c(e+h^2)$, while survival has probability bounded below by a constant. The sums of absolute shifts at a query are at most $C\eps$ or $C\eps/\miss$ by \cref{eq:overlap}. For $h\ge1$, the lower bound for the small survival probability is $c(e+1/h)$ and the sum of the corresponding absolute shifts is bounded by $C\eps(e+1/h)$ or $C\eps(e+1/h)/\miss$. Completion costs no small denominator there. Thus in the one-step case $D_1,D_2\le C\eps^2/v$ and in the two-step case $D_1,D_2\le C\eps^2/\beta^2$ whenever the corresponding denominator is nonzero. This gives the $mv$ and $m\beta^2$ terms, including their preset logarithms. The full-age bound supplies the remaining two-step terms. For serial time restrict the construction to $d=a$. Then the bound in \cref{eq:overlap} has the extra factor $\min(1,a/s)$, also at all shifted frequencies. Squaring this factor costs at most $a/s$, so \cref{lem:test} applies in waiting units.
+
+\subsection{The one-step obstruction even with perfect readout}\label{sec:nested}
+Consider the stronger one-step instrument with $e=\slo=0$. Use $n=2^j$ in $[\sqrt M,M]$ and average their unit profiles at the same center with weights $\eps/K$, where $K\asymp k$ is the number of widths. These responses satisfy the amplitude and support conditions above. We will prove
+\begin{equation}
+ D_2\le C\eps^2 M/K^2,\qquad
+ D_1\le C\eps^2 M^{3/2}/K^2 .
+ \label{eq:critical}
+\end{equation}
+Their ratio of upper bounds is at most $C\sqrt P$ and hence $\alpha=1/2$ suffices in \cref{lem:test}. We obtain the $k^2$ price and the preset logarithm. Bit corruption or a speed restriction cannot make the problem easier.
+
+To verify \cref{eq:critical} put $x=s/d$, $x'=x(1+h)$ and
+$G_{n,z}(x)=E(x)/(1+n|x-z|)^2$.
+For $h\le1$, the completion contribution divided by the square root of its null probability, apart from constants, is bounded using
+\begin{equation}
+ \frac{|Y_{n,z}(x)-Y_{n,z}(x')/(1+h)|}{\sqrt h}
+ \le C\,\frac{\min(1,nh)}{\sqrt h}
+        [G_{n,z}(x)+G_{n,z}(x')].
+\end{equation}
+For $nh\ge1$ use the two endpoint estimates. For $nh<1$ integrate the log derivative from \cref{eq:env}. Near the band the shift is $O(1/n)$ and the envelopes on the intervening interval are comparable. Far from the band the distances to $z$ are comparable, or the interval crosses into a fixed neighborhood where the first argument applies. The survival contribution is bounded by $C G_{n,z}(x')$. If $h>1$ the completion denominator is harmless, and survival contributes at most $C G_{n,z}(x')/\sqrt{1+h}$.
+
+For fixed $d$ the norms over the centers of $G$ obey
+$\|G\|_1\le C E(x) M/n$ and $\|G\|_2\le C E(x)\sqrt{M/n}$
+by comparison to an integral at spacing $1/M$. Sum the endpoint envelopes over $d$ as before. The $\ell^2$ norm across hypotheses of the standardized shifts, for each of the four outcomes, is bounded by
+\[
+ C\frac{\eps\sqrt M}{K}
+ \sum_n\left[n^{-1/2}+\frac{\min(1,nh)}{\sqrt{nh}}\right]
+ \le C'\frac{\eps\sqrt M}K .
+\]
+The geometric sum has its change of sense at $nh=1$. For $h>1$ just the first term suffices. The corresponding $\ell^1$ norm is bounded by
+\[
+ C\frac{\eps M}{K}\sum_n n^{-1}(1+\sqrt n)
+ \le C'\frac{\eps M^{3/4}}K .
+\]
+Squaring and summing proves \cref{eq:critical}. The same waiting-time factor on a single lowest octave applies. This concludes \cref{thm:general}.
+
+\block{Why multiple widths matter}
+A single localized bump can be probed with the rare completion at a comparable spacing. A hidden sum of aligned profiles carries the same required signal at its center, while one clock setting has its largest sensitivity in just part of this hierarchy. The contrast budget in \cref{eq:critical} quantifies this limitation. The construction is a worst case over signed relaxation modes despite a nonnegative total transform.

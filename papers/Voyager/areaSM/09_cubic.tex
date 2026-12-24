@@ -1,0 +1,35 @@
+\section{The \texorpdfstring{$n^{-4/3}$}{inverse four-thirds power} error scale and its microscopic origin}\label{sec:critical}
+At $r=m=n/4-3$ with a rapid target, or when the location is unknown, \eqref{eq:noise} reduces at small $e$ to
+\begin{equation}
+  \mathcal R\asymp n+\frac{n^2\nu^3}{1+\nu}.
+  \label{eq:critical}
+\end{equation}
+For $e\lesssim n^{-4/3}$ the linear cost remains possible. For $e=n^{-a}$, $1<a<4/3$, the order is $n^{5-3a}$, and for $0<a\le1$ it is $n^{4-2a}$. At a fixed positive error away from $2/3$ it is $n^4$, while an ordinary target requires $n^2$. These exponents refer to different sequences of detectors. A small per-site error can be important even if a whole image contains much less than one expected error. The criterion is a competition between a probability of order $1/n$ and one of order $(ne)^3$.
+
+\subsection{The leading coefficient and finite bounds}
+Here is a check that bypasses any normal approximation or fit of an exponent. Continue to take $x=1/n$, $r=m$. Under either law let $p$ be the probability of a clean alarm, $p_e$ the probability with read error. Let $M$ count off-diagonal entries with multiplicity in the true table. Then $M_0=\E M=2(n-b)/3$ and $a_0=\E J^2=2\E F/27\ge p$. At any site a signed increment $h_{ab}$ is unchanged with probability $1-q$, where
+\[
+     q=2e-3e^2/2 .
+\]
+Each other increment occurs with probability $q/2$. This follows by taking the color difference modulo three. Each true color is independently shifted by $0,1,-1$ with probabilities $1-e,e/2,e/2$. Their difference gives the asserted law even when both readings are wrong.
+
+Set $T=\binom n3 q^3(1-q)^{n-3}/4$. Then
+\begin{equation}
+\begin{split}
+ T(1-a_0-3M_0/n)-a_0[1-(1-q)^n]
+   &\le p_e-p\\
+   &\le T+\binom n4 q^4+M_0(n-1)q^2.
+\end{split}
+ \label{eq:cubicband}
+\end{equation}
+Indeed, a clean alarm is preserved whenever there is no changed increment. On $J=0$, exactly three changed diagonal increments with a common sign and no other change suffice. The conditional probability of this event is $\binom{n-M}3 q^3(1-q)^{n-3}/4$, since two of the eight signs work. The fraction of triples meeting the $M$ entries is at most $3M/n$. Conversely, outside this event a new alarm requires four changes or a pair of changes including an off-diagonal entry. This proves both bounds. The two-error term is retained even though it vanishes in the scaling about to be considered.
+
+Here $M_0=O(1)$ and $a_0=O(1/n)$. At $e=\kappa n^{-4/3}$ with $0<\kappa<\infty$ fixed, \eqref{eq:cubicband} gives
+\begin{equation}
+        n(p_e-p)\longrightarrow\kappa^3/3 .
+        \label{eq:cubicconstant}
+\end{equation}
+The same term occurs under both laws. On that scale a change in clean alarm probability of order $1/n$ thus competes with a new background of exactly the same order. In particular, the leading count in $tn$ preparations, on any subsequence with $np\to b_*$, is Poisson with mean $t(b_*+\kappa^3/3)$ by the binomial generating function. At small $n$ a lost true alarm can outweigh the creation of false ones. The probability need not be monotone in $e$.
+
+\subsection{What is and is not singular}
+No discontinuity of a finite transition rate occurs at $n^{-4/3}$. It is the scale at which the optimal cost stops being linear as $e$ increases. It is different from the exact loss of all information at collinear detector responses. The power three here counts the least number of independent misread stationary sites that can form a closed directed color triangle. A rapid dimer allows the separate two-error route in \eqref{eq:err2}. The order of limits is material. If the number of rapid pairs, the identity of the changing face, the calibration convention or the cost of waiting changes, these scalings are not asserted.

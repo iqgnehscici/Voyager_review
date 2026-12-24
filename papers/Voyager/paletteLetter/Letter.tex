@@ -1,0 +1,123 @@
+\documentclass[aps,prl,reprint,amsmath,amssymb,balancelastpage]{revtex4-2}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,graphicx,bm,xcolor}
+\definecolor{teal}{HTML}{006B70}
+\usepackage[colorlinks=true,linkcolor=teal,citecolor=teal,urlcolor=teal]{hyperref}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\sect}[1]{\par\emph{#1.}\enspace}
+\begin{document}
+\title{When Fast Exchanges Hide Collective Motion}
+\author{Voyager Research Draft}
+\noaffiliation
+\date{16 December 2026}
+\begin{abstract}
+Two ordinary particle swaps can leave the same image as a concerted turn. How many image pairs distinguish the two mechanisms if particle addresses are discarded? We study independent exchange clocks on a network, observed through a table of color changes. The alternative preserves every single-tracer law and every binary movie. At a fixed delay, placing the same three-particle process on two different triangles of one connected graph can change the observation cost exponentially. When the extra exchange rate grows in proportion to system size, retiming restores a linear cost in both locations. On unknown networks with dispersed two-step paths, a single bit from three colors attains the sharp worst-case asymptotic preparation count even against adaptive observation of full tables. A concentrated example raises this cost by at least a factor $2e$. A finite version of the asymptotic pilot fails its accuracy target. A separate short-exposure rule controls errors without learning the network.
+\end{abstract}
+\maketitle
+
+In colloidal crystals groups of particles move around closed loops \cite{Meer}. Two snapshots of a loop leave an ambiguity. Was it a single rearrangement, or did ordinary steps happen close together? Both histories can produce exactly the same permutation of three particles [Fig.~\ref{fig:tri}(a)]. Even a continuous record of a chosen particle may fail to separate them. Resolving the order of individual jumps would settle the issue in a jump process. We ask how fast repeated preparations can identify the mechanism from observations that discard intermediate frames and site addresses. Identifying a law cannot assign a unique history to an individual endpoint.
+
+\sect{The experiment}
+There is one particle per site of a weighted network of $N=3M$ sites. In the reference, independent Poisson clocks interchange the particles on each bond at rate $W_{ij}=W_{ji}$ \cite{Kovchegov,Alon}. Rates are in units of a specified $w$, delays in units of $1/w$. On each triangle $f$ remove a nonnegative rate $g_f$ from each of its swaps and introduce the two cyclic permutations at $g_f$ each. Residual rates must be nonnegative. Write $G=\sum_f g_f$. We test $G=0$ against $G=1$ at fixed tracer rates. The fastest bond can grow with system size.
+
+A tracer has exactly one turn to each neighbor in its triangle, preserving its transition rates. All observations of a given binary coloring also agree in law. Every mixed triangle has just one minority particle to follow. The local cancellation also occurs for two-component spin exchange \cite{Bieri}. It holds on overlapping triangles since generators add. The open question here is the price of breaking this observational equivalence.
+
+For each independent preparation paint all particles afresh, uniformly and independently in three colors. The paint is passive. Compare registered sites at times zero and $x$ and store the nine counts $D_{ij}$ of initial color $i$ and final color $j$. The observer may adapt the next delay and stop based on past tables. Charge the larger expected number of preparations under the two hypotheses, with false-alarm and miss probabilities each at most $.1$. Also count the expected sum of delays. This models registration followed by irreversible storage of a small set of counts. We assume exact imaging and charge no time for resetting or painting.
+
+\begin{figure*}[t]
+\centering\includegraphics[width=\textwidth]{../figures/palette_signal.pdf}
+\caption{Two pictures of exchange. (a) Two paths between the same colorings. (b) All three cyclic differences in the table agree. The instrument can retain just whether one is nonzero. (c) Adding one fast internal swap attenuates the difference of endpoint laws by the solid factor for the symmetric group in the text. The inverse of its square enters the cost. The dotted level is the signal factor without the extra swap.}
+\label{fig:tri}
+\end{figure*}
+
+\sect{Counting accidental turns}
+Write $J=D_{AB}-D_{BA}$. Equal margins give the same difference for $BC$ and $CA$. With $F$ the number of sites in cycles of length at least three of the net permutation $\pi$,
+\begin{equation}
+ \E[J^2\mid\pi]=2F/27 .
+ \label{eq:paint}
+\end{equation}
+Average the three oriented differences. Every edge contributes $0$ or $\pm1/3$ with zero mean given either end color. Dimers cancel, and all remaining summands are orthogonal. An isolated turn raises the alarm $J\ne0$ with probability $2/9$.
+
+Two swaps can mimic this alarm only by sharing a site with different partners. Define
+\begin{equation}
+ d_i=\sum_j W_{ij},\quad H_i=d_i^2-\sum_j W_{ij}^2,\quad H=\sum_iH_i.
+ \label{eq:H}
+\end{equation}
+In a reference exposure the expected number of such pairs of events is $Hx^2/2$. An isolated dimer contributes zero at any rate. This local quantity can be formed from tracer motion alone.
+
+\sect{Two locations on one graph}
+Begin with $M\ge2$ triangles with unit bonds, add rate $r\ge0$ to one bond in the first triangle, then add $c/N$ to every pair, $c>0$ fixed. The network is connected with tracer gap at least $c$. Consider a unit diversion on a specified ordinary triangle, or on the first triangle. Each alternative is tested against the same known reference. All three cases have the same tracer propagator.
+
+At a common delay $0<x\le1$ the optimal preparation counts satisfy
+\begin{align}
+ R_{\rm ordinary}(x)&\asymp B(x)=\max\{1/x,M,M^2x^2\},\nonumber\\
+ R_{\rm fast}(x)&\asymp e^{4rx}B(x).
+ \label{eq:prices}
+\end{align}
+The constants depend only on $c$. Allowing adaptive delays, the optima are of orders $M$ and $M+r$ respectively. Delays $1/M$ and $1/(M+r)$ achieve them with bounded total waiting. For $r=M$ this removes an exponential separation at $x=1$. For $r=M^2$ a growing relative cost survives even after retiming. This comparison assumes known $r$ and precise kinetic symmetry. The unknown-network problem below imposes a separate budget.
+
+Why does the location matter? Let $h=(1-e^{-6x})/6$. For a unit triangle the difference of its two permutation laws is $h$ times the alternating sum of all six permutations. An extra swap $T$ commutes with the two basic walks and reverses the sign of the difference. Its odd parity probability is $(1-e^{-2rx})/2$. Thus the difference is multiplied by $v=e^{-2rx}$ on the affected triangle. For an ordinary diversion set $v=1$ in the next identity. The common exchanges between all pairs give
+\begin{equation}
+ \Delta \E J^2=(4/9) h\,v\,e^{-2cx}.
+ \label{eq:signal}
+\end{equation}
+Indeed, the change in $F=N-\operatorname{tr}(\pi^2)$ lies in the alternating tensor square of centered tracer space. The common complete-graph generator is $2cI$ there \cite{PaletteSup}. The fourth moment of $J$ is bounded by a constant times $q+q^2$, $q=Mx^2+x$, by counting touching pairs. The last fast transposition can affect a long cycle only if a previous event touched its endpoints, with probability $O(x)$. Comparing second moments gives the upper bounds.
+
+\sect{Why a better table decoder cannot avoid this cost}
+Without the common bath, the table is a sum over triangles. At fixed $x$ a single substitution has zero change in the first moment, but a nonzero second moment change. This puts a factor $M^{-2}$ in its squared statistical separation. The argument must control rare events too. A Gaussian approximation to the center of the sum alone is insufficient.
+
+Write $P$ for a reference triangle's table law. For three distinct colors let $A,B,C$ denote the three point masses on even permutation tables and $D,E,F'$ those on odd ones. Under addition of tables,
+\begin{equation}
+ A*B*C=D*E*F'.
+ \label{eq:cubic}
+\end{equation}
+Both sums give the all-ones matrix. This cubic relation is familiar from the Birkhoff model \cite{Birk}. Expand each atom $U$ as $P+(U-P)$. The linear term is proportional to the law change convolved with two copies of $P$. The remaining products have two or three centered factors. Averaging over placements among $M$ independent groups gives a variance penalty of order $M^{-j}$ for $j$ centered factors. Distinct index sets give orthogonal products. Charging for the rare rotations gives a chi-square upper bound $O(1/(M^2x^2))$ per release. Averaging a single centered factor instead gives $O(1/M)$, and coupling the changed clocks costs $O(x)$ in total variation.
+
+For a fast diversion, the new reference dominates half the original one and the difference acquires the factor $v$. Controlling the short-delay term when $v$ is small requires exposing the affected triangle separately. Every changed rotation then has baseline probability at least a constant times $x$ from a swap followed by the fast transposition. The squared Hellinger distance is at most $C v^2/B(x)$ even for the full pooled table \cite{PaletteSup}. The common bath can only reduce this distance. It can be applied afterward by sampling two entries from the table without replacement and exchanging their final colors. Adding the conditional bounds for successive queries proves Eq.~\eqref{eq:prices} and the adaptive lower bounds.
+
+\begin{figure*}[t]
+\centering\includegraphics[width=\textwidth]{../figures/palette_finite.pdf}
+\caption{Finite choices of delay. (a) Largest simultaneous 99\% upper error limits over three sizes and both arms in each simulated family. Open squares are outside the bounded-rate guarantee. Family 7 contains the fast bond. (b) Larger error in the stopped rule on $M=b^6$ triangles, with simultaneous 99\% intervals from 8,192 replicates per arm. The dashed target is .1. (c) Larger mean sum of delays across arms. The general rule uses 13.6 (dashed). The long pilot lowers errors at large sizes at increased temporal cost. See Supplemental Material for all intervals and settings \cite{PaletteSup}.}
+\label{fig:risk}
+\end{figure*}
+
+\sect{Unknown rates}
+Now the graph is unknown. Impose $H\le6M$ and a supplied envelope $a_M\ge 2/M$
+\begin{equation}
+ A_M=\frac1{6M}\sum_i H_i\min(1,d_i/M)\le a_M\to0.
+\end{equation}
+This holds for bounded rates of leaving each site and allows arbitrarily fast isolated dimers. It limits the chance that a candidate two-step event is disturbed on the scale $1/M$.
+
+The minimum worst-case expected preparation count is
+\begin{equation}
+ R_*=(C+o(1))M,\qquad C=\tfrac{27}{4}(.8\log9).
+ \label{eq:C}
+\end{equation}
+The coefficient $C=11.865\ldots$ is unchanged by restricting to connected graphs without a prescribed gap. Linear counts allow bounded total waiting, but attaining $C$ requires a diverging worst-case expected total wait. Any prescribed diverging waiting budget suffices. Keeping just the bit $J\ne0$ attains the bound.
+
+To see how the network can be learned just enough to make the decision, let $H'$ refer to the remaining swap clocks. At short delays the alarm probability begins as
+\begin{equation}
+ p(x)\simeq (4Gx+H'x^2)/9 .
+\end{equation}
+The two terms count a single elementary turn and two touching swaps. At $x=b/M$, $z=b^2/M$ with $b$ diverging sufficiently slowly, the approximation errors in $p(x)-p(z)/b^2$ are uniformly $o(x)$ \cite{PaletteSup}. Use $\lceil M/b^{3/2}\rceil$ pilot releases at $z$. Center each subsequent bit at delay $x$ by subtracting $\hat p(z)/b^2+2x/9$. Multiply by $2/(3b)$. Over $M$ trials the resulting process approaches a Brownian motion with drift $\pm4/27$ and variance rate $8\alpha/27$ along subsequences with $H'/(6M)\to\alpha$. Crossing symmetric boundaries at $\max(1/2,\alpha)\log9$, estimating $\alpha$ from the pilot, yields the constant in Eq.~\eqref{eq:C} after small safety adjustments.
+
+For the converse, allow even a histogram of the $M$ individual triangle tables at the unit-triangle reference. Under one diversion the likelihood ratio averages $M$ independent local ratios. Each has reference variance at most $8/27$ including the chance of a rainbow painting. A one-sided fluctuation bound gives a relative entropy per release at most $4/(27M)+O(M^{-3/2})$, with a strict leading loss for bounded $Mx$. The decision requires at least $.8\log9$ relative entropy. As in sequential testing \cite{Wald}, accumulating information to the stopping time gives the cost. If the count must be fixed and only the two prescribed delays are used, the corresponding coefficient is $22.17\ldots$ [Supplement, Sec.~S6 \cite{PaletteSup}].
+
+The concentration restriction matters. On one triangle with rates $1,1,(3M-1)/2$ and the other sites idle, $H=6M$ again. The upper bound on relative entropy in the reverse direction now gives a lower bound of $(2eC-o(1))M$ preparations, $2eC\simeq64.50$, even with adaptive delays. The same asymptotic comparison holds on a connected modification. At any fixed positive lag the cost is exponential in $M$. The index $A_M$ is a sufficient restriction for Eq.~\eqref{eq:C}. It has not been shown to characterize all easy cases.
+
+\sect{A finite rule}
+A stress test with $b=M^{1/6}$ and cap $80M$ on the main count, outside the slow diagonal limit, missed the error target at all six sizes, including $M=64^6$, where the larger error was .264 [Fig.~\ref{fig:risk}(b)]. Even with the exact law supplied, the last two upper limits were .101 and .104. A longer pilot with adjusted thresholds passed twice. A direct safeguard dispenses with the pilot and the concentration bound. At $x=.16/(3M)$ take $255M$ releases and call collective motion after at least two alarms. A collision upper bound and a lower bound on the probability of one isolated turn give both errors below .09. A faster prescription for $d_i\le4$, $M\ge64$ uses $100M$ releases. It failed outside its assumptions on the fast triangle. These are fixed counts. For $M=1024$ disjoint triangles a fixed-count full-table test at $x=1$ requires at least 889,239 releases. The faster short-delay bit needs at most 102,400. The comparison changes the timing as well as the readout.
+
+\sect{Where the speedup ends}
+The linear cost relies on a quiet short-delay background. On independent triangles with a known reference and a fixed positive conversion gap, a fixed positive background fraction of turns or a fixed probability of overwriting a triangle's permutation with a uniform draw restores quadratic cost for one change, even with retiming [Sec.~S12 \cite{PaletteSup}]. More generally, retain only the sum of independent integer vectors with fixed laws and common finite positive support. At fixed lag, one local change whose first unmatched moment has degree $d$ costs order $M^d$ releases (Sec.~S11). Additional colors can make ever longer elementary cycles identifiable, but exact identification from multiple lags can be ill conditioned (Secs.~S13--S15).
+
+\sect{What can two pictures establish?}
+In a single-trimer Brownian simulation a three-color rule separated confinement strengths using lags 2 and 11 matched on one tracer mode. Only the codes went to the decision rule. It erred on 13 and 7 of 256 trajectories. The half-step check was inconclusive. The stronger interpretation as swap rates failed a separate calibration tolerance (Sec.~S16).
+
+In measured optical-ring coordinates \cite{Optical}, 164 overlapping windows showed a pure negative shift of one angular rank. Yet the central 80\% of half-pitch passage times spanned a median 73\% of a window. A rigid control gave zero. The rank test was cut-sensitive. A parity check had only three disjoint intervals and a wave-direction criterion failed in the supplied frame (Sec.~S17). These are endpoint diagnostics. They do not identify microscopic jump clocks in a material.
+
+Coarse observations can make an elementary exchange invisible in two different ways. A missing color erases the distinction at every time. With three colors, kinetic symmetry can instead suppress its contribution at the chosen lag. For that second loss the observation delay is an experimental control.
+
+\bibliography{../shared/references}
+\end{document}

@@ -1,0 +1,103 @@
+\pstart
+\section{A lower bound after allowing arbitrary ordered means}\label{sec:order}
+\subsection{Definitions and quantifiers}
+We condition on a list of $J$ initial structures. For start $s$ we can repeat a launch, obtaining $h=(h_1,\ldots,h_k)\in\{0,1\}^k$. The indicator $h_i$ measures presence of particle $i$ in its own window at a specified delay, with no condition on earlier positions. Return here means endpoint overlap. Given the start, the launches are independent and identically distributed. Within a launch there is no independence assumption. Each resolution $\Pi$ in a prespecified finite list $\cP$ assigns the starting particles to named nonempty cells of sizes $n_b$, possibly different for each $s$. A cell keeps the same members across launches. Denote
+\begin{align}
+ Y_b&=\sum_{i\in b}h_i,\quad R=\sum_bY_b,\quad x=Y-Y',\quad
+ S=\sum_i(h_i-h'_i)^2,\notag\\
+ D_\Pi&=\min\{\norm{x_+}^2,\norm{x_-}^2\},\qquad
+ (x_\pm)_b=\max(\pm x_b,0),\label{eq:stat}\\
+ I&=\sum_{s,i}\Var_s(h_i)=\tfrac12\sum_s\E_s S,\quad
+ \delta_\Pi=\frac{\sum_s\E_s D_\Pi}{2I},\quad
+ \delta=\max_{\Pi\in\cP}\delta_\Pi .\label{eq:target}
+\end{align}
+Primes mean independent repeats of that start. Norms without subscripts are Euclidean. When $I=0$ the record is constant at each start and ratios are undefined. A pair with $S=0$ contributes zero to both sums. We never average $D_\Pi/S$ over pairs.
+
+Extend each launch law by a variable $U_s$ such that $\mu_s(U_s)=\E_s[Y\mid U_s]$ has almost surely ordered support. For two independent draws either all differences of the means are nonnegative or all are nonpositive. These conditions are equivalent up to null sets by continuity of the ordering relation on the support. One can represent this support using its total as an ordered scalar label (Sec.~\ref{sec:sync}). The distributions and functions may differ across starts. They can even differ across resolutions when the resolutions are tested separately. Ties are allowed. A scalar with opposite-signed loadings, freely varying local clocks or arbitrary encodings of the whole vector need not satisfy the order condition. Thinking of time as progress motivates this condition. It is a restriction on mean counts at one delay, with no smoothness or pathwise monotonicity requirement.
+
+\begin{thm}[Residual covariance]\label{thm:share}
+Assume $I>0$. Choose a population maximizer $\Pi_*$ in Eq.~\eqref{eq:target}. For every ordered representation at that resolution let
+\begin{align}
+ V&=\sum_{s,b}\E_s\Var_s(Y_b\mid U_s),\qquad
+ H=\sum_{s,i}\E_s\Var_s(h_i\mid U_s),\notag\\
+ C&=\sum_{s,b}\sum_{i\ne j\in b}\E_s\Cov_s(h_i,h_j\mid U_s)=V-H.
+\end{align}
+Then $V\ge\delta I$, $C\ge(\delta-1)I$, and for $\delta>1$,
+\begin{equation}
+ \frac C V\ge 1-\frac{1}{\delta} .\label{eq:share}
+\end{equation}
+For a specified single partition replace $\delta$ by $\delta_\Pi$.
+\end{thm}
+
+\begin{proof}
+In $\mathbb R^{|\Pi|}$ let $\sg$ denote the union of the two closed orthants of constant sign. Projection onto the nonnegative orthant deletes the negative coordinates. Projection onto the nonpositive orthant deletes the positive coordinates. Thus $\dist(x,\sg)^2=D_\Pi$. Since the true conditional mean difference belongs to $\sg$, writing $e=Y-\mu_s(U_s)$ gives
+\[
+ \E_s D_\Pi\le\E_s\norm{e-e'}^2=2\sum_b\E_s\Var_s(Y_b\mid U_s).
+\]
+Sum over starts, apply $H\le I$ from total variance and divide by $V$ when positive. This uses independent joint copies of the latent and observed variables. It imposes no conditional independence between cells. Both directions of a distinct pair count in $C$, including any negative terms.
+\end{proof}
+
+\subsection{Sharpness over binary launch laws}\label{sec:sharp}
+The loss in Eq.~\eqref{eq:share} cannot uniformly be decreased using only $\delta$. Fix $a>1$ and let $n=l^2>a$, $q=1/l$ and $p=a/n$. In a low state of probability $p$ take two cell counts $(0,nB)$ where $B$ is Bernoulli with mean $q$. Otherwise take the high state $(n,l)$ with $l$ uniformly chosen occupied homes in the second cell. The state alone gives ordered means $(0,l)$ and $(n,l)$. Every realization could be implemented by swapping each missing identity with its private auxiliary. This need not be independent exchange noise. Direct calculation gives
+\begin{align}
+ I&=n[p(1-p)+q(1-q)],&
+ H&=nq(1-q),&
+ V&=pn^2q(1-q).
+\end{align}
+Positive disagreement requires opposite states and $B=1$ in the low one. Then $D=(n-l)^2$, so $\E D/(2V)=(1-p)(1-q)$, $H/V=1/a$, and $\delta\to a$. To hold $\delta=a$ exactly, consider $p=(a\pm\eta)/n$ for any small $\eta>0$. For all sufficiently large $n$ the two values bracket $a$. Continuity gives a sequence with $np\to a$ by shrinking $\eta$ slowly. Thus $C/V\to 1-1/a$. This example has subextensive $I$. The theorem on tag resolution below has an extra extensive-noise assumption that is unnecessary for the covariance bound.
+
+\subsection{Which fluctuations are counted?}
+Put $W_\Pi=\sum_s\tr\Cov_s(Y)$ and, when $W_\Pi>0$,
+\begin{equation}
+ P_\Pi=\frac{\sum_s\E_s\left|\sum_b x_b|x_b|\right|}{\sum_s\E_s\norm{x}^2},
+ \qquad \delta_\Pi=\frac{W_\Pi}{2I}(1-P_\Pi).
+ \label{eq:remove}
+\end{equation}
+Indeed the smaller of two nonnegative numbers is half their sum minus half their absolute difference. Here their sum is $\norm{x}^2$, with expectation $2W_\Pi$ after pooling. The numerator in $P_\Pi$ takes the outer absolute value \emph{before} averaging the pairs. Large fluctuations without opposing directions can make $W_\Pi$ large and $\delta_\Pi$ small. We also have
+\[
+ V_\Pi/W_\Pi\ge \sum_s\E_s D_\Pi/(2W_\Pi),\qquad
+ C_\Pi/W_\Pi\ge \sum_s\E_s(D_\Pi-S)/(2W_\Pi).
+\]
+The estimators of these two bounds are descriptive. Table~\ref{tab:exact} bounds $C/V$, whose denominator depends on the clock. The global susceptibility involves $\Var_s R$ and additionally includes covariances across cells.
+
+\subsection{Coarsening, correlation size and a contraction}
+One total always gives $D_\Pi=0$. At singleton resolution $D_\Pi\le S/2$. More generally $D_\Pi\le\norm{x}^2/2\le (\max_b n_b)S/2$ by Cauchy--Schwarz. Keeping the raw return vector permits every regrouping. It is the singleton \emph{statistic} that cannot certify the effect.
+
+Let $\kappa\ge1$ bound the spectral norm of the conditional correlation of $h$, uniformly almost surely in each start. A deterministic coordinate is given a zero row and column. With $p_i=\E_s[h_i\mid U_s]$, this implies
+\begin{equation}
+ \Var_s(Y_b\mid U_s)\le \kappa\sum_{i\in b}p_i(1-p_i),\qquad
+ V_\Pi\le\kappa H\le\kappa I.
+ \label{eq:cap}
+\end{equation}
+Apply the operator norm to the cell indicator multiplied entrywise by the conditional standard deviations. Hence any ordered representation of this type has $\delta_\Pi\le\kappa$. Conditional independence between clusters of at most $\kappa$ particles suffices by the trace bound on each correlation block. Conditional covariance graph degree $\le\kappa-1$ suffices by absolute row sums. Neither condition is necessary. The inequality cannot estimate a cluster size. A constant clock with $\kappa=k$ always works.
+
+In the narrower reciprocal model of Sec.~\ref{sec:exchange}, $c$ counts unordered pairs whose members ended in each other's windows. Write $t_i$ for the number of those pairs incident on $i$, so $\sum_i t_i=2c$. Use
+\begin{equation}
+ D_w=\min_\pm\sum_b\frac{(x_\pm)_b^2}{n_b},
+ \qquad B_w=\sum_b\frac{\sum_{i\in b}[(h_i-h'_i)^2+t_i+t_i']}{n_b}.
+ \label{eq:weighted}
+\end{equation}
+The incident count charges even cross-cell pairs. The regional variance bound in Eq.~\eqref{eq:budget} and total variance imply that the expected squared weighted norm of $e-e'$ is at most $\E_s B_w$. The distance in this metric is 1-Lipschitz by the triangle inequality, even though $\sg$ is nonconvex. Dropping the order condition but keeping the variance budget gives
+\[
+ \E_s\dist_w^2(\mu_s-\mu'_s,\sg)\ge
+ \big(\sqrt{\E_s D_w}-\sqrt{\E_s B_w}\big)_+^2 .
+\]
+The same bound holds with joint averages over starts. Under order the left-hand side is zero.
+
+Merging cells is an exact map on counts. Since $(u+v)_+^2/(a+b)\le u_+^2/a+v_+^2/b$ for populations $a,b>0$, both sign-specific weighted sums contract, hence so does their minimum. Every nonnegative charge in $B_w$ also contracts. Their difference need not. The map composes for nested partitions. These statements give a consistency test under spatial averaging. They do not derive an autonomous flow of microscopic couplings, an RG fixed point, or a preferred physical length. The observation-space projection above is onto two orthants. No choice of oriented faces, Hodge Laplacian or spectral dimension is required.
+
+\subsection{A small example with no variation in the total}
+Two adjacent cells each contain $n$ marked homes. A fair bit $B$ puts every home in the first cell at $B$ and every home in the second at $1-B$. A marked identity away from home can be placed at its own unmarked partner. There are always $n$ returns. In two independent launches the bits differ with probability one half. Then $S=2n$, the cell differences are $(n,-n)$ or $(-n,n)$, and the following comparison is exact.
+
+\begin{center}
+\begin{tabular*}{.9\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+Retained counts & $\E D$ & $\E S$ & $\delta_\Pi$ & $m_\Pi$\\
+\midrule
+One total & $0$ & $n$ & 0 & $2n$\\
+Two spatial halves & $n^2/2$ & $n$ & $n/2$ & $n$\\
+One coordinate per home & $n/2$ & $n$ & $1/2$ & 1\\
+\bottomrule
+\end{tabular*}
+\end{center}
+For this law any ordered conditional mean must be constant for the two halves, since all totals agree. When $n=8$ the bound requires at least 75\% net covariance in the residual regional variance. Direct calculation gives $V=n^2/2$ and $H=n/2$, hence $87.5\%$. The rare-state example of Sec.~\ref{sec:sharp} shows why the lower bound, though conservative here, cannot be improved in general. One scalar drives the entire example with opposite responses. A large signal need not count independent latent variables.

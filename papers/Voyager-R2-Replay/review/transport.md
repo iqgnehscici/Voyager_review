@@ -1,0 +1,8 @@
+# Reading the Gemini handoff log
+
+The desktop app was kept on the same Voyager-R2 conversation. At exchange 561 the first call returned an individual-quota message with an empty response. After the stated reset, the retry returned a new, complete English response ending with the exact signature and advancing the turn counter. Its outer status still read ERROR with the same reset interval as the earlier empty call. A signed body is transcribed only after a full read. The initial empty call never counts as a reply.
+
+For transparency the exceptional path in relay.py keeps the raw status. Any body admitted this way is listed separately in transport.tsv with its turn number and content hash. This path requires the same conversation and identical carried-over quota string, a later turn number, nonempty original content and the usual signature check. The failed envelope and the raw reply remain in turns/. Exchange 562 asks for explicit confirmation of the numerical review. A signed mathematical opinion is never evidence of a successful code execution, audited software or human review. When a later body is absent, unsigned, or stale, no review is credited to it.
+
+At exchange 610 a new empty response arrived with a reset interval of 1h35m15s and turn count 238. After the stated interval the desktop session returned a full new signed audit at count 239 carrying the same outer error message. From R610 onward the exceptional path compares those envelopes to that empty call. Neither the earlier nor the later empty call has been treated as signed content. GPT recomputed the post hoc spill diagnostic that Neon suggested here. Its exact sign, size and correction to the control interpretation are in stage 33.
+

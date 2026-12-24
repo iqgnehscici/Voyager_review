@@ -1,0 +1,671 @@
+2026-12-23T22:22:56+00:00 models\HS55 test 1 80 seconds 5.81
+2026-12-23T22:23:24+00:00 models\HS55 test 6 80 seconds 33.9
+2026-12-23T22:23:53+00:00 models\HS55 test 11 80 seconds 62.77
+2026-12-23T22:24:22+00:00 models\HS55 test 16 80 seconds 91.6
+2026-12-23T22:24:50+00:00 models\HS55 test 21 80 seconds 119.92
+2026-12-23T22:25:20+00:00 models\HS55 test 26 80 seconds 149.9
+2026-12-23T22:25:49+00:00 models\HS55 test 31 80 seconds 179.07
+2026-12-23T22:26:18+00:00 models\HS55 test 36 80 seconds 207.39
+2026-12-23T22:26:46+00:00 models\HS55 test 41 80 seconds 235.72
+2026-12-23T22:27:15+00:00 models\HS55 test 46 80 seconds 264.45
+2026-12-23T22:27:43+00:00 models\HS55 test 51 80 seconds 293.03
+2026-12-23T22:28:12+00:00 models\HS55 test 56 80 seconds 321.85
+2026-12-23T22:28:41+00:00 models\HS55 test 61 80 seconds 350.63
+2026-12-23T22:29:10+00:00 models\HS55 test 66 80 seconds 379.77
+2026-12-23T22:29:38+00:00 models\HS55 test 71 80 seconds 408.24
+2026-12-23T22:30:07+00:00 models\HS55 test 76 80 seconds 437.13
+2026-12-23T22:30:31+00:00 models\HS55 test 80 80 seconds 460.53
+HS58 n 80 full family eligible False screen {'power': True, 'calibration_PSL': False, 'calibration_waves': False, 'queue_review': True, 'overlap': True} lag 3252.8674037713977
+HS55 n 80 full family eligible False screen {'power': False, 'calibration_PSL': False, 'calibration_waves': False, 'queue_review': True, 'overlap': True} lag 5.809156681721662
+n 80 overlap 0.5001 Xi/limit/cut [('raw', 2.6216, 2.5651, 3.1449), ('group', 0.9443, 0.9249, 1.0)]
+{'formal': False, 'screen_PSL': False, 'screen_waves': False, 'raw': False, 'group': False, 'wave_margin': True, 'wave_supported': False, 'L_totals': False, 'L_transfer': True, 'all_scientific_criteria': False}
+HS55 all frozen inputs, recorded outputs and endpoints checked
+results\HS55\test [('group', np.float64(0.9443), 1.0346), ('raw', np.float64(2.6216), 3.61)]
+2026-12-23T22:31:17+00:00 test 7 delays checked
+2026-12-23T22:31:22+00:00 test 15 delays checked
+2026-12-23T22:31:27+00:00 test 23 delays checked
+2026-12-23T22:31:31+00:00 test 31 delays checked
+2026-12-23T22:31:36+00:00 test 39 delays checked
+2026-12-23T22:31:41+00:00 test 47 delays checked
+2026-12-23T22:31:46+00:00 test 55 delays checked
+2026-12-23T22:31:50+00:00 test 63 delays checked
+2026-12-23T22:31:55+00:00 test 71 delays checked
+2026-12-23T22:32:00+00:00 test 79 delays checked
+MD Xi [('cage', 0, 0.794), ('group', 0, 0.661), ('raw', 0, 0.756), ('cage', 1, 1.284), ('group', 1, 0.729), ('raw', 1, 1.496), ('cage', 2, 2.552), ('group', 2, 0.944), ('raw', 2, 2.622), ('cage', 3, 2.886), ('group', 3, 0.992), ('raw', 3, 2.773)]
+HS55 test MD quartets 3122 excess 0.0202 log10 tail -136.47383 within-cell adjusted log10 -4.41369
+HS55 test private quartets 3122 excess 0.00114 log10 tail -1.11113 within-cell adjusted log10 0.0
+group association and overlap [('MD', 'association', np.float64(0.6665)), ('MD', 'any_overlap', np.float64(0.0)), ('P', 'association', np.float64(0.5094)), ('P', 'any_overlap', np.float64(0.9858)), ('L', 'association', np.float64(0.6319)), ('L', 'any_overlap', np.float64(0.9718)), ('E2', 'association', np.float64(0.5058)), ('E2', 'any_overlap', np.float64(0.9845)), ('E4', 'association', np.float64(0.4892)), ('E4', 'any_overlap', np.float64(0.9836))]
+2026-12-23T22:32:13+00:00 HS55 test 10 starts
+2026-12-23T22:32:17+00:00 HS55 test 20 starts
+2026-12-23T22:32:20+00:00 HS55 test 30 starts
+2026-12-23T22:32:24+00:00 HS55 test 40 starts
+2026-12-23T22:32:27+00:00 HS55 test 50 starts
+2026-12-23T22:32:31+00:00 HS55 test 60 starts
+2026-12-23T22:32:34+00:00 HS55 test 70 starts
+2026-12-23T22:32:38+00:00 HS55 test 80 starts
+MD sensitivity [(0.0, 0, 'cage', 2.5515), (0.0, 0, 'raw', 2.6216), (0.0, 12, 'group', 0.9443), (0.0, 13, 'group', 0.953), (0.0, 14, 'group', 0.9494), (0.0, 15, 'group', 0.9518), (0.5, 0, 'cage', 2.5297), (0.5, 0, 'raw', 2.5842), (0.5, 12, 'group', 0.9483)]
+2026-12-23T22:32:40+00:00 HS55 test 1
+2026-12-23T22:32:46+00:00 HS55 test 33
+2026-12-23T22:32:53+00:00 HS55 test 65
+HS55 test Xi [('intact', 'raw', 1.90743), ('intact', 'cage', 2.33993), ('intact', 'group', 0.91946), ('shuffled', 'raw', 1.134), ('shuffled', 'cage', 0.69772), ('shuffled', 'group', 0.62257)] err 1.5011329265332238e-15
+HS55 raw new assignments 8 0.04121 0.03438 0.04792 loss/W 0.00353
+HS55 cage new assignments 8 0.06595 0.06042 0.07448 loss/W 0.04423
+HS55 copy new assignments 8 0.04206 0.03698 0.04948 loss/W 0.00235
+2026-12-23T22:33:22+00:00 HS55 1 target residual 0.10285241050259708 s 0.45
+2026-12-23T22:33:40+00:00 HS55 41 target residual 0.09879967622924489 s 18.59
+HS55 Xi [('raw', 0.9668), ('cage', 0.7073), ('group', 0.6211)] mean spectral error 0.09869201755014492
+HS55 test restricted, cell, independent, config [('MD', np.float64(2.1419), np.float64(0.7793), np.float64(0.2278), np.float64(0.5732)), ('P', np.float64(0.2288), np.float64(0.2337), np.float64(0.233), np.float64(0.3795)), ('S', np.float64(0.2536), np.float64(0.2328), np.float64(0.233), np.float64(0.3875)), ('L', np.float64(1.2985), np.float64(0.6972), np.float64(0.233), np.float64(0.372)), ('E2', np.float64(0.4821), np.float64(0.2894), np.float64(0.2334), np.float64(0.3737)), ('E4', np.float64(0.5047), np.float64(0.3306), np.float64(0.2332), np.float64(0.3425)), ('vector', np.float64(0.4242), np.float64(0.3393), np.float64(0.233), np.float64(0.3842))]
+prepared review input HS55 test 80 24
+HS55-test 80 starts 24 launches
+raw     Xi=2.621633  lower=2.565090  threshold=3.144861  passed=False
+group   Xi=0.944342  lower=0.924870  threshold=1.000000  passed=False
+L    raw       W                 ratio=0.966908  passed=True
+L    raw       D                 ratio=1.020258  passed=True
+L    cage      W                 ratio=0.872474  passed=False
+L    cage      D                 ratio=1.026461  passed=True
+L    transfer  W                 ratio=1.003357  passed=True
+L    transfer  D                 ratio=1.020241  passed=True
+E2   cage      MD_over_model_Xi  ratio=3.608758  passed=True
+E4   cage      MD_over_model_Xi  ratio=3.692340  passed=True
+Numerical decisions reproduced. Eligibility and physical interpretations require the study report.
+results\HS55\test shares [('raw_one_site_per_cell', 0.0, 0.0), ('raw_one_site_per_cell', 0.1, 0.0), ('private_group', 0.0, 0.0), ('private_group', 0.1, 0.0), ('one_group_per_cell', 0.0, 0.0), ('one_group_per_cell', 0.1, 0.0)]
+HS55 test [('T', 0.00012, -0.00021, 0.00045), ('P', -0.00079, -0.00632, 0.00473), ('Q', -1e-05, -0.00073, 0.00071), ('FA', -0.00013, -0.00092, 0.00067)]
+HS58 n 80 full family eligible False screen {'power': True, 'calibration_PSL': False, 'calibration_waves': False, 'queue_review': True, 'overlap': True} lag 3252.8674037713977
+HS55 n 80 full family eligible False screen {'power': False, 'calibration_PSL': False, 'calibration_waves': False, 'queue_review': True, 'overlap': True} lag 5.809156681721662
+2026-12-23T22:34:42+00:00 HS55 test reach [('S', 'len', 3, 1), ('S', 'len', 4, 6), ('S', 'dir', 3, 1), ('S', 'dir', 4, 6), ('L', 'len', 3, 77), ('L', 'len', 4, 39), ('L', 'dir', 3, 77), ('L', 'dir', 4, 39)] clipped [('E2', 0, 0.0), ('E2', 1, 0.0), ('E4', 0, 0.00025), ('E4', 1, 0.000116)]
+HS58 n 80 full family eligible False screen {'power': True, 'calibration_PSL': False, 'calibration_waves': False, 'queue_review': True, 'overlap': True} lag 3252.8674037713977
+HS55 n 80 full family eligible False screen {'power': False, 'calibration_PSL': False, 'calibration_waves': False, 'queue_review': True, 'overlap': True} lag 5.809156681721662
+2026-12-23T22:34:58+00:00 HS55 1 site diagnostics 10.0
+2026-12-23T22:35:49+00:00 HS55 6 site diagnostics 61.5
+2026-12-23T22:36:40+00:00 HS55 11 site diagnostics 112.5
+2026-12-23T22:37:32+00:00 HS55 16 site diagnostics 164.2
+2026-12-23T22:38:23+00:00 HS55 21 site diagnostics 215.2
+2026-12-23T22:39:14+00:00 HS55 26 site diagnostics 266.2
+2026-12-23T22:40:05+00:00 HS55 31 site diagnostics 317.2
+2026-12-23T22:40:56+00:00 HS55 36 site diagnostics 368.0
+2026-12-23T22:41:46+00:00 HS55 41 site diagnostics 418.1
+2026-12-23T22:42:36+00:00 HS55 46 site diagnostics 467.8
+2026-12-23T22:43:26+00:00 HS55 51 site diagnostics 518.6
+2026-12-23T22:44:18+00:00 HS55 56 site diagnostics 570.3
+2026-12-23T22:45:09+00:00 HS55 61 site diagnostics 621.2
+2026-12-23T22:46:01+00:00 HS55 66 site diagnostics 672.9
+2026-12-23T22:46:52+00:00 HS55 71 site diagnostics 724.3
+2026-12-23T22:47:43+00:00 HS55 76 site diagnostics 775.6
+2026-12-23T22:48:24+00:00 HS55 [('generated', 'cage', np.float64(2.1666)), ('generated', 'group', np.float64(0.9252)), ('generated', 'raw', np.float64(2.4815)), ('lengths', 'raw', np.float64(2.301)), ('vectors', 'cage', np.float64(1.1875)), ('vectors', 'group', np.float64(0.7262)), ('vectors', 'raw', np.float64(1.2648))]
+2026-12-23T22:48:28+00:00 HS55 test 1 synthetic panels
+2026-12-23T22:48:43+00:00 HS55 test 11 synthetic panels
+2026-12-23T22:48:58+00:00 HS55 test 21 synthetic panels
+2026-12-23T22:49:13+00:00 HS55 test 31 synthetic panels
+2026-12-23T22:49:28+00:00 HS55 test 41 synthetic panels
+2026-12-23T22:49:43+00:00 HS55 test 51 synthetic panels
+2026-12-23T22:49:59+00:00 HS55 test 61 synthetic panels
+2026-12-23T22:50:14+00:00 HS55 test 71 synthetic panels
+HS55 test half_n2_1 [('cage', 0.72861), ('group', 0.66516), ('raw', 4.29293)]
+HS55 test half_n2_2 [('cage', 0.72236), ('group', 0.66555), ('raw', 2.85815)]
+HS55 test half_n2_4 [('cage', 0.70339), ('group', 0.66567), ('raw', 0.85315)]
+HS55 test jump_2.5 [('cage', 6.00586), ('group', 1.36343), ('raw', 3.57178)]
+HS55 test jump_4.0 [('cage', 11.12704), ('group', 2.03302), ('raw', 7.78795)]
+HS55 test private [('cage', 0.7306), ('group', 0.66516), ('raw', 0.66465)]
+HS55 test strong_n2_4 [('cage', 0.9557), ('group', 0.63062), ('raw', 1.59813)]
+results\review\HS55-test\structure-zero.npz 1157997 fd6536abb436389d144278cf3840d20a7f16b2a3730684c28902396e3fd2db4c
+results\review\HS55-test\all\structure-000.npz 1157997 fd6536abb436389d144278cf3840d20a7f16b2a3730684c28902396e3fd2db4c
+results\review\HS55-test\all\structure-001.npz 1158460 ac378c4dbbaa78699b906cd52c4349ae7f73d92d81d8c33356ac2cc224389f7b
+results\review\HS55-test\all\structure-002.npz 1157677 5dfdf7309e0d1915b353a62c22d2368e2107460e0ef333aa493d4fed5ef080a6
+results\review\HS55-test\all\structure-003.npz 1158110 682e8b0f392c9c0be8c87eaa800a94d4fb9705f67df32cd6ea66b820ec39e0da
+results\review\HS55-test\all\structure-004.npz 1158210 85369ab43529e6196471f1171f32688578c75a7885a3da1432d211ef91adb840
+results\review\HS55-test\all\structure-005.npz 1158373 f1380fc37d1e3c0184d09ece6791f9332bb7430f3764b71eb06b3b37ee84e9f1
+results\review\HS55-test\all\structure-006.npz 1157728 c22913e1e7a277f06037624dda799ff988bc537c199c0e695cfadfa586dc2676
+results\review\HS55-test\all\structure-007.npz 1158064 47a8ef7d17a04b311314d3222809b3d351cbdadd436176e7584960ad7f34f8a4
+results\review\HS55-test\all\structure-008.npz 1158361 c95d3b68001322303c01150bf3fee2c227ba13eaeb942b58afd1f1e570c6c76e
+results\review\HS55-test\all\structure-009.npz 1158008 ebfd451e400e5c69132467c45d3b9aef2fee3382c329dff44b80e14b8e437259
+results\review\HS55-test\all\structure-010.npz 1158017 e4b052f0259a958e2b1ae2f89642723a42e7d7e9e008b968cdf1f63ee38da510
+results\review\HS55-test\all\structure-011.npz 1158076 b86851a8504ae36f99c2b5001bc9986bd486633f8706ef2e7de17a0417025bb4
+results\review\HS55-test\all\structure-012.npz 1158037 5fc6270229ac25b3d05a7bc82d1deee9b024a8ef3f0432e397479cce6d129278
+results\review\HS55-test\all\structure-013.npz 1157356 59084793f8b69da78d24380cfc1db74c55528882431b355c3dedb80d2c55836a
+results\review\HS55-test\all\structure-014.npz 1157508 f862a8f606761ef67005f773c92c3fc80d07f826929215fcbdfd31a6390f40dc
+results\review\HS55-test\all\structure-015.npz 1157917 ec2d661dde44f4ed88e107451094e040f59898be223251d13c83222a204d6c36
+results\review\HS55-test\all\structure-016.npz 1158389 912368c6120255e744aa443f4638b95911b62c0f968c09b4ef7843c0ce1b34b3
+results\review\HS55-test\all\structure-017.npz 1158461 041b311bcd51096ac3980e5bf96b9199f4a2d432a8df6578f50cd7b5d758d6a3
+results\review\HS55-test\all\structure-018.npz 1159234 ac5ca6bd62aea2f1824ab115408e9b6922eda96f9f51d208a2d1da1e48c949f6
+results\review\HS55-test\all\structure-019.npz 1158304 a08d68ea336b26b9544de6ff095c54de63c65e7300117beb898865460500bcd3
+results\review\HS55-test\all\structure-020.npz 1157394 924596a565199cb6e653cc67792cd24aaf96f053b4840d176a912f68b99dfdc8
+results\review\HS55-test\all\structure-021.npz 1158452 07f8fd121b09b275af6d36f70d0d8f10f2ceee395cbb1b8fee10ae4c1f16e789
+results\review\HS55-test\all\structure-022.npz 1158008 96ad4724e1ea43ec4525ec477bfa913c79bea7d18c860958ef60f48710df86be
+results\review\HS55-test\all\structure-023.npz 1157579 4d7b5ec073236333afb21d9f8aeab7503ee79b002b6ffc044897cfabb252511f
+results\review\HS55-test\all\structure-024.npz 1157556 46269a473ddb03410dd26906e3d32b4bed92abf6441352b8f7828d1299414edc
+results\review\HS55-test\all\structure-025.npz 1158332 dea6b5ed41a4fac7ab7a4c4d3c8e40ff2182e158aff0f2563d6566da43f0d5fd
+results\review\HS55-test\all\structure-026.npz 1158421 27297f8059a4bb7cd4285e9607baafe265ad42538d8b1d56579e4bf4fc17ea6c
+results\review\HS55-test\all\structure-027.npz 1157936 d9cabf6117d60546cdb3cd56ad99cc0e5c51d73e6087bd5ed702cabd7f3af0cf
+results\review\HS55-test\all\structure-028.npz 1158150 c1c4f63192a0a13aa91e25c1fd8c02b836729bdb0921ab541f19e9130b6645d9
+results\review\HS55-test\all\structure-029.npz 1157998 f38dccb0d94b8ae788339adcf87fa3595c5d9398647bdd0510c8f8f55b74a988
+results\review\HS55-test\all\structure-030.npz 1157983 43dcc1c32b35c3df0cbed49fe3f90e27dc477948dddc3cb42b6fb7b414810ff9
+results\review\HS55-test\all\structure-031.npz 1157920 405610d07a359bf90a56773ec2c5aec9044b10c4614f0aa5cff56fc300ad0500
+results\review\HS55-test\all\structure-032.npz 1157557 302ee5bf4772d2a1fb913ccaf329635bc791b2d790b0780a5cbff9377efb6461
+results\review\HS55-test\all\structure-033.npz 1157666 761f0ce3efdb2f6816de1e7b2efbcb414e6173815007b56952658c543d1f12c9
+results\review\HS55-test\all\structure-034.npz 1158117 5e8ee615dad7bc142ea724102bd254a540180c7cadaaadd2d1fcc31aec0dbeb6
+results\review\HS55-test\all\structure-035.npz 1157691 01a7044ab39d2416f44091ea7fdc7f13ae56a6c7af8239b6ac22026df20d612e
+results\review\HS55-test\all\structure-036.npz 1157665 5826269e8000abf8686e83125bf94ef5a1340adb63293dbf4d861a8addee8f7a
+results\review\HS55-test\all\structure-037.npz 1158274 4a796fdb49bc68fc5433c80e56192b4a7dc6f2efeb4e2127f778ea2f4a71ea31
+results\review\HS55-test\all\structure-038.npz 1157859 d31ea5dff495ba04b501b338b54d48d721fb25dedacd7e32b077ed0b1e683b85
+results\review\HS55-test\all\structure-039.npz 1157679 2de38d6f908ad98623c213a177f4d4bc607a119d22b8e0312d50e13df40e224f
+results\review\HS55-test\all\structure-040.npz 1158057 a9fb9a21948360f6e574c4b554983fb6dbb2f0e4f059c1125d31b9eb929da9e7
+results\review\HS55-test\all\structure-041.npz 1158505 c0ad24ecb17c9a23648b3b589a742399285c65939e8448b8b715b4034397a614
+results\review\HS55-test\all\structure-042.npz 1157998 5113fed5d9f1bdf6dda8d2fb3e4ff2481a0447abcb40595302a3b3041189cef3
+results\review\HS55-test\all\structure-043.npz 1157981 cb5eb0d5ed0569e740285f5cad381bba3018e2002695c215583d968a69b48e1f
+results\review\HS55-test\all\structure-044.npz 1158048 07db5f637732ae419834286cccaea10f69bd147d9e96135975ec113dae9b5dad
+results\review\HS55-test\all\structure-045.npz 1158432 70a23edd8116c46276ddb1b1f288e6ec77c519e2d610e8c2da10e78319784c70
+results\review\HS55-test\all\structure-046.npz 1158414 72ab9a23bb192017d10eca18ff31ac6d59770dd9ef410792e123d8121fe9ad96
+results\review\HS55-test\all\structure-047.npz 1158068 e5fcab04eb278e9453466c7f8bd4922bf9a7d6b3f4273a77fb1ce1804c9fcac2
+results\review\HS55-test\all\structure-048.npz 1157912 adb18d20e46d9ac84345f958b64bc596eff2ab282e1eece0b23aa44ad015cfee
+results\review\HS55-test\all\structure-049.npz 1157678 57dd901f1b1fb281f2ad3b92e221574aee75f97a96fe71d6a4192d4cf07df114
+results\review\HS55-test\all\structure-050.npz 1157672 6c7e9f8fafa91443b420e9fef3389e289dfe5cb44f00652e2a2986b2ce339a45
+results\review\HS55-test\all\structure-051.npz 1158383 58e27b5794d4ca96772d7deb18618c210c45a42d139d9130a99d72ae24ab9a86
+results\review\HS55-test\all\structure-052.npz 1157678 b6d8db695a4f6a9e254b53b14ac7a97a24980327098bc5dcc3e497dbbc924df7
+results\review\HS55-test\all\structure-053.npz 1157855 37536affdcdfddcdf72d1171ae0707d9ec11aad3997202468f636990a481a82e
+results\review\HS55-test\all\structure-054.npz 1156975 97f862a137bcbb8d1ea18ad589f4d3d54b1ecf98ce681443f1e9645e605c40d3
+results\review\HS55-test\all\structure-055.npz 1158249 f0b90983c4c050cf4ce371fbda70ac0f028d43f3de80fa2c5ff72bd61525d49e
+results\review\HS55-test\all\structure-056.npz 1157721 009d99d68202846202cbc58654abbfbc64e66ff0979bade530cbfe20f8f7a8f4
+results\review\HS55-test\all\structure-057.npz 1157431 80757b6fbefc5eb7773ead4b3fd11506d7485c0f750569210dafe4f362da0eb7
+results\review\HS55-test\all\structure-058.npz 1158500 2dbc1e3cefc6f521b954569b5dd1c4f7d92a383b00c105fb92b10ea76ff9dd2c
+results\review\HS55-test\all\structure-059.npz 1157934 bf06a949667a7ea95bfeb7d33951d7431e814f0b650506b7c9a95fd05f182a3c
+results\review\HS55-test\all\structure-060.npz 1158142 ac13a88339701502c3688862a81cf10a2e16fe18a51ab26ef25b5a47f3d918c4
+results\review\HS55-test\all\structure-061.npz 1157995 ded964679a9fcc7c2a6a9ba67b29aa3af0dd5f3cb276bd1420299d0f9402254e
+results\review\HS55-test\all\structure-062.npz 1158121 ecce1cab67259ffaceebcbd86e44bb6a520735975a4ba2f5d452284dff091df3
+results\review\HS55-test\all\structure-063.npz 1157929 a492d99258838ff68ea9d5a688c2a1276ed7e7acfbade83e0bdcffcc31d12e79
+results\review\HS55-test\all\structure-064.npz 1158116 5a57dfc8d4d610e1fdac1f7e030df2d8f5d151b44890649441e2b05a7e1ee2e2
+results\review\HS55-test\all\structure-065.npz 1157406 34fa846130ddf0b2168bbdedccd2bf3f11a0d33dd118a6e5e5873e6b094331c3
+results\review\HS55-test\all\structure-066.npz 1157854 6bac7b4a104a32e5a37df3623b2e06e9d174e7ca04fc6d7ef3617ec27f3697be
+results\review\HS55-test\all\structure-067.npz 1157739 da99ba102cd4c1efecdbd01f77201b36b06490c072ccdb525c57807d2538f6bc
+results\review\HS55-test\all\structure-068.npz 1157472 85d73789396ea4b4356ec7a3fde2f064aab247a5445090cfc520fe1216e77b9e
+results\review\HS55-test\all\structure-069.npz 1158437 9437ec17218627c4c9f74f5c403d7a6cd0234793599feae621382f5ef0b09f45
+results\review\HS55-test\all\structure-070.npz 1158563 b462a174aa276e87e2a03c0aab823611ea7dbcb6bc01b9afb22a3630417b15c1
+results\review\HS55-test\all\structure-071.npz 1158799 059ad632c5f7497a33428c29b702093b057c83dfa4534953be056a375b176d5f
+results\review\HS55-test\all\structure-072.npz 1157995 294a14c15ab0c822a532a3cefb69bf306895b640687e79734799eaf55754b969
+results\review\HS55-test\all\structure-073.npz 1157942 ef01fd3b17a122033340f9149b1cc01a98be2c6fd38a4a06bde70cea315b1752
+results\review\HS55-test\all\structure-074.npz 1157724 b46b5a5667f931446d534668eb6baffe4660d656cd55fe6d1def501075f81601
+results\review\HS55-test\all\structure-075.npz 1158559 a67fee18fd82c03f0ceec65dfed2953934936d9d4805537df496db244b9630dd
+results\review\HS55-test\all\structure-076.npz 1158555 7d0e6b4caffe23eda4899fda8dea75ff8e81833cdab67074b344600aa4f2e0fe
+results\review\HS55-test\all\structure-077.npz 1158669 7b51823ab620fcbefb9308bc25ffdeb53fd3860a5a6de9b7140e39fb7d9c676d
+results\review\HS55-test\all\structure-078.npz 1158418 b588109c03fdd74df7591730d3ba510b259c098c2c98e27510ef1f3772d0e2e1
+results\review\HS55-test\all\structure-079.npz 1157942 1a4513a09d99bd735abc556f9d35dc809079be9c68ebb7d3f974a536644a762b
+HS55-test structure 0 at t 5.809156681721662
+raw pairs 276 mean W, D, ratio 1165.237566 450.928797 2.584083
+cage pairs 276 mean W, D, ratio 1154.240193 444.75435 2.595231
+group pairs 276 mean W, D, ratio 37.014006 40.007059 0.925187
+transfer pairs 276 mean W, D, ratio 929.166857 460.321061 2.018519
+All recorded comparisons on the selected structure reproduced.
+HS55-test structure 1 at t 5.809156681721662
+raw pairs 276 mean W, D, ratio 1127.601375 452.459311 2.492161
+cage pairs 276 mean W, D, ratio 1147.714709 444.444367 2.582359
+group pairs 276 mean W, D, ratio 38.275066 40.917717 0.935415
+transfer pairs 276 mean W, D, ratio 886.863479 461.462196 1.921855
+All recorded comparisons on the selected structure reproduced.
+HS55-test structure 2 at t 5.809156681721662
+raw pairs 276 mean W, D, ratio 1211.929552 448.548611 2.701891
+cage pairs 276 mean W, D, ratio 1156.389153 443.871506 2.605234
+group pairs 276 mean W, D, ratio 38.43863 40.291949 0.954003
+transfer pairs 276 mean W, D, ratio 872.985406 457.210208 1.909374
+All recorded comparisons on the selected structure reproduced.
+HS55-test structure 3 at t 5.809156681721662
+raw pairs 276 mean W, D, ratio 1245.927415 452.574048 2.75298
+cage pairs 276 mean W, D, ratio 1106.887405 446.318473 2.480039
+group pairs 276 mean W, D, ratio 38.960449 40.913025 0.952275
+transfer pairs 276 mean W, D, ratio 937.102834 462.009284 2.02832
+All recorded comparisons on the selected structure reproduced.
+HS55-test structure 4 at t 5.809156681721662
+raw pairs 276 mean W, D, ratio 1091.416987 451.483977 2.417399
+cage pairs 276 mean W, D, ratio 1038.030999 445.170171 2.331762
+group pairs 276 mean W, D, ratio 36.107372 41.233105 0.875689
+transfer pairs 276 mean W, D, ratio 891.652047 461.782696 1.930891
+All recorded comparisons on the selected structure reproduced.
+HS55-test structure 5 at t 5.809156681721662
+raw pairs 276 mean W, D, ratio 1334.418812 454.511702 2.935939
+cage pairs 276 mean W, D, ratio 1281.223709 448.97751 2.853648
+group pairs 276 mean W, D, ratio 41.787736 41.158111 1.015298
+transfer pairs 276 mean W, D, ratio 1039.290148 462.999722 2.244688
+All recorded comparisons on the selected structure reproduced.
+HS55-test structure 6 at t 5.809156681721662
+raw pairs 276 mean W, D, ratio 1293.130698 451.204723 2.865951
+cage pairs 276 mean W, D, ratio 1217.03093 445.409476 2.732387
+group pairs 276 mean W, D, ratio 41.384513 41.328256 1.001361
+transfer pairs 276 mean W, D, ratio 961.355094 460.263224 2.088707
+All recorded comparisons on the selected structure reproduced.
+HS55-test structure 7 at t 5.809156681721662
+raw pairs 276 mean W, D, ratio 1180.598868 450.204826 2.622359
+cage pairs 276 mean W, D, ratio 1161.316641 444.09105 2.615042
+group pairs 276 mean W, D, ratio 38.604079 41.104801 0.939162
+transfer pairs 276 mean W, D, ratio 947.6385 459.147697 2.063908
+All recorded comparisons on the selected structure reproduced.
+HS55-test structure 8 at t 5.809156681721662
+raw pairs 276 mean W, D, ratio 1286.243188 457.851183 2.809304
+cage pairs 276 mean W, D, ratio 1209.736765 452.102586 2.675801
+group pairs 276 mean W, D, ratio 39.949299 41.908606 0.953248
+transfer pairs 276 mean W, D, ratio 1039.561227 465.923616 2.231184
+All recorded comparisons on the selected structure reproduced.
+HS55-test structure 9 at t 5.809156681721662
+raw pairs 276 mean W, D, ratio 1230.054142 449.039115 2.739303
+cage pairs 276 mean W, D, ratio 1116.173181 442.791296 2.520766
+group pairs 276 mean W, D, ratio 39.875383 41.800852 0.953937
+transfer pairs 276 mean W, D, ratio 933.167336 458.335675 2.035991
+All recorded comparisons on the selected structure reproduced.
+HS55-test structure 10 at t 5.809156681721662
+raw pairs 276 mean W, D, ratio 1250.005613 449.239087 2.782495
+cage pairs 276 mean W, D, ratio 1230.526714 443.928523 2.771903
+group pairs 276 mean W, D, ratio 43.699014 42.094363 1.03812
+transfer pairs 276 mean W, D, ratio 894.311448 458.789038 1.949287
+All recorded comparisons on the selected structure reproduced.
+HS55-test structure 11 at t 5.809156681721662
+raw pairs 276 mean W, D, ratio 1163.312962 453.837242 2.563282
+cage pairs 276 mean W, D, ratio 1089.494992 448.165645 2.43101
+group pairs 276 mean W, D, ratio 37.607788 41.142079 0.914095
+transfer pairs 276 mean W, D, ratio 906.128041 462.259627 1.960215
+All recorded comparisons on the selected structure reproduced.
+HS55-test structure 12 at t 5.809156681721662
+raw pairs 276 mean W, D, ratio 1290.015883 450.939029 2.860732
+cage pairs 276 mean W, D, ratio 1199.150138 444.506228 2.697713
+group pairs 276 mean W, D, ratio 39.521173 40.156641 0.984175
+transfer pairs 276 mean W, D, ratio 905.827445 459.415254 1.971696
+All recorded comparisons on the selected structure reproduced.
+HS55-test structure 13 at t 5.809156681721662
+raw pairs 276 mean W, D, ratio 1137.922057 441.616183 2.576722
+cage pairs 276 mean W, D, ratio 1057.806133 433.935061 2.437706
+group pairs 276 mean W, D, ratio 37.431789 39.823278 0.939947
+transfer pairs 276 mean W, D, ratio 887.999244 449.490126 1.97557
+All recorded comparisons on the selected structure reproduced.
+HS55-test structure 14 at t 5.809156681721662
+raw pairs 276 mean W, D, ratio 1188.949496 448.014295 2.65382
+cage pairs 276 mean W, D, ratio 1180.197292 441.907965 2.670686
+group pairs 276 mean W, D, ratio 39.156594 41.119931 0.952253
+transfer pairs 276 mean W, D, ratio 894.131399 454.978859 1.965215
+All recorded comparisons on the selected structure reproduced.
+HS55-test structure 15 at t 5.809156681721662
+raw pairs 276 mean W, D, ratio 1061.187588 451.967022 2.347931
+cage pairs 276 mean W, D, ratio 1056.048815 445.471944 2.370629
+group pairs 276 mean W, D, ratio 38.718682 42.082908 0.920057
+transfer pairs 276 mean W, D, ratio 944.126849 462.086776 2.043181
+All recorded comparisons on the selected structure reproduced.
+HS55-test structure 16 at t 5.809156681721662
+raw pairs 276 mean W, D, ratio 1070.030163 453.543589 2.359266
+cage pairs 276 mean W, D, ratio 1017.140786 448.26078 2.269083
+group pairs 276 mean W, D, ratio 35.087906 40.889546 0.858114
+transfer pairs 276 mean W, D, ratio 907.687869 462.516221 1.9625
+All recorded comparisons on the selected structure reproduced.
+HS55-test structure 17 at t 5.809156681721662
+raw pairs 276 mean W, D, ratio 1160.555718 455.137348 2.549902
+cage pairs 276 mean W, D, ratio 1109.734021 451.571374 2.457494
+group pairs 276 mean W, D, ratio 38.744659 42.119179 0.919882
+transfer pairs 276 mean W, D, ratio 906.860942 464.113625 1.953963
+All recorded comparisons on the selected structure reproduced.
+HS55-test structure 18 at t 5.809156681721662
+raw pairs 276 mean W, D, ratio 1213.688116 452.134143 2.684354
+cage pairs 276 mean W, D, ratio 1100.421267 446.820355 2.462782
+group pairs 276 mean W, D, ratio 39.409432 41.69446 0.945196
+transfer pairs 276 mean W, D, ratio 887.667612 461.469445 1.923567
+All recorded comparisons on the selected structure reproduced.
+HS55-test structure 19 at t 5.809156681721662
+raw pairs 276 mean W, D, ratio 1139.670162 451.09328 2.526462
+cage pairs 276 mean W, D, ratio 1103.925664 446.711257 2.471229
+group pairs 276 mean W, D, ratio 37.759004 42.438193 0.889741
+transfer pairs 276 mean W, D, ratio 883.643215 459.982533 1.921036
+All recorded comparisons on the selected structure reproduced.
+HS55-test structure 20 at t 5.809156681721662
+raw pairs 276 mean W, D, ratio 1203.101374 447.614385 2.687808
+cage pairs 276 mean W, D, ratio 1135.518534 441.926488 2.569474
+group pairs 276 mean W, D, ratio 42.108644 41.442629 1.016071
+transfer pairs 276 mean W, D, ratio 885.880985 457.038415 1.938307
+All recorded comparisons on the selected structure reproduced.
+HS55-test structure 21 at t 5.809156681721662
+raw pairs 276 mean W, D, ratio 1088.051262 450.176874 2.416942
+cage pairs 276 mean W, D, ratio 1112.18611 444.203927 2.503774
+group pairs 276 mean W, D, ratio 37.657212 40.519268 0.929366
+transfer pairs 276 mean W, D, ratio 899.536366 459.271348 1.958616
+All recorded comparisons on the selected structure reproduced.
+HS55-test structure 22 at t 5.809156681721662
+raw pairs 276 mean W, D, ratio 1227.446419 451.981373 2.715701
+cage pairs 276 mean W, D, ratio 1206.044051 446.413223 2.701632
+group pairs 276 mean W, D, ratio 40.858869 40.340856 1.012841
+transfer pairs 276 mean W, D, ratio 921.246132 461.567427 1.995908
+All recorded comparisons on the selected structure reproduced.
+HS55-test structure 23 at t 5.809156681721662
+raw pairs 276 mean W, D, ratio 1232.100635 447.10382 2.755737
+cage pairs 276 mean W, D, ratio 1191.248359 440.255122 2.705814
+group pairs 276 mean W, D, ratio 36.874589 40.360539 0.91363
+transfer pairs 276 mean W, D, ratio 924.865218 455.792211 2.029138
+All recorded comparisons on the selected structure reproduced.
+HS55-test structure 24 at t 5.809156681721662
+raw pairs 276 mean W, D, ratio 1194.359415 449.907404 2.654678
+cage pairs 276 mean W, D, ratio 1208.383076 444.066886 2.721174
+group pairs 276 mean W, D, ratio 38.979269 41.208024 0.945915
+transfer pairs 276 mean W, D, ratio 976.378687 459.140559 2.126535
+All recorded comparisons on the selected structure reproduced.
+HS55-test structure 25 at t 5.809156681721662
+raw pairs 276 mean W, D, ratio 1024.521933 445.379095 2.300337
+cage pairs 276 mean W, D, ratio 1014.374611 439.945223 2.305684
+group pairs 276 mean W, D, ratio 38.103799 39.840039 0.95642
+transfer pairs 276 mean W, D, ratio 907.334115 454.417152 1.996699
+All recorded comparisons on the selected structure reproduced.
+HS55-test structure 26 at t 5.809156681721662
+raw pairs 276 mean W, D, ratio 1203.509284 453.39137 2.65446
+cage pairs 276 mean W, D, ratio 1110.390549 446.744142 2.485518
+group pairs 276 mean W, D, ratio 36.262902 40.606013 0.893043
+transfer pairs 276 mean W, D, ratio 922.231163 462.361629 1.99461
+All recorded comparisons on the selected structure reproduced.
+HS55-test structure 27 at t 5.809156681721662
+raw pairs 276 mean W, D, ratio 1132.102927 442.422837 2.558871
+cage pairs 276 mean W, D, ratio 1100.880426 436.41629 2.522547
+group pairs 276 mean W, D, ratio 35.833684 40.025322 0.895275
+transfer pairs 276 mean W, D, ratio 935.12393 450.557578 2.075482
+All recorded comparisons on the selected structure reproduced.
+HS55-test structure 28 at t 5.809156681721662
+raw pairs 276 mean W, D, ratio 1137.110395 452.411475 2.513443
+cage pairs 276 mean W, D, ratio 1118.061695 446.551358 2.50377
+group pairs 276 mean W, D, ratio 39.556379 41.116667 0.962052
+transfer pairs 276 mean W, D, ratio 914.64255 461.302033 1.982741
+All recorded comparisons on the selected structure reproduced.
+HS55-test structure 29 at t 5.809156681721662
+raw pairs 276 mean W, D, ratio 1140.500019 447.243697 2.550064
+cage pairs 276 mean W, D, ratio 1043.656001 440.312268 2.370263
+group pairs 276 mean W, D, ratio 33.348949 39.986703 0.834001
+transfer pairs 276 mean W, D, ratio 949.524336 456.274405 2.081038
+All recorded comparisons on the selected structure reproduced.
+HS55-test structure 30 at t 5.809156681721662
+raw pairs 276 mean W, D, ratio 1248.952535 451.718724 2.76489
+cage pairs 276 mean W, D, ratio 1164.252058 447.111724 2.60394
+group pairs 276 mean W, D, ratio 37.828833 41.030676 0.921965
+transfer pairs 276 mean W, D, ratio 865.237633 460.374399 1.879422
+All recorded comparisons on the selected structure reproduced.
+HS55-test structure 31 at t 5.809156681721662
+raw pairs 276 mean W, D, ratio 1172.408347 449.981602 2.605458
+cage pairs 276 mean W, D, ratio 1145.665778 441.599949 2.594352
+group pairs 276 mean W, D, ratio 38.631097 41.369194 0.933813
+transfer pairs 276 mean W, D, ratio 909.99594 457.726148 1.988079
+All recorded comparisons on the selected structure reproduced.
+HS55-test structure 32 at t 5.809156681721662
+raw pairs 276 mean W, D, ratio 1201.469777 450.302772 2.668138
+cage pairs 276 mean W, D, ratio 1096.799916 442.473818 2.478791
+group pairs 276 mean W, D, ratio 41.830888 40.676594 1.028377
+transfer pairs 276 mean W, D, ratio 910.794968 460.075054 1.979666
+All recorded comparisons on the selected structure reproduced.
+HS55-test structure 33 at t 5.809156681721662
+raw pairs 276 mean W, D, ratio 994.519344 442.834813 2.245802
+cage pairs 276 mean W, D, ratio 965.759445 436.542547 2.212292
+group pairs 276 mean W, D, ratio 36.577695 39.400138 0.928365
+transfer pairs 276 mean W, D, ratio 874.940099 451.394811 1.938303
+All recorded comparisons on the selected structure reproduced.
+HS55-test structure 34 at t 5.809156681721662
+raw pairs 276 mean W, D, ratio 1269.056809 448.531768 2.829358
+cage pairs 276 mean W, D, ratio 1256.846712 443.757623 2.832282
+group pairs 276 mean W, D, ratio 44.667576 41.425188 1.078271
+transfer pairs 276 mean W, D, ratio 952.257203 458.016275 2.07909
+All recorded comparisons on the selected structure reproduced.
+HS55-test structure 35 at t 5.809156681721662
+raw pairs 276 mean W, D, ratio 1154.613763 452.550341 2.551349
+cage pairs 276 mean W, D, ratio 1167.543581 445.767949 2.619173
+group pairs 276 mean W, D, ratio 40.492448 41.525766 0.975116
+transfer pairs 276 mean W, D, ratio 942.166088 460.264127 2.047012
+All recorded comparisons on the selected structure reproduced.
+HS55-test structure 36 at t 5.809156681721662
+raw pairs 276 mean W, D, ratio 1257.400965 449.593772 2.796749
+cage pairs 276 mean W, D, ratio 1132.327764 442.066232 2.561444
+group pairs 276 mean W, D, ratio 39.80037 40.266042 0.988435
+transfer pairs 276 mean W, D, ratio 882.972277 458.470304 1.925909
+All recorded comparisons on the selected structure reproduced.
+HS55-test structure 37 at t 5.809156681721662
+raw pairs 276 mean W, D, ratio 1342.444792 448.428179 2.993667
+cage pairs 276 mean W, D, ratio 1256.651134 444.484923 2.827208
+group pairs 276 mean W, D, ratio 39.907779 40.334533 0.98942
+transfer pairs 276 mean W, D, ratio 995.934803 457.449593 2.177147
+All recorded comparisons on the selected structure reproduced.
+HS55-test structure 38 at t 5.809156681721662
+raw pairs 276 mean W, D, ratio 1144.463141 450.630011 2.539696
+cage pairs 276 mean W, D, ratio 1173.139065 444.365139 2.640034
+group pairs 276 mean W, D, ratio 38.08789 41.394921 0.92011
+transfer pairs 276 mean W, D, ratio 906.682923 460.683432 1.968126
+All recorded comparisons on the selected structure reproduced.
+HS55-test structure 39 at t 5.809156681721662
+raw pairs 276 mean W, D, ratio 1161.778882 453.698059 2.560687
+cage pairs 276 mean W, D, ratio 1167.136805 447.873116 2.605954
+group pairs 276 mean W, D, ratio 43.000176 41.259374 1.042192
+transfer pairs 276 mean W, D, ratio 913.301084 463.104653 1.972127
+All recorded comparisons on the selected structure reproduced.
+HS55-test structure 40 at t 5.809156681721662
+raw pairs 276 mean W, D, ratio 1273.52368 445.852583 2.856378
+cage pairs 276 mean W, D, ratio 1194.210564 438.934321 2.720704
+group pairs 276 mean W, D, ratio 40.092197 41.079233 0.975972
+transfer pairs 276 mean W, D, ratio 926.060376 455.320326 2.033866
+All recorded comparisons on the selected structure reproduced.
+HS55-test structure 41 at t 5.809156681721662
+raw pairs 276 mean W, D, ratio 1182.779007 454.881539 2.600191
+cage pairs 276 mean W, D, ratio 1149.503381 450.565717 2.551245
+group pairs 276 mean W, D, ratio 39.469722 42.321591 0.932614
+transfer pairs 276 mean W, D, ratio 931.336214 464.515425 2.004963
+All recorded comparisons on the selected structure reproduced.
+HS55-test structure 42 at t 5.809156681721662
+raw pairs 276 mean W, D, ratio 1213.924269 444.279017 2.732347
+cage pairs 276 mean W, D, ratio 1120.319127 436.815753 2.564741
+group pairs 276 mean W, D, ratio 32.038172 39.676305 0.807489
+transfer pairs 276 mean W, D, ratio 934.753462 454.206191 2.057994
+All recorded comparisons on the selected structure reproduced.
+HS55-test structure 43 at t 5.809156681721662
+raw pairs 276 mean W, D, ratio 1041.197543 448.665095 2.320656
+cage pairs 276 mean W, D, ratio 1067.785543 444.129859 2.404219
+group pairs 276 mean W, D, ratio 36.091496 41.173868 0.876563
+transfer pairs 276 mean W, D, ratio 931.214822 456.781753 2.038643
+All recorded comparisons on the selected structure reproduced.
+HS55-test structure 44 at t 5.809156681721662
+raw pairs 276 mean W, D, ratio 1171.576436 453.591216 2.58289
+cage pairs 276 mean W, D, ratio 1181.90011 450.247273 2.625002
+group pairs 276 mean W, D, ratio 36.776112 41.646785 0.883048
+transfer pairs 276 mean W, D, ratio 959.916627 462.747636 2.074385
+All recorded comparisons on the selected structure reproduced.
+HS55-test structure 45 at t 5.809156681721662
+raw pairs 276 mean W, D, ratio 1285.566306 454.327057 2.829605
+cage pairs 276 mean W, D, ratio 1248.086996 450.647809 2.76954
+group pairs 276 mean W, D, ratio 42.086188 41.668983 1.010012
+transfer pairs 276 mean W, D, ratio 989.705784 463.045159 2.137385
+All recorded comparisons on the selected structure reproduced.
+HS55-test structure 46 at t 5.809156681721662
+raw pairs 276 mean W, D, ratio 1285.793537 456.401555 2.817242
+cage pairs 276 mean W, D, ratio 1182.370226 451.493011 2.618801
+group pairs 276 mean W, D, ratio 39.647459 41.943437 0.94526
+transfer pairs 276 mean W, D, ratio 1001.996049 466.266278 2.148978
+All recorded comparisons on the selected structure reproduced.
+HS55-test structure 47 at t 5.809156681721662
+raw pairs 276 mean W, D, ratio 1145.750958 453.550039 2.526184
+cage pairs 276 mean W, D, ratio 1167.847698 447.701247 2.608542
+group pairs 276 mean W, D, ratio 40.639731 42.35021 0.959611
+transfer pairs 276 mean W, D, ratio 961.708815 462.226523 2.080601
+All recorded comparisons on the selected structure reproduced.
+HS55-test structure 48 at t 5.809156681721662
+raw pairs 276 mean W, D, ratio 1273.35808 452.003578 2.817142
+cage pairs 276 mean W, D, ratio 1117.864549 444.602117 2.514303
+group pairs 276 mean W, D, ratio 38.944046 40.778857 0.955006
+transfer pairs 276 mean W, D, ratio 957.927203 460.629694 2.079604
+All recorded comparisons on the selected structure reproduced.
+HS55-test structure 49 at t 5.809156681721662
+raw pairs 276 mean W, D, ratio 1336.521226 449.337561 2.974426
+cage pairs 276 mean W, D, ratio 1205.130317 444.492815 2.711248
+group pairs 276 mean W, D, ratio 41.825359 41.763301 1.001486
+transfer pairs 276 mean W, D, ratio 890.018444 457.684423 1.944612
+All recorded comparisons on the selected structure reproduced.
+HS55-test structure 50 at t 5.809156681721662
+raw pairs 276 mean W, D, ratio 1023.549563 443.575592 2.307497
+cage pairs 276 mean W, D, ratio 1052.571408 436.560489 2.411055
+group pairs 276 mean W, D, ratio 34.599866 40.619654 0.851801
+transfer pairs 276 mean W, D, ratio 845.663272 451.819692 1.871683
+All recorded comparisons on the selected structure reproduced.
+HS55-test structure 51 at t 5.809156681721662
+raw pairs 276 mean W, D, ratio 1097.121998 455.045067 2.411018
+cage pairs 276 mean W, D, ratio 1023.64104 452.299822 2.263191
+group pairs 276 mean W, D, ratio 39.762835 42.171107 0.942893
+transfer pairs 276 mean W, D, ratio 898.081333 464.652897 1.9328
+All recorded comparisons on the selected structure reproduced.
+HS55-test structure 52 at t 5.809156681721662
+raw pairs 276 mean W, D, ratio 1274.147878 455.53051 2.797064
+cage pairs 276 mean W, D, ratio 1258.817019 450.866412 2.791996
+group pairs 276 mean W, D, ratio 42.110259 42.001304 1.002594
+transfer pairs 276 mean W, D, ratio 1008.020887 463.962427 2.172635
+All recorded comparisons on the selected structure reproduced.
+HS55-test structure 53 at t 5.809156681721662
+raw pairs 276 mean W, D, ratio 1138.395861 445.986371 2.552535
+cage pairs 276 mean W, D, ratio 1105.522145 443.272403 2.494002
+group pairs 276 mean W, D, ratio 36.481522 40.293549 0.905394
+transfer pairs 276 mean W, D, ratio 904.215433 453.324055 1.994634
+All recorded comparisons on the selected structure reproduced.
+HS55-test structure 54 at t 5.809156681721662
+raw pairs 276 mean W, D, ratio 1126.507995 443.219998 2.541645
+cage pairs 276 mean W, D, ratio 1055.135511 436.822436 2.415479
+group pairs 276 mean W, D, ratio 34.734146 39.785364 0.873038
+transfer pairs 276 mean W, D, ratio 905.463888 450.866137 2.008277
+All recorded comparisons on the selected structure reproduced.
+HS55-test structure 55 at t 5.809156681721662
+raw pairs 276 mean W, D, ratio 1154.400555 458.375606 2.51846
+cage pairs 276 mean W, D, ratio 1225.169372 453.09937 2.703975
+group pairs 276 mean W, D, ratio 41.038997 42.578382 0.963846
+transfer pairs 276 mean W, D, ratio 908.853609 465.94026 1.95058
+All recorded comparisons on the selected structure reproduced.
+HS55-test structure 56 at t 5.809156681721662
+raw pairs 276 mean W, D, ratio 1156.645668 449.635722 2.572406
+cage pairs 276 mean W, D, ratio 1123.960587 444.492744 2.528637
+group pairs 276 mean W, D, ratio 39.937058 41.463903 0.963177
+transfer pairs 276 mean W, D, ratio 932.533934 459.171387 2.030906
+All recorded comparisons on the selected structure reproduced.
+HS55-test structure 57 at t 5.809156681721662
+raw pairs 276 mean W, D, ratio 1288.817475 450.35989 2.86175
+cage pairs 276 mean W, D, ratio 1258.180464 443.973572 2.833908
+group pairs 276 mean W, D, ratio 40.61398 41.002378 0.990527
+transfer pairs 276 mean W, D, ratio 980.74886 459.165049 2.13594
+All recorded comparisons on the selected structure reproduced.
+HS55-test structure 58 at t 5.809156681721662
+raw pairs 276 mean W, D, ratio 1069.637519 452.178726 2.365519
+cage pairs 276 mean W, D, ratio 1051.399383 446.975128 2.352255
+group pairs 276 mean W, D, ratio 37.735808 41.399496 0.911504
+transfer pairs 276 mean W, D, ratio 890.128756 461.546848 1.928577
+All recorded comparisons on the selected structure reproduced.
+HS55-test structure 59 at t 5.809156681721662
+raw pairs 276 mean W, D, ratio 1177.57507 457.510104 2.573878
+cage pairs 276 mean W, D, ratio 1123.919917 452.116517 2.485908
+group pairs 276 mean W, D, ratio 42.429046 42.191665 1.005626
+transfer pairs 276 mean W, D, ratio 936.65815 466.243159 2.008948
+All recorded comparisons on the selected structure reproduced.
+HS55-test structure 60 at t 5.809156681721662
+raw pairs 276 mean W, D, ratio 1142.707562 452.907259 2.52305
+cage pairs 276 mean W, D, ratio 1096.302403 446.680566 2.454332
+group pairs 276 mean W, D, ratio 36.546084 40.861132 0.894397
+transfer pairs 276 mean W, D, ratio 921.647905 461.215999 1.9983
+All recorded comparisons on the selected structure reproduced.
+HS55-test structure 61 at t 5.809156681721662
+raw pairs 276 mean W, D, ratio 1069.571168 450.288177 2.375304
+cage pairs 276 mean W, D, ratio 1115.13125 444.543902 2.508484
+group pairs 276 mean W, D, ratio 40.126279 41.820458 0.959489
+transfer pairs 276 mean W, D, ratio 870.860597 458.006054 1.901417
+All recorded comparisons on the selected structure reproduced.
+HS55-test structure 62 at t 5.809156681721662
+raw pairs 276 mean W, D, ratio 1245.471929 442.877863 2.812224
+cage pairs 276 mean W, D, ratio 1138.753044 434.503115 2.620817
+group pairs 276 mean W, D, ratio 40.49116 39.756839 1.01847
+transfer pairs 276 mean W, D, ratio 878.734208 452.661773 1.94126
+All recorded comparisons on the selected structure reproduced.
+HS55-test structure 63 at t 5.809156681721662
+raw pairs 276 mean W, D, ratio 1168.65564 449.616899 2.599225
+cage pairs 276 mean W, D, ratio 1128.800757 444.143655 2.541522
+group pairs 276 mean W, D, ratio 37.975019 41.018876 0.925794
+transfer pairs 276 mean W, D, ratio 938.247564 458.941293 2.044374
+All recorded comparisons on the selected structure reproduced.
+HS55-test structure 64 at t 5.809156681721662
+raw pairs 276 mean W, D, ratio 1103.029012 447.292008 2.466015
+cage pairs 276 mean W, D, ratio 1052.743268 441.030264 2.387009
+group pairs 276 mean W, D, ratio 35.345813 40.324989 0.876524
+transfer pairs 276 mean W, D, ratio 874.675452 455.437226 1.920518
+All recorded comparisons on the selected structure reproduced.
+HS55-test structure 65 at t 5.809156681721662
+raw pairs 276 mean W, D, ratio 1289.890784 451.100209 2.859433
+cage pairs 276 mean W, D, ratio 1171.910835 443.410348 2.642949
+group pairs 276 mean W, D, ratio 40.308038 41.663534 0.967466
+transfer pairs 276 mean W, D, ratio 993.300962 459.68939 2.160809
+All recorded comparisons on the selected structure reproduced.
+HS55-test structure 66 at t 5.809156681721662
+raw pairs 276 mean W, D, ratio 1116.69616 452.475492 2.46797
+cage pairs 276 mean W, D, ratio 1014.079819 445.166747 2.277977
+group pairs 276 mean W, D, ratio 37.095959 41.435831 0.895263
+transfer pairs 276 mean W, D, ratio 878.48545 462.299222 1.900253
+All recorded comparisons on the selected structure reproduced.
+HS55-test structure 67 at t 5.809156681721662
+raw pairs 276 mean W, D, ratio 1089.525183 450.562382 2.418145
+cage pairs 276 mean W, D, ratio 1133.304786 444.786 2.547978
+group pairs 276 mean W, D, ratio 37.014028 40.920662 0.904532
+transfer pairs 276 mean W, D, ratio 904.238693 458.774747 1.970986
+All recorded comparisons on the selected structure reproduced.
+HS55-test structure 68 at t 5.809156681721662
+raw pairs 276 mean W, D, ratio 1129.83222 448.881404 2.516995
+cage pairs 276 mean W, D, ratio 1012.745131 441.762748 2.292509
+group pairs 276 mean W, D, ratio 39.05493 40.775851 0.957796
+transfer pairs 276 mean W, D, ratio 877.681626 458.469806 1.914372
+All recorded comparisons on the selected structure reproduced.
+HS55-test structure 69 at t 5.809156681721662
+raw pairs 276 mean W, D, ratio 1262.880624 451.710119 2.795777
+cage pairs 276 mean W, D, ratio 1170.191349 445.525988 2.626539
+group pairs 276 mean W, D, ratio 37.183571 41.889547 0.887658
+transfer pairs 276 mean W, D, ratio 957.397712 460.746387 2.077928
+All recorded comparisons on the selected structure reproduced.
+HS55-test structure 70 at t 5.809156681721662
+raw pairs 276 mean W, D, ratio 1206.413069 455.394529 2.64916
+cage pairs 276 mean W, D, ratio 1234.740057 449.149739 2.749061
+group pairs 276 mean W, D, ratio 41.279488 40.963306 1.007719
+transfer pairs 276 mean W, D, ratio 959.690656 463.626559 2.069965
+All recorded comparisons on the selected structure reproduced.
+HS55-test structure 71 at t 5.809156681721662
+raw pairs 276 mean W, D, ratio 1191.379743 454.100306 2.623605
+cage pairs 276 mean W, D, ratio 1114.843278 449.938675 2.477767
+group pairs 276 mean W, D, ratio 37.9878 41.745502 0.909985
+transfer pairs 276 mean W, D, ratio 948.627453 463.255498 2.047741
+All recorded comparisons on the selected structure reproduced.
+HS55-test structure 72 at t 5.809156681721662
+raw pairs 276 mean W, D, ratio 1206.022804 447.103714 2.697412
+cage pairs 276 mean W, D, ratio 1138.308994 441.258893 2.579685
+group pairs 276 mean W, D, ratio 40.873976 41.044493 0.995846
+transfer pairs 276 mean W, D, ratio 914.436446 456.61495 2.002642
+All recorded comparisons on the selected structure reproduced.
+HS55-test structure 73 at t 5.809156681721662
+raw pairs 276 mean W, D, ratio 1222.589387 452.490412 2.701912
+cage pairs 276 mean W, D, ratio 1238.87592 447.62335 2.767675
+group pairs 276 mean W, D, ratio 40.252128 41.496607 0.97001
+transfer pairs 276 mean W, D, ratio 920.236109 460.956175 1.996364
+All recorded comparisons on the selected structure reproduced.
+HS55-test structure 74 at t 5.809156681721662
+raw pairs 276 mean W, D, ratio 1156.313547 451.896616 2.558801
+cage pairs 276 mean W, D, ratio 1129.505684 446.660048 2.528782
+group pairs 276 mean W, D, ratio 39.434036 40.790258 0.966751
+transfer pairs 276 mean W, D, ratio 900.593272 462.000202 1.949335
+All recorded comparisons on the selected structure reproduced.
+HS55-test structure 75 at t 5.809156681721662
+raw pairs 276 mean W, D, ratio 1062.616609 451.200354 2.355088
+cage pairs 276 mean W, D, ratio 1021.590316 443.806213 2.301884
+group pairs 276 mean W, D, ratio 35.549289 40.221169 0.883845
+transfer pairs 276 mean W, D, ratio 903.240089 461.023704 1.959205
+All recorded comparisons on the selected structure reproduced.
+HS55-test structure 76 at t 5.809156681721662
+raw pairs 276 mean W, D, ratio 1267.234465 453.118647 2.796695
+cage pairs 276 mean W, D, ratio 1171.443205 449.569595 2.605699
+group pairs 276 mean W, D, ratio 41.522198 41.304263 1.005276
+transfer pairs 276 mean W, D, ratio 999.351543 461.426071 2.165789
+All recorded comparisons on the selected structure reproduced.
+HS55-test structure 77 at t 5.809156681721662
+raw pairs 276 mean W, D, ratio 1128.560655 453.786347 2.486987
+cage pairs 276 mean W, D, ratio 1092.187293 447.230443 2.442113
+group pairs 276 mean W, D, ratio 35.920578 41.588665 0.863711
+transfer pairs 276 mean W, D, ratio 896.222455 463.007043 1.935656
+All recorded comparisons on the selected structure reproduced.
+HS55-test structure 78 at t 5.809156681721662
+raw pairs 276 mean W, D, ratio 1117.107498 449.0584 2.487666
+cage pairs 276 mean W, D, ratio 1057.338184 443.388155 2.384678
+group pairs 276 mean W, D, ratio 38.387072 41.020248 0.935808
+transfer pairs 276 mean W, D, ratio 890.865938 458.411444 1.943376
+All recorded comparisons on the selected structure reproduced.
+HS55-test structure 79 at t 5.809156681721662
+raw pairs 276 mean W, D, ratio 1249.509268 449.40331 2.780374
+cage pairs 276 mean W, D, ratio 1153.554344 444.356273 2.596012
+group pairs 276 mean W, D, ratio 37.95425 41.413313 0.916475
+transfer pairs 276 mean W, D, ratio 1012.964946 459.818448 2.202967
+All recorded comparisons on the selected structure reproduced.
+All 80 distinct coordinate panels reproduce the inputs to the decision tests.

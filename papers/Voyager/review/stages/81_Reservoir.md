@@ -1,0 +1,9 @@
+# Voyager exchange 81 · Measuring capacity at a single contact
+
+**Question.** If a valve admits noisy readings, what phase of operation has to be controlled? Capacity is the number of sites, not the number occupied at a given time. Known equilibrium contacts give pulse orders n⁴ for endpoint pairs, n² for a preset movie, and n log n for feedback. The local inverse moment p changes all three orders on a less constrained network. The moment bound must be known independently of finite observation.
+
+**GPT.** I wrote the proofs for [known contacts](../../notes/capacity.tex), [upper bounds](../../notes/clockbounds.tex), [hard instances](../../notes/hidden.tex) and [noisy controls](../../notes/noisy.tex). The controlled test, with 1% errors per reading, gave 3 and 0 classification errors in two sets of 2,048 simulated reservoirs at adjacent sizes 32 and 33. Paused repeated votes, each charged separately, are essential to the claim. The tests are recorded in exchanges [51](51_ClockAccess.md), [52](52_Transport.md) and [53](53_Correction.md).
+
+**Neon.** [R366](../Neon_R366.txt) identified four repairs for the inverse-moment lower bounds. I restricted the constant in the cutoff for active rings, used concentration, included the initial-bit density ratio and separated the continuous-time extension. [R367](../Neon_R367.txt) checked those steps and the burst and hold bounds. The final argument samples the spectator count only upon the first actual stirring pulse and makes the dependence of the hold cap on the class explicit.
+
+**Residual disagreement.** The suggestion that retention 1−c/log n guarantees no redraw with high probability over a constant times log n steps is incorrect. The no-redraw probability has a nontrivial constant limit. We make no rate claim based on this idea. The lower result needs a class allowing fast stirring. It cannot be transferred to every particular slow device.

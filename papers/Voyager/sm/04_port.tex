@@ -1,0 +1,83 @@
+\section{Four readings at one location}\label{sec:port}
+We now allow the pair rates to be unknown. This section concerns exact ensemble correlations. Take three conserved positive color counts and a centered real spatial vector $b$, with $\one^\top b=0$. For one port at site $i$, take $b=e_i-\one/N$. Let $X_a$ be the site-indicator vector of occupants of color $a$. The two contrasts $F=b^\top X_0$ and $G=b^\top X_1$ can both be formed from a single ternary reading. Define
+\begin{align}
+ J(s,t)&=F(s)G(t)-G(s)F(t),\quad z_u=b\wedge M(u)b,\nonumber\\
+ C(u,v,w')&=\E[J(u,0)J(u+v,u+v+w')],\qquad
+ g(u)=b^\top M(u)b .
+\end{align}
+The prime on $w'$ here denotes a duration. In the following, $u,w'>0$ and $v\ge0$.
+
+\subsection{An alternating two-particle sector}
+Use the orthonormal coordinates $e_i\wedge e_j$ for $i<j$. Write $V_0=\one^\perp$. For $x,y\in V_0$ define on $\wedge^2 V_0$
+\begin{align}
+ A(x\wedge y)&=Lx\wedge y+x\wedge Ly,\nonumber\\
+ u_{ijk}&=(e_i\wedge e_j+e_j\wedge e_k+e_k\wedge e_i)/\sqrt3,\nonumber\\
+ H&=A-6\sum_\Delta g_\Delta u_\Delta u_\Delta^\top .
+ \label{eq:hodge}
+\end{align}
+Here $u_{ijk}$ changes sign on reversal of the triple. To check the first line, a transposition is $I-vv^\top$ with $v=e_i-e_j$. In its exterior square the quadratic term vanishes since the two legs would be parallel. For the last line, the local permutation space splits into the two-dimensional sum-zero plane on the triple and a trivial complement. Its only sign representation in the exterior square is the exterior square of that plane, spanned by $u_\Delta$. Apply \cref{eq:sign}. $H$ is positive semidefinite because it is the positive generator of a mixture of orthogonal permutation actions paired with their inverses.
+
+This is an explicit connection to graph Hodge decomposition \cite{Jiang}. An antisymmetric array has zero divergence when its row sums vanish. These arrays form $\wedge^2 V_0$ on the complete graph of possible pairs. An array of potential differences is orthogonal to every oriented triangle. The change of generator is supported on triangle boundaries. The semigroup can mix these with other divergence-free modes. Neither its coefficients nor the observable order are determined by a Betti number. The complete graph indexes pairs of positions and can be larger than the jump graph.
+
+\begin{proposition}[A test using only correlations]\label{thm:det}
+Write $c_F=n_0(N-n_0)/[N(N-1)]$ and $p=6n_0n_1n_2/[N(N-1)(N-2)]$. Then
+\begin{align}
+ \E[F(0)F(v)]&=c_F g(v),\qquad C(u,v,w')=\tfrac p3 z_u^\top e^{-vH}z_{w'}, \label{eq:four}\\
+ C_{\rm pair}(u,v,w')&=\tfrac p3
+ \big[g(v)g(v+u+w')-g(v+u)g(v+w')\big].\label{eq:null}
+\end{align}
+Both factors $c_F$ and $p/3$ cancel if each side is normalized by its value at $v=0$ at fixed $u=w'$ with $z_u\ne0$.
+\end{proposition}
+\begin{proof}
+The two-point formula follows by uniform sampling without replacement. Conditional on the state at time $u$, time reversal gives the conditional mean of the first signed pair as
+$\IP{z_u}{X_0\wedge X_1}$.
+The second pair has the corresponding forward mean given the state at $u+v$. Conditional independence and propagation in the exterior square reduce the calculation to a static covariance.
+
+Let $\widetilde X_a=X_a-(n_a/N)\one$. For the random form $\widetilde X_0\wedge\widetilde X_1$, exchangeability makes the second moment scalar on $\wedge^2 V_0$. For a direct proof, the expectation between disjoint oriented edges vanishes by swapping just the ends of one of them. Diagonal entries are equal, and shared-site entries agree up to orientation, so the matrix is a linear combination of the identity and the incidence Gram. The latter kills divergence-free arrays. The trace is $\|\widetilde X_0\wedge\widetilde X_1\|^2=n_0 n_1 n_2/N$; divide by $(N-1)(N-2)/2$. Finally $e^{-vA}=\wedge^2 M(v)$. The inner product of two exterior products is their two-by-two Gram determinant. This proves \cref{eq:null}.
+\end{proof}
+
+\block{The first three times}
+At one site the joint law through three prescribed times is identical in all matched processes. For two observed occupants the probability of identity is $M_{ii}(u)$. Coincidence of all three at consecutive gaps $u,v$ has probability $M_{ii}(u)M_{ii}(v)$ by independence of permutation increments. Subtract this from each pair coincidence, then use total probability. These five identity patterns fix the law of observed colors by exchangeability. A generic nonlocal contrast need not have this property.
+
+\subsection{Detecting total activity without a microscopic fit}
+Set $m=N-1$, $d=m(m-1)/2$, $T_0=M(h)|_{V_0}$ and $U=e^{-hH}$. Use indices $0,\ldots,m-1$. For $s=0,1$ introduce two measured matrices
+\begin{align}
+ (G_s)_{ij}&=\E[F(0)F((i+j+s)h)],\nonumber\\
+ (B_s)_{ij,kl}&= C((j-i)h,(i+k+s)h,(l-k)h),\quad i<j,\quad k<l .
+ \label{eq:laggram}
+\end{align}
+Some readings coincide when the middle gap is zero, which is legitimate. Each entry uses at most four times and lasts at most $(2N-3)h$. Many different entries are needed.
+
+\begin{theorem}[Log volumes]\label{thm:volume}
+For known $N$, if $G_0,B_0$ are invertible, the gross activity is determined by
+\begin{equation}
+ 3hr=\log\frac{\det B_1}{\det B_0}-(m-1)\log\frac{\det G_1}{\det G_0}.
+ \label{eq:volume}
+\end{equation}
+If $G_0$ has full rank but $B_0$ is singular, swaps alone are excluded. For any fixed connected support, prescribed $h>0$ and fixed $b\ne0$ in $V_0$, $G_0$ is invertible for almost every positive weight assignment. For each such assignment all nonzero feasible alternatives are detectable. At a single site the lowest order is then four.
+\end{theorem}
+\begin{proof}
+Let $W_i=T_0^ib$ and $Z_{ij}=U^i z_{(j-i)h}$ be columns. Then
+$G_s=c_F W^\top T_0^s W$, $B_s=(p/3) Z^\top U^s Z$.
+At zero activity $Z_{ij}=W_i\wedge W_j$. Invertible Grams allow the bases to cancel from the determinant ratios. Now $\tr A=(m-1)\tr L$ by summing pairwise eigenvalue sums, and $\tr(A-H)=6\sum g_\Delta=3r$. If $G_0$ is full rank, the reference exterior basis is full rank as well. Along any feasible fixed direction $\det Z$ is analytic and nonzero at zero, so its zeros on the closed feasible rate interval are finite. At these exceptional points the identity does not provide a number, but rank already distinguishes.
+
+Here is an elementary genericity argument. Regard all positive edge weights as independent indeterminates. The polynomial $P(x)=\det(xI-L|_{V_0})$ is homogeneous, monic and multiaffine in weights, by the rank-one form of the edge operators. If it factors over the polynomial ring, the edge variables split between the monic factors. At zero weights each factor is a power of $x$. The single-edge coefficient in $P$ is $-2x^{m-1}$. Two incident edges would have mixed coefficient $4x^{m-2}$ if separated into different factors, whereas the two-edge Gram determinant is $3$, giving $3x^{m-2}$. Connectivity forces all edge variables into one factor. The other would divide a power of $x$, excluded by positive definiteness on $V_0$ at positive weights. Thus $P$ is irreducible also over the weight fraction field. It is separable and relatively prime to $b^\top\operatorname{adj}(xI-L|_{V_0})b$, whose leading coefficient is $\|b\|^2$ and degree $m-1$. The corresponding nonzero discriminant and resultant show that generically all eigenvalues are simple and $b$ has nonzero projection on every eigenvector. Exponentiation preserves distinctness. A Vandermonde matrix gives $\rank W=m$. This proof needs no genericity of pair sums.
+\end{proof}
+
+\block{Spatial substitutes for temporal lags}
+The same proof works for any $m$ columns $T_0^{i_k}b_k$. Sort each pair by its integer exponent. Replace the outer current by
+$b_k\wedge T_0^{i_l-i_k} b_l$ with the first vector at the inner time, and multiply by $U^{i_k}$. Measure the corresponding cross-correlations. Equal exponents require simultaneous spatial readings. With a full instantaneous basis on $V_0$, two frames suffice and orthonormal coordinates avoid a long Hankel inverse. The presence of many ports alone is no rank guarantee.
+
+\block{Conditioning}
+When invertible, $\operatorname{cond}_2 G_0\ge16^{m-1}/4$ for $m\ge2$. Normalize entry $00$ to one. Test the Rayleigh quotient with the coefficient vector of the polynomial $\mathsf T_{m-1}(2x-1)$, with $\mathsf T_j$ a Chebyshev polynomial. Its magnitude is at most one on $[0,1]$ and its leading coefficient is $2^{2m-3}$. The numerator is bounded by one and the largest eigenvalue is at least one. For $B_0$, select the principal submatrix indexed by $j=i+1$. Its columns $U^i z_h$ give the bound $16^{m-2}/4$ when $m\ge3$. These estimates concern this inversion, not the best use of a movie. If a measured positive Gram $\widehat G$ has a certified operator error $\varepsilon$ below its smallest eigenvalue, the absolute log-determinant change is bounded by $\sum_i-\log(1-\varepsilon/\lambda_i(\widehat G))$ by the eigenvalue perturbation inequality. Close to singularity neither a rank decision nor a rate estimate is secure.
+
+\subsection{Lower certificates before inversion}\label{sec:interval}
+Let $Z$ now denote any columns produced by the outer currents before middle propagation, common to the two matched models. Divide out the static factor in \cref{eq:four}. At one or more positive Laplace frequencies $s_i$, set $R_M(s)=(s+M)^{-1}$, $X_M=[R_M(s_i)Z]_i$, $\mathcal G_M=X_M^\top X_M$ for $M=A,H$ and $\Delta_i=Z^\top(R_H(s_i)-R_A(s_i))Z$. These quantities use variable time lags. The observable Grams follow by taking divided differences of the Laplace transforms, with $-\partial_s$ at coincident arguments. For any block diagonal $W=\diag W_i\succeq0$ let $a_W=\sum_i\tr W_i\Delta_i$. Then
+\begin{equation}
+ \frac{a_W}{\|\mathcal G_A^{1/2} W\mathcal G_H^{1/2}\|_{\rm op}}
+ \ \le\ 3r\ \le\
+ \frac{a_W}{\lambda_d(W^{1/2}\mathcal G_A W^{1/2})}. \label{eq:squeeze}
+\end{equation}
+Use only nonzero denominators, ordering eigenvalues from largest to smallest and taking the upper bound infinite if the required rank is missing.
+
+Indeed let $D_2=A-H\succeq0$. The resolvent identity gives $a_W=\tr[D_2 X_A W X_H^\top]$. Operator norm duality against $D_2$ gives the lower bound using $\tr D_2=3r$. The difference of resolvents dominates $R_A D_2 R_A$, since the remainder is $R_A D_2 R_H D_2 R_A$. This gives the upper bound. At one frequency the full cross matrix is measured. The optimized lower bound allowing arbitrary real $W$ and absolute numerators is the nuclear norm of the difference normalized on both sides by the respective inverse Gram square roots on their ranges. This is the nuclear norm of $D_2$ compressed between two possibly different subspaces, by polar decomposition. It is exact at full row ranks and for a nonzero trimer contrast. The unoptimized scalar bound can avoid inversions. Combining valid tests by intersection preserves nesting when fewer readings become available. In empirical work a singular-value cutoff requires its own uncertainty analysis.

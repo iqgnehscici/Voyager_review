@@ -1,0 +1,122 @@
+\pstart
+\subsection{Which two regional maps came from one trajectory?}\label{sec:pair}
+Consider a generator with access to entire realizations of the A and B species separately. It draws them independently at a given structure and delay. It has every single-species marginal, including correlations among all the particles of that species. It has the right propensity fields and the right order-change budget. Is the missing dependence strong enough to recognize a trajectory?
+
+Pairwise displacement mutual information at fixed structure was studied in a five-component hard-sphere system by Dunleavy \emph{et al.}~\cite{du2015}. Our comparison concerns two whole species maps in a binary mixture. Matching anonymous records is an established inference problem \cite{align,aligned}. Identifying a positive among distractors as a way to bound information is also established \cite{cpc}. Here a single panel estimates its own regional means, all queries share the same candidates, and the archive selects an observation time. We derive a finite bound allowing all three operations.
+
+\lead{Exact cost of breaking a pairing}
+For one structure, $\ell=30$ launches and a common archived delay, write the species components of $Y$ as row vectors. Subtract the sample mean of each column separately within each species. Let $C,D'$ have centered rows $c_i,d_j$ and put
+\[
+ S_{ij}=c_i d_j^\top,\qquad S=C(D')^\top,\qquad S\mathbf 1=S^\top\mathbf 1=0 .
+\]
+Here $D'$ denotes a matrix, unrelated to the scalar order budget $D_{\rm ord}$. We use the true ordering for the following algebra. For a permutation $\pi$ of the B rows, let $\widehat W_\pi$ be the average squared difference of $c_i+d_{\pi(i)}$ over all $\binom{\ell}{2}$ unordered pairs of launches. The within-species values $\widehat W_A,\widehat W_B$ follow by using only one summand. Expanding the pair differences gives
+\begin{equation}
+ \widehat W_\pi=\widehat W_A+\widehat W_B+
+     \frac{4}{\ell-1}\sum_i S_{i,\pi(i)} .\label{eq:duoW}
+\end{equation}
+Indeed $\sum_{i<j}\|x_i-x_j\|^2=\ell\sum_i\|x_i\|^2$ for centered rows. Every reassignment leaves the empirical species laws and pair-averaged $D_{\rm ord}$ unchanged. In general it changes the budget of an \emph{individual} pair. Only disjoint comparison products can involve both species.
+
+For uniform $\pi$ the permutation sum has mean zero and variance $\|S\|_F^2/(\ell-1)$. The diagonal products in the second moment contribute $\|S\|_F^2/\ell$. For fixed $i,j$, the sum of $S_{uv}$ over $u\ne i,v\ne j$ is $S_{ij}$, giving the remaining $\|S\|_F^2/[\ell(\ell-1)]$. Define $Z_s=\sqrt{\ell-1}\tr S/\|S\|_F$ at structure $s$ and use zero when $S=0$. This standardization describes the record. It does not invoke a normal approximation. The mean correct score minus the mean of the off-diagonal scores is $\tr S/(\ell-1)$. It is one quarter of the loss of $\widehat W$ under random reassignment. We divide the sum of these losses by the sum of $\widehat W_{\rm id}$ over starts.
+
+\lead{Observation scale}
+We used periodic cubes anchored at coordinate zero. Let $m$ denote the number per side. At every scale both species use the initial cell memberships. If $B$ is the matrix adding cells of the finer grid to form the coarser one, $S$ changes to $C B^\top B (D')^\top$. The off-diagonal entries of $B^\top B$ add products between distinct cells merged into a common parent. The species laws can be kept fixed under reassignment at \emph{every} resolution. A single diagonal trace does not predict retrieval.
+
+\pstart
+\subsection{A lower bound allowing shared candidates and delay selection}\label{sec:gridbits}
+Keep the starting coordinates fixed. Let $U_s,V_s$ be the two regional rank-sum movies of a single release on the \emph{whole} candidate grid of $g$ times, before selecting an index. The population variables use uncentered regional totals. Centering is a panel operation used for the score. Define
+\[
+ I_s=D_{\rm KL}(P_{U_s,V_s}\|P_{U_s}\otimes P_{V_s})/\log 2,\qquad
+ \overline I=J^{-1}\sum_{s=1}^J I_s .
+\]
+Here $\log$ is natural. Our target is in bits per launch. The movies are potential observations, including frames not subsequently released by the archive. Assume $J$ independent panels, each of $\ell$ conditionally iid releases on the candidate grid. A common index within each panel may be selected by any rule using that panel. We require no hidden rejection of panels or trajectories. A grid list alone cannot verify these hypotheses.
+
+\lead{A score and its null law}
+Mask B launch names by a permutation. Independently for each A query choose the largest entry of its row in the permuted score matrix, splitting uniformly among ties. No exclusion of a column already chosen for a different query is imposed. The matrix $H$ of choice probabilities is row stochastic. Its construction is equivariant under reordering B. Let $C_j$ be the sum of probabilities given to the correct columns at time index $j$. At this point $C_j$ is a scalar, not the centered data matrix. Write $p=J^{-1}\sum_s \E(C_{\rm sel}/\ell)$.
+
+Under the product of movie marginals, the B rows can be uniformly permuted relative to the A rows without changing the distribution. This is true at each \emph{fixed} index before selection. For any fixed $H$ and uniform $\pi$, and $a\ge1$,
+\begin{equation}
+ \E_\pi a^{\sum_i H_{i,\pi(i)}}\le
+ \E_\pi \prod_i [1+(a-1)H_{i,\pi(i)}]
+ \le \sum_{k=0}^\ell \frac{(a-1)^k}{k!}\le e^{a-1} .\label{eq:duomgf}
+\end{equation}
+The first inequality uses convexity on $[0,1]$. For $k$ specified rows the sum of their products over distinct column assignments is at most the unrestricted sum, one. A uniform permutation gives every such assignment probability $1/(\ell)_k$, where $(\ell)_k$ is the falling factorial. Now use $\binom{\ell}{k}/(\ell)_k=1/k!$. Permutation matrices attain the finite sum by the ordinary fixed-point count.
+
+\lead{Charge for the selected frame}
+Let $P$ denote the joint law of all $\ell$ paired movies for one structure and $Q$ the product over species of the two panel marginals. Then $D_{\rm KL}(P\|Q)=\ell I_s\log 2$. The maximum over the potential grid obeys $\E_Q a^{\max_j C_j}\le ge^{a-1}$ by summation. The selector itself need not be a function of the rank sums. For $f=(\log a)\max_j C_j$, nonnegativity of the divergence of $P$ from $e^fQ/\E_Qe^f$ gives $D_{\rm KL}(P\|Q)\ge\E_P f-\log\E_Qe^f$. Since $C_{\rm sel}\le\max_j C_j$ pointwise, averaging over structures proves
+\begin{equation}
+ \ell\overline I\log 2\ \ge\ \ell p\log a-a+1-\log g .\label{eq:duobits}
+\end{equation}
+
+\pstart
+\subsection{Two conditional decisions on 64 new structures}\label{sec:duoresults}
+\lead{Sampling error}
+Use $X_s=C_{\rm sel}/\ell$ in $[0,1]$ with $J=32$ independent values per state. There are not 960 independent queries. For $\lambda\ge0$, convexity bounds the moment of $X_s$ by $1+\E X_s(e^\lambda-1)$. Multiply, apply arithmetic--geometric mean and minimize the resulting Chernoff bound to get $\Prob(\widehat p\ge x)\le e^{-J\,{\rm kl}(x\|p)}$ for $x\ge p$, with
+\[
+ {\rm kl}(x\|p)=x\log(x/p)+(1-x)\log[(1-x)/(1-p)] .
+\]
+Here $\widehat p=J^{-1}\sum_s X_s$ and endpoints use continuity. Let $p_-$ solve $J\,{\rm kl}(\widehat p\|p_-)=\log40$ below $\widehat p$ or use zero for zero success. Inverting the upper tail gives $\Prob(p<p_-)\le 1/40$. Equation~\eqref{eq:duobits} holds for all $a$ at the population level. Substitute $p_-$, choose $a=\max(1,\ell p_-)$ and take the positive part. The two lower limits for $\overline I$ have simultaneous coverage at least $.95$ in this separate family. G6, G7, G8 and G10 each use a separate $5\%$ error budget. There is no $5\%$ guarantee across studies. We round $p_-$ down at 12 places internally and truncate the displayed results down at six.
+
+\lead{Design and chronology}
+G8's species split suggested the test after we saw it. In those same 80 development records the raw rule retrieved $1198/1200$ cold and $1077/1200$ warm. The new local protocol required more than two and one bits, respectively, at $4^3$ cells. Without ties this needs at least 884 and 696 hits at $J=32$. If the above development rates were the population means, applying the lower-tail counterpart of the same bound gives power at least $.9994$ and $.9761$. A diagnostic 50,000-sample bootstrap of development starts missed neither gate. This calculation cannot protect against a shift in the population means.
+
+We removed G1, G8 and G9 from each of the first 32 successive sets of ten public test identifiers per state, beginning at 10001. In increasing order of sets we chose uniformly in each sorted remainder using PCG64 with seed $[621530,T_{\rm code}]$. The permutation of B uses $[621524,T_{\rm code},\mathrm{ID}]$. The key enters after the row choices. Only the last common archived position at target $e^{-1}$ enters the primary retrieval. Neither launch velocities nor motion before this position are supplied to the score.
+
+\begin{center}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Locked grid, raw score & $.44$ & $.56$\\\midrule
+Potential times $g$ & 169 & 136\\
+Range of selected delays & $2361.027$--$7747.854$ & $1.572$--$1.725$\\
+Correct queries & $960/960$ & $874/960$\\
+Starts with no errors & 32 & 4\\
+Lower success limit $p_-$ & .891118 & .716066\\
+Lower bound on $\overline I$ in bits & 2.740201 & 1.947407\\
+\bottomrule
+\end{tabular}
+\end{center}
+Both tests passed. At perfect success $p_-=40^{-1/32}$. The bit bounds describe potential complete movies at these fixed starts. Neither bound is a per-frame estimate.
+
+\pstart
+\subsection{Spatial controls and the loss on reassignment}
+\begin{figure}[ht]\centering
+\includegraphics[width=.949\linewidth]{../figures/rank_duo.pdf}
+\caption{\label{fig:duo}G10, 32 fresh structures per state. (a) The first cold structure, ID 10007. The correct ordering of B was restored for display. Every row maximum lies on the diagonal. (b) Fractions using the original map, a one-cell translation in $x$, half a box in all three coordinates, or the initial squared speeds. (c,d) Scale dependence. Shading marks the fixed primary grid. Translating by one cell changes the physical distance with resolution. At a single cell both variances in the ratio vanish. Horizontal dashed lines denote random choice. No lines represent fitted laws.}
+\end{figure}
+
+
+\begin{center}\small
+\begin{tabular}{@{}rrrrrrr@{}}
+\toprule
+&\multicolumn{2}{c}{A--B pairs per start}&\multicolumn{2}{c}{Raw accuracy}&\multicolumn{2}{c}{Loss divided by paired $\widehat W$}\\
+$m$&$.44$&$.56$&$.44$&$.56$&$.44$&$.56$\\\midrule
+1 &2,683,863 &2,683,863&.0333&.0333&--&--\\
+2 &335,412 &335,455 &.5688 &.2667&.2977&.2208\\
+4 &41,845 &41,871 &1 &.9104&.2869&.2085\\
+8 &5,119 &5,134 &1&1&.2305&.1515\\
+16 &443 &459 &1&.9740&.0694&.0409\\
+32 &0&0 &.0333&.0333&0&0\\
+64 &0&0 &.0333&.0333&0&0\\
+\bottomrule
+\end{tabular}
+\end{center}
+The two left columns count pairs of unlike particles sharing an initial cell, averaged over starts and rounded to integers. With one cell the totals of ranks are constants. With $64^3$ cells even the longest cell diagonal is below $.60$ while the smallest separation exceeds $.75$. No local products remain. At $32^3$ the same lack of contact is empirical. A one-cell shift restores $23.44$ and $28.66$ contacts per start there and the accuracy rises to $.3990$ and $.2063$. Finer records can always be aggregated back to $4^3$. Their information cannot decrease when the full fine arrays are accessible. Only the restricted readout fails.
+
+\pstart
+\subsection{What the launch experiment can discriminate}
+\lead{Five fixed-record checks}
+These are descriptive criteria on the specified tables. They carry no population error budget. In order, the observed contrasts were as follows.
+\begin{enumerate}[label=\textbf{\Alph*.},leftmargin=1.65em,itemsep=3pt]
+\item On the cold $4^3$ table accuracy was $1$ (threshold $.90$), mean $Z_s=18.96$ (12) and the cross-species share was $.28688$ ($.22$).
+\item Warm accuracy was $.9104$ ($.75$). The cold advantages were $.08958$ ($.03$) in accuracy and $.07835$ ($.04$) in the share. No conclusion about temperature alone follows.
+\item Increasing $m$ from 2 to 4 improved accuracy by $.43125$ and $.64375$ against a $.25$ threshold. At $m=2$, cosine normalization gave $.8927$ and $.2729$. The most informative score need not be a raw product.
+\item At $m=4$, translating B half a box gave $20$ and $35$ hits in 960, and substituting initial squared speeds gave $24$ and $39$. All rates are below $.08$. These controls neither establish independence nor exclude all global constraints. Zero total rank variation forces the sum of cross scores over all translations to vanish. It does not fix the sign for any particular translation.
+\item At $m=1$ and $64$ every no-shift row gave a complete tie, so expected accuracy was exactly $1/30$.
+\end{enumerate}
+All five passed. At $m=4$ the paired $\widehat W$ was $5319.11$ cold and $1717.42$ warm. The respective mean losses from random reassignment were $1525.96$ and $358.13$. They reflect a finite comparison of the same recorded fields. We make no assumption that a reassigned pair is dynamically realizable. The $28.69\%$ loss is on a different panel from the $25.53\%$ G8 explained fraction and concerns a different quantity.
+
+\lead{Two mathematical counterexamples}
+Even perfect identification on a large panel need not force large inputs. Place one particle of each species in each of $n=2k$ cells. In cell $j\le k$ both scores before sorting equal $3j+\epsilon_j$ and in cell $k+j$ both equal $3j$. Use independent fair signs per launch. One sign touches just two active particles. When one sign changes, the squared regional difference is $8/n^2$ and the order cost is $2/n$. Disjoint cell pairs add, so $\Xi=4/n$. With $E$ the $\ell\times k$ matrix of signs and $H=I-\mathbf 1\mathbf 1^\top/\ell$, $2n^2 S/k=HEE^\top H/k\to H$ almost surely as $k$ grows at fixed $\ell$. Thus all true columns eventually win. Conversely use two cells, $m$ A particles in each, with one fair sign placing all in the first cell above or below the second cell. Hold B fixed. A change gives $m^2$ inversions, $W=m^2/2$, $D_{\rm ord}=m/2$ and $\Xi=m$. Recovery from B is at chance. These examples separate the questions answered by $\Xi$ and by retrieval.
+
+\lead{Audit}
+All 64 inputs, 64 starting coordinate arrays and 1920 velocity arrays had distinct hashes checked against older panels. The smallest initial separation was $.75438$ to five decimals. No endpoint displacement required a minimum-image correction. This says nothing about the paths in between. There were no equal squared displacements within species and 43 and 35 adjacent speed ties, resolved by particle name. A conservative integer-range guard halted a dense diagnostic before export or scoring. Amendment 53a replaced only its sum with arbitrary-precision integers. We checked all $4^3$ matrices against dense incidence products and all 38,400 decisions, including controls, by a second program. Rational log bounds enclosed both population certificates to within one microbit. See \code{results/duo/}, \code{code/duo_*} and \code{protocol/52_linkdev.md} through \code{53a_integer.md}.
+

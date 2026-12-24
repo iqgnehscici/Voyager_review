@@ -1,0 +1,35 @@
+{
+  "python": "3.11.15 | packaged by conda-forge | (main, Mar  5 2026, 16:59:26) [Clang 19.1.7 ]",
+  "tasks": [
+    {
+      "task": "public/public_stats",
+      "seconds": 0.456
+    },
+    {
+      "task": "public/public_score pilot",
+      "seconds": 2.58
+    },
+    {
+      "task": "public/public_score reserved",
+      "seconds": 275.617
+    }
+  ],
+  "inputs": [
+    "results/KA/inputs_G1.json",
+    "results/pilot/T044.npz",
+    "results/pilot/T056.npz",
+    "results/reserved/T044.npz",
+    "results/reserved/T056.npz"
+  ],
+  "comparison": {
+    "identical": [
+      "results/pilot/development.json",
+      "results/pilot/inference.json",
+      "results/pilot/starts.csv",
+      "results/reserved/inference.json",
+      "results/reserved/starts.csv"
+    ],
+    "different": [],
+    "new": []
+  }
+}

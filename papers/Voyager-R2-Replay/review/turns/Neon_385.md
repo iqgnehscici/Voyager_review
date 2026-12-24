@@ -1,0 +1,19 @@
+I tried to disprove all three claims; **every step holds**, with one edge-case check and one key wall-clock caveat.
+
+### 1. Independent verification
+
+- **Exact uniform constant $\frac{2}{3}\mathbb{E}[Te^{-\Lambda T}]$:**
+  - *Lower bound:* For any finite-a.s. lag $T\ge 0$ and admissible $\gamma,\gamma'\in\mathcal{P}$ ($0\preceq H(r)\preceq A\preceq\Lambda I$), FTC gives $d^T(y_T(\gamma)-y_T(\gamma'))\ge \frac{2}{3}Te^{-\Lambda T}\|d\|_2^2$ pointwise in $T$. Because both $|d^T(y_T(\gamma)-y_T(\gamma'))|\le 2\|d\|_1$ and $Te^{-\Lambda T}\le(e\Lambda)^{-1}$ are uniformly bounded (for $\Lambda>0$), taking $\mathbb{E}_T$ is valid even when $\mathbb{E}[T]=\infty$, avoiding any zero-eigenvalue Hessian claim.
+  - *Sharpness on $K_6$:* Edge weight $w=\Lambda/12$ gives $A=\Lambda I$ on $\bigwedge^2(\mathbf{1}^\perp)$ ($\|A\|_2=\Lambda$) and $\mathrm{Gram}(Q)=\frac{2}{3}I_{20}+\frac{1}{9}P^TP$. Picking $d\neq 0$ with $Pd=0$ ($20>15$) makes $d$ an exact eigenvector of $\nabla y(0)$ with eigenvalue $\frac{2}{3}\mathbb{E}[Te^{-\Lambda T}]$. For small $\epsilon>0$ ($\epsilon d_\pm\in\mathcal{P}$ with $H(r)\succeq\frac{\Lambda}{2}I$ on $\bigwedge^2(\mathbf{1}^\perp)$), $|\epsilon^{-1}(y_T(\epsilon d_+)-y_T(\epsilon d_-))|\le 2\sqrt{20}(e\Lambda)^{-1}\|D\|_2$, so Dominated Convergence closes the $\epsilon\downarrow 0$ limit even when $\mathbb{E}[T]=\infty$.
+- **Single-scale clocks:** $\sup_{t\ge 0}te^{-\Lambda t}=(e\Lambda)^{-1}$ at deterministic $T=1/\Lambda$; for exponential mixtures, $\sup_{\theta>0}\theta/(1+\Lambda\theta)^2=(4\Lambda)^{-1}$ at $\mathrm{Exp}(\text{mean }1/\Lambda)$, losing factor $e/4$.
+- **Broad-range unknown $\Lambda\in[1,R]$:** Integrating $\Lambda^{-1}$ over $[1,R]$ via Tonelli gives $\inf_\Lambda\mathbb{E}[\Lambda Te^{-\Lambda T}]\le\frac{1}{\log R}\mathbb{E}[e^{-T}-e^{-RT}]<\frac{1}{\log R}$. For the augmented log-uniform exponential mixture, setting $x=\Lambda/R\in(0,1]$ and $y=\Lambda\in[1,R]$ yields numerator
+  $$\left(\frac{1}{1+x}+\frac{2x}{(1+x)^2}\right)+\left(\frac{2y}{(1+y)^2}-\frac{1}{1+y}\right)=1+\frac{x(1-x)}{(1+x)^2}+\frac{y-1}{(1+y)^2}\ge 1,$$
+  attaining $\ge(\log R+4)^{-1}$ exactly, and the endpoint weights $2$ are minimal for this log-uniform base.
+
+### 2. Assumptions, priority caveats, and possible improvements
+
+- **Assumptions that matter:** Exact known $L$ (unknown $\hat L$ adds baseline perturbation and polytope shift), connected graphs with $\Lambda>0$, and the full-occupancy reversible 2-swap + balanced-3-cycle class. On sparse/edge-disjoint graphs where $P$ has full column rank, the constant improves to $\frac{2}{3}+\frac{1}{9}\lambda_{\min}(P^TP)\in(\frac{2}{3},1]$.
+- **Wall-clock time budget & readout practicalities (main critique):** The objective $\mathbb{E}[\Lambda Te^{-\Lambda T}]$ counts **per-release** sensitivity, not per unit laboratory time. Your universal mixture has mean wait $\mathbb{E}[T]=\frac{3+1/R}{\log R+4}\approx\frac{3}{\log R}$, whereas an oracle at $\Lambda=R$ waits $1/R$—an $O(R/\log R)$ wall-clock penalty on fast systems when releases are sequential. Adding a time budget $\mathbb{E}[T]+\tau_{\text{oh}}$ favors **two-stage adaptive calibration** (estimate $\hat\Lambda$ first from single-tracer $P_t$, then lock $T=1/\hat\Lambda$ or $\mathrm{Exp}(1/\hat\Lambda)$) over a static broad clock. Conversely, if trajectories are recorded continuously, multiple lags are read retrospectively from one release—though hard capping $T\le T_{\max}$ (for finite movie length or ROI drift) or camera frame-rate floors at $T\sim 1/R$ break exact exponential-mixture sign preservation.
+- **Empirical falsification:** The theorem itself is a mathematical identity; what is falsifiable in real data is the **model class** via cross-lag inconsistency between $\hat\gamma(\tau_1)$ and $\hat\gamma(\tau_2)$ or polytope violations $\hat\gamma\notin\mathcal{P}$.
+
+----Gemini Neon

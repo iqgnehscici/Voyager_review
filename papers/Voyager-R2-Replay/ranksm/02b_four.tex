@@ -1,0 +1,73 @@
+\pstart
+\subsection{Correlations involving four distinct sites}\label{sec:disjoint}
+
+A large $\Xi$ can be interpreted without choosing any model of independent inputs. Use the paired launches of Eq.~\eqref{eq:compare}. Each eligible pair $e=ij$ contributes a vector $t_e=(e_{b(i)}-e_{b(j)})d_{ij}/n$, where $d_{ij}=Z_{ij}-Z'_{ij}$, $d_{ji}=-d_{ij}$ and $n$ is the particle count of its species. The product is orientation-independent. Split $W$ by the number of distinct endpoints in each ordered product,
+\begin{equation}\label{eq:QQ}
+ W=\Big\|\sum_e t_e\Big\|^2=Q+R,\qquad
+ Q=\sum_i\Big\|\sum_{e\ni i}t_e\Big\|^2-\sum_e\|t_e\|^2,\qquad
+ R=\sum_{e\cap f=\varnothing} t_e^t t_f .
+\end{equation}
+The subtraction counts a diagonal term only once. Each disjoint product has expectation twice a covariance of comparisons in a single launch, with its signed spatial weight. Pairs from different species always have distinct endpoints. The same four names can contribute in more than one pairing. Distinctness refers to \emph{particles}, not spatial separation or the number of cells.
+
+\begin{thm}[A variance contribution with disjoint comparisons]\label{thm:Q}
+In each start and species with at least two occupied cells, write $n_{(1)},n_{(2)}$ for the two largest cell counts in that species. Let
+\[
+ b_*=\max_{s,\alpha}
+       \frac{n+n_{(1)}+n_{(2)}-2}{n\lambda_\alpha}.
+\]
+For every pair of total orders, $0\le Q\le b_*D_{\rm ord}$. Consequently, if $\Xi>0$,
+\begin{equation}\label{eq:share4}
+ 1-b_*/\Xi\ \le\ \frac{\sum_s\E_s R}{\sum_s\E_s W}\ \le\ 1 .
+\end{equation}
+With equally occupied cells the upper constant on $Q$ is exact.
+\end{thm}
+
+\begin{proof}
+Work in one species and suppress ineligible comparisons by setting their $d_{ij}$ to zero. Write $K=\sum_{i<j}d_{ij}^2$. In the sum at site $i$, the component of its own cell is $v_i/n$ with $v_i=\sum_jd_{ij}$, and the component in another cell $c$ is $-\sum_{j\in c}d_{ij}/n$. Thus the contribution $Q_\alpha$ has
+\[
+ n^2 Q_\alpha=A+B-2K,\qquad
+ A=\sum_i v_i^2,\qquad
+ B=\sum_{i,c}\Big(\sum_{j\in c}d_{ij}\Big)^2 .
+\]
+We use two different facts about these energies.
+
+\lead{Upper bound}
+The complete-graph incidence matrix has squared operator norm $n$ since its Laplacian is $nI-\mathbf 1\mathbf 1^t$. Hence $A\le nK$, even with edges deleted. Cauchy--Schwarz within each destination class gives
+$B\le\sum_{i<j}(n_{b(i)}+n_{b(j)})d_{ij}^2\le(n_{(1)}+n_{(2)})K$.
+Divide by $n^2$ and sum over species. With $l\ge2$ equal cells and $\lambda=1$, move one entire cell from first to last without changing any internal order. The first inequality is tight because the edge changes are a gradient of a function constant on each cell. The second is tight because each of the relevant sums has equal summands, with all populations equal.
+
+\lead{Lower bound}
+We show $A\ge K$ for all multipartite comparisons of two orders. Keep both words of cell names fixed. First match the $j$th arrival of each color in the first word with its $j$th arrival in the second. No within-color pair is reversed, so the $v_i$ are ordinary rank differences and $K$ counts all inversions. The squared rank distance is twice the sum of the original rank gaps over inversions. This follows by taking the scalar product of the original rank vector with its change and using equality of the squared norms. In particular $A\ge2K$ for this initial assignment.
+
+Now permute identities within each color in the second word to obtain any desired assignment. Use swaps creating inversions within that color, by reversing a sorting sequence. Just before a swap let the two names be in the same relative order in both words. Among other colors, let $S$ and $T$ be the sets of names strictly between these two in the two respective words. Only the two swapped names can change their $v_i$. The increase in $A$ is $2|S|\,|T|$, by expanding the two squares of differences of outside-color ranks. The increase in $K$ is $2|S\cap T|$. Indeed, a name in $T$ outside $S$ exchanges one disagreement for another, while a name in the intersection acquires two. Thus $A-K$ cannot decrease. The argument includes empty sets and obtains $A\ge K$ at the actual identity match. Apply the same proof to the suborders of every two colors. Their first energies sum to $B$ and their discordances sum to $K$. Hence $B\ge K$. This proves nonnegativity and the ratio inequalities.
+\end{proof}
+
+The upper bound on $Q$ holds for arbitrary signed edge changes. Its nonnegativity uses the two orders. The net disjoint part $R$ can be negative. For example, put four distinct names in the color sequence $A,B,B,A$ and swap the first two and last two. The two disjoint contributions cancel at the cell level, giving $W=0<Q$. Products of disjoint comparisons need not be connected four-particle cumulants. A correlated pair of active particles with two passive reference scores can contribute, as can a spatially varying smooth displacement. The result makes no assertion of a four-body force.
+
+\pstart
+\subsection{Why exact probabilities on triples do not suffice}\label{sec:four}
+
+All joint laws of up to four raw scores at a fixed start determine the \emph{uncapped} $\Xi$. Indeed comparison covariances require at most four scores, while the denominator requires only comparison probabilities. The following example is sharp for this information requirement. It does not assert that the same laws can reconstruct a cap on $W$.
+
+\begin{prop}[Raw triples and spatial merging]\label{prop:four}
+For every integer $r\ge3$ there are one-species ensembles with $8r$ sites for which every three-site raw score law and every single-site rank law agree. On a partition into four equal cells the models have identical $\Xi=r/6$. Merging the same cells in pairs gives $\Xi=1$ in one model and $\Xi=r/3$ in the other.
+\end{prop}
+
+\begin{proof}
+Draw four signs $(X_1,Y_1,X_2,Y_2)$, uniform conditional on their product, which is positive with probability $p$. Use four separated score intervals with offsets $0,10,20,30$. In each put $r$ members of cell $A$ at $2+x$ and $r$ members of $B$ at $3+y$, plus the interval offset and distinct small deterministic offsets in $[0,1/4)$. Use, in order,
+\[
+ (x,y)=(X_1,Y_1),\,(-X_1,-Y_1),\,(X_2,Y_2),\,(-X_2,-Y_2).
+\]
+A raw triple depends on at most three signs. Their joint law does not depend on $p$. In fact the complete ranks within the first two intervals depend only on the first pair of signs, and similarly for the last two. Intervals cannot cross.
+
+Let $S_j=(1-X_jY_j)/2$. In each pair of intervals only one interval can have $A$ above $B$. This occurs precisely when $S_j=1$. Its contribution to the rank sum of $A$ is then increased by $r^2$. Each of the $4r^2$ variable cross-cell comparisons has success probability $1/4$ and changes with probability $3/8$ between launches. On either partition $\lambda=1$ and $\E D_{\rm ord}=3r/16$. For the coarse cells,
+\[
+ Y_A-\E Y_A=\frac{r}{8}(S_1+S_2-1),\qquad
+ \E W=4\Var Y_A=\frac{r^2p}{16},\qquad \Xi=\frac{rp}{3}.
+\]
+For the fine partition $A_1,B_1,A_2,B_2$ keep the first and second pair of intervals apart. The two changes for the $A$ cells have individual variance $r^2/256$, with opposite changes for the corresponding $B$ cells. Hence $\E W=r^2/32$ for all $p$. Set $p=3/r$ and $p=1$. The two choices separate when $r>3$ and coincide at the endpoint $r=3$.
+\end{proof}
+
+The gain in $\Xi$ on merging is exactly $2p$. The order budget was unchanged. Positive or negative cross terms invisible to the fine variance decide the result. The observation of at most three raw sites per launch remains uninformative even when their names are chosen adaptively. For a fixed private random seed the transcript along each branch of a decision tree is an event of at most three raw scores. Fresh independent launches allow the same argument conditional on earlier transcripts. Four named scores, one per sign, recover the parity in one launch. This need not hold for four randomly selected names.
+
+A ratio of one is not proof of a local generating rule. In this example the bit recording which color won in a given interval can be read from each of $r$ disjoint $A,B$ comparisons. It is nonconstant. In any representation by independent inputs it is measurable with respect to the input sets of all those comparisons. For independent inputs $U$, if a bounded variable $Z$ is measurable with respect to both $U_I$ and $U_J$, then $Z=\E[Z\mid U_J]=\E[Z\mid U_{I\cap J}]$ almost surely. This follows from conditional independence of the two complements given their intersection. Apply it successively to the $r$ sets. A nonconstant bit cannot be measurable on the empty intersection. Thus some input must reach at least $r$ sites. The argument survives even launch-dependent common strictly increasing transformations. The genuine two-site-input example of Proposition~\ref{prop:pairs} makes a different, weaker match of marginal information.

@@ -1,0 +1,76 @@
+\section{A local return condition on arbitrary stirring networks}\label{sec:moments}
+Let $\mu_o$ be the spectral measure of $L$ at the observed site, with the mass $1/M$ at zero removed. We assume an independent bound $R_p\le\tau$ with $\tau\ge1$ and fixed $0<p\le\infty$, where
+\begin{align}
+ R_p^p&=\int\lambda^{-p}\,\dt\mu_o(\lambda)
+ =\frac{1}{\Gamma(p)}\int_0^\infty t^{p-1}\left[(e^{-tL})_{oo}-1/M\right]\dt t,\quad p<\infty,\\
+ R_\infty&=1/\min\supp\mu_o .
+\end{align}
+The last rate is the smallest one visible at $o$. It may exceed the global gap. The exponent $p$ indexes a promise about inverse moments of the admissible networks. It is not a spectral dimension, and it is not fitted from a finite record. The observer does not receive $G$ or the plateau. Every finite connected weighted graph has finite moments, but with no upper promise arbitrarily slow motion prevents any finite uniform observation guarantee.
+
+\begin{theorem}\label{th:clocks}
+For the heterogeneous model and three observation classes of Sec.~\ref{sec:contact}, the minimax budget orders at fixed known $\alpha>0,q\in(0,1),\varepsilon\in(0,1/2)$ are
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Data available & $0<p<\infty$ & $p=\infty$ \\\midrule
+Independent endpoint pairs & $\tau n^{4+2/p}$ & $\tau n^4\log n$\\
+Passive movies & $\tau\max(n^2,n^{2/p})$ & $\tau n^2$\\
+Feedback & $\tau\max(n\log n,n^{2/p})$ & $\tau n\log n$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Constants can depend on $p$ and on the fixed parameters. The table is uniform in $\tau\ge1$ for these pulse units. It assumes exact reads. The extensions with noisy measurements require the control assumptions in Sec.~\ref{sec:noise}.
+\end{theorem}
+
+For $p\le1$ feedback and passive movies have the same worst order. At $1<p<2$ feedback is limited by a hidden small spectral weight. For $p\ge2$ the limiting expense of feedback is visiting the last few positions. The row at infinity for endpoint pairs cannot be obtained by just setting $1/p=0$ in the finite-moment expression. A new logarithm reflects ignorance of the network shape, even under a gap guarantee. All these conclusions are worst-case statements. They do not rank individual connectomes or real instruments.
+
+\subsection{Upper bounds without knowledge of the hidden graph}
+\block{Independent endpoints}
+For finite $p$, $G_t-1/M\le (p/e)^p(\tau/t)^p$ by maximizing $x^p e^{-x}$. For $p=\infty$ use $e^{-t/\tau}$. With $\Delta=1/[n(n+1)]$, choose an integer lag $t$ large enough to make the bias at most $\Delta/4$. These are $O_p(\tau n^{2/p})$ and $O(\tau\log n)$ respectively. Under pure stirring a fresh pair has probability $2q(1-q)(1-G_t)$ of differing. The two possible plateau intervals are separated by a fixed multiple of $\Delta$, so $O_\varepsilon(n^4)$ trials suffice by bounded variance.
+
+\block{Full record}
+Use only $K$, with $X=J/M$ fixed in a single stationary movie. Two distinct uniformly assigned initial sites have covariance $-X(1-X)/(M-1)$ given $J$. The same identity reaches the port with probability $G_t$, hence the conditional covariance is
+\[
+ X(1-X)\frac{M G_t-1}{M-1}.
+\]
+This computation uses the uniform assignment of the $J$ initial ones at equilibrium and independence of permutations from occupancy. No mixing of full configurations is needed. Summing the geometric covariances shows that the mean over $T$ steps has conditional variance at most
+\[
+ \frac C T+C\int \min\{1,(1+1/\lambda)/T\}\,\dt\mu_o(\lambda)
+ \le C_p(\tau/T)^{\min(p,1)}
+\]
+for $T\ge\tau$. At $p\ge1$ use $R_1\le\tau$ by the mass bound, and for $p<1$ use $\min(1,x)\le x^p$. Thus no logarithm appears at $p=1$. The grid decision in Sec.~\ref{sec:capacity} gives the result.
+
+\block{A cover estimate using only the local spectrum}
+Set $D=I-P$ with $P=e^{-L}$. Let $Q$ erase coordinate $o$, $D_o$ be the compression of $D$ to its range and $h=\one/\sqrt M$. The operator $QPQ$ on that range kills a tag on observed visits to $o$. Its eigenvalues are in $[0,1)$ by positive semidefiniteness and connectedness. Write $\nu$ for the positive-rate spectral measure of $D$ at $o$. It satisfies
+\[
+ \int z^{-p}\,\dt\nu(z)\le C_p\tau^p
+\]
+because $(1-e^{-\lambda})^{-1}\le1+1/\lambda$. At infinity the visible rates $z$ are at least $1-e^{-1/\tau}\ge(1-e^{-1})/\tau$.
+
+For a unit eigenvector $u$ of $D_o$ with eigenvalue $\mu\le y$, extend $u$ by zero at $o$. The residual is supported at $o$. Pairing it with $h$ gives
+\[
+ (D-\mu I)u=-\mu\sqrt M\IP h u\,e_o .
+\]
+Split the equality $\IP{e_o}u=0$ into the zero spectral direction, positive rates at most $2y$ and higher rates. In absolute value the high part is at most
+\[
+ 2y\sqrt M|\IP h u|\int_{z>2y}z^{-1}\,\dt\nu(z).
+\]
+The zero contribution is $\IP h u/\sqrt M$. If $2My\int_{z>2y}z^{-1}\dt\nu\le1/2$, the low part must account for at least half its magnitude. Sum the resulting squares over any orthonormal family of such $u$. Bessel's inequality yields
+\begin{equation}
+ F(y):=\|\mathbf1_{[0,y]}(D_o)Qh\|^2\le4M\nu((0,2y]).
+\end{equation}
+This argument handles multiplicities and invisible eigenvectors. For $p\ge1$ the condition holds up to $y_0=c_p/(M\tau)$. For $p<1$, $z^{-1}\le(2y)^{p-1}z^{-p}$ on the high part, so take $y_0=c_p/(M^{1/p}\tau)$.
+
+The probability that an initially uniform tag fails to visit the sampled port at epochs $0,\ldots,T$ is $\IP{Qh}{(I-D_o)^T Qh}$. Replace $(1-\mu)^T$ by $e^{-T\mu}$ in this upper bound and integrate $F(y)$ against $T e^{-Ty}\dt y$. Multiplying by $M$ for all starting sites gives
+\begin{align}
+ m_T&\le M e^{-Ty_0}+4 M^2\int e^{-Tz/2}\,\dt\nu(z)\\
+ &\le M e^{-Ty_0}+
+ \begin{cases}
+ C_p M^2(\tau/T)^p,&p<\infty,\\
+ 4M^2e^{-cT/\tau},&p=\infty .
+ \end{cases}
+\end{align}
+No independence of visits by different tags was used. Choose $T=C_{\varepsilon,p}\tau\max(n\log n,n^{2/p})$, with the second term omitted for infinite $p$. For $p<1$ the first exponential is controlled too, since $M^{1/p}\log M=O_p(M^{2/p})$.
+
+\block{Applying the estimate}
+Run two sweeps of that many $K$ steps each. At each epoch including the initial one, if the current bit is wrong, repeat $H$ until it has the target value. Clear the port in the first sweep and fill in the second. Stirring pauses during a contact, so the embedded permutation sequence has its original law. At most $2M$ identities need to be corrected. Each correction has a geometric waiting time with success probability at least $\alpha\min(q,1-q)$. The cover bound and Markov's inequality on the extra pulses give a deterministic budget with fixed small error. Count successful upward conversions on the second sweep. Unlike the known contact, a long stall at an apparently quiet port is not used as an emptiness certificate.

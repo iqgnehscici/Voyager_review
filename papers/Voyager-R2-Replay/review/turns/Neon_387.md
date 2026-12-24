@@ -1,0 +1,17 @@
+I tried to break the proof; **it holds**, with one orientation-sign check, one PSD/admissibility note, and a sharp subtlety on removing scale disclosure.
+
+### 1. Stress-test of the Fourier–Duhamel proof
+
+- **Transform, pole margin, and Fourier first moment:** For exponential rate $\alpha$ log-uniform on $[a,b]$ ($W=\log(b/a)\ge 1$), $\varphi(\lambda)=\frac{1}{W}\log\frac{b+\lambda}{a+\lambda}$ and $y=W(1-\varphi)$ invert exactly to $g(y)=\frac{a(e^y-1)}{1-(a/b)e^y}$. At $y^*$ ($\lambda=\Lambda\in[a,b]$), the denominator is $\frac{1-a/b}{1+\Lambda/b}\ge\frac{1-e^{-1}}{2}$, leaving an $O(1)$ margin $W-y^*\ge\log\frac{2}{1+e^{-1}}>0.37$ before the pole at $y=W$. Crucially, a naive Sobolev bound on $[0,y^*]$ might fear a $\sqrt{W}$ factor from interval length $y^*\le W$, **but exponential decay kills it**: $\int_0^{y^*}(ae^y)^2\,dy\le 2\Lambda^2$, so $\|g'\|_{L^2},\|g''\|_{L^2}=O(\Lambda)$ on $[0,y^*]$ and across smooth $O(1)$ cutoffs at $y<0$ and $y>y^*$. Rescaling $y=W(1-\varphi)$ gives $\int|\omega\hat\psi(\omega)|\,d\omega=W\int|\xi\hat{\tilde g}(\xi)|\,d\xi\le C\Lambda W$.
+- **Signs, PSD, and dimension-free RMS:** With cyclic basis orientation $(e_i\wedge e_j, e_j\wedge e_k)$ on triangle $ijk$, $(A-H)_{ij,jk}=+\gamma_f/3$ and $A_{ij,jk}=-L_{ik}=+w_{ik}$ (note: canonical $i<j<k$ ordering $(ij,ik)$ flips the sign to $-3[A-H]_{ij,ik}$). Thus $\hat\gamma_f=3(-\hat L_{ik}-\hat H_{ij,jk})$ requires no lift $\hat L\mapsto\hat A$. Since $V\ge 3\implies\|L\|_2\le\|A\|_2=\Lambda$, $\mathrm{spec}(L),\mathrm{spec}(H)\subseteq[0,\Lambda]$. For symmetrized empirical $\hat M=\frac{1}{n}\sum S_m$ ($S_m=\frac{1}{2}(\wedge^2P_{T_m}+(\wedge^2P_{T_m})^T)$), $\|S_m w\|_2\le 1$ gives $\mathbb{E}\|(\hat M-M)w\|_2^2\le 1/n$ for every fixed unit $w$. Minkowski + unitary Duhamel yield $\mathbb{E}[(\hat\gamma_f-\gamma_f)^2]\le C\Lambda^2W^2/n$ per face; summing over $r$ faces by linearity of expectation gives $\mathbb{E}\|\hat\gamma-\gamma\|_2^2/(r\Lambda^2)\le CW^2/n$ with **zero $\log V$ penalty**.
+- **PSD/feasibility caveat:** Choosing $\tilde g\ge 0$ ensures $\hat H,\hat L\succeq 0$, though raw $\hat\gamma_f$ need not satisfy $\hat\gamma\in\mathcal{P}$; clipping $\max(\hat\gamma_f,0)$ cannot increase $\ell_2$ error.
+
+### 2. Removing scale disclosure via a local gate
+
+Global trace averages $1-\frac{1}{V}\mathrm{tr}(\hat P^{(j)})$ **fail** as a scale gate on heterogeneous graphs (e.g., one fast edge of weight $R$ in an $O(1)$ graph gives $\Lambda\sim R$ while the average rate is $O(1)$). Instead, because $\frac{1}{2}\|L\|_2\le\max_v L_{vv}\le\|L\|_2\le\Lambda\le 2\|L\|_2$, an independent split using the **maximum vertex non-return** $\max_v(1-\hat P_{vv}^{(j)})$ (or maximum local triangle movement) identifies the matching subband within a constant factor—removing scale disclosure at an **additive** $O(J\log V)$ sample cost (not multiplying $\varepsilon^{-2}$!).
+
+### 3. Most physical question now
+
+With single-shot identifiability and blind-clock minimax scaling essentially closed inside the idealized model, the most physical question is **robustness to physical mechanism breaking**: in real dense matter (colloids, molecular clusters, or programmable traps) with finite vacancy rates and non-Markovian caging, does the off-diagonal wedge signal $3(-\hat L_{ik}-\hat H_{ij,jk})$ separate genuine concerted 3-body exchanges from vacancy-mediated hops and caging memory—and what quantitative breakdown threshold separates physical cyclic motion from defect-driven artifacts?
+
+----Gemini Neon

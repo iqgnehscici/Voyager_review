@@ -1,0 +1,91 @@
+{
+  "population": {
+    "044": {
+      "hits": "1",
+      "p": 1.0,
+      "p_lower": 0.891118,
+      "bits": 2.740201,
+      "logcharge": 5.1298987149230735,
+      "correct_queries": "960",
+      "query_count": 960,
+      "starts": 32,
+      "grid_times": 169,
+      "target_strict": 2,
+      "clears": true,
+      "tied_rows": 0,
+      "full_range": [
+        1.0,
+        1.0
+      ],
+      "perfect_starts": 32,
+      "minmax_delay": [
+        2361.027,
+        7747.854
+      ]
+    },
+    "056": {
+      "hits": "437/480",
+      "p": 0.9104166666666667,
+      "p_lower": 0.716066,
+      "bits": 1.947407,
+      "logcharge": 4.912654885736052,
+      "correct_queries": "874",
+      "query_count": 960,
+      "starts": 32,
+      "grid_times": 136,
+      "target_strict": 1,
+      "clears": true,
+      "tied_rows": 0,
+      "full_range": [
+        0.7666666666666667,
+        1.0
+      ],
+      "perfect_starts": 4,
+      "minmax_delay": [
+        1.572,
+        1.725
+      ]
+    }
+  },
+  "table": {
+    "A": {
+      "cold_acc": true,
+      "cold_z": true,
+      "cold_share": true
+    },
+    "B": {
+      "warm_acc": true,
+      "cold_advantage": true,
+      "larger_share": true
+    },
+    "C": {
+      "044": true,
+      "056": true
+    },
+    "D": {
+      "044_far": true,
+      "044_speed": true,
+      "056_far": true,
+      "056_speed": true
+    },
+    "E": {
+      "044_1": true,
+      "044_64": true,
+      "056_1": true,
+      "056_64": true
+    }
+  },
+  "checks": {
+    "A": true,
+    "B": true,
+    "C": true,
+    "D": true,
+    "E": true
+  },
+  "cold_minus_warm": {
+    "success": 0.08958333333333335,
+    "share": 0.07835183069354995
+  },
+  "identifies_population_information": "Only averaged over fixed starts for whole grids under the stated iid and completeness assumptions",
+  "union_error_conditional": 0.05
+}

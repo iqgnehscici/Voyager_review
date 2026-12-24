@@ -1,0 +1,9 @@
+2026-12-23T19:21:39+00:00 0.58 test 80 structures, pilot or pre-outcome checks
+{'T': np.float64(0.99985), 'P_early': np.float64(22.558982), 'P_late': np.float64(22.513938), 'Q_early': np.float64(0.778984), 'Q_late': np.float64(0.783779), 'FA_early': np.float64(0.658899), 'FA_late': np.float64(0.664364), 'Sn': np.float64(0.039484), 'Sc': np.float64(0.826566), 'q6': np.float64(0.424332), 'xtal': np.float64(0.000375), 'coverage': np.float64(0.941125), 'a1': np.float64(2.372135), 'a1_group': np.float64(2.087723)}
+maxima {'max_err': np.float64(0.0), 'max_xtal': np.float64(0.005), 'cluster': np.int64(8), 'condition_max': np.float64(2858.6624819369)} cost 4188.270023937488
+HS58 test [('T', 3e-05, -0.00022, 0.00027), ('P', -0.04504, -0.0738, -0.01629), ('Q', 0.00479, -0.00283, 0.01242), ('FA', 0.00546, -0.00136, 0.01229)]
+40 remaining worker hours by schedule [('primary', np.float64(84.8)), ('main_test', np.float64(158.5)), ('plus_pairs', np.float64(199.2)), ('plus_development', np.float64(221.3)), ('full', np.float64(283.9))]
+80 remaining worker hours by schedule [('primary', np.float64(126.0)), ('main_test', np.float64(273.3)), ('plus_pairs', np.float64(314.0)), ('plus_development', np.float64(336.1)), ('full', np.float64(398.7))]
+120 remaining worker hours by schedule [('primary', np.float64(218.0)), ('main_test', np.float64(438.9)), ('plus_pairs', np.float64(479.6)), ('plus_development', np.float64(501.7)), ('full', np.float64(564.3))]
+160 remaining worker hours by schedule [('primary', np.float64(309.9)), ('main_test', np.float64(604.5)), ('plus_pairs', np.float64(645.2)), ('plus_development', np.float64(667.3)), ('full', np.float64(729.9))]
+available hours under ideal full concurrency 324.94 excluding deductions for warm state, training, analysis, idle and system load

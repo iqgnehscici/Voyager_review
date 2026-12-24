@@ -1,0 +1,1 @@
+HS55 dev restricted, cell, independent, config [('MD', np.float64(2.0352), np.float64(0.7563), np.float64(0.2273), np.float64(0.4989))]

@@ -1,0 +1,69 @@
+\section{The weak-signal experiment with unknown rates}\label{sec:tangent}
+
+First fix $t,\eta>0$. Let $e,\rho$ tend to zero with $e\ne0$ and $\rho>0$. The information is for $\rho$ at zero, per sampled increment. We allow unknown swap rates in a local neighborhood on the same three sites. The alternative can choose a different nuisance within that neighborhood. Simple alternatives with all rates fixed have a different leading information. The acquisition gap $h$ is fixed within each local comparison. Dimensionless $t=wh$ and $wT$ use the true reference value of $w$ when converting the limiting information, even if $w$ must be estimated. Neither experiment assumes a prior over rates.
+
+\subsection{Scores as orthogonal intervals}
+Unless an exact finite-$e$ quantity is indicated, in this section set
+\begin{align}
+ a&=e^{-3t},\qquad y=e^{-(1+2\eta)t},\qquad z=ay,\qquad
+ k=\lim_{e\to0} f/e=\frac{a-y}{2(\eta-1)},\nonumber\\
+ C_d&=D_d/p_d=y\left(\frac{a+2}{1+2a},-1,-1\right)_d,\qquad
+ V_d=t z/p_d,\quad G=\sum_{d=0,\pm1}d^2/p_d .
+\end{align}
+The divided difference for $k$ follows from differentiating the symmetric matrix exponential in the two centered directions. At $\eta=1$ take $k=ta$. In the real one-step inner product with weights $p$ write
+\begin{equation}
+ H=\|C\|_p^2=y^2\frac{2+2a-a^2}{1+2a},\qquad J=\IP CV_p,\qquad U=\|V\|_p^2,\qquad V_\perp=V-\frac JH C .
+ \label{eq:HU}
+\end{equation}
+Here and below the bare $H$ in a scalar expression denotes this squared contraction. It is strictly less than one. Indeed the conditional parity multiplier for each $d$ has magnitude less than one, since both parities can occur with every increment for positive rates. In particular $C$ has supremum norm less than one. $\IP BC_p=0$ and $\IP BV_p=3tz$. Thus $V_\perp=(3tz/\|B\|_p^2)B$.
+
+At $b=0$ linearize the filter on the same observed increments:
+\begin{equation}
+ X'=-d/p_d+C_d X,\qquad Y'(V)=V_d X+C_dY(V).
+\end{equation}
+These are the leading values of $x/b$ and $(\partial_\rho x)/b$. The score at step $j$ divided by $b$ is $d_jY_j(V)/p_{d_j}$, where the right side is evaluated just before the step. Apart from common signs and a constant endpoint factor the whole score is
+\begin{equation}
+ S(V)=\sum_{i<j} d_i d_j
+  \sum_{i<k<j}V(d_k)\!\!\!\prod_{\substack{i<l<j\\l\ne k}}\!\! C(d_l).
+ \label{eq:statescore}
+\end{equation}
+The endpoint factor is $-1/P^2$ because $d/p_d=d/P$ including $d=0$. Distinct intervals are orthogonal under the independent increment law. At least one outside endpoint occurs just once and has zero mean. With $L=j-i-1$ the interior length, the leading nuisance scores for $(a,b,y)$ are, up to nonzero multiples,
+\begin{equation}
+ \sum_j p'_{d_j}/p_{d_j},\qquad N_0=\sum_{i<j}d_i d_j C^{\otimes L},\qquad
+ N_1=\sum_{i<j}d_i d_j L C^{\otimes L}.
+ \label{eq:nuisance}
+\end{equation}
+Here $p'$ differentiates $p$ in $a$. The $y$ score was divided by $b$, and $C^{\otimes L}$ acts on the interior increments. The first direction is even and orthogonal to every endpoint pair. The other two are linearly independent, as can already be seen at $L=0,1$. The component $S((J/H)C)$ is proportional to $N_1$. The remaining $S(V_\perp)$ is orthogonal to both. This is the efficient projection. Its orthogonality holds separately for each interval.
+
+\begin{theorem}[Local information]\label{thm:Fisher}
+The effective per-frame information is $e^4 I_{\rm eff}+o(e^4)$, and its calibrated analogue is $e^4 I_{\rm cal}+o(e^4)$, where
+\begin{align}
+ I_{\rm eff}&= k^4 G^2\,\frac{U-J^2/H}{(1-H)^2},&
+ I_{\rm cal}&= k^4G^2\left\{\frac{U}{(1-H)^2}+
+                 \frac{2J^2}{(1-H)^3}\right\}. \label{eq:info}
+\end{align}
+For $n$ increments and $n e^4\rho^2\to v\in(0,\infty)$, the equal-prior optimal risk along the corresponding least favorable local pair tends to
+$\Phi(-\sqrt{v I}/2)$. A nuisance-orthogonal test achieves this limit for bounded local nuisance shifts. Here $I$ denotes the appropriate coefficient and $\Phi$ the standard normal distribution function.
+\end{theorem}
+\begin{proof}
+For $L\ge1$, the insertion of $V_\perp$ at each of $L$ positions gives orthogonal vectors of total squared norm $L(U-J^2/H)H^{L-1}$. The parallel term has squared norm $(J/H)^2 L^2 H^L$. Multiply by $G^2$ for the two endpoints, use $b/e^2\to k^2$ and sum over $L$. The triangular finite-record weights tend to one by summability.
+
+We detail the limit experiment because the nuisance tangent degenerates at exact symmetry. At fixed positive $(t,\eta)$ the map in \cref{eq:parityfilter} has derivative in $x$ equal to $C_d$ at zero and $b=0$. On a fixed small neighborhood it is uniformly contractive for all three symbols. From $x=0$ it stays $O(b)$, and the denominators are bounded below. Induction or the convergent contraction series gives $x=bX+O(b^2)$ for fixed $a,y,\rho$, with $X$ evaluated at $b=0$ in that neighborhood. The same holds for the $y,\rho$ derivatives, since derivatives of a contraction satisfy affine recursions with bounded forcing. Pure derivatives in these two parameters of order two remain $O(b)$, mixed derivatives with $a,b$ are bounded. These statements are uniform in the observed past.
+
+Use local changes of size $O(n^{-1/2})$ in $a,b$ and $O((b\sqrt n)^{-1})$ in $y,\rho$. Then $b\sqrt n\to\infty$, so the changes shrink, $b$ stays positive, and each predictive probability change has a uniform first-order remainder $O(1/(nb))=o(n^{-1/2})$. The log-likelihood expansion is particularly simple with predictive probability ratios. Each ratio minus one has conditional mean zero. The sum of its linearization errors is $o_{\Prb}(1)$ by the martingale isometry. The sum of squares converges to the score variance, and the sum of cubic remainders is $O(n^{-1/2})$. To justify the variance convergence, truncate the differentiated filters at a finite past. The finite-state hidden permutation chain has uniform exponential mixing near these fixed parameters, so empirical conditional second moments of bounded finite windows have vanishing variance. Then let the past grow using geometric derivative tails. Initial edges have vanishing weight. The martingale central limit theorem \cite{HallHeyde} gives the Gaussian shift. This direct argument keeps the weakly identified coordinate $y$.
+
+For the lower bound at unknown rates, keep $a,b$ fixed and change $y$ along $y(1-J\rho/H)$ to first order, with $z$ as in \cref{eq:params}. The log-matrix construction above realizes the path at small $e,\rho$ for fixed $t,\eta$. This cancels exactly the parallel score to first order. Integrating the smaller likelihood against the null gives the stated Gaussian error. For calibrated rates the likelihood itself suffices. For unknown rates the normalized efficient statistic has, for each bounded local nuisance, variance tending to one and a mean shift $\sqrt{v I_{\rm eff}}$, by the same joint likelihood limit and orthogonality. A cut halfway between the limiting means gives the risk. One-sided level tests can instead choose a null quantile without knowing the alternative. These assertions concern local neighborhoods and are not a claim about an unspecified prior or all singular nuisance sequences.
+\end{proof}
+
+\block{Implementing the projection}
+In \cref{eq:stream} take $W=C$ at the symmetric limit. The leading fluctuation of $\mathcal R$ is $-S(B)/n$. The term $H(W)^2$ must be retained for finite-signal centering, though its derivative in the empirical moments vanishes in the symmetric limit. The parameter $a$ in $B$ and $W$ can be estimated from the change fraction. At the null the expected derivative with respect to these weights is $O(b)$ because every direction pair has expectation proportional to $b$. Its contribution times a root-$n$ error vanishes on the normalized scale. Dependence on $W$ itself has exactly zero population derivative at the null for the combination in \cref{eq:R}. For clarity, a consistent tuning estimate of $y$ can use an independent initial segment of length $m=o(n)$ with $m b^2\to\infty$, or empirical lags from the whole movie. In the latter case the return estimates in \cref{eq:returns} have errors $O_{\Prb}(1/\sqrt n)$ in $a,b$ and $O_{\Prb}(1/(b\sqrt n))$ in $y$. On any small compact weight interval inside $\|W\|_\infty<1$, all filter derivatives up to order two have geometric tails times polynomials. The centered sample means of the derivatives have uniformly bounded root-$n$ second moments by the mixing bound. Integrating the next derivative over this interval bounds the supremum of the previous centered derivative in probability. Hence a consistent random tuning changes the centered statistic by $o_{\Prb}(n^{-1/2})$. One can clamp a pilot to a compact contraction neighborhood containing the truth in its interior. The start-up contribution is $O(n^{-1})$. These arguments give the same standardized test as the efficient score in the local limit. A wrong fixed tuning need not do so.
+
+\block{The two clocks}
+Write $\delta=\eta+t$ and take this limit only \emph{after} extracting the tangent. Direct expansion, uniform in the relative size of these two positive numbers, gives
+\begin{align}
+ 1-H&=4\eta t+(4-8\eta^2)t^2+O(t^3)\sim4t\delta,\nonumber\\
+ k&\sim t,\quad G\sim2/t,\quad J\sim-t,\quad U\sim2t,\nonumber\\
+ \frac{I_{\rm eff}}{t}&\sim\frac1{2\delta^2},\qquad
+ \frac{I_{\rm cal}}{t}\sim\frac1{8\delta^3} . \label{eq:scaling}
+\end{align}
+The effective squared-memory length in frames is $(1-H)^{-1}$. In units of $1/w$ it is asymptotic to $1/(4\delta)$. The one-site return at the symmetric reference decays as $e^{-3wu}$ in physical duration $u$. It never contains this long conditional scale. On the $\rho=0$ line an observed single swap almost determines the parity change. Unseen swaps and unresolved pairs of events degrade that prediction. At fixed $\eta>0$ as $t\downarrow0$, the two coefficients per dimensionless time tend respectively to $1/(2\eta^2)$ and $1/(2\eta^2)+1/(8\eta^3)$, consistent with the continuous instrument below.

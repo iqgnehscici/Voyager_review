@@ -1,0 +1,10 @@
+# Preserve every byte used in the local study lock and published checksums.
+* -text
+*.pdf binary
+*.png binary
+*.zip binary
+*.npy binary
+*.npz binary
+*.pt binary
+*.dll binary
+*.exe binary

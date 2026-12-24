@@ -1,0 +1,69 @@
+\section{What the camera sees on three sites}\label{sec:filter}
+
+Three differently marked occupants start in a uniform random order. The camera observes the color at site 0. In the stationary sector this is equivalent to the count table for cells $\{0\}$ and $\{1,2\}$. Reference edge rates $01,02,12$ are $w(1+e),w(1-e),w\eta$ with $w>0$, $|e|<1$ and $\eta>0$. Subtract $w\rho/2$ on all edges and add each triangle orientation at $w\rho/2$. Thus $r=w\rho$, and $0\le\rho\le 2\min(1-|e|,\eta)$. Reversing the two hidden sites sends $e$ to $-e$. A single site can identify at most its magnitude.
+
+\subsection{A four-time ratio}
+
+The centered exterior space is one-dimensional. Its positive rate changes from $2w(2+\eta)$ to $2w(2+\eta)-3r$. For $u,v>0$, if $e\ne0$,
+\begin{equation}
+ \frac{C(u,v,u)}
+ {(p/3)\{g(v)g(v+2u)-g(v+u)^2\}}=\exp(3rv).
+ \label{eq:ratio}
+\end{equation}
+The denominator is positive. In the two-dimensional centered one-particle sector the readout is an eigenvector exactly when $e=0$. Otherwise $M(u)$ has the same two distinct eigenspaces as $L$ and $z_u\ne0$. At equality of incident rates, jumps to each of the two other colors have the same rate $w$ regardless of hidden order or gross activity. The single-port process is a three-state Markov chain independent of $\rho$. In particular the vanishing denominator is a physical loss of all information at this port.
+
+\subsection{The parity transfer}
+Number the colors cyclically by $0,1,2$. Write $d_i$ for the change from reading $i-1$ to reading $i$ reduced modulo three to $0,1,-1$. The current parity $s\in\{1,-1\}$ is the cyclic direction of the color at site 1 relative to that at site 0. It reverses on any transposition and is unchanged under a three-cycle. Define from $M=M(h)$
+\begin{align}
+ a&=(3M_{00}-1)/2,\qquad f=(M_{01}-M_{02})/2,\qquad b=f^2,\nonumber\\
+ y&=(M_{11}+M_{22}-2M_{12})/2,\qquad
+ z=(ay-3b)\exp(3\rho t),\qquad t=wh .
+ \label{eq:params}
+\end{align}
+From here on $b$ is a scalar. In the orthonormal directions $(2,-1,-1)/\sqrt6$ and $(0,1,-1)/\sqrt2$ the centered block of $M$ has entries $(a,\sqrt3 f;\sqrt3 f,y)$. Its determinant is $ay-3b=e^{-2(2+\eta)t}$. The expected parity multiplier over one frame is $z$.
+
+Put
+\begin{equation}
+ p_0=\tfrac13(1+2a),\quad p_\pm=P=\tfrac13(1-a),\quad
+ D_0=\tfrac13(z+2y),\quad D_\pm=\tfrac13(z-y).
+\end{equation}
+This $D_d$ refers to an increment, distinct from the word generator in \cref{eq:sign}. Then
+\begin{equation}
+ \Prb(d\mid s)=p_d+s f d,\qquad
+ \E[s'\one_d\mid s]=-f d+sD_d.
+ \label{eq:parity}
+\end{equation}
+For example, write the probabilities of the six net permutations as $I,S_{01},S_{02},S_{12},R,R$; the two orientations have equal probability by reversal. Then $p_0=I+S_{12}$, $P=(S_{01}+S_{02})/2+R$, $f=(S_{01}-S_{02})/2$, $D_0=I-S_{12}$ and $D_\pm=R-(S_{01}+S_{02})/2$. These expressions give \cref{eq:parity} by conditioning on which site supplies the new color. The observable probability and the predictive update starting at $x=0$ follow with $x=f\E[s\mid\text{past}]$,
+\begin{equation}
+ {\cal P}(d\mid\text{past})=p_d+d x,\qquad
+ x'=\frac{-b d+D_d x}{p_d+d x} .
+ \label{eq:parityfilter}
+\end{equation}
+The initial color is uniform and independent of the increment word. At $b=0$ the increments are independent with distribution $p$. For $b>0$ the one-particle return curve alone determines $a,b,y$ in the population. With $a_j=(3M_{00}(jh)-1)/2$,
+\begin{equation}
+ a_1=a,\quad a_2=a^2+3b,\quad a_3=a^3+6ab+3by .
+ \label{eq:returns}
+\end{equation}
+Every lag return is unchanged by $\rho$. Recovering $y$ at small $b$ involves dividing by $3b$. The graph weights are locally realizable in these coordinates. Choose a sign of $f$, take the symmetric logarithm of the centered two-by-two block, extend by zero on constants and divide by $-h$. At positive interior rates small perturbations are still Laplacians of positive weights. At $b=0$ the mean incident rate obtained this way is an even smooth function of $f$. In particular derivatives of $t$ with respect to $(a,b,y)$ are bounded locally. They multiply $\rho$ when differentiating the exponential at the null.
+
+\subsection{An exact family of null identities}
+For an even function $W$ with $\max|W|<1$ define
+\begin{equation}
+ H(W)=\sum_{l\ge1}\E\left[d_i d_{i+l}
+  \prod_{i<k<i+l}W(d_k)\right],\quad
+ B_0=1-a,\quad B_\pm=1+a/2 .
+\end{equation}
+Here the notation $H(W)$ denotes a scalar, not the exterior generator. The first direction-weighted signed expectation in \cref{eq:parity} is $-2f$. Each interior even weight multiplies the conditional sign by $D\cdot W=\sum_d D_d W(d)$. The final direction has conditional expectation $2fs$. Consequently
+\begin{align}
+ H(W)&=-4b/(1-D\cdot W),\qquad D\cdot B=z-ay,\\
+ \mathcal R(W)&=-\partial_B H(W)+\tfrac34 H(W)^2
+    =\frac{4b(z-ay+3b)}{(1-D\cdot W)^2}. \label{eq:R}
+\end{align}
+$\partial_B$ denotes differentiation along $W+\alpha B$ at $\alpha=0$. The right side vanishes for every pure swap process and is positive if $b\rho>0$. This is an identity of \emph{population} expectations. A finite squared sample average has a bias.
+
+Two dynamic variables suffice at fixed weights. Here $L$ in the recursion is the scalar called $U$ in the Letter, unrelated to the graph generator. Starting from zero, before updating with $d$ accumulate $dL$ and $dZ$ to estimate $H,\partial_BH$. Update simultaneously by
+\begin{equation}
+ L'=d+W(d)L,\qquad Z'=B(d)L+W(d)Z. \label{eq:stream}
+\end{equation}
+For $W=0$ the derivative uses three adjacent increments and hence four readings. With
+$W=v((a+2)/(1+2a),-1,-1)$ an appropriate $v$ incorporates all separations. A preset $v=a$ uses only the empirical change frequency through $a=1-3\Prb(d\ne0)/2$ and obeys $\|W\|_\infty<1$ for $0<a<1$. The efficient choice below uses a consistent $y$. A pilot, a second pass or additional running estimates are needed when the weights are unknown. The two variables count filter state at fixed weights, excluding accumulators, calibration and uncertainty estimation.

@@ -1,0 +1,92 @@
+\pstart
+\section{A driven counterexample and its finite likelihood}\label{sec:pulse}
+
+\subsection{Pathwise information in one binary preparation}
+In the matched family any number of triangles can share an edge. Deduct all their replacement rates from that edge before checking nonnegativity. For a triangle $i,j,k$ let $s_{ij}$ be a transposition and $\gamma=(ijk)$. For any function $f$ of a binary pattern and any binary pattern $b$,
+\begin{equation}
+ \sum_{s\in\{s_{ij},s_{ik},s_{jk}\}}\big[f(sb)-f(b)\big]
+ = f(\gamma b)+f(\gamma^{-1}b)-2 f(b).
+ \label{eq:two}
+\end{equation}
+Both sides vanish on a constant triple. On a nonconstant triple they move the minority to both other sites, once each. Summing over events shows equality of the inhomogeneous generators. A finite-state chain with deterministic integrable rates has a unique path law. Thus every measurable statistic of the complete binary movie is identical in law between arms. We do not claim pathwise equality under a common realization of the event clocks for all paintings at once. Equation~\eqref{eq:two} applies also after any additional common random shuffles independent of the hidden mechanism.
+
+\subsection{Array and local probabilities}
+Index sites by $(i,j,a)$ with $i,j\in\mathbb Z/3\mathbb Z$ and $1\le a\le n/3$. A triple consists of $(i,i+s,a)$ for the three $i$ and fixed $s,a$. There are $n$ triples. Define
+\begin{align}
+ q&=e^{-3wT}, & h_{\rm s}&=e^{-6(w-g)T}, &
+ A&=\frac32(1-q^2), &
+ \rho&=\frac{h_{\rm s}-q^2}{1-q^2}.
+ \label{eq:param}
+\end{align}
+We assume $w>0$, $0\le g\le w$, $T>0$ unless a boundary is stated. In figures $q=1$ denotes the zero-duration limit. A single triple contributes a $3\times3$ permutation matrix, mapping input colors to output columns. With $R_s$ the initial cyclic permutation, the outcomes have probabilities
+\begin{center}
+\begin{tabular}{@{}lcc@{}}
+\toprule Outcome & Multiplicity & Probability of each\\\midrule
+$R_s$ & 1 & $(1+4q+h_{\rm s})/6$\\
+Other cyclic shifts & 2 & $(1-2q+h_{\rm s})/6$\\
+Reflections & 3 & $(1-h_{\rm s})/6$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Indeed the generator commutes with conjugation before applying $R_s$. Permutation sign flips at the events of a Poisson process of rate $3(w-g)$, so its expectation is $h_{\rm s}$. The site generator has eigenvalue $-3w$ on centered vectors. Its trace there at time $T$ equals $2q$, while the three types in the unshifted plane have traces $2,-1,0$. Together with total mass these facts give the table.
+
+The cells in each outer shuffle have fixed memberships. Conditional on $K$, the compatible bijections form one orbit under permutations within source and destination cells. The action is transitive by first grouping the sources destined for each output cell and then permuting those destinations internally. There are $(n!)^6/\prod_{ij}K_{ji}!$ such bijections, by allocating input particles and then assigning slots. With both shuffles their conditional distribution is uniform. This is the double-coset reduction \cite{cosets,simper}. It also proves
+\begin{equation}
+ \pi(K)=\frac{(n!)^6}{(3n)!\prod_{ij}K_{ji}!}.
+ \label{eq:fisher}
+\end{equation}
+The likelihood for all identities reduces to the likelihood for $K$. For table observations the outer shuffles can be omitted even at finite size. This distinction will matter under restricted observation.
+
+\subsection{Color coordinates}
+Let $J_3$ denote the all-ones matrix and choose
+\begin{equation}
+ H=\begin{pmatrix}1/\sqrt2&-1/\sqrt2&0\\
+ 1/\sqrt6&1/\sqrt6&-2/\sqrt6\end{pmatrix},
+ \quad W=\one^\perp,\quad H^\top H=I-J_3/3,\quad
+ Z=\sqrt{3/n}\,H K H^\top.
+\end{equation}
+We use the same orientation for input and output. Exchanging the order of labels on one side reverses a signed determinant. For $X=\left(\begin{smallmatrix}a&b\\c&d\end{smallmatrix}\right)$ put
+\[
+ x_+=\frac{(a+d,c-b)}{\sqrt2},\qquad
+ x_-=\frac{(a-d,c+b)}{\sqrt2}.
+\]
+In matrix form the two orthogonal projections are onto $\{\left(\begin{smallmatrix}u&-v\\v&u\end{smallmatrix}\right)\}$ and $\{\left(\begin{smallmatrix}u&v\\v&-u\end{smallmatrix}\right)\}$. Their squared lengths add to $\|X\|^2$ and differ by $2\det X$. Write $\mathcal R$ for the orthogonal symmetric involution sending $\operatorname{vec}X$ to the cofactor matrix in vector form (identifying matrix with vector). Thus
+\begin{equation}
+ d(X)=\det X=\tfrac12 X^\top\mathcal R X,\qquad
+ \mathcal R|_{\pm}=\pm I_2.
+ \label{eq:d}
+\end{equation}
+Inner products of matrices use Frobenius coordinates. Symbols such as $X^\top\mathcal R X$ use vectorization, while $X^\top X$ denotes the ordinary Gram matrix.
+
+For a triple of offset $s$ let $O$ be its permutation restricted to $W$, and $O_s$ the initial rotation on $W$. Its expectation is $qO_s$. Equal frequencies of offsets imply $\sum_s O_s=0$. Thus $Z$ is $n^{-1/2}$ times a sum of independent centered vectors $Y_s=\sqrt3(O-qO_s)$. Since the matrices in each plane have squared norm two and the three directions form an equilateral triple, averaging over $s$ gives
+\begin{equation}
+ \E Z=0,\qquad \Cov(\operatorname{vec}Z)=A(I+\rho\mathcal R).
+ \label{eq:cov}
+\end{equation}
+For example the covariance eigenvalue on the rotation plane is $3[(1+h_{\rm s})/2-q^2]$, on the reflection plane $3(1-h_{\rm s})/2$. Under $\pi$, simple random sampling gives instead $N/(N-1)$ in all four directions. One can compute this by noting that a row of $K$ is multivariate hypergeometric and distinct rows have covariance minus half the row covariance since the column totals are fixed. At
+\begin{equation}
+ T_*=\frac{\log3}{6w},\quad q_*=\frac1{\sqrt3},\quad A=1,\quad
+ \rho=\frac{3^{g/w}-1}{2},
+ \label{eq:cal}
+\end{equation}
+the ordinary pulse has the limiting equilibrium covariance.
+
+A rank-one contrast $ab^\top$ has determinant zero, so its variance cannot depend on $\rho$. The full difference has only one free direction here. Indeed agreement of the one-row and one-column laws forces the covariance change to be skew in both the output indices and the source indices. For three cells this follows by polarization from the three centered row vectors $H e_i$ whose outer products span symmetric $2\times2$ matrices. More generally, with ideal shuffles one can use binary tests on every union of input cells and their inverse images. The same polarization gives the invisible covariance subspace $\Lambda^2W_{\rm out}\otimes\Lambda^2W_{\rm in}$. For the inverse, equality of the binary transition probabilities transposes the subset matrices. In three cells the resulting space is one dimensional.
+
+\subsection{Exact decision at the singular endpoint}
+\begin{prop}\label{prop:tie}
+For equal priors on ordinary swaps and pure turns at any $T>0$, decide turns on every circulant $K$ and swaps otherwise. This rule is optimal. With $p=(1-q^2)/6$,
+\begin{equation}
+ P_e=\frac12\sum_{j=0}^{\floor{n/3}}\frac{n!\,p^{3j}(1-3p)^{n-3j}}{(j!)^3(n-3j)!}
+ \sim \frac{1}{4\pi\sqrt3\,n p}
+ \label{eq:tie}
+\end{equation}
+when $np\to\infty$. At calibration $p=1/9$.
+\end{prop}
+\begin{proof}
+A circulant matrix is invariant under simultaneous cyclic relabeling of its row and column indices. In a sum of permutation matrices its reflection component vanishes precisely when all three reflection multiplicities coincide. The substitution to pure turns adds the same mass to each cyclic shift as it removes from each reflection. Start with the swap experiment and replace each realized reflection by an independent uniform cyclic shift. The result has the pure law. Condition on the set of replaced tiles and the other outcomes. A circulant table in the original experiment requires the three counts on the replaced set to be equal. The replacements give exactly the same increment to $K$ whenever their counts are equal, with the same probability, since the sum of either triple of matrices is $J_3$. Additional ways to reach that table can only increase its mass. This proves the likelihood comparison, including possible ties. Counting the three equiprobable reflection types gives the sum.
+
+The first two reflection counts minus the third form a walk on $\mathbb Z^2$ with steps $(1,0),(0,1),(-1,-1)$ of probability $p$ each and zero otherwise. The covariance is $p\left(\begin{smallmatrix}2&1\\1&2\end{smallmatrix}\right)$. Its characteristic function has modulus at most $\exp(-c p|\theta|^2)$ on $[-\pi,\pi]^2$ for universal $c>0$, by pairing steps with the holding probability $1-3p\ge1/2$. Fourier inversion and scaling by $\sqrt{np}$ give return probability $\sim1/(2\pi\sqrt3\,np)$, also for vanishing $p$ with $np\to\infty$. Halving proves the result.
+\end{proof}
+\callout{Calibration is used to hide the departure of \emph{binary endpoints from equilibrium}. A nonzero pulse already distinguishes the specified pure and pair mechanisms at large size without this tuning. A longer middle stage can worsen the agreement with equilibrium because the final shuffle is then applied to a different distribution. No Markov contraction principle is violated.}
+

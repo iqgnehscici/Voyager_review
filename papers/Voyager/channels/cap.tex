@@ -1,0 +1,55 @@
+\subsection{A counting lemma for intermediate bands}\label{note:sat}
+
+Recall that $r=\fl{m/w}$ is \emph{fixed by the geometry}, so $m<(r+1)w$. There is a subtlety if the shift interval is longer than the defect window. One source position can now see a given destination color twice. Directly dividing the area by $r$ is unjustified. The following lemma handles an arbitrary aspect ratio.
+
+\begin{lemma}[Clean channels]\label{note:union}
+Suppose both words are injective in every $w$-window. Let $w\le H\le Q$ be integral. Then at least $QH$ distinct color pairs occur among the clean shifts $0,\dots,H-1$.
+\end{lemma}
+
+\begin{proof}
+Let $v_{ij}$ be one if color pair $(i,j)$ occurs, zero otherwise. Let $a_i,b_j$ be the numbers of occurrences of source color $i$ and destination color $j$ divided by $r$. Each is at most one and the sums on either side are $Q$. Call a color full when its normalized multiplicity is one, short otherwise. We will bound the total excess
+\[
+ D=\sum_{ij}(v_{ij}-a_i b_j),\qquad
+ \nu=Q-H,\qquad \gamma=(r-1)(H-w)/r\le w/r.
+\]
+Extend each source occurrence forward over $H$ sites including itself. Extend each destination occurrence backward. Call a color separated if its intervals do not intersect one another, crowded otherwise. Three observations hold on either side.
+\begin{enumerate}[label=(\roman*)]
+\item The weight visible from any row satisfies
+\[
+ \sum_j b_j v_{ij}\ge a_i Q-\nu a_i-\gamma\one\{i\text{ crowded}\}.
+\]
+Indeed the size of its union of intervals is the sum of the cyclic gaps clipped at $H$. At most $r-1$ gaps are shorter than $H$, since $rH\le m$, and each loses at most $H-w$. Divide by $r$.
+\item A crowded color meets every full opposite color. For a crowded source color of multiplicity $s$, the complement of its union of intervals has at most $s-1$ positive components of total size at most $m-sw<(r-s+1)w$. A component of length $l$ contains at most $\ceil{l/w}$ sites of a given destination color. Indeed with $c\le s-1$ components and total length $L$, $\sum_l\ceil{l/w}\le c+L/w<r$. Thus at most $r-1$ of them can be outside the union.
+\item Every column has degree at least $w$ since $H\ge w$.
+\end{enumerate}
+
+Orient the problem so the number $A$ of short crowded rows is at most the number $A'$ of short crowded columns. If necessary reflect the ranks and exchange rows and columns. Let $F$ count full crowded rows. Let $B'$ count \emph{short separated} columns.
+
+If $F\le B'$, apply (i) to each row. Adding the difference between the weighted and unweighted sums gives
+\[
+ D\ge-\nu Q-\gamma(A+F)+\sum_j(1-b_j)\deg(j)
+ \ge-\nu Q-\gamma(A+F)+(A'+B')w/r\ge-\nu Q.
+\]
+
+If $F>B'$, first sum the excess over all separated rows, also including the $B'$ short separated columns. Apply (i) on their entire lengths. This charges $\nu$ times the sum of their normalized multiplicities. On separated rows the remaining credit is $v_{ij}(1-b_j)$ and on the included columns it is $v_{ij}(1-a_i)$. At each overlap subtract the actual excess once to correct the double count. This leaves
+\[
+ v_{ij}(1-a_i-b_j)+a_i b_j\ge0 .
+\]
+
+The remaining rectangle contains all crowded rows and all columns other than those $B'$ columns. Each full crowded row contributes $v_{ij}(1-b_j)$ throughout the rectangle by (ii) in both orientations. Each short crowded row contributes at least
+\[
+ \sum_{j\text{ remaining}} v_{ij}(1-b_j)
+ -\nu a_i-\gamma-\sum_{j\text{ included}} b_j(v_{ij}-a_i).
+\]
+This follows by applying (i) on the whole row and subtracting the included part. The last term is covered entry by entry by the retained column credit $v_{ij}(1-a_i)$. In particular every short crowded column still contributes at least $w/r$ through its full degree. Only rows other than the $F$ full crowded rows have paid a $\nu$ charge. The $B'$ included columns have total normalized multiplicity at most $B'$. Hence
+\[
+ D\ge-\nu(Q-F+B')-\gamma A+A'w/r\ge-\nu Q.
+\]
+In both cases $\sum v_{ij}\ge Q^2-\nu Q=QH$.
+\end{proof}
+
+\block{Why the packing number matters}
+A stronger interpretation fails. In a review of a short summary missing the definition of $r$, an independent check found the following example. Use the same word $121234345656$ on both sides on twelve positions with $w=2$. Every color occurs twice. For six allowed shifts the row degrees alternate between four and five, giving 27 pairs. Replacing $r$ by the largest actual multiplicity would falsely predict at least $6\cdot6=36$. Here the true packing number is six, $Q=2$, and $H=6$ is outside the counting lemma.
+
+\block{Finishing the lower bound}
+For $h\ge w$ take $H=\min(h,\fl Q)$. The translated-square estimate above still bounds the number of hidden position pairs by $o(mH)$, since $\fl{\sqrt H}\le w$. Each unmonitored color pair in the union of the clean channels hides at least one distinct position pair. For bounded $r$, $o(mH)=o(QH)$, so \cref{note:union} proves the claimed equivalent from below. When $r$ diverges, already the $h=w$ bound suffices because $Q/w\to1$. Passing to subsequences gives uniformity including integer aspect ratios.

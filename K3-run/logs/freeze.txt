@@ -1,0 +1,5 @@
+LOCK 2026-12-23T21:21:36+00:00 29b381db3e563bdec570908a1852bef997287a74006e7e2655acf6da23dda95e
+HS58 n 80 full family eligible False screen {'power': True, 'calibration_PSL': False, 'calibration_waves': False, 'queue_review': True, 'overlap': True} lag 3252.8674037713977
+HS55 n 80 full family eligible False screen {'power': False, 'calibration_PSL': False, 'calibration_waves': False, 'queue_review': True, 'overlap': True} lag 5.809156681721662
+HS58 n 80 full family eligible False screen {'power': True, 'calibration_PSL': False, 'calibration_waves': False, 'queue_review': True, 'overlap': True} lag 3252.8674037713977
+HS55 n 80 full family eligible False screen {'power': False, 'calibration_PSL': False, 'calibration_waves': False, 'queue_review': True, 'overlap': True} lag 5.809156681721662

@@ -1,0 +1,14 @@
+{
+  "protocol": "Post-result deterministic sensitivity only",
+  "state": "HS58",
+  "check_total": 473068,
+  "padding": 1e-12,
+  "reference_log_e": 43.750657907151286,
+  "log_threshold": 4.605170185988092,
+  "mean_median_score_root": 0.3665503976007689,
+  "sufficient_delta": 0.001471758298575878,
+  "first_unresolved": 0.0014717583172023296,
+  "log_e_floor": 4.605184973837855,
+  "per_particle_bound": 0.0013962325166261768,
+  "relative_to_mean_median": 0.004015159465681046
+}

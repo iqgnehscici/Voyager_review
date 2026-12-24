@@ -1,0 +1,28 @@
+\pstart
+\subsection{What an input spread over all 64 cells can miss}\label{sec:footdata}
+
+Here we apply Proposition~\ref{prop:footprint} to \emph{existing} lower limits after seeing G6 and G8. This deduction uses initial cell populations only. It adds no independent test. The same bound on $\Xi$ covers all the implications in its row, including simultaneous constraints on different sources. Error control is that of the indicated original analysis, separately for each family.
+
+\begin{table}[ht]\centering\small
+\caption{\label{tab:foot}Largest total reach $h$ excluded by Eq.~\eqref{eq:foot} when all inputs obey the corresponding cell cap $r$. Each row also gives an upper coefficient $a_1$ for one site per cell. Values of $a_1$ are rounded up. The primary claims use the first and third rows only.}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Cold system, correction & $\Xi$ above & $a_1$ & $r=1$ & $r=2$ & $r=3$\\
+\midrule
+G6, $120$ & 3.748213 & 2.715625 & 64 & 61 & 18\\
+G6, $940$ & 3.656542 & 2.715625 & 64 & 58 & 14\\
+G8, G1 & 3.698792 & 2.789872 & 64 & 57 & 16\\
+G8, uniform & 3.057383 & 2.789872 & 64 & 33 & 3\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+For endpoint $x$, compute $\max_s \min\{h,rL_s+h\rho_s,M\}$ on the grid $1\le h\le64r$. A bound at most $x$ contradicts $\Xi>x$. The code \code{footprint.py} evaluates these inequalities as rational numbers and checks all 511 nonempty input supports in a nine-site example against direct matrix formation. The kinetic coefficient in G6 is below $a_1$ and can be included. In G8 we use the independent-input model alone. This assumption describes the simulator asked to reproduce the observed target, regardless of how its archive velocities were prepared. Nearly fixed kinetic energy and very small total momentum do not suffice to establish the uniform conditional velocity law in Proposition~\ref{prop:joint}. We allow the additional velocity channel only in G6, where the preparation was specified.
+
+\lead{Reading across a row}
+A mixture of different types of inputs in the \emph{same} representation is allowed. On the G8 primary confidence event some start must have an input reaching at least four particles in one cell, or three at most per cell with at least 17 in total and three together, or two at most per cell with at least 58 in total. This last option requires at least 29 different initial cells. In G6 the corresponding totals are 19 and 62. The identity of the input is not determined.
+
+\lead{Beyond one exceptional source}
+In any such representation with fixed start-wise dependences, condition on \emph{all} independent inputs reaching two or more particles in some cell. The remaining inputs have $r\le1$. Theorem~\ref{thm:star}, with $M\le75.719710$ and $73.795225$ from $\max_{s,b}\sum_\alpha n_{\alpha b}/\lambda_\alpha$, forces the conditional means to account for at least $28.57\%$ and $25.53\%$ of the pooled regional variance in G6 and G8, respectively. These are joint explained fractions without individual attribution. For a separate competitor restricted to one per cell, Eq.~\eqref{eq:loss} forces a relative error in at least one expectation of at least $15.97\%$ and $14.00\%$, respectively. These two questions use different denominators.
+
+The spatial conclusion concerns the chosen cubes and possible dependence of the final scores. The same particle can relay several influences. This result neither measures how far an influence propagated nor excludes dynamics composed entirely of pair interactions.

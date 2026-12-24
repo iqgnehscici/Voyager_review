@@ -1,0 +1,20 @@
+{
+ "n": 57,
+ "TVratio": 80.95136467435661,
+ "TVpass": true,
+ "H2ratio": 4927.831661775606,
+ "stable": true,
+ "H2pass": true,
+ "norm8": 0.1035366011764122,
+ "rivals": {
+  "H1": 1.0534979423868314,
+  "H2": 0.1981642102540524,
+  "H3": 0.1099504843508021
+ },
+ "numerical_match": {
+  "H1": false,
+  "H2": false,
+  "H3": true
+ },
+ "sign_switch": true
+}

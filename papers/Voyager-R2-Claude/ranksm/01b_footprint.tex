@@ -1,0 +1,39 @@
+\pstart
+\subsection{Can a shared input reach many particles if they are well separated?}\label{sec:footprint}
+
+In a fixed launch model, count the particles whose scores \emph{can} depend on an input, including indirect effects. This set is fixed given the start and any conditioning information in Theorem~\ref{thm:star}. Counting only scores actually changed in a typical realization would give a different problem.
+
+\begin{prop}[Spatial concentration or total reach]\label{prop:footprint}
+At one start let $m_{\alpha b}$ count the sites reached by a particular independent input in species $\alpha$ and initial cell $b$. Define
+\begin{align}
+ m_b&=\sum_\alpha m_{\alpha b},\qquad
+ r=\max_b m_b,\qquad h=\sum_b m_b,\nonumber\\
+ c_b&=\max_\alpha p_{\alpha b}/\lambda_\alpha,\qquad
+ L=\sum_b c_b,\qquad \rho=\max_b c_b .
+\end{align}
+In $c_b$ include only species with eligible comparisons. The coefficient $a$ in Theorem~\ref{thm:star} can be taken as any common upper bound on
+\begin{equation}
+ \min\{h,\ rL+h\rho,\ M\}
+ \label{eq:foot}
+\end{equation}
+over starts, independent inputs and almost all conditioning values. For the explained fraction use $a<M$. In Proposition~\ref{prop:joint} make this substitution \emph{before} taking the maximum with $A+Q_{\rm kin}$.
+\end{prop}
+
+\begin{proof}
+For any nonempty orthogonal component pick an input in its support. Retain all eligible comparisons with an endpoint reached by that input. This can only enlarge the comparison Gram in the positive-semidefinite order. The resulting matrix is a Laplacian on cells. Between distinct cells $i,k$ its weight is
+\[
+ w_{ik}=\sum_\alpha\frac{
+ m_{\alpha i} n_{\alpha k}+n_{\alpha i}m_{\alpha k}-m_{\alpha i}m_{\alpha k}}
+ {n_\alpha\lambda_\alpha}
+ \ \le\ m_i c_k+c_i m_k\ \le\ r c_k+\rho m_k .
+\]
+The negative term prevents counting a pair twice. If the top eigenvalue $\mu$ is positive, choose a corresponding vector $x$ with maximum at $i$ and minimum at $j$. Put $w_{kk}=0$. Then
+\[
+ \mu(x_i-x_j)=\sum_k\{w_{ik}(x_i-x_k)+w_{jk}(x_k-x_j)\}
+ \le \sum_k(r c_k+\rho m_k)(x_i-x_j).
+\]
+At $k=i$ only $w_{ji}$ contributes, bounded by $r c_i+\rho m_i$. At $k=j$ only $w_{ij}$ contributes, bounded by $r c_j+\rho m_j$. Dividing by the range gives the middle bound. The others follow from the $h$ single-site stars and the full Gram. Orthogonality finishes the proof. In the velocity extension the same argument applies conditionally on the whole velocity vector. The velocity contribution to the bound requires no change.
+\end{proof}
+
+\lead{Magnitude}
+For one species in $d$ equally populated cells, $L=1$, $\rho=1/d$. If one input reaches $r$ out of $m$ sites in \emph{each} cell, the exact union has constant edge weight $(2mr-r^2)/(dm)$ and norm $2r-r^2/m$. Thus $r+h/d=2r$ is close at this matrix step for $m\gg r$. This example does not show that rank fluctuations attain the matrix bound. Section~\ref{sec:footdata} gives the consequence for the two cold ensembles.

@@ -1,0 +1,68 @@
+{
+  "python": "3.11.15 | packaged by conda-forge | (main, Mar  5 2026, 16:59:26) [Clang 19.1.7 ]",
+  "tasks": [
+    {
+      "task": "ranks/rank_analysis --test",
+      "seconds": 1.851
+    },
+    {
+      "task": "ranks/rank_cross --test",
+      "seconds": 1.205
+    },
+    {
+      "task": "ranks/rank_analysis",
+      "seconds": 3.218
+    },
+    {
+      "task": "ranks/rank_sensitivity",
+      "seconds": 1.72
+    },
+    {
+      "task": "ranks/rank_cross",
+      "seconds": 31.668
+    },
+    {
+      "task": "ranks/rank_geometry",
+      "seconds": 1.152
+    },
+    {
+      "task": "ranks/rank_independent",
+      "seconds": 11.145
+    },
+    {
+      "task": "ranks/rank_twins",
+      "seconds": 0.686
+    },
+    {
+      "task": "rankplot/rank_plots",
+      "seconds": 12.86
+    }
+  ],
+  "inputs": [
+    "results/ranks/T04685.npz",
+    "results/ranks/T056.npz"
+  ],
+  "comparison": {
+    "identical": [
+      "checks/rank_twins.json",
+      "results/crosspairs/decision.json",
+      "results/crosspairs/decomposition.csv",
+      "results/crosspairs/geometry.csv",
+      "results/crosspairs/geometry.json",
+      "results/crosspairs/independent.json",
+      "results/crosspairs/paired.csv",
+      "results/crosspairs/summary.csv",
+      "results/ranks/decision.json",
+      "results/ranks/paired.csv",
+      "results/ranks/sensitivity.json",
+      "results/ranks/starts.csv",
+      "results/ranks/summary.csv",
+      "figures/rank_grid.pdf",
+      "figures/rank_grid.png",
+      "figures/rank_pairs.pdf",
+      "figures/rank_pairs.png"
+    ],
+    "different": [],
+    "new": []
+  }
+}

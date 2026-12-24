@@ -1,0 +1,48 @@
+2026-12-24T12:09:35+00:00 train 12 36 main late workers 8
+2026-12-24T12:09:35+00:00 1 288 data\HS\58\train\012\nve\02.npz
+2026-12-24T12:09:35+00:00 2 288 data\HS\58\train\012\nve\01.npz
+2026-12-24T12:09:35+00:00 3 288 data\HS\58\train\012\nve\03.npz
+2026-12-24T12:09:35+00:00 8 288 data\HS\58\train\012\nve\00.npz
+2026-12-24T12:09:35+00:00 16 288 data\HS\58\train\013\nve\03.npz
+2026-12-24T12:09:36+00:00 24 288 data\HS\58\train\013\nve\11.npz
+2026-12-24T12:09:36+00:00 32 288 data\HS\58\train\014\nve\08.npz
+2026-12-24T12:09:36+00:00 40 288 data\HS\58\train\015\nve\02.npz
+2026-12-24T12:09:36+00:00 48 288 data\HS\58\train\016\nve\01.npz
+2026-12-24T12:09:36+00:00 56 288 data\HS\58\train\016\nve\09.npz
+2026-12-24T12:09:36+00:00 64 288 data\HS\58\train\017\nve\02.npz
+2026-12-24T12:09:36+00:00 72 288 data\HS\58\train\017\nve\11.npz
+2026-12-24T12:09:36+00:00 80 288 data\HS\58\train\018\nve\07.npz
+2026-12-24T12:09:36+00:00 88 288 data\HS\58\train\019\nve\04.npz
+2026-12-24T12:09:36+00:00 96 288 data\HS\58\train\020\nve\01.npz
+2026-12-24T12:09:36+00:00 104 288 data\HS\58\train\020\nve\07.npz
+2026-12-24T12:09:36+00:00 112 288 data\HS\58\train\021\nve\02.npz
+2026-12-24T12:09:36+00:00 120 288 data\HS\58\train\021\nve\09.npz
+2026-12-24T12:09:36+00:00 128 288 data\HS\58\train\022\nve\09.npz
+2026-12-24T12:09:36+00:00 136 288 data\HS\58\train\023\nve\03.npz
+2026-12-24T12:09:36+00:00 144 288 data\HS\58\train\023\nve\11.npz
+2026-12-24T12:09:36+00:00 152 288 data\HS\58\train\024\nve\07.npz
+2026-12-24T12:14:00+00:00 160 288 data\HS\58\train\025\nve\08.npz
+2026-12-24T12:18:47+00:00 168 288 data\HS\58\train\025\nve\10.npz
+2026-12-24T12:23:35+00:00 176 288 data\HS\58\train\026\nve\06.npz
+2026-12-24T12:28:19+00:00 184 288 data\HS\58\train\027\nve\02.npz
+2026-12-24T12:32:57+00:00 192 288 data\HS\58\train\028\nve\00.npz
+2026-12-24T12:37:26+00:00 200 288 data\HS\58\train\028\nve\09.npz
+2026-12-24T12:42:01+00:00 208 288 data\HS\58\train\029\nve\03.npz
+2026-12-24T12:46:30+00:00 216 288 data\HS\58\train\030\nve\00.npz
+2026-12-24T12:51:06+00:00 224 288 data\HS\58\train\030\nve\07.npz
+2026-12-24T12:55:44+00:00 232 288 data\HS\58\train\031\nve\03.npz
+2026-12-24T13:00:21+00:00 240 288 data\HS\58\train\031\nve\11.npz
+2026-12-24T13:04:52+00:00 248 288 data\HS\58\train\032\nve\07.npz
+2026-12-24T13:09:32+00:00 256 288 data\HS\58\train\033\nve\03.npz
+2026-12-24T13:13:37+00:00 264 288 data\HS\58\train\034\nve\00.npz
+2026-12-24T13:18:06+00:00 272 288 data\HS\58\train\034\nve\06.npz
+2026-12-24T13:22:30+00:00 280 288 data\HS\58\train\035\nve\03.npz
+2026-12-24T13:25:57+00:00 288 288 data\HS\58\train\035\nve\11.npz
+2026-12-24T13:26:08+00:00 0.58 train nve 624 records, max drift 7.172040739078511e-14 max com 4.3141872325277735e-15 seconds/launch 406.6682024445497 mean overlap 0.5032932692307693
+{'utc': '2026-12-24T13:26:12+00:00', 'phase': 'complete', 'structures': 320, 'streams': 54800, 'init_and_thermostat_keys': 48320, 'calibration': 48, 'unique_launches_including_calibration': 6480, 'numerical_pairs': 384, 'NVT_collisions': 1350496304526, 'NVE_collisions': 2698758530869, 'NVT_wall_task_hours': 202.60499772513907, 'NVE_wall_task_hours': 386.23854598394377, 'worst_energy': 7.616129948928574e-14, 'worst_com': 4.3141872325277735e-15, 'separate_age_thermostat_keys': 2400, 'separate_age_velocity_pairs': 288, 'manifest': ['7c9f7914544cc7fea9a66883845e3d6674b29712809f34518b59ce290be19b53', '9141df3164d13739fb3bf1d8d646dba4a9a4881d126eaa2be25e42b94421b585']}
+{'sha256_three_frames': '976c4f3bac90348c79407dfb0c1ea7ff2b86fe776f0ea3593d3fbb3a66b34edc', 'unchanged': 3408, 'strata': [{'arm': 'dev-nve', 'unchanged': 288}, {'arm': 'train-nve', 'unchanged': 624}, {'arm': 'val-nve', 'unchanged': 384}, {'arm': 'val-alt', 'unchanged': 192}, {'arm': 'test-nve', 'unchanged': 1920}]}
+HS58 n 80 full family eligible False screen {'power': True, 'calibration_PSL': False, 'calibration_waves': False, 'queue_review': True, 'overlap': True} lag 3252.8674037713977
+HS55 n 80 full family eligible False screen {'power': False, 'calibration_PSL': False, 'calibration_waves': False, 'queue_review': True, 'overlap': True} lag 5.809156681721662
+HS58 n 80 full family eligible False screen {'power': True, 'calibration_PSL': False, 'calibration_waves': False, 'queue_review': True, 'overlap': True} lag 3252.8674037713977
+HS55 n 80 full family eligible False screen {'power': False, 'calibration_PSL': False, 'calibration_waves': False, 'queue_review': True, 'overlap': True} lag 5.809156681721662
+{'HS58': {'n': 80, 'lag': 3252.8674037713977, 'overlap': 0.4965666666666667, 'eligibility': {'power': True, 'calibration_PSL': False, 'calibration_waves': False, 'queue_review': True, 'overlap': True}, 'formal': False, 'screen_PSL': False, 'screen_waves': False, 'raw': True, 'group': True, 'wave_margin': True, 'wave_supported': False, 'L_totals': False, 'L_transfer': False, 'all_scientific_criteria': False}, 'HS55': {'n': 80, 'lag': 5.809156681721662, 'overlap': 0.50010390625, 'eligibility': {'power': False, 'calibration_PSL': False, 'calibration_waves': False, 'queue_review': True, 'overlap': True}, 'formal': False, 'screen_PSL': False, 'screen_waves': False, 'raw': False, 'group': False, 'wave_margin': True, 'wave_supported': False, 'L_totals': False, 'L_transfer': True, 'all_scientific_criteria': False}, 'overlap_difference': -0.003537239583333296, 'matched': True, 'full_case': False, 'holdout_lock_sha256': '29b381db3e563bdec570908a1852bef997287a74006e7e2655acf6da23dda95e'}

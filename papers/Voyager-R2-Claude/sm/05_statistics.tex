@@ -1,0 +1,70 @@
+\pstart
+\section{Finite-sample tests and simultaneous bounds}\label{sec:statistics}
+\subsection{Common construction}
+An e-value is a nonnegative statistic with expectation at most one throughout its null \cite{vovk}. Its probability of reaching $t$ is at most $1/t$. We list every factor below. Let $\lambda$ range uniformly over $\Lambda=\{0.25,0.5,0.9,1\}$. For fixed settings including $\lambda$, partition the launches of each start into disjoint groups. Multiply the factors within a grouping and average the resulting products over 32 prespecified random groupings at that start, except for the single full grouping and unpaired procedure below. Multiply these start averages, then average the products across the common settings. For settings $a$ and lists $\mathcal M_s$ of groupings this is
+\begin{equation}
+ e=\frac1{|\mathcal A|}\sum_{a\in\mathcal A}
+     \prod_{s=1}^J\left(\frac1{|\mathcal M_s|}
+       \sum_{m\in\mathcal M_s}\prod_{\text{group }g\in m}F_{s,g}(a)\right).
+ \label{eq:mix}
+\end{equation}
+Weights are fixed before reading outcomes. Factors for disjoint groups are independent conditional on the starts and groupings. Groupings can overlap with other groupings by linearity. The product across starts assumes independence of their launches conditional on the starting structures. We never multiply evidence from alternative partitions, masks, radii or test families on the same launches. This guards against counting the same fluctuations repeatedly.
+
+\subsection{The pooled inversion (C6 with identities)}\label{sec:inversion}
+Use pairs and settings $(\Pi,\lambda)$ with $\Pi$ one of the three cubic grids. For trial bound $u\ge1$ set
+\begin{equation}
+ F_{s,g}(\Pi,\lambda,u)=1+\lambda(D_\Pi/u-S)/k,\qquad e=e(u).
+ \label{eq:factor}
+\end{equation}
+Each factor is nonnegative because $S\le k$. Under a conditional correlation cap $\kappa\le u$ and ordered means at every tested scale, Eqs.~\eqref{eq:cap} and \eqref{eq:stat} give $\E_sF\le1$ for each start. This was the original lock. A larger null, allowing \emph{only} the restriction $\delta\le u$ on the pooled population, is also controlled.
+
+\begin{prop}[Pooling]\label{prop:pool}
+Use the same $k$ and the same $2p$ independent launches at each start. The curve \eqref{eq:mix} with \eqref{eq:factor} is nonincreasing on $u\ge1$. For every launch law with $I>0$, with probability at least $1-1/t$ every $l\ge1$ for which $e(l)\ge t$ satisfies $\delta>l$.
+\end{prop}
+\begin{proof}
+At the deterministic value $u_0=\max(1,\delta)$ fix $\Pi,\lambda$. The nonnegative mean factor $a_s=\E_s F$ averaged over starts is at most one by Eq.~\eqref{eq:target}. The expectation of the product for any grouping of one start equals $a_s^p$. Thus the expectation after averaging groupings and multiplying across starts is $(\prod_s a_s)^p\le(\sum_s a_s/J)^{Jp}\le1$. This holds even when some $a_s>1$. It remains true after averaging the settings. By Markov's inequality the curve is below $t$ at $u_0$ except with probability at most $1/t$. The nonnegative factors are continuous and nonincreasing in $u$, hence all proposed bounds clearing the cutoff on this event are strictly below $u_0$.
+\end{proof}
+
+This argument requires no search correction over $u$. The population maximum is inside the null. The observer need not select a favorable partition from the data. The common $k$ and $p$ ensure the right pooled target. Unequal allocations would change the weights unless the design were modified. We used 35 bisection iterations on $[1,4096]$ and then verified the identity endpoints with exact integer products. For $u=a/b$ and $\lambda=l/20$ each factor is
+\[
+ \frac{20ka+l(b D_\Pi-aS)}{20ka}.
+\]
+The denominators are shared across starts, scales and matchings. We additionally divide by $32^J$ and 12 after summing the products. Integer comparison at adjacent millionths gives Table~\ref{tab:exact}. The value 1 used in software for a curve already below threshold at one is a sentinel. It gives no lower bound at one.
+
+The pooled interpretation was derived after inspecting the data. It replaces the two originally specified full-identity conclusions by stronger ones implied on one simultaneous event. If the lower bound on $\delta$ holds, so does the corresponding necessary correlation bound at the maximizing partition. We did not add a second choice of curve, setting or cutoff. The sharpness and tracer results are independent mathematical developments after the initial design.
+
+\lead{One random probe per pair}Suppose genuine regional self counts are available. Draw one of the prescribed matchings uniformly at each start and, independently for each disjoint pair, a uniform identity $i$. Replace $S/k$ in \eqref{eq:factor} by $(h_i-h'_i)^2$. This is nonnegative after forming the factor. Conditional on all the identity records, its product averaged over the independent probes and matchings equals the full curve. Thus the randomized protocol has the same expectation guarantee. A particular sparse implementation may have far less power. It was not tested on a new liquid.
+
+Reusing one random probe throughout a start is unsafe. In five homes take $h=(B,B,1-B,1-B,0)$ with a fair bit $B$ and split after coordinate two. Then $D=S=4$ when the two bits differ, with $\delta=1$. At $u=1$ the four active probes each have mean factor $1-0.1\lambda$, the inactive one has $1+0.4\lambda$. Their average is one, but the average of their $p$th powers exceeds one for $p>1$ and $\lambda>0$. Nor does $S/k$ necessarily concentrate as $k$ grows. Replicating the active groups of this example preserves order-one fluctuations.
+
+\subsection{Fixed exchanges and the far-pair comparison}
+For symmetric nonnegative weights $K$ with unit diagonal put $\Delta=h-h'$ and use factors $1+\lambda H_K$ with
+\begin{equation}
+ H_K=\frac{\Delta^\top K\Delta-S-2\sum_{i<j}K_{ij}
+   (Z_{ij}Z_{ji}+Z'_{ij}Z'_{ji})}{2k}.
+\end{equation}
+The distinct-pair version of Eq.~\eqref{eq:fixed} implies $\E H_K\le0$. We use constant one and two same-cell kernels for subdivisions $d=2,4$. Each is positive semidefinite, $K_{ij}\le1$, and $S\le R+R'$. Thus $H_K\ge-1$. The fourth setting at each start is a lower bound on
+\begin{equation}
+ \inf_{q\in[0,1]}\prod_{\text{launch }a}
+ \left[1+\lambda\left\{(R_a-kq)^2/k+q^2-(R_a+2c_a)/k\right\}\right].
+\end{equation}
+At $q=Q$ the factor has expectation at most one by Eq.~\eqref{eq:fixed}. All factors are nonnegative. Lower-bound each by minimizing the squared distance and $q^2$ separately in each of 8,192 equal bins, multiply within a bin and take the minimum across bins. In \eqref{eq:mix} use these four settings and all four $\lambda$ with equal weights. The unpaired product is already one statistic per start.
+
+For the far test let $A$ be the 0--1 matrix of initial distances $<2$, including the diagonal. Use the off-diagonal score with quadratic part $\Delta^\top(\ind\ind^\top-A)\Delta$ and only far reciprocal pairs. There is no additional $-S$ here. Its value after division by $2k$ is at least $-1-\sum_{ij}A_{ij}/(2k)$. Divide by $1+\sum_{ij}A_{ij}/(2k)$ before forming the factor. A second procedure greedily packs mutually separated homes (distance $\ge2$) in random orders, each time using the constant kernel and the size of that packing in place of $k$. Average 16 packing statistics inside each start, and mix the two procedures across common settings. The packing depends only on starting positions and independent orders. The test does not imply significance in each far shell.
+
+\subsection{Ordered means and affine ranks with the exchange budget}
+Use three subdivisions $d=2,4,8$. Under ordered conditional means and Eq.~\eqref{eq:budget}, the proof of Theorem~\ref{thm:share} gives $\E_sD_\Pi\le\E_s B$ for $B=S+2(c+c')$, using all reciprocal pairs. Since $B\le2k$, take $1+\lambda(D_\Pi-B)/(2k)$.
+
+For the second null let $\Cov_s(\E_s[Y\mid U_s])$ have rank at most $q$ with $q=1$ or 2, again with Eq.~\eqref{eq:budget}, without ordering. For a positive semidefinite matrix $A$ let $t_q(A)$ be the sum below its largest $q$ eigenvalues, zero when the dimension is at most $q$. This equals the minimum trace after projecting off a $q$-plane, and is concave as an infimum of linear forms. Projecting off the true conditional mean span gives
+\[
+ t_q(\Cov_s Y)\le\sum_b\E_s\Var_s(Y_b\mid U_s)
+  \le\sum_i\Var_s h_i+2\sum_b\E_s c_b .
+\]
+For an independent group of $m=6,12,24$ launches let $\widehat W$ and $\hat v_i$ be sample covariances of $Y$ and variances of $h_i$ with divisor $m-1$. Use
+\[
+ F=1+\frac{\lambda(m-1)}{mk}
+     \left[t_q(\widehat W)-\sum_i\hat v_i-2\sum_b\bar c_b\right].
+\]
+Here only reciprocal hits inside the same cell enter. Jensen gives $\E t_q(\widehat W)\le t_q(\Cov_sY)$. At one site the scaled variance and reciprocal charge are bounded by $z(1-z)+(1-1/m)(1-z)\le (1-1/(2m))^2$ for sample return frequency $z$. Hence the factors are nonnegative. Nonzero eigenvalues can be computed on the centered launch Gram matrix. We mix the three group sizes, subdivisions and $\lambda$ outside products, with one grouping for $m=24$. Single-scale checks remove only the outer subdivision average. A rejection cannot identify a mechanism or show a minimum number of physical times.
+
+\input{05b_colors}

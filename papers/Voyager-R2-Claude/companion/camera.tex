@@ -1,0 +1,68 @@
+\section{Exposure, cadence and repeated preparations}
+Now condition on successful preparation with known order (bond 12 alone suffices). Use center swap rates $w,w,\nu w$ on $02,03,23$. Subtract $\rho w$ on all three and add $\rho w$ on each turn. Let $0<\rho\le\min(1,\nu)$ and $\tau=2\int w$. First take $\nu=1$ unless specified. A signed readout can be implemented by drawing the final bond 12 or 13 fairly with equal transfer probability $p$. If site 1 receives a nonneutral color, the center order is determined by this reading and the final color at 0. Retain only a fair half of these reveals when 0 is neutral. The resulting probability is $p/2$ for each of the six orders. It is independent of the unknown common $p$. Unequal transfers do not cancel. Preparation with 12 succeeds with probability $(1-e^{-2b_1})/2$, which must also be paid.
+
+\subsection{Conditional parity}
+The number $J$ of changes at 0 is Poisson with mean $\tau$. Even conditional on their times and the colors reached, each jump has mean parity multiplier $r=2\rho-1$ because, for each new color, its turn and swap rates have shares $\rho$ and $1-\rho$. Invisible 23 swaps have independent parity mean $\exp[-(\nu-\rho)\tau]$. This follows by conditioning successively on the current order: changes have constant total hazard in visible time, either visible destination has probability one half, and each silent event flips the hidden order. Conditional biases for the alternative and reference are
+\[
+ a_J=e^{-(\nu-\rho)\tau}r^J,\qquad b_J=e^{-\nu\tau}(-1)^J.
+\]
+The two possible hidden orders are distinguished by parity. The center movie followed by an ideal final sign has variation $\E|a_J-b_J|/2$. For only the final order the laws differ solely on the alternating sector of $S_3$, giving variation
+\[
+ \tfrac12[e^{-(\nu+2-3\rho)\tau}-e^{-(\nu+2)\tau}].
+\]
+At $\nu=1$ the movie variation is asymptotic to $e^{-\tau}/2$, $e^{-\tau}$ and $e^{-3(1-\rho)\tau}/2$ for fixed $0<\rho<2/3$, $\rho=2/3$ and $2/3<\rho<1$ respectively. Indeed $\E |a_J|$ is $e^{-(\nu+\rho)\tau}$ below one half and $e^{-(\nu+2-3\rho)\tau}$ above. At $2/3$ the normalized absolute masses are Poisson with means $\tau/3$ and $\tau$, whose overlap vanishes by concentration.
+
+\paragraph{Independent releases change the transition.}
+Use squared Hellinger distance $H^2=1-\mathcal A$, with affinity $\mathcal A=\sum\sqrt{p_iq_i}$ or its integral analogue. Conditional sign biases uniformly tending to zero give $H^2=(1/8+o(1))\E(a-b)^2$, by expanding the two square-root distances with denominators bounded away from zero. The expansion holds for coarsenings of the common movie by conditional expectation. Affinities multiply and $1-\mathcal A\le\TV\le\sqrt{1-\mathcal A^2}$, by the minimum and Cauchy inequalities. Hence fixed equal-prior error strictly between 0 and $1/2$ costs order $1/H^2$ independent releases when $H^2$ is small. Known preparation and state-independent thinning multiply this cost by constants if both success probabilities stay bounded below.
+
+At $\nu=1$, Poisson generating functions give
+\[
+ S_\infty=\E(a_J-b_J)^2=
+ e^{-2(1-\rho)(1+2\rho)\tau}+e^{-2\tau}-2e^{-(2+\rho)\tau}.
+\]
+For general $\nu$ multiply by $e^{-2(\nu-1)\tau}$. The ideal endpoint squared-bias difference is $(e^{-3(1-\rho)\tau}-e^{-3\tau})^2$ at $\nu=1$. For fixed $0<\rho<1$ the log cost per unit $\tau$ tends to $6(1-\rho)$ at the endpoint and $\min\{2,2(1-\rho)(1+2\rho)\}$ in the movie. The crossover is now $1/2$. At $\rho=1$ the costs remain bounded; the small-bias expansion is unnecessary. At zero substitution the laws agree.
+
+\subsection{A camera retaining only sampled colors}
+For one interval of visible duration $\delta$ put $d=e^{-3\delta/2}$, $x=e^{-3(1-\rho)\delta}$, $x_0=d^2$. Given $J$ the diagonal transition probability of the visible color is $[1+2(-1/2)^J]/3$. Average this and its product with $a_J$. The conditional sign multipliers on observing the same or a different color are respectively
+\[
+ (x+2d)/(1+2d),\quad(x-d)/(1-d)
+\]
+with probabilities $(1+2d)/3$ and $2(1-d)/3$. For $\nu\ne1$ multiply the biases by $e^{-(\nu-1)\delta}$. The conditional product rule follows from independence of clock increments and the same conditioning given any current order. At $\nu=1$ the one-step mixed second moment is
+\[
+ R_\delta(x,y)=xy+c(1-x)(1-y),\qquad c=\frac{2d^2}{(1+2d)(1-d)} .
+\]
+For a schedule of $m$ intervals use the corresponding $x_i,c_i$ in each factor. The squared-bias contrast is
+\[
+ S_m=\prod_i R_i(x_i,x_i)+\prod_i R_i(x_{0i},x_{0i})
+       -2\prod_i R_i(x_i,x_{0i}).
+\]
+At fixed $\delta$ with growing $m$ use strict Cauchy--Schwarz on the mixed factor. The larger self moment fixes the exponent $-\log\max\{R_\delta(x,x),R_\delta(x_0,x_0)\}/\delta$. Factoring the difference of squares gives the nontrivial crossing
+$\rho_*(\delta)=\log[(3-d)/(1+d)]/(3\delta)$, approaching $1/2$ at high cadence.
+
+For fixed $m$, equal long intervals give the nonnegative expansion
+\[
+ S_m=\sum_{j=0}^m\binom{m}{j}c^j
+ [x^{m-j}(1-x)^j-x_0^{m-j}(1-x_0)^j]^2 .
+\]
+As $\tau=m\delta\to\infty$, the term $j=m$ includes a vanishing difference. The other terms have exponents $3j+6(1-\rho)(m-j)$ per interval. Thus for $0<\rho<1/2$ the leading term is $m2^{m-1}e^{-[3+(3-6\rho)/m]\tau}$. At one half the leading coefficient of $e^{-3\tau}$ is $3^m-2^m$. Above one half the leading term is $e^{-6(1-\rho)\tau}$. For two intervals with the first length fixed at $u>0$ and the second diverging, the exponent is $\min(3,6(1-\rho))$. Below one half the $e^{-3\tau}$ coefficient is $2e^{3u}(1+c_u)(x_u-x_{0u})^2$. No fixed number of sampled intervals can improve this exponent using only sampled colors to choose subsequent intervals. Each conditional self moment is bounded by $C e^{-\min(3,6(1-\rho))\delta}$ by the displayed formula and continuity. Backward induction gives the same exponent with factor $C^m$; use $(a-b)^2\le2a^2+2b^2$. This leaves room for constant improvements.
+
+\paragraph{How fast must a camera sample?}
+For either bias with $r=2\rho-1$ or $r=-1$, loss of its second moment relative to continuous observation is the conditional variance remaining given colors at the two endpoints, divided by the full second moment. At small $\delta$ this is
+\[
+ c_r\delta^2+O(\delta^3),\qquad
+ c_r=\{(1-r^2)^2+(r-r^2)^2\}/4>0 .
+\]
+Indeed a double jump returning to the initial color competes with zero jumps, and a double jump ending elsewhere competes with one jump. Each has probability $\delta^2/4+O(\delta^3)$. The negative logarithm of the retained fraction is positive at every duration and grows linearly at infinity by the strict difference between sampled and continuous self exponents for each fixed $0<\rho<1$. For $r=-1$ the sampled self exponent is 3 and the continuous one is 2. For $r=2\rho-1$ the corresponding exponents are $\min(3,6(1-\rho))$ and $2(1-\rho)(1+2\rho)$. Thus the log loss is at least $c'\delta^2/(1+\delta)$ globally. Convexity of this last function and backward induction give loss at least $c'\tau^2/(m+\tau)$ in either self term for any design using past sampled colors only. The continuous mixed term is exponentially smaller than the leading self term. This proves necessity. With equal small intervals the loss is $O(\tau^2/m)$ and the mixed term keeps its exponential gap by the first-order expansion of $R_\delta(x,x_0)$. Hence $m=\Omega(\tau^2)$ suffices for bounded-factor release cost relative to the continuous movie, and $m/\tau\to\infty$ suffices for the same exponent. Both conditions are necessary in their respective senses. They refer to the specified simple comparison.
+
+\subsection{An unknown hidden swap rate}
+With a sign readout $Y$ independently attenuated by $\eta>0$, the pure-swap null makes $(-1)^JY$ independent of $J$, even with arbitrary fixed time dependence of hidden swap rates. The product removes the parity of every visible event. The silent Poisson process is independent of the visible timing because those clocks concern fixed edges. A permutation test on the independent signs is available under that null at fixed preparation conditions; its efficiency is not asserted.
+
+At a fixed alternative $\nu_1\ge\rho>0$ and known $\tau$, project the bias onto the span of $(-1)^J$ in $L^2(\mathrm{Pois}(\tau))$. The coefficient is $\eta e^{-(\nu_1+\rho)\tau}$, attained by the null rate $\nu_0=\nu_1+\rho$. The squared projection residual is
+\[
+ \eta^2 e^{-2(\nu_1+\rho-2\rho^2)\tau}(1-e^{-4\rho^2\tau}).
+\]
+The mean of the product of the residual with $Y$ is zero under every null bias in the span, and equals the squared residual norm under the alternative. Its variance is bounded by that same squared norm. Chebyshev gives an upper cost of order the inverse squared norm. Comparing with the feasible projected null gives the matching lower order by affinity, with the factor $1/8$ specifically in the uniform small-bias regime. In general when the projected null bias tends to zero its bounded-away-from-zero conditional sign probabilities give the needed Hellinger upper bound directly by the square-root identity. This calculation does not give a uniform cost at vanishing $\eta$ or for a clock of unknown duration. The threshold at $1/2$ is specific to the known reference.
+
+\paragraph{Computational checks.}
+Protocol 10 used 288 ordered-tag endpoint calculations and 192 center designs with exact state propagation or truncation. The maximum discrepancies were $1.78\,10^{-15}$ and $3.27\,10^{-15}$. On a separate set of 144 nonconvex optimizations all runs reported convergence and none exceeded the preparation ceiling. For $\tau=4$, $\rho=.25$, $\nu=1$ and error target .1, the necessary and sufficient counts from affinity bracket the number of ideal successful preparations by 19,268--60,704 (movie) and 297,174,021--936,294,332 (endpoint). These brackets ignore failed preparations and readout losses. They are illustrative costs in this model.
+

@@ -1,0 +1,63 @@
+\section{Common transport, different return fluctuations}\label{c:excess}
+\subsection{The experiment}
+Let $V$ have $N$ sites. Every site has one occupant, and every event is a permutation independent of the marks of the occupants. We use permutation matrices $P_{ij}=1$ for transport from $j$ to $i$. Let the reference clocks be independent Poisson transpositions at rates $w_{ij}\ge0$ on an undirected graph. Take $g_\Delta\ge0$ on triples such that $\sum_{\Delta\supset e}g_\Delta\le w_e$ on every edge $e$. Retain transpositions at $v_e=w_e-\sum_{\Delta\supset e}g_\Delta$. Add each of the two cyclic orientations on $\Delta$ at rate $g_\Delta$. The gross rotation rate is $r=2\sum g_\Delta$. The permutation $P_u$ from now to lag $u$ is initially the identity. This class is a special case of permutation stirring \cite{Kovchegov}. All response statements compare it with the specified reference. The energy arguments permit disconnected graphs. A positive mixing assumption will be stated where required.
+
+The entire process on any binary coloring agrees with the reference. If all three colors on a triple are the same, the local events do nothing. If one is different, the two possible displacements of the minority vertex have exactly the same two rates. This cancellation has an algebraic counterpart for three spin-$1/2$ sites \cite{Bieri}. Conversely, positivity forces an arbitrary additional nontrivial permutation in a matched process to be a transposition or a three-cycle. On a cycle of length at least four one can mark two separated sites so that four bits change. For two disjoint cycles mark one moving site in each. Neither transition is possible by a single swap. Varying the mark at the third vertex in each permitted triangle forces the two orientation rates to agree, since the total rate of a particular unlike-pair flip is constant as this mark varies. The edge budget follows. This converse uses agreement of all resolved binary transition rates, identifiable from a full-support ensemble of initial marks. Observation of one minority particle alone need not suffice.
+
+\subsection{The extra channel}
+Define $b_e=e_i-e_j$ for edge $ij$ and $L=\sum w_e b_e b_e^\top$. Use the orthonormal basis $e_i\wedge e_j$, $i<j$, of $\wedge^2\R^N$. Thus $\|x\wedge y\|^2=\|x\|^2\|y\|^2-(x^\top y)^2$. Set
+\begin{align}
+ A(x\wedge y)&=Lx\wedge y+x\wedge Ly,\qquad
+ u_\Delta=(e_i\wedge e_j+e_j\wedge e_k+e_k\wedge e_i)/\sqrt3,\nonumber\\
+ C&=6\sum_\Delta g_\Delta u_\Delta u_\Delta^\top,\qquad H=A-C .
+ \label{c:generators}
+\end{align}
+A swap is $I-b_e b_e^\top$. Two corrections on the legs of a wedge vanish because both would point along $b_e$. The sign-alternating sum of all six local permutations vanishes on the one-particle sector and on the symmetric tensor square. For example every basis vector of a symmetric pair on the triple is invariant under some odd permutation. On alternating pairs this sum acts as six times the projection onto the unique local sign line, spanned by $u_\Delta$. The one-particle space on the triple consists of the constant and the two-dimensional centered plane. The sign line is the oriented area of that plane. This proves
+\begin{equation}
+ \E_g P_u=\E_0 P_u=e^{-uL},\qquad
+ \E_g[\wedge^2 P_u]=e^{-uH},\qquad
+ \wedge^2(\E_g P_u)=e^{-uA}=\E_0[\wedge^2 P_u].
+\end{equation}
+The generators obey $0\preceq H\preceq A$. Positivity of $H$ also follows directly by grouping each rotation with its inverse. Their generator on this sector is $g_\Delta(2I-U_\Delta-U_\Delta^\top)$ with $U_\Delta$ orthogonal. A swap contributes $v_e(I-U_e)$.
+
+At full spatial resolution take two real centered unit-variance orthogonal contrasts $F,G$ of independent, identically distributed marks with at least three positive probabilities. For each site pair form $Z_{ij}=(F_i G_j-G_i F_j)/\sqrt2$. The variables are centered, uncorrelated across distinct unordered pairs and have variance one. They move by $\wedge^2 P_u$. One and two-contrast lagged covariances therefore recover $e^{-uL}$ and $e^{-uH}$. For $u>0$ each matrix has a unique real symmetric logarithm. After reconstructing $C$, its entry on oriented pairs $ij,jk$ equals $2g_{\{i,j,k\}}$, fixing the rates in the model. This ensemble identity does not invert a single uncalibrated short movie. With fixed mark counts one must instead calibrate the static covariance on the centered exterior sector. Independent initial marks suffice here.
+
+\subsection{Two observables of the same excess}
+Take disjoint nonempty cells $B_a$ covering all sites. The matrix $B$ has orthonormal columns $\one_{B_a}/\sqrt{|B_a|}$ and $K=BB^\top$. Set $\Pi_B=\wedge^2 K$. Let $F_B=B^\top P_uB$, and define
+\begin{align}
+ R_K&=\tr(KP_u)=\sum_j K_{j,P_u(j)},\qquad
+ \chi_K(u)=\var(R_K)/N,\nonumber\\
+ \mathcal C_B&=\tfrac12\|F_B-F_B^\top\|_F^2,\qquad
+ \mathcal S_K=\tfrac12\|KP_u-P_u^\top K\|_F^2 .
+\end{align}
+One return to its original cell counts as the reciprocal of that cell's size. This is an overlap, with intermediate exits allowed. $\mathcal C_B$ counts directed imbalance between cells after normalization. $\mathcal S_K$ can be estimated by coloring individual particles and comparing smoothed endpoint marks. Even a single involution can give nonzero $\mathcal S_K$ if $P_u$ and $K$ fail to commute.
+
+\begin{theorem}[Same excess]\label{ct:excess}
+Write $\Delta\E=\E_g-\E_0$ and $\Delta\chi_K=\chi_{K,g}-\chi_{K,0}$. At each lag
+\begin{equation}
+ N\Delta\chi_K(u)=\Delta\E\mathcal C_B=\Delta\E\mathcal S_K
+    =\tr[\Pi_B(e^{-uH}-e^{-uA})].
+ \label{c:excessformula}
+\end{equation}
+At fine resolution both currents equal the number of occupants in cycles of length at least three in $P_u$.
+\end{theorem}
+\begin{proof}
+The first moment of $R_K$ is common. Its square is the trace of $(K\otimes K)(P_u\otimes P_u)$. The symmetric contribution cancels in the expectation difference, leaving the last expression with no factor of two. Equivalently the common symmetric contribution is the expectation of $\{R_K^2+\tr[(KP_u)^2]\}/2$. Expand
+\[
+ \mathcal S_K=\tr K^2-\tr[(KP_u)^2],\qquad
+ \mathcal C_B=\|F_B\|_F^2-\tr[(KP_u)^2].
+\]
+The remaining norm squared is $\operatorname{vec}(K)^\top(P_u\otimes P_u)\operatorname{vec}(K)$ in the common symmetric sector. For $K=I$ the answer is $N-\tr P_u^2$, since precisely the sites on cycles of length one and two are fixed by $P_u^2$.
+\end{proof}
+In particular the hidden mechanism affects a fluctuation even though a binary camera can track the entire motion of any chosen subset. Such a movie never provides all inter-mark correspondences on a single realization. Computing a variance after independently recoloring each trial is not the same as observing that missing correspondence.
+\subsection{What can be estimated without a reference run?}
+The trace of the exterior square of a matrix $M$ is
+$e_2(M)=\sum_{a<b}(M_{aa}M_{bb}-M_{ab}M_{ba})$. In particular
+\begin{equation}
+ X_B(t)=\E_g e_2(F_B)-e_2(\E_g F_B). \label{eq:selfcal}
+\end{equation}
+Indeed $\wedge^2(\E P_t)=\E_0(\wedge^2P_t)$, and multiplication by the two cell isometries followed by the trace gives the second term. For two independent tables $F_1,F_2$ at the same prescribed $t$, $\E e_2(F_1-F_2)/2$ gives the right hand side, by polarization. One may average this difference at a shared random $t$. With two unrelated random ages the subtraction uses $e_2$ of an unconditional mean and in general has a bias. Computing two views of a single resolved endpoint instead gives a paired difference when the reference has the required symmetry (\cref{sec:tests}).
+
+These identities involve normalized counts of origins and destinations. Three colors suffice to encode one specified partition into three origin cells if the destination cells are separately resolved. Arbitrary simultaneous partitions cannot generally be reconstructed from a three-color record. The paired experiment below uses resolved particle endpoints. A second possible implementation marks each possible pair of cell identities at the origin and records both destination cell identities, at the cost of a larger alphabet. Neither design requires resolving the intervening path.
+
+Overlap fluctuations and size-dependent susceptibility measurements have a substantial history \cite{Glass,Block}. Cooperative motion in two-dimensional colloids motivates the question \cite{Meer,Defect}. We study an overlap with exact occupancy and sharp spatial cells. Its excess is defined relative to a specified reference process. It is not an identification of the reference with a thermodynamic ensemble or of the return count with every definition of a four-point susceptibility.

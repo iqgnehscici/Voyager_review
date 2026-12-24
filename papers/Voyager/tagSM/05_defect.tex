@@ -1,0 +1,39 @@
+\subsection{A sharp bound at every exposure}\label{s:defect}
+An exact comparison can be decided by events that have little influence on usual decisions. The following quantitative version uses the same curves, with a normalization. Let $\delta(sA,tB)$ denote the largest excess Bayes risk of the first experiment relative to the second, over all priors and losses as above. For $c\ge0$ define
+\begin{equation}
+ E(c)=\sup_{t>0}\frac{\delta(ctA,tB)}{t}.
+ \label{eq:excess}
+\end{equation}
+This is a uniform slope bound with respect to exposure. It allows an error proportional to exposure, which can be uninformative at large $t$.
+
+\begin{theorem}[Loss per unit exposure]\label{th:defect}
+Under the hypotheses of Theorem~\ref{th:price},
+\begin{equation}
+ E(c)=\sup_{\sigma=\pm1,\ x\in J_\sigma}
+ \frac{\spos{\Psi_B^\sigma(x)-c\Psi_A^\sigma(x)}}{2+\sigma x},
+ \qquad J_+=[0,\infty),\quad J_-=[0,1].
+ \label{eq:uniform}
+\end{equation}
+The supremum in \eqref{eq:excess} is approached as $t\downarrow0$. For a specified exposure, \eqref{eq:uniform} is an upper bound after multiplication by $t$.
+\end{theorem}
+\begin{proof}
+Write $d(t)=\delta(ctA,tB)$. Independent copies with times $t_1,t_2$ are equivalent to one copy with time $t_1+t_2$. The split of the sum at each mark is binomial with parameter $t_1/(t_1+t_2)$ independent of the dynamics. Replacing one observation at a time and conditioning on all the others shows $d(t_1+t_2)\le d(t_1)+d(t_2)$, since each replacement uses a common posterior prior determined by the other observations. Hence $d(t)/t\le d(t/n)/(t/n)$ for every integer $n$.
+
+By the binary testing formula, $d(t)$ is the supremum of the positive difference in call expectations $\E_0(Y-z)_+$, target minus source, divided by $1+z$ for $z>0$. One can equally use puts $\E_0(z-Y)_+$. For finitely many marks and $z\to z_0\ne1$ use calls if $z_0>1$ and puts if $z_0<1$. Only the one-arrival terms contribute to the first-order limit as in \eqref{eq:deriv}, at $x=|z_0-1|$. This includes $z_0=0$. Thresholds escaping to infinity give zero because for sufficiently large $z$ the zero- and one-arrival calls vanish and the expectation on two or more arrivals is bounded by their law-1 probability $O(t^2)$.
+
+The remaining possibility is $z\to1$. Put $y_t=(z-1)/t$. For a unit channel $H$ let $D_H=\sum_j(v_j-u_j)$. The call divided by $t$ equals
+\[
+ \Psi_H^+(0)+(-D_H-y_t)_++o(1).
+\]
+Indeed its zero-arrival likelihood is $\exp(-tD_H)$ and the probability of that outcome is $1-O(t)$. This expansion in absolute error remains valid for $|y_t|\to\infty$ since $t|y_t|\to0$. For target $B$ and source $cA$ the difference of these expressions lies, up to $o(1)$, between their limiting differences at $y=\pm\infty$. These are exactly the two signed differences at $x=0$, by $D_H=\Psi_H^+(0)-\Psi_H^-(0)$. Thus varying priors cannot increase the first-order supremum. Fixed priors followed by one-sided limits to odds one attain the two endpoint bounds.
+
+For countably many marks the truncation error in $d(t)/t$ is at most the two omitted sums of absolute increments, with the source weighted by $c$. This follows by imputing the omitted coordinates under 0 and using the coupling in Sec.~\ref{s:proof}. The right side of \eqref{eq:uniform} converges uniformly by the same bound. This proves the small-time limit and hence the assertion at all exposures.
+\end{proof}
+
+\block{A tolerance can still be too small}
+With jumps of only one sign, say positive, put $x_A=\sup I_A-1$. For $x\ge x_A$ the input supplies no positive hinge. The smallest achievable slope as $c$ increases is
+\begin{equation}
+ E_{\min}=\frac{\Psi_B^+(x_A)}{2+x_A}.
+ \label{eq:cliff}
+\end{equation}
+Indeed the target expression decreases with $x$. A sequence maximizing \eqref{eq:uniform} as $c\to\infty$ can only approach or exceed $x_A$ unless the excess vanishes. Below $x_A$ and away from it the source hinge is bounded below. This also proves the formula for a trivial source with $x_A=0$. Thus some tolerances \emph{per unit} cost infinitely much, because the requirement includes arbitrarily short observations. At any single fixed target duration, an informative source always makes the excess tend to zero as its own duration grows. Section~\ref{s:rare} quantifies that different question.

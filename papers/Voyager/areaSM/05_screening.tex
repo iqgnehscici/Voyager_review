@@ -1,0 +1,69 @@
+\section{How one rapid edge removes the signal}\label{sec:fast}
+Fix a finite symmetric base $W$ and an eligible face $123$. Add an extra swap rate $r$ on $12$ in both mechanisms. This rate is separate from the unit that can be diverted. In the following table an outside vertex $j$ always has $j\ge4$. Define
+\[
+   \mathcal D:\ \exists j\ge4,\ W_{1j}\ne W_{2j},\qquad
+   \mathcal E:\ W_{13}\ne W_{23}\ \text{and}\ \exists j\ge4,\ W_{3j}\ne W_{1j}.
+\]
+Here $\mathcal E$ is used only when $\mathcal D$ fails.
+
+\begin{theorem}[Local symmetry determines the order]\label{th:fast}
+For $x$ in a compact subset of $(0,\infty)$, $r\to\infty$, and ideal RGB table readout, the three possibilities are
+\begin{center}
+\begin{tabular}{llll}
+\toprule
+Case&Condition& $K_f(x)$ and $\Delta_f(x)$, in order & $R_f^*(x)$, in order\\
+\midrule
+I   & $\mathcal D$ & $r^{-2}$ & $r^4$\\
+II  & $\neg\mathcal D,\ \mathcal E$ & $r^{-4}$ & $r^8$\\
+III & $\neg\mathcal D,\ \neg\mathcal E$ & $e^{-2rx}$ & $e^{4rx}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+In III, $K_f$ is exactly its zero-increment value times $e^{-2rx}$. The same multiplier applies to $\Delta_f$. A rapid bond not contained in the face leaves $K_f,\Delta_f$ and the cost of order one. The constants can depend on the fixed network. No interchange with a growing network is used.
+\end{theorem}
+
+\subsection{Transfer from fast to slow modes}
+For any real orthogonal representation, $P=(I-\rho(T_{12}))/2$ is the odd projection and $Q=I-P$. Write its positive generator as $2rP+D$. The spectrum consists of clusters within $\|D\|$ of $0$ and $2r$. For $r$ large the lower invariant subspace is the graph $(Xy,y)$ over $\operatorname{ran}Q$ in the ordered splitting $(P,Q)$. One way to see this is to solve
+\begin{equation}
+ 2rX+PDP X+PDQ=X(QDP X+QDQ).
+\end{equation}
+Moving all but the first term to the right and dividing by $2r$ is a contraction for $\|X\|\le 2\|D\|/r$ once $r$ is large. The resulting graph is invariant and has bounded restricted generator, so by the cluster dimensions it is the slow space. Iteration gives
+\begin{equation}
+ X=-\frac{PDQ}{2r}+\frac{PDPDQ-PDQQDQ}{(2r)^2}+O_D(r^{-3}).
+ \label{eq:graph}
+\end{equation}
+The map $y\mapsto(Xy,y)$ times $(I+X^\transp X)^{-1/2}$ is isometric. The compressed generator in this basis is $QDQ+O_D(1/r)$ on $Q$. Thus for a unit vector $a\in P$, the slow projection starts with $-QDa/(2r)$, or with $QDPDa/(2r)^2$ if $QDa=0$. The rapid contribution to its heat form is $O(e^{-(2r-\|D\|)x})$. In particular the squared norm, rather than a signed amplitude, sets the leading power.
+
+For the exterior representation $D=A$ of the base and $P$ projects onto $v\wedge v^\perp$. Set $Q_1=I-vv^\transp$. Directly,
+\[
+       QDa=(Q_1Lv)\wedge u,\qquad
+       (Q_1Lv)_j=-(W_{1j}-W_{2j})/\sqrt2\quad(j\ge4).
+\]
+When all these components vanish, $Q_1Lv=(\sqrt3/2)(W_{13}-W_{23})u$, using centering. Now
+\[
+ QDPDa=(Q_1Lv)\wedge(Q_1Lu),\qquad
+ (Q_1Lu)_j=(2W_{3j}-W_{1j}-W_{2j})/\sqrt6.
+\]
+This proves the two nonzero tests. If $j_*=1,2$ is the first nonzero order and $d_*$ the corresponding coefficient without $(2r)^{-j_*}$, we have
+\begin{equation}
+ K_f(x)\sim (2r)^{-2j_*}\IP{d_*}{e^{-xQDQ}d_*},\qquad
+ \Delta_f(x)\sim6xK_f(x).
+ \label{eq:pref}
+\end{equation}
+For the second equivalent, the spectral split bounds $K_f(t)$ by $C r^{-2j_*}+C e^{-rt}$ on a compact time range. Every convolution with at least two factors is $o(K_f(x))$ at fixed positive $x$. For example, split the double convolution at $x/2$ and integrate the rapid exponential on the shorter gap. For higher orders use the pointwise limit on the interior simplex and $\prod K_f(s_i)\le K_f(x)$. The summable majorant in \eqref{eq:area} permits summing over all orders.
+
+In III, either exchanging sites 1 and 2 is a symmetry of all rates, or every site of the face has identical rates to the exterior. In the former case the entire odd space is invariant. In the latter the external part commutes with the local permutation group, and the internal part preserves its sign space. In either case $a$ evolves with the extra factor $e^{-2rx}$. In every convolution in \eqref{eq:area} the gap lengths sum to $x$, giving the same factor in the full response. For a rapid bond not in the face, $a$ already has a nonzero slow projection before the perturbation. It cannot be odd under an exchange that changes its vertex support, and an exchange disjoint from the face fixes it.
+
+\subsection{Why no other table statistic avoids the loss}
+The upper bounds for $R^*$ on a fixed graph follow from the bounded variable $S^2$ and \eqref{eq:Slambda}. We give two routes to the lower bound. The first covers arbitrary finite base networks. The second will give constants uniform as the network grows.
+
+For any irreducible unitary representation of $\g_n$, the change in the expectation of its character is
+\[
+ 6x\int_0^1\tr\left(\Pi_f e^{-x(2rP+D-6s\Pi_f)}\right)\,\dt s .
+\]
+The sign projector $\Pi_f$ is subordinate to $P$. The norm bounds in \eqref{eq:graph} hold uniformly in $s\in[0,1]$. The heat form on each vector in $\Pi_f$ is $O(r^{-2})$. When the exterior links from 1 and 2 agree, the external part commutes with the exchange of 1 and 2, and internal terms preserve $\Pi_f$. Thus $QD\Pi_f=0$ and the bound improves to $O(r^{-4})$. In III either $P$ or $\Pi_f$ itself is invariant, yielding the exponential. These arguments use adjoints instead of transposes for a complex realization.
+
+The characters span class functions. This follows, for example, by decomposing the regular representation into matrix algebras and taking the center. By \eqref{eq:measurement} every table probability conditional on a permutation is a class function, so every probability change is $O(K_f(x))$. For each permutation accessible under the reference, prescribe a finite word in base swaps that realizes it. The chance to get this word with no further base events is bounded below on the compact positive time interval. Require even fast parity in every gap. Given the word and its $k$ event times, that has probability at least $2^{-(k+1)}$. This factor multiplies the probability of the \emph{prescribed word}. All positive reference table masses therefore have a common lower bound for fixed base. The graph may be disconnected since the argument is on its accessible support. We obtain $\chi^2\le C K_f(x)^2$. Section~\ref{sec:decision} completes the proof of \cref{th:fast}. On the four-site cells used next the same conclusion also follows immediately from \eqref{eq:dsix}.
+
+\block{Physical interpretation}
+A fast exchange erases the difference between its two endpoints. A slow external contrast can record this difference if the two endpoints communicate differently with a fourth site. With one symmetry it takes two couplings to leave the rapid sector. With both routes blocked the only memory left is the parity of rapid exchanges. The two powers are asymptotic. At moderate rates a nominally weaker protection can be stronger.

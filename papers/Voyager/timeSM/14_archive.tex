@@ -1,0 +1,57 @@
+\clearpage
+\section{Compression of recorded grain positions}\label{sec:library}
+\subsection{What constitutes a trial?}
+Mitu and coauthors report trajectories of particles in externally driven dusty plasma \cite{Mitu,MituData}. We ask a limited measurement question. If one samples pairs of positions in the archive at random time separations and retains only a single timing bit with the observed change, how much of its mean relaxation curve can one recover? The spatial configurations are measured. All choices of age, trial independence and timer outputs are imposed digitally. This is an offline benchmark of the reconstruction identities. It cannot establish Markov exchange, a microscopic clock or the lower bounds in nature.
+
+\block{Provenance and scope}
+Use the authors' \ttt{data1.xlsx} and \ttt{data2.xlsx} as $x,y$ respectively following their plotting code. The program \ttt{plasma_io.py} verifies SHA-256 and Git blob identifiers. Exclude the numeric header row. In zero-based column indexing, use the six contiguous blocks starting at $9,18,27,36,46,56$, of sizes $9,9,9,10,10,10$. Keep their common initial complete stretches, containing $362,1424,1001,1336,1129,967$ rows. We call them A--F. Prior to \ttt{TIMER_ARCHIVE.md} these groups had already been used for a spatial registration problem. We kept its original shape and stability screens. This is a new endpoint on familiar inputs, with no claim of independent physical replication. The files are obtained from the source, without redistributing the workbooks.
+
+\block{Constructing the bounded readout}
+Center a snapshot on its centroid and sort its complex coordinates by radius. The two innermost form a pair and the remaining $l$ sites form the outer shell. In a shell with $a$ sites set $Z_a=a^{-1}\sum_j e^{\mathrm i a\theta_j}$ for the polar angles. For $b_*=\operatorname{lcm}(2,l)$ set
+\[
+ W=Z_l^{b_*/l}\overline Z_2^{\,b_*/2}.
+\]
+This expression is unchanged by arbitrary permutations of columns in a frame or a common rotation in that frame. Measured changes after these two perturbations were below $5.1\,10^{-15}$. The readout includes both loss of angular order and relative rotation. It does not determine the permutation of identities.
+
+The prior screen required at least 90\% of frames with maximum inner radius below $.7$ of minimum outer radius and $|Z_2|>.7,|Z_l|>.5$. It also required nonzero $W$, relative phase increments below $.75\pi/b_*$ from the separately unwrapped shell angles, no duplicates, and every tracked displacement below $.30$ of its starting nearest-neighbor separation. A, B, D, E passed. C and F are retained as stresses. No frame-by-frame exclusion is applied. The screen used track identities, but computing $W$ from an accepted or stress film requires no individual tracks.
+
+On a film of $m_F$ frames take a start $i$ uniformly with replacement from $0,\ldots,m_F-257$. Draw independently $T\sim\mathrm{Exp}(s)$ in frame units and set
+\[
+ r=\min(\lfloor T\rfloor,256),\qquad
+ F=\tfrac14|W_i-W_{i+r}|^2\in[0,1].
+\]
+For example in A at $i=0,r=8$, $W_0=.639285-.712511\,\mathrm i$ and $W_8=.904451+.247955\,\mathrm i$ give $F=.248202$. The corresponding lag mean over 106 starts is $.323766$. With $h_r$ denoting the mean at lag $r$, the exact library target is
+\begin{equation}
+ A(s)=(1-e^{-s})\sum_{r=0}^{255} h_r e^{-rs}+h_{256}e^{-256s}.
+ \label{eq:library}
+\end{equation}
+The last term defines a constant continuation by design. No extrapolation about the real motion follows from it.
+
+\subsection{Frozen question and outcome}
+Use $s=du$, $d=2^k/128$, $0\le k\le4$, and $u=1+j/16$, $0\le j\le16$. Estimate each octave separately with 512 or 4096 independent releases (2560 or 20480 total per trial). Keep duplicated boundary rates. In each of 512 replicates compute the largest absolute error over the 85 estimates. The locked question was whether the matched two-step rule gives error at most $.05$ on at least 90\% of replicates in \emph{each} eligible film at the larger budget. No superiority requirement was set.
+
+Define dimensionless exposure by $dT$ and use the three-quarter slow, one-quarter fast program of \cref{sec:power}. L2 uses the full time log with mixture weights, D2 the bit in \cref{eq:invert}. J is the programmable comparator of \cref{eq:compare} and L1 its full log, on an all-slow schedule with three quarters of releases shared with D2. C8 takes equal groups at eight cosine nodes in the octave and uses degree-seven barycentric interpolation. Another anonymous rule linearly interpolates only from the two exposure rates $.5$ and 2. All formulas use raw signed weights. The release counts match while the waiting times differ.
+
+\begin{table}[ht]
+\centering\small
+\caption{Probability of meeting the $.05$ tolerance for D2 and mean largest errors at 4096 releases per octave. Stars mark stress groups. Columns with timings are paired wherever their sampling rates match.}\label{tab:library}
+\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule
+Group & Pass, 512 & Pass, 4096 & L2 & D2 & J & C8 & Linear\\\midrule
+A & .094 & $511/512$ & .0108 & .0249 & .0216 & .0342 & .0265\\
+B & .104 & $512/512$ & .0104 & .0236 & .0218 & .0333 & .0160\\
+C$^*$ & .266 & $512/512$ & .0096 & .0207 & .0191 & .0301 & .0133\\
+D & .605 & $512/512$ & .0060 & .0170 & .0112 & .0266 & .0526\\
+E & .191 & $512/512$ & .0088 & .0235 & .0175 & .0337 & .0487\\
+F$^*$ & .270 & $512/512$ & .0090 & .0213 & .0172 & .0311 & .0318\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The D2 target passed at the planned budget. It failed for every film at the smaller budget. Exact 95\% binomial intervals conditional on the libraries were $[.9892,1]$ for A and $[.9928,1]$ for the other five films to four decimals. Standard errors of the larger-budget D2 means were below $.00031$. These intervals quantify randomized resampling only. The same measured frame may be used repeatedly and is never counted as a new independent plasma experiment.
+
+\block{Controls}
+Constant and rotating synthetic sequences $W_t=1$ and $e^{\mathrm i\pi t/32}$ of length 1024 gave D2 pass counts 512 and 508 at the larger budget. Known 2\% bit flips corrected affinely increased the six D2 mean errors to $.0177$--$.0255$. In a deliberate decoding error we retained the matched formula on data generated using second rate $1.25\lambda$, or one step only. Mean worst errors then ranged from $.0264$ to $.0335$ and from $.1056$ to $.1537$ respectively. Shifting the slow flags by half the slow sample with the programmed settings fixed gave $.0817$--$.1731$. This destroys both association and matching to the schedule. These controls do not estimate the performance of the correctly decoded unequal-step or one-step algorithms. Independent summation and positive quadrature for the matched identity agreed with \cref{eq:library} to $1.5\,10^{-15}$. No pointwise bias check exceeded the declared six standard errors plus $10^{-10}$ where a reference was supplied.
+
+\block{What can change the interpretation?}
+At the slowest rate the weight beyond 256 is $e^{-2}=.1353$. Replacing constant continuation with zero changes the targets by as much as $.0501,.0476,.0386,.0898,.0629,.0440$ in A--F. In A, D and E this can exceed the entire error tolerance. Furthermore the simpler anonymous linear rule beat D2 in B and C even in the initial comparison. These facts prompted the separate, locked control below. The original test demonstrates feasibility at one accuracy. It does not show that the bit is necessary in these records.

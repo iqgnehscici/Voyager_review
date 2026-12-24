@@ -1,0 +1,91 @@
+\pstart
+\section{First comparison and sensitivity to the numerical step}\label{sec:G6}
+
+\subsection{Six prespecified curves on one spatial grid}
+
+The two launch ensembles in the initial rank comparison were propagated to \emph{different} lags. All 800 integrations passed the readiness tests. The maximum recorded drift per particle was less than $1.575\,10^{-4}$ and the largest center-of-mass displacement below $2.92\,10^{-14}$. Both are safety checks on the integration, not error bars for the measured ratios.
+
+\begin{table}[ht]
+\centering\small
+\caption{\label{tab:g6}All G6 decisions plus G6B. Point ratios use every unordered pair of independent launches within each start. Tests use Eq.~\eqref{eq:evalue}. Limits refer to the capped quantity and are rounded outward. Lower limits carry over to the uncapped ratio. $T_{\rm c}$ was tested at 73.2 and $T_{\rm w}$ at 1.65.}
+\begin{tabular}{@{}llrrrr@{}}
+\toprule
+State, score & Alternative & Estimate & Null e-value & Limit at 120 & At 940\\\midrule
+Cold, binary & $\Gamma_{\rm cap}>2$ &4.813&$2.297\,10^{38}$ &$>4.472721$ &$>4.361627$\\
+Cold, smooth & $\Gamma_{\rm cap}>2$ &6.405&$1.969\,10^{52}$ &$>5.933098$ &$>5.778546$\\
+Warm, binary & $\Gamma_{\rm cap}<3.1$ &2.270&$4.514\,10^{4}$ &$<2.663240$ &$<2.815019$\\
+Warm, binary & $\Gamma_{\rm cap}>2$ &2.270&$2.463\,10^{4}$ &$>2.123102$ &$>2.073665$\\
+Cold, relative & $\Gamma_{\rm cap}>2$ &4.895&$4.258\,10^{38}$ &$>4.543549$ &$>4.428574$\\
+Cold, smooth & $\Xi_{\rm cap}>2$ &4.031&$3.994\,10^{29}$ &$>3.748213$ &$>3.656542$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+At the $4^3$ resolution no primary numerator clipped. This need not hold at other scales. For instance $9.76\%$ of the cold binary pairs clipped on eight cells, changing the estimate from $8.033$ to $7.655$. None of the comparisons can be inferred from the fact that the number of marked particles is constant. For exchangeable binary ranks, Eq.~\eqref{eq:rank-iid} predicts $\Gamma\simeq.985$ at 64 cells in both sets.
+
+Both primary binary ratios exceed two. A permutation of exchangeable ranks is a narrower null than independent raw scores with spatially varying distributions. The latter is excluded by Theorem~\ref{thm:disjoint}. The cold ratio additionally exceeds four, excluding all independent disjoint groups of at most two before sorting. The cold smooth lower bound for $\Xi$ excludes every one-step construction from independent inputs each reaching at most \emph{three} raw scores even when the sets overlap. The fact that conditional variance is large in one arithmetic normalization does not imply that the order bound $\Xi$ would cross that same value.
+
+At joint threshold 120 the cold minus warm difference of the two capped binary population ratios exceeds $1.809481$. The change includes temperature, lag and the set of initial structures. The neighborhood diagnostic exceeds its threshold but does not separate correlated displacements from dependence created by the subtraction.
+
+\subsection{Consequences for generated trajectories}
+
+At the G6 cold geometry take $\Xi>3.748213$ and $M=75.719710$. The following bounds use the same confidence event, with no further data selection.
+\begin{center}
+\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Coefficient & Explained share & Shortfall if order matched & At least one error\\
+\midrule
+1 &.7430 &.7332&.5787\\
+1.081444 &.7217&.7114&.5521\\
+2 &.4790&.4664&.3041\\
+3 &.2078&.1996&.1108\\
+\bottomrule
+\end{tabular}
+\end{center}
+Entries are lower bounds truncated down. Column two is the fraction of variance of rank sums accounted for by a conditioning variable in an exact representation, Eq.~\eqref{eq:envelope}. The other columns concern a third party's independent simulator. Column three fixes its order-change budget to the true budget and bounds its shortfall in $\E W$. Column four permits both targets to change and bounds the \emph{larger} relative error by Eq.~\eqref{eq:loss}. Coefficient 1 assumes private inputs. Coefficient $1.081444$ additionally allows each site's own velocity on the sphere of Sec.~\ref{sec:kac}. Coefficients 2 and 3 allow that sphere as well as the corresponding multiplicities. These are necessary requirements for representing fluctuations, without any fitting. A neural network predicting only conditional mean displacements is not a simulator of these two statistics.
+
+\subsection{Changes of resolution and numerical warnings}
+\begin{figure}[!ht]
+\centering\includegraphics[width=\linewidth]{../figures/rank_grid.pdf}
+\caption{\label{fig:grid}G6 diagnostics. (a) Uncapped point ratios across the three initial grids. Cold and warm are measured at the different lags in Table~\ref{tab:g6}. (b) The fractions printed above the teal strips are the contributions of differences of cell totals at $4^3$ in Eq.~\eqref{eq:Hodge}. Gray-blue is the within-cell gradient and the light part the cycle. (c) Changes of capped ratios on halving the dynamic step at that resolution, on just the matched subset at each temperature. The dashed line marks the negative .15 warning.}
+\end{figure}
+
+\begin{table}[ht]
+\centering\small
+\caption{\label{tab:g6grid}All original grid diagnostics. $\Gamma_{\rm b},\Gamma_{\rm s},\Gamma_{\rm r}$ denote binary, smooth and neighborhood-relative scores. Values are point estimates capped at $6k$. Each parenthesis gives the fine-minus-coarse shift on the small matched panel, using the \emph{same subset} on both steps. The formal grid is $B=64$. Warm $\Xi$ was descriptive.}
+\begin{tabular}{@{}llrrrr@{}}
+\toprule
+State & $B$ & $\Gamma_{\rm b}$ & $\Gamma_{\rm s}$ & $\Gamma_{\rm r}$ & $\Xi$\\
+\midrule
+Cold&8   &7.655 ($-.888$)&11.101 ($-1.865$)&7.699 ($+.523$)&7.846 ($-1.375$)\\
+    &64  &4.813 ($-.503$)&6.405 ($-.433$)&4.895 ($-.219$)&4.031 ($-.300$)\\
+    &512 &2.017 ($-.078$)&2.421 ($-.088$)&2.056 ($-.062$)&1.505 ($-.065$)\\
+Warm&8   &2.586 ($-.030$)&3.340 ($+.010$)&2.237 ($+.003$)&2.431 ($+.007$)\\
+    &64  &2.270 ($-.004$)&2.849 ($+.001$)&2.050 ($-.010$)&1.848 ($+.001$)\\
+    &512 &1.510 ($+.000$)&1.730 ($-.001$)&1.446 ($+.005$)&1.109 ($-.000$)\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+At the cold state every 64-cell shift exceeds the prior absolute alert of .15. For example, $\Xi_{\rm cap}$ went from $4.252$ to $3.951$ in the paired panel. These observations triggered G7. The small panel used two initial structures per temperature with only eight matched velocities in each. Neither sensitivity nor insensitivity in that panel can settle the bias of the ensemble mean.
+
+\begin{table}[ht]
+\centering\small
+\caption{\label{tab:Hodge}Three energy accounts on the complete multipartite \emph{comparison} graph, computed before applying $\lambda_\alpha$ and summed over species. Means over G6 starts and pairs. Rounding can prevent exact addition.}
+\begin{tabular}{@{}llrrrr@{}}
+\toprule
+State & Cells & Total $\sum K_\alpha/n_\alpha$ & Cell gradients & Local gradients & Cycles\\\midrule
+Cold&8&784.41&12.81&474.94&296.66\\
+&64&883.10&62.21&486.63&334.26\\
+&512&895.69&210.62&345.93&339.14\\
+Warm&8&829.18&4.83&526.42&297.93\\
+&64&932.91&34.79&562.84&335.28\\
+&512&945.89&185.16&420.75&339.98\\
+\bottomrule
+\end{tabular}
+\end{table}
+Equation~\eqref{eq:Hodge} explains why similar total order changes can coexist with very different regional effects. At 64 cells the cold cell-gradient account is about $7.045\%$ of its total, compared with $3.73\%$ for warm. The cycle fractions are much closer. This comparison uses different lags and has no test of its own. With all multipartite triangles filled, the cycle term is entirely the boundary term when at least three parts are occupied. It is not a measured particle circulation.
+
+\lead{Independent numerical identities}
+For $b=24$ launches, let $j_{uv}$ count how many place particle $u$ later than $v$. Then $j_{uv}(b-j_{uv})$ counts all unordered launch pairs reversing their order. For regional totals $\sum_{i<j}\|Y_i-Y_j\|^2=b\sum_i\|Y_i\|^2-\|\sum_iY_i\|^2$. This alternative reduction, using no inversion sort, reproduced all 32 primary smooth panels exactly at displayed machine precision, covering 179,685,053 eligible particle pairs. Direct Gram eigenvalues gave the same rounded multipliers. We also checked 363 rational examples saturating Eq.~\eqref{eq:envelope}, and 303 rational simulator comparisons satisfying both equalities, 261 with a strictly positive error. This is a computational check by the same research team, not an external proof audit.

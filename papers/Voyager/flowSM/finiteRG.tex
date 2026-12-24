@@ -1,0 +1,114 @@
+\section{A joint scale in time and cell population}\label{sec:imbalance}
+Define $W_{d,N}$ as in $V_d$, restricting to networks of at most $N$ sites and $D$ the \emph{entire} centered pair projector for a partition. It measures how negative the excess of one camera can be. Let $V_{d,N,R}$ instead allow one binary merge with larger-to-smaller cell population ratio at most $R$. It measures how much excess can be \emph{gained} on merging. Both observables are normalized by the rank of $D$. For an arbitrary nested merge decompose into single joins. Their lost projectors sum orthogonally, so the normalized value is a rank-weighted average. This keeps every upper bound that holds for all steps of such a decomposition.
+
+\begin{theorem}[Imbalanced merges]\label{th:imbalance}
+Suppose $T$ has a positive exponential moment, $c_0,c_2>0$, and
+\[
+        c_0c_2<c_1^2,\qquad c_2c_4<c_3^2 .
+\]
+For $N\ge8$, $d\ge2$, $R\ge1$ write $\delta=pd$ and $M_*=\min(R,N)$. For all sufficiently small $\delta$ there exist clock-dependent constants $0<c<C$ such that
+\begin{align}
+ W_{d,N}(p)&\asymp_T p\delta^5,\label{eq:whole}\\
+ V_{d,N,R}(p)&\asymp_T
+ \begin{cases}
+ p\delta^5& M_*\delta\le c,\\
+ p\delta^3& M_*\delta\ge C .
+ \end{cases}\label{eq:imbalance}
+\end{align}
+No limiting constant or transition point in the interval $(c,C)$ is asserted for the supremum. The lower bounds can all be achieved up to constants with connected references.
+\end{theorem}
+The sign criterion is the same for a single excess and for all merges. Their magnitudes near the exponential observation law can differ by two powers of $\delta$. The normalized whole response uses $\binom{K-1}{2}$ components at $K$ cells. A merge from four to three loses only two. Thus the power difference persists even with bounded numbers of reported cells.
+
+\begin{proof}
+\block{A geometric inequality}
+Use the orthonormal site-pair basis. For any unit face vector $u$, let $U=Du$ and $B=\|U\|_2$. We claim
+\begin{equation}
+                  \|U\|_\infty\le\sqrt3\,R' B^2 \label{eq:coherent}
+\end{equation}
+with $R'=1$ for a whole partition, or the actual population ratio for a binary merge. Put $\overline e_J=\one_J/|J|$. For a whole partition, two repeated cell names on the face give $U=0$. With three distinct cell names $I,J,K$ one has $U=(\overline e_I-\overline e_J)\wedge(\overline e_J-\overline e_K)/\sqrt3$ up to sign. Its squared norm is $\frac13\sum_{\rm cyc}1/(|I||J|)$, proving the bound.
+
+Suppose $A_1,A_2$ of sizes $a_1,a_2$ are merged. The lost directions have one leg along their unit contrast $\psi$, with values $\psi_1=\sqrt{a_2/[a_1(a_1+a_2)]}$ and $\psi_2=-\sqrt{a_1/[a_2(a_1+a_2)]}$, and one leg in the retained centered space. If both names occur on the face, its coarse image is zero, reducing to the previous case. With just $A_i,J,K$ present (both $J,K$ outside and distinct),
+\[
+         U=\pm\frac{\psi_i}{\sqrt3}\psi\wedge(\overline e_J-\overline e_K).
+\]
+The ratio $\max|\psi|/|\psi_i|$ is at most $R'$. All other cases give zero, proving \eqref{eq:coherent}. This argument bounds the component of first transport \emph{along the projected face}. Bounds on its full norm can introduce spurious factors for highly disparate exterior cell sizes.
+
+\block{The derivative of the observed response}
+Work first with a connected graph. Let $X=(A-\theta C)/d$, $0\le\theta<1$, on the centered pair sector, and $G=[I+p b(\delta X)]^{-1}$. Then $0<X\le4I$, $0\le G\le I$. For each face $u$ put
+\[
+ t=\delta^{-1}D X^{-1} G u,\quad v_j=(-\delta)^j D X^jG u,\quad
+ E_u=\sum_{j\ge2}8^{-j}\|D X^j G u\|.
+\]
+Differentiating the trace along this path gives exactly
+\begin{equation}
+ \frac{\dt}{\dt\theta}\tr D f_p(dX)
+     =p\delta\sum_u \frac{6g_u}{d}
+       \left(\|t\|^2+\sum_{i,j\ge0}c_{i+j}\langle v_i,v_j\rangle\right).
+ \label{eq:diffhank}
+\end{equation}
+Indeed $\dt(I-G)=G\,\dt[p b(\delta X)]G$. The pole contributes the square of $t$. In the derivative of each power the insertion of $-6g_u uu^\top/d$ at place $i$ leaves $i,j$ powers on either side and the indicated parity. Since $D^2=D$, the trace reduces to the inner product shown. Convergence and the following tail estimates hold for $\delta$ smaller than one sixteenth of a fixed analyticity radius of the regular part of $b$.
+
+Two exact identities follow by multiplying $G u$ first by $G^{-1}$, then by $-\delta X G^{-1}$, and projecting:
+\begin{align}
+ U&=(1+pa)v_0+p t+p\sum_{j\ge1}c_{j-1}v_j,\\
+ -\delta D X u&=(1+pa)v_1-p v_0+p\sum_{j\ge1}c_{j-1}v_{j+1}.\label{eq:Ux}
+\end{align}
+The letter $a$ here denotes the clock coefficient in \eqref{eq:hankb}. In site-pair coordinates the matrix $A/d$ has column sums in absolute value at most four, by product differentiation. For $C/d$ the bound is six because the sum of all active face rates on any edge is at most the reference edge rate. Use the full matrices to evaluate $Xu$, which remains centered. Then
+\[
+ |\langle U,DXu\rangle|=|\langle U,Xu\rangle|\le 30R'B^2 .
+\]
+Write $S=\|t\|^2+\|v_0\|^2+\|v_1\|^2+\delta^4 E_u^2$. In both identities the sum over terms of index at least 2 before multiplication by $p$ is bounded by $C_T\delta^2 E_u$ from geometric coefficient growth. Hence $B^2\le C_T S$. Taking the inner product of the two identities now gives
+\[
+      |\langle v_0,v_1\rangle|\le C_T(R'\delta+p)S.
+\]
+The terms with $\max(i,j)\ge2$ inside \eqref{eq:diffhank} are bounded in magnitude by
+$C_T[(\|v_0\|+\|v_1\|)\delta^2 E_u+\delta^4 E_u^2]$.
+Young's inequality and $c_0,c_2>0$ absorb the mixed terms at small $R'\delta$, leaving a lower bound $-C_T\delta^4 E_u^2$ inside the parentheses. Finally, the triangle inequality for the weighted Euclidean norm over faces gives
+\[
+ \left(\sum_u\tfrac{6g_u}{d}E_u^2\right)^{1/2}
+ \le\sum_{j\ge2}8^{-j}\|D X^j G(C/d)^{1/2}\|_F
+ \le 2\sqrt{r_D}\sum_{j\ge2}2^{-j}.
+\]
+This last step removes every dependence on the number of faces. Integrate up to $\theta=1$ by continuity. Disconnected graphs follow by approximating with connected references (scale old rates down slightly before adding a complete background if the cap is tight). This proves the two small-window upper bounds. For arbitrary ratios \cref{th:higher} gives $O(p\delta^3)$ because the first failure is $l=1,m=2$.
+
+\block{Three cells and a balanced merge}
+Take $k=d/2$, $\xi=pk$ and the eight-site core of the previous construction. For a whole partition take cells $\{1,2\},\{3\},\{4,\ldots,8\}$,
+\[
+  w=(e_1+e_2-2e_3)/\sqrt6,\qquad u_0=(e_1-e_2)/\sqrt2.
+\]
+Make $w$ a $k$-eigenvector. The measured pair line is $w\wedge v$, where $v$ is the unit contrast of $\{1,2,3\}$ versus its complement. The only active face is $w\wedge u_0$ and $u_0^\top v=0$. For an equal-size binary merge use the previous construction with five cells, $C_1,C_2$ singletons, two further singleton cells to merge, and a cell containing $x$ and all remaining sites. In this case $v$ is the contrast of the merged singletons, still orthogonal to $u_0$. The two additional even lost directions are inert. The construction also works for any split of the sites other than $x,C_1,C_2$ between two nonempty cells to be merged when $x$ is its own cell.
+
+In each case set $X=\diag(x_i)$ and $Y=X-\gamma u_0u_0^\top$ as before. Write $G_F=[I+p b(\xi F)]^{-1}$. Choose spectral products $h_i=u_{0i}(G_X v)_i$, and $H_j'=\sum_i x_i^j h_i$, through the equations
+\begin{equation}
+ H_{-1}'=0,\qquad H_1'=\xi(c_3/c_2)H_2',\qquad
+ H_2'=h_*\ne0,\qquad \sum_i h_i/(G_X)_{ii}=0 .\label{eq:smallmom}
+\end{equation}
+Use four distinct nodes and two filler coordinates with zero product. This system remains uniformly invertible at small $\xi$, since subtracting $(p/\xi)$ times the first row from the last gives limiting row 1. Keep $h_*$ sufficiently small and use the same Gram construction. The last constraint gives $H_0'=O(p\xi^2)$, using the full convergent series.
+
+For $z=G_X v$ and $J=p[b(\xi Y)-b(\xi X)]$, the exact scalar response is
+\begin{equation}
+ z^\top J z - z^\top J G_Y J z. \label{eq:2res}
+\end{equation}
+This follows from the inverse identity for $G_X-G_Y$. The second term is subtracted and is nonnegative. The pole difference kills $z$ by $H'_{-1}=0$. Telescoping $Y^{i+1}-X^{i+1}$ shows that the remaining leading terms of $z^\top Jz$ are
+\[
+ \gamma p\big[c_2\xi^3(H'_1)^2-2c_3\xi^4 H'_1 H'_2+c_4\xi^5(H'_2)^2\big]+o(p\xi^5)
+ =\gamma p\xi^5 h_*^2(c_4-c_3^2/c_2)+o(p\xi^5).
+\]
+For clarity, any term containing $H'_0$ is $O(p^2\xi^5)$ or smaller. The change from replacing $u_0^\top Y^i z$ by $H'_i$ is a sum of lower moments times bounded coefficients. At $i=1,2$ it is $O(p\xi^2)$ and $O(\xi)$ respectively. The remaining terms enter with $H'_0$ or $H'_1$. Also $\|Jz\|=O(p\xi^3)$, so the second term of \eqref{eq:2res} is negligible. The strictly negative coefficient gives the two lower bounds, with the stated constant rank factors.
+
+\block{Large imbalances}
+Use \cref{th:higher} with $l=1$, $m=2$, $t_1=c_1/c_0\ne0$, $k=d/2$. Its four-cell construction requires only $O(1/\delta)$ sites and the same order of imbalance. Thus both caps are met for $M_*\delta$ sufficiently large. Weak positive connections are again allowed.
+\end{proof}
+
+\block{Order of limits}
+The raw worst-case responses vanish in both orders of limits. At fixed $d$, let $V_{d,N,\infty}$ have unrestricted ratio. Sending $N$ to infinity first gives exponent $4$ for $\log V/\log p$ as $p\to0$. Sending $p$ to zero first gives exponent $6$ for each fixed $N\ge8$. Keeping the ratio bounded retains exponent $6$ even with arbitrarily many sites. This distinction concerns worst-case devices. It does not imply a power law for a randomly drawn network.
+
+\block{Computations}
+The clock with gaps $9/10,9$ and probabilities $80/81,1/81$ gives
+\[
+ a=-0.1,\quad (c_0,c_1,c_2)=(0.81,1.215,0.61236),\quad
+ c_0c_2-c_1^2=-0.9802134,\quad c_2c_4-c_3^2\simeq-5.77.
+\]
+It was chosen for simple gaps after a rational coefficient screen. For gaps in ratio $1:j$, long-gap probability $1/l$, and mean restored to one, $2714$ of the $7761$ integer pairs $2\le j\le40$, $2\le l\le200$ pass these strict inequalities (\ttt{rg_gap_scan.csv}). This fraction depends on the grid. It does not estimate how common these gaps are in recorded experiments.
+
+The eight-site experiments use $\gamma=0.1$. We set $h_*=1$ temporarily, then divide by ten times the sum of the absolute physical products, so the final sum is $0.1$. The inverse-system limit bounds this normalization away from zero. We use both the three-cell and five-cell partitions, and separately a $1:1$ merge (\ttt{rg_equal.csv}). At $p=1/16$, $k=1$, building all $28$ oriented coordinates directly from transpositions and rotations agrees with the smaller-sector formula to absolute error below $4\,10^{-265}$ in all three examples. At $p=2^{-40}$ the three-cell raw effect for $k=1$ is $-1.7444\,10^{-84}$. This illustrates the asymptotic order and also how little there may be to measure.

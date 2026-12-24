@@ -1,0 +1,7 @@
+PASS: parity, literal decomposition, ties, inversion count, star norms, e-value, inversion, bootstrap algebra, reach ceilings and split inputs.
+N, cells, a1, B_D 2000 27 2.541025215447811 974
+groups, per-cell range, grouped a1, M 190 [5, 9] 2.252888210490311 8.897087390158042
+max group score change after first-shell injection 1.7763568394002505e-15
+N, cells, a1, B_D 1290 16 2.2523527997006036 611
+groups, per-cell range, grouped a1, M 154 [9, 10] 2.029851067370679 9.955320521499509
+max group score change after first-shell injection 1.7763568394002505e-15

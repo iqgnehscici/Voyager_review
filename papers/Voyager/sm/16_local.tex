@@ -1,0 +1,183 @@
+\section{Two local measurements on unknown networks}\label{sec:unknown}
+This section gives constructive alternatives to solving for a large hidden generator. The first requires a second reading at each stored time, with no continuity assumption on the gate. The second uses only the original port. Both give the same limiting local combination of exchange rates.
+
+\subsection{Four snapshots, each with an occupancy bit}
+In addition to the color at 0, record $F_j^*$ saying that $0,1,2$ carry the three distinct colors at time $js$, $j=0,1,2,3$. Missed exits and returns are allowed. The interior rates are as in \cref{sec:filter}. Every permutation touching both regions is a single swap. Arbitrary exterior exchange is allowed in our permutation model. With signed increments $d_j\in\{0,\pm1\}$ and the origin eligible ($F_0^*=1$), form
+\[
+ C_*=\prod_{j=0}^3F_j^*\prod_{j=1}^3 |d_j|,\quad
+ A_*=C_*d_1d_2,\quad B_*=C_*d_1d_3,\quad
+ U_*=-\tfrac12(A_*+B_*).
+\]
+Let $d$ cap the sum of clock rates moving any one site, equivalently the maximum weighted degree of the reference.
+
+\begin{proposition}[A pointwise cubic signal]\label{prop:flash}
+For every hidden initial coloring with $F_0^*=1$ the conditional expectations satisfy
+\begin{equation}
+ \E_x(C_*,A_*,B_*,U_*)=8w^3s^3
+ (1,-e^2,e^2(1-\rho),e^2\rho/2)+O((ds)^4).
+ \label{eq:flash}
+\end{equation}
+In particular the last coefficient is $\theta=4w^2e^2 r$.
+\end{proposition}
+\begin{proof}
+A color change at the port is required in each gap. The number of events touching the three sites is Poisson with rate at most $3d$. With exactly one such event per gap, a cut swap changing the port loses the three-color occupancy. The only contributors are therefore internal swaps at 0 and rotations. Their combined rate is $2w$. Let $\sigma$ be the sign of the order before a contributor and $\sigma'$ its sign afterwards, orienting the sign to make $\E[d_j\mid\sigma]=e\sigma$. The two rotation senses are equally likely. Then
+\[
+ \E[d_j\sigma'\mid\sigma]=-e,\qquad
+ \E[\sigma'\mid\sigma]=-(1-\rho)\sigma .
+\]
+The first identity gives the adjacent product with the next mean direction, and one further sign propagation gives the separated product. Four or more events have total probability $O((ds)^4)$, uniformly over the exterior. The exponential factor for precisely three events contributes at the same order.
+\end{proof}
+At $e\ne0$ the cubic coefficients of $C_*,A_*,B_*$ separately recover $w$, $e^2$ and $r=w(1+B_*/A_*)$, where the ratio uses coefficients of expectations. This inversion is ill conditioned when the incident rates are close.
+
+\subsection{Uniform control without an exterior mixing estimate}
+Use a grid of spacing $h$. For each of the first $n_*$ eligible origins take the linear combination
+\begin{equation}
+ Z_m=\sum_{j=1}^m b_j\,\frac{U_*(j^2h)}{(j^2h)^3},\qquad
+ b_j=\frac{2(-1)^{j-1}(m!)^2}{(m-j)!(m+j)!}.
+\end{equation}
+Here $U_*(s)$ uses just four frames starting at the designated origin. Record $3m^2$ extra steps after the last origin. Let $\widehat\theta$ be the mean of these $Z_m$.
+\begin{proposition}[Conditional error]\label{prop:eligible}
+On a finite irreducible sector with eligible states and $D=36d$,
+\begin{equation}
+ \|\widehat\theta-\theta\|_{L^2}\le
+ \frac{D^3(Dh)^m(m!)^2}{(m+3)!}
+ +\frac{\pi^2 d^{3/2}}{\sqrt{3 n_* h^3}} .
+ \label{eq:uniformgrid}
+\end{equation}
+Here $\pi$ denotes the circle constant. With the equilibrium conditional distribution at the first eligible origin, expected duration from there is at most $n_*h/p_*+3m^2h$, where $p_*=\Prb_{\rm eq}(F_0^*=1)$.
+\end{proposition}
+\begin{proof}
+For the mean $u_x(s)=\E_x U_*(s)$ we have $|u_x^{(k)}(s)|\le D^k$. Pull the readings back to time zero through the permutations. The last frame tracks three sites. Joining the third frame then the second tracks at most six and nine sites on the preceding gaps. The generator moving $q$ sites has absolute row sum at most $2qd$. One can keep all tracked indices with repetitions and evaluate the bounded function of the four tuples at the initial word. The tuple recursions have stochastic propagators and deterministic joining maps of norm one. Differentiating each gap and using the multinomial theorem gives $(2(3+6+9)d)^k$. No bound on the total event rate of the graph was used.
+
+Extend $u_x(s)/s^3$ to zero by \cref{eq:flash}. Taylor's integral remainder bounds its $m$th derivative by
+$\frac12 D^{m+3}\int_0^1(1-z)^2z^m\,dz=m!D^{m+3}/(m+3)!$.
+The $b_j$ are the Lagrange weights at zero for nodes $j^2h$. Multiplying the derivative bound by $h^m(m!)^2/m!$ proves the uniform conditional bias bound.
+
+Subtract from each $U_*$ its mean given the entire hidden history up to its origin. Conditional second moment before scaling is at most $(d j^2h)^3$ since a port event is needed in each of three disjoint gaps. Split the eligible indices into $3j^2$ residue classes. Within each class the previous word ends by the next origin and the centered terms are martingale differences. Summing variances in each class and using Cauchy--Schwarz across classes gives $L^2$ norm at most $\sqrt3\,d^{3/2}/(j^2\sqrt{n_* h^3})$ for this rescaled mean. Use $|b_j|\le2$ and $\sum_{j\ge1}j^{-2}=\pi^2/6$. The bound also holds when classes are empty. The expected time follows from the stationary mean return interval $1/p_*$ in grid steps, obtained by counting the steps between successive eligible times in a long stationary run. Starting at the first hit from an arbitrary state can add a large cost.
+\end{proof}
+
+With fixed $d$ and positive lower bounds $w_0\le w$, $e_0\le |e|$, testing $r=0$ against $r\ge r_0$ requires separation $\theta_0=4w_0^2e_0^2r_0$. Take $m$ of order $\log(d^3/\theta_0)$, $h=1/(2Dm)$ and $n_*$ of order $d^3/(\theta_0^2h^3)$ with sufficiently large constants. The first term in \cref{eq:uniformgrid} is at most $D^3 2^{-m}$ since $m!\le m^m$. A threshold at $\theta_0/2$ then achieves any fixed positive error tolerance by the second-moment inequality. The expected physical duration in these fixed rate units is
+$O(r_0^{-2}\log^2(d/r_0)/p_*)$.
+A multiple of the expectation bounds a deterministic budget with a chosen additional error, by Markov's inequality. Conversely the full continuous cell record for $\{0\},\{1,2\},\mathrm{exterior}$ determines both readings. The repeated-cell lower bound in \cref{thm:time} already gives $\Omega(r_0^{-2})$ on a fixed example. One may take the closed three-color triangle, always eligible.
+
+\block{Fixed size, unknown rates}
+If a finite bound on network size is available, a much worse constant permits an exact quadratic order even at fixed $h$. At simultaneous gap $s$, the conditional expectation from any mixture of eligible starts for the same symmetric generator is a sum of at most $M^3$ exponentials if the number of states is at most $M$. Diagonalize the three propagators. The coefficients can have either sign. The nodes at spacing $h$ lie in $[e^{-3hB},1]$ for a known generator norm cap $B$. On the union of the nodes of two such sums interpolate $f(z)=(\log z)^3/(6h^3)$ by a polynomial of degree at most $2M^3-1$. Newton's divided differences of order $j$ are bounded by $\sup|f^{(j)}|/j!$ on this compact interval. Expanding the Newton basis costs at most $2^j$ in coefficient norm. Thus the difference of cubic coefficients is bounded by a fixed constant times the largest discrepancy at lags $0,h,\ldots,(2M^3-1)h$, even at unknown node collisions. This linear bound is on differences of two moment vectors, with the polynomial used only in the proof.
+
+The same eligible origins at every lag give a common random mixture of starting states for the conditional averages. The preceding martingale argument bounds all empirical discrepancies from these averages by $O_{L^2}(n_*^{-1/2})$ at finitely many lags. Fit the closest admissible moment vector, or one within $n_*^{-1/2}$ of the infimum, and apply the difference bound. This proves sufficiency at order $r_0^{-2}$ in eligible samples. The constants make this interpolation argument unsuitable as a laboratory algorithm.
+
+\subsection{A small-gap correction for the stationary snapshot rule}
+Start in stationarity. Put $E_*=\{\prod_j F_j^*=1\}$, without requiring uninterrupted residence. All means in this paragraph condition on $E_*$. Let $a=1-\tfrac32\Prb(d_1\ne0\mid E_*)$, $B_a(d)=1-a+\tfrac32a|d|$, $X=\E[d_1d_2\mid E_*]$. Define
+\begin{equation}
+ R_*=-\E[d_1B_a(d_2)d_3\mid E_*]+\tfrac34 X^2 .
+\end{equation}
+The leading term is $12w^3e^2\rho s^3$. Indeed the contributions with and without a required middle change have coefficients given by \cref{eq:flash} and the adjacent two-contributor argument, using $1-a=3ws+O(s^2)$. Under pure swaps $R_*=O((ds)^5)$, two orders beyond the nominal cubic signal.
+
+To see the improved null cancellation, compare probabilities of products requiring a port change in $j$ specified gaps, $1\le j\le3$, with a closed trimer. The functions here are unchanged by renaming the colors. One cut event alone in the entire sequence can survive all four flags only when it preserves the local color. Given internal and exterior clocks its averaged matching probability is $1/3$. This follows by averaging the uniform initial order and remains true after any fixed permutations. Consequently the zero- and one-cut histories multiply the closed numerator by the common factor $e^{-3sS}(1+sS)$, also present in the denominator, up to an additional denominator term $O((ds)^2)$. Here $S$ is total cut weight.
+
+With at least two cut events, a contribution of order $s^{j+1}$ or lower requires two cuts in one required gap and exactly one internal change in every other required gap. Indeed, a single cut in a gap with no other local event cannot supply a change while restoring the flag. Two cuts restoring distinct colors and changing the port can only transpose two internal colors. Average their ordered occurrence over the exterior permutations and uniform initial order. This produces nonnegative weights $O((ds)^2)$ on transpositions, the same in each gap. To verify independence from the other required internal swaps, condition on those permutation clocks. The order immediately before the two cuts remains uniform. A fixed effective transposition inserted between the other clocks gives a renaming-invariant product independent of this order. Changes in the corresponding holding probabilities for gaps with no required change affect the result only at order $s^{j+2}$. Thus adding the effective weights divided by $s$ to the closed pair rates accounts for the entire correction, with remainder $O((ds)^{j+2})$. A Poisson bound on all local events gives the same remainder uniformly for arbitrary exterior clocks.
+
+In the resulting reference triangle the closed identity gives $R_*=0$ for all pair rates. The residual errors in $a$, a product with two changes and a product with three changes are respectively of orders $s^3,s^4,s^5$. Since $X=O(s^2)$ and $1-a=O(s)$ they enter $R_*$ at order $s^5$ as claimed. This argument uses stationary ordering and the pointwise camera. It gives no exact finite-gap null for a general exterior.
+\subsection{One color at one port, with no occupancy bit}
+We now allow rotations on \emph{all} triangles. Write $r_\Delta=2g_\Delta$,
+$r_{\rm edge}=\max_f\sum_{\Delta\supset f}r_\Delta$ with $f$ a bond, and
+$D_2=A-H$ as in \cref{eq:hodge}. Set $b=e_0-\one/N$, $x=b\wedge Lb$ and
+\begin{equation}
+ \theta_0^{\rm net}=\sum_{\Delta=\{0,i,j\}} r_\Delta(w_{0i}-w_{0j})^2
+                   =x^\top D_2 x .
+ \label{eq:netlocal}
+\end{equation}
+The equality follows by expanding $\langle u_\Delta,x\rangle$. The centering term pairs to zero with every triangle. Each remaining amplitude is a signed difference of the incident weights divided by $\sqrt3$. With only one active triangle this gives exactly $4w^2 e^2r$, as in \cref{eq:flash}. In the four-time identity \cref{eq:four}, $z_s=-sx+O(s^2)$, and the difference of the two middle propagators is $sD_2+O(s^2)$. Hence \cref{eq:netlocal} is the cubic coefficient of $3[C(s,s,s)-C_{\rm pair}(s,s,s)]/p$. This experiment does not condition on occupancy. Symmetric local pairs and distant triangles do not enter the coefficient. They can affect higher orders.
+
+\begin{theorem}[A finite grid with a size-independent error bound]\label{thm:finiteport}
+For $h>0$ define
+\begin{align}
+ \Psi_m(X)&=h^{-1}\sum_{j=1}^m (I-e^{-hX})^j/j,\qquad
+ x_m=b\wedge\Psi_m(L)b,\nonumber\\
+ J_m&=x_m^\top[\Psi_m(A)-\Psi_m(H)]x_m,\qquad
+ q_i=1-e^{-idh}.
+\end{align}
+Only two- and four-reading moments in a span $3mh$ are needed for $J_m$ when the counts are known. It vanishes exactly in the pure-swap model. Moreover
+\begin{equation}
+ |J_m-\theta_0^{\rm net}|
+ \le 3 r_{\rm edge}\|x\|^2
+       \left(2q_2^m+\frac{q_4^m}{1-q_4}\right),\qquad \|x\|\le d.
+ \label{eq:netbound}
+\end{equation}
+If $\theta_0^{\rm net}\ge\beta d^2 r_{\rm edge}>0$, a finite $m$ depending only on $\beta,dh$ ensures $J_m\ge\theta_0^{\rm net}/2$. The statement includes families with extensive total rotation rate.
+\end{theorem}
+\begin{proof}
+The coefficient on $e^{-ihX}$ for $1\le i\le m$ (integer $i$) is
+$a_i=(-1)^i\binom mi/(ih)$ by summing the binomial coefficients. Constant terms vanish in $b\wedge b$ and in the difference. Thus
+\[
+ J_m=-\frac3p \sum_{i,j,k=1}^m a_i a_j a_k
+       [C(ih,jh,kh)-C_{\rm pair}(ih,jh,kh)] .
+\]
+The pair prediction uses $g(v)=\E[F(0)F(v)]/c_F$. This proves the moment claim.
+
+We have $0\le H\le A\le 4d I$ because $0\le L\le2dI$. On pair arrays,
+$3\sum_\Delta r_\Delta\langle u_\Delta,v\rangle^2\le 3r_{\rm edge}\|v\|^2$
+by bounding the square of the sum of three entries. Duhamel's formula gives
+$\|e^{-hH}-e^{-hA}\|\le h\|D_2\|$. Telescope the difference of powers in the logarithmic series. Each term after order $m$ is bounded by $q_4^{j-1}\|D_2\|$ including its $1/(jh)$ factor, even though the matrices need not commute. Hence the missing difference is bounded by $q_4^m\|D_2\|/(1-q_4)$.
+
+In an eigenbasis of $L$, the coordinates of $x$ are
+$b_i b_j(\lambda_j-\lambda_i)$ and those of $x_m$ replace $\lambda$ by $\Psi_m(\lambda)$. Since $\Psi'_m(v)=1-(1-e^{-hv})^m$, we have $\|x_m\|\le\|x\|$ and $\|x_m-x\|\le q_2^m\|x\|$. The vector $x$ is the centered projection of $e_0\wedge Le_0$, whose squared norm is $\sum_i w_{0i}^2\le d^2$. Bound the two vector errors separately to obtain \cref{eq:netbound}.
+\end{proof}
+
+\block{Cancellation without knowing the number of particles}
+Let $G_F(s)=\E[F(0)F(s)]$ and write
+\[
+ D_F(u,v,z)=G_F(v)G_F(u+v+z)-G_F(v+u)G_F(v+z).
+\]
+At each middle index $j=0,\ldots,m$, sum $C(ih,jh,kh)$ and $D_F(ih,jh,kh)$ over $1\le i,k\le m$ with weights $a_i a_k$ and denote the results by $c_m(j)$ and $d_m(j)$, respectively. The middle gap zero uses a repeated time. By \cref{eq:four},
+\begin{align}
+ c_m(j)&=(p/3)x_m^\top e^{-jhH}x_m,\qquad
+ d_m(j)=c_F^2 x_m^\top e^{-jhA}x_m,\nonumber\\
+ \sum_{j=1}^m a_j [c_m(0)d_m(j)-d_m(0)c_m(j)]
+   &=(p/3)c_F^2\|x_m\|^2 J_m .
+ \label{eq:nocal}
+\end{align}
+Thus no division by a small determinant or knowledge of $p,c_F,N$ is required for a test. Center the two contrasts at their equilibrium means, estimated from the same record if necessary. Under the local fraction condition, $\|x_m\|\ge(1-q_2^m)\|x\|$ and $\|x\|^2\ge\beta d^2/3$. With positive lower bounds on the three fractions, a fixed positive rate scale and fixed $h,m$ as in the theorem, this signed polynomial has separation at least a constant times $r_{\rm edge}$. A stationary chain with a positive uniform relaxation gap gives variance $O(1/T)$ for each bounded input moment by summing covariances outside their fixed overlap. The polynomial is Lipschitz on this bounded set. One can therefore test at time $O(r_{\rm edge}^{-2})$, with a matching fixed-graph obstruction in \cref{thm:time}. Independent equilibrium windows give the same order in sample number. The gap assumption belongs to this sampling claim only.
+
+The conditioning of this construction matters. The absolute weight sum in one factor is of order $2^m/(mh)$ at large $m$, by splitting the binomial sum near $m/2$. Three factors amplify moment errors. Even modest order can be numerically or statistically costly. Also, no positive conclusion about a \emph{particular} low $m$ follows when the right side of \cref{eq:netbound} is large. The exact population cancellation at the null does not give uniform type-I control for a plug-in decision rule.
+\subsection{Tests at a finite cadence}
+\block{Deterministic checks}
+We used two successive plans, \ttt{FLASH.md} and \ttt{GRAPH.md}. The latter was frozen after the former's population checks. No measured movies enter these experiments. In \ttt{flash.py} we compose masked off-diagonal generators at every eligible starting state on the closed triangle, the ten small-graph configurations in the residence tests, and one symmetric setting, each at two gross rates. Over 24 rows the largest discrepancy in the cubic coefficient is $1.78\times10^{-15}$ or less. For each row we use $h=1/512,1/128,1/64,1/32,.05,.10,.2,.4$ and $m=1,2,3,4,6$. All 960 comparisons meet the bias bound of \cref{eq:uniformgrid}. It is very conservative. In four null controls the largest magnitude through fourth order in $R_*$ is $2.14\times10^{-14}$ or less. The fifth coefficients are $.18625,-.68035,-1.035625,.150722\ldots$. We also check all sampled internal order paths of three gaps at $.1,.35,1$ under continuous survival on the ten open settings at both gross rates. The largest violation of the joint-mass bounds in \cref{eq:window} is below $5\times10^{-17}$.
+
+For the ungated rule \ttt{gridsign.py} tests all 906 connected supports with a triangle in the NetworkX atlas through seven vertices. For each we compare unit weights to a second assignment. It gives edge $i<j$ weight $.6+.1[(7i+3j+ij)\bmod11]$. In each case activate either the first triangle in lexicographic order at $r=.6$ or every triangle at $.6$ divided by the largest number on any edge. Observe the first vertex of the first triangle. Include the seven hosts below, for 3631 cases. The direct edge sum and pair quadratic form agree within $1.2\times10^{-15}$, with 1813 vanishing signals at tolerance $10^{-10}$. We check $h=.03,.1,.4$ and $m=1,2,4,8,16,32$, using $1,2,4$ at 300 sites. Symmetric spectral evaluation, or sparse exponential actions for the large host, gives 65349 tests. Maximum excess over \cref{eq:netbound} is $2.11\times10^{-13}$ or less. In 10862 cases $J_m<-10^{-9}$. The lower-sign guarantee requires the separation in the theorem.
+
+For the small graphs through six sites we also compute literal equilibrium moments on color counts $(1,1,N-2)$ up to $m=4$ and, through four sites, to $m=32$. The largest discrepancy from the operator calculation among the 4176 comparisons is below $3.8\times10^{-9}$ for $m\le4$. It grows to $2.8\times10^{-7},.0259,2.61\times10^{11}$ at $8,16,32$, respectively, in double precision. Repeating all 144 cases at these last orders with 92 decimal digits in \ttt{sign_precision.py} gives a largest discrepancy below $2\times10^{-15}$. This resolves roundoff only. Extra arithmetic precision does not restore the precision of a sampled moment.
+
+\block{Independent finite movies}
+We set $w=1,\eta=.55,e=.6,r=.6$ under the alternative unless varied, with $r=0$ under the null. There are equal counts of the three colors. A has 12 sites with a nine-site exterior ring with a chord and one port cut at $.8$. B has 36 sites and a dense random exterior with cut row totals $.55,.25,.4$. We fix this graph once at seed 4011. C has 300 sites in all, including nine weakly coupled 33-site groups and three cuts of weights $.17,.37,.16$. D raises the cut of A to 6, E sets $e=.2$ on B, F sets $e=0$ on A, and G sets $r=.2$ on B. Full weight recipes appear in \ttt{GRAPH.md} and \ttt{graph_trials.py}.
+
+We simulate all Poisson events for 256 independent uniform starts under each mechanism on each host. There are 3584 movies, each with $2^{20}$ gaps of $.05$. All comparisons use identical movies at steps $s=.05,.10,.20$. Divide each grid into 32 batches of origins, omitting the last 48 of each batch for all rules. Estimate the standard error by deleting one batch in turn. Declare a positive above $\Phi^{-1}(.90)$ times that error. The cutoff specifies a practical rule, without a guarantee of exact size. Denominator failures would count as null decisions. None occurred.
+\begin{enumerate}
+\item The primary rule uses $R=R_*/(3s^3)$. A diagnostic uses $[4R(s)-R(2s)]/3$. The two raw controls use $U_*/s^3$ and $Z_4$, averaged over eligible starts.
+\item The port-only controls use $J_1$, $J_2$ and the cross product in \cref{eq:nocal} at $m=1$. In these balanced samples
+\[
+ g(s)=\frac{\Prb(\text{same color after }s)-1/3}{1-(N/3-1)/(N-1)} .
+\]
+Indeed the initial and final individuals either coincide or are sampled without replacement. Each chronological signed product of outer changes averages to $-9C$ by the two-dimensional centered indicator identity. Thus $3C/p$ is the negative mean product divided by $3p$. The first two rules use $N$ and the color counts. In the cross product positive scales cancel from the decision.
+\end{enumerate}
+The recorded summaries \ttt{graph_metrics.csv} include duty, usable fraction, estimates, empirical spreads and batch error estimates. In \ttt{graph_risk.csv} and \ttt{graph_paired.csv} the reported standard errors of error probabilities instead come from independent movies, stratified by host and truth. For a difference we first difference the two error indicators in each movie. Combine strata with equal weight and add independent variances.
+\begin{table}[ht]
+\centering\small
+\caption{Three primary hosts at the registered $s=.10$, 768 movies per mechanism. Parentheses give one across-movie standard error for the balanced risk.}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Rule & False positive & Miss & Risk (SE)\\\midrule
+Port and bit $R$ & .0964 & .0378 & .0671 (.0063)\\
+Two-gap extrapolation of $R$ & .0938 & .0599 & .0768 (.0068)\\
+Raw cubic $U_*/s^3$ & .3802 & .0065 & .1934 (.0089)\\
+Four-stride extrapolation $Z_4$ & .3307 & .0117 & .1712 (.0087)\\
+Port $J_1$ & .0977 & .5703 & .3340 (.0104)\\
+Port $J_2$ & .1003 & .8125 & .4564 (.0089)\\
+Port cross product & .1029 & .6680 & .3854 (.0101)\\
+\bottomrule
+\end{tabular}
+\end{table}
+All three prespecified conditions pass. The mean false positive fraction of $R$ is $.09635\le.15$, its risk plus two standard errors is $.07974<.20$, and its risk minus that of $J_1$ plus two paired standard errors is $-.24381<-.04$. The comparison spends an extra sensor bit and concerns these rules only. The raw cubic tests have excessive false positives. The primary rule's pooled risks at $.05$ and $.20$ are $.1296$ and $.0684$. At $.10$ its risks on D through G are $.1543,.4629,.4980,.3809$. The strong-cut case retains some power, while low contrast, symmetry and weak activity are difficult. No finite-record guarantee follows for these stresses from a cubic asymptotic or an exact population zero.
+\begin{figure}[ht]
+\centering\figfile{open_records}
+\caption{Two selection protocols. (a) Complete visits triggered on entry in a four-site pure-swap system. The duration irregularity diagnoses selection, but does not fix its sign. (b) Discrete snapshots with missed intermediate exits allowed. Equal-prior errors at spacing $.10$ for $J_1$ and $R$ with twice the across-movie standard error. Shading marks the prespecified primary hosts. The horizontal dashed line is chance.}
+\end{figure}

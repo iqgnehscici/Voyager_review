@@ -1,0 +1,78 @@
+\section{Which triangles admit opposite readings at every fixed delay?}\label{fl:ports}
+\subsection{Freedom to design the spatial profiles}
+A hard partition may suppress an exchange at one lag but reveal it at another. For a different experimental resource we can give an exact graph-local criterion. On resolved endpoints choose any two centered orthonormal site profiles $x,y$, and record $x^\top P_t x+y^\top P_t y$. Its variance change equals the quadratic form of $D(t)=e^{-tH}-e^{-tA}$ on the unit vector $z=x\wedge y$ by S1. The squared imbalance $(x^\top P_t y-y^\top P_t x)^2$ has the same change in its mean. Such a detector can use three nonnegative soft channels. For centered orthonormal $v,w$ on three labels put
+\[
+ B_{i\alpha}=1/3+\xi(x_i v_\alpha+y_i w_\alpha),\qquad 0<\xi\le1/3 .
+\]
+Cauchy--Schwarz gives nonnegativity. Each row sums to one and all column masses agree. Then $\tr B^\top P_t B=N/3+\xi^2(x^\top P_t x+y^\top P_t y)$. The variance contrast is multiplied by $\xi^4$. These are deterministic spatial weights. Randomly repainting particles or demanding hard contiguous cells changes the question.
+
+\begin{theorem}[A single active triangle]
+Fix any positive delay $t$ and any positive admissible strength $g$ on just one face. All such detectors give nonnegative excess if the three vertices have identical rates to each individual outside vertex. Otherwise two detectors give strictly opposite signs. They can share one profile. The second profiles may depend on $t$ and $g$.
+\end{theorem}
+\begin{proof}
+Write $\gamma=6g$ and $u$ for the unit centered area of the face. $H=A-\gamma uu^\top$. The vector $u$ is an eigenvector of $A$ precisely when the centered plane of the three vertices is invariant under $L$. The leakage terms in the additive lift of the wedge of an orthonormal basis are orthogonal. Off-face rows of $L$ give exactly the equalities stated in the theorem. In this case $H$ commutes with $A$ and $D(t)\succeq0$.
+
+Otherwise take an orthonormal eigenbasis of the centered single-tracer generator. Form the pair basis by wedging those vectors. Let $x_1<\cdots<x_m$ be the distinct frequencies with nonzero mass in $u$, with $m\ge2$. Choose an individual basis pair $e$ at $x_1$ with nonzero coefficient. Some pair $f$ at a higher $x_j$ with nonzero coefficient shares one index with $e$. Indeed, if a higher nonzero pair is disjoint, the two-by-two minors of the two columns spanning the face plane obey
+$u_{ab}u_{cd}=u_{ac}u_{bd}-u_{ad}u_{bc}$ for distinct indices in oriented notation. One cross product must be nonzero. The two new frequencies sum to the original sum, larger than $2x_1$, so one suffices. Every unit vector in $\mathrm{span}\{e,f\}$ is therefore an admissible detector sharing one profile.
+
+We prove that the compression of $D(t)$ to these two coordinates has negative determinant. Restrict first to the cyclic space of $u$ for the eigenvalues of $H$. Its perturbed frequencies satisfy
+\[
+ 0\le h_1<x_1<h_2<x_2<\cdots<h_m<x_m.
+\]
+This follows from $1-\gamma\sum_i m_i/(x_i-h)=0$ with strictly positive spectral masses $m_i$, and $H\succeq0$. Orthogonal degeneracies cancel in the difference of resolvents. For $a,b\in\{1,j\}$ let $\eta_a$ be the nonzero coefficient of the \emph{chosen} pair at that level. Rank-one inversion gives
+\[
+ \widehat D_{ab}(s)/(\gamma\eta_a\eta_b)
+ =\frac{\prod_l(s+x_l)}{(s+x_a)(s+x_b)\prod_l(s+h_l)}.
+\]
+Define $F$ by its Laplace transform
+\[
+ \widehat F(s)=
+ \frac{\prod_{l\ne1,j}(s+x_l)}{(s+x_1)(s+x_j)\prod_l(s+h_l)}.
+\]
+It has order $s^{-4}$ at infinity, so $F(0)=F'(0)=0$. The two diagonal entries after scaling are $(\partial_t+x_j)^2F$ and $(\partial_t+x_1)^2F$, the off-diagonal entry $(\partial_t+x_1)(\partial_t+x_j)F$. Their determinant is $(x_j-x_1)^2(FF''-F'^2)$.
+
+For strict log concavity let
+\[
+ \widehat K(s)=\prod_{l\ne1,j}(s+x_l)\Big/\prod_{l\ge2}(s+h_l).
+\]
+Counting signs at poles gives positive residues for $2\le l\le j$ and negative ones for $l>j$. Their sum is one by the asymptote at infinity. Thus $k(t)=e^{h_1t}K(t)>0$, since the negative weights decay faster. In $k'$ the negative terms decay more slowly than the positive ones. If $k'(t)>0$, then $k'(r)>0$ for all $0\le r\le t$, and multiplying each term by the negative of its decay rate gives $k''(r)<0$. Hence $J(t)=\int_0^t k(r)\,\dt r$ satisfies $JJ''<J'^2$. This is immediate for $k'\le0$, and otherwise
+$k'(t)J(t)\le\int_0^t k'k=(k(t)^2-1)/2<k(t)^2$.
+
+Multiply $J$ by $e^{-h_1 t}$ and convolve successively with $e^{-x_1 t}$ and $e^{-x_j t}$ on the positive half-line to obtain $F$. Each convolution preserves strictly negative second derivative of the logarithm. Indeed for $b=e^{ct}f$ with strictly decreasing $b'/b$ one has $b'(t)\int_0^t b<b(t)\int_0^t b'\le b(t)^2$. This proves the required negative determinant. The two eigenvectors of the compression give opposite signs.
+\end{proof}
+
+The plane of pair detectors can be fixed from $L$ and the candidate face before $g,t$ are known. Three readings in that plane recover the compression by polarization. For a connected graph with at least four vertices there exists a face with this property unless the graph is triangle free or is a uniformly weighted clique. If every face has identical external rates, every outside neighbor of a triangle joins all three vertices. Any larger clique can be extended the same way using its triples. Connectivity then forces completeness. For any vertex, triples of other vertices force equality of all incident rates.
+
+\subsection{Design and a finite precision certificate}
+For all connected unweighted graphs on $4,5,6$ labeled vertices containing marked triangle $012$, \ttt{ports_census.py} tests $g=.25,.75,1$ and $t=.05,.5,2$. There are $1,4,38$ hosts with equal external rates and $6,108,3672$ without. No sign classification failed in the $34\,461$ numerical checks (\ttt{ports_summary.csv}). The test uses the smallest occupied frequency and a higher shared coordinate as in the proof. These computations illustrate the theorem, independently of its analytic proof.
+
+An exploratory sweep of $9\,153$ rate-delay pairs on a triangle with a pendant edge led to a fixed design. Set $w_{01}=w_{02}=w_{12}=1$, $w_{03}=a$, all others zero. Choose
+\[
+ x=(0,1,-1,0)^\top/\sqrt2,\quad y_-=(4,1,1,-6)^\top/\sqrt{54},\quad
+ y_+=(-7,5,5,-3)^\top/\sqrt{108}.
+\]
+Use one $y$ at a time. In the pair basis formed by $x$ wedged with $(1,1,1,-3)^\top/\sqrt{12}$ and $-(2,-1,-1,0)^\top/\sqrt6$, the two detectors have coordinates $(\sqrt8,-1)^\top/3$ and $(1,\sqrt8)^\top/3$. The block of $H$ is
+\[
+ H=\begin{pmatrix}3+4a/3&-\sqrt8\,a/3\\-\sqrt8\,a/3&6+2a/3-6g\end{pmatrix}.
+\]
+Set $g=0$ for $A$. At $(a,t,g)=(4,.30,1)$ their responses are $-.01136720649$ and $+.58119052713$ to display precision. Signs hold uniformly over $3\le a\le5$, $.24\le t\le.36$, $0<g\le1$.
+
+Here are details of the certificate in \ttt{ports_box.py}. Expand $D(t)$ through degree $d=28$ in $t$, cancel the constant in $g$ and divide by $g$. The monomial matrix recursion simply applies the displayed block with the first coordinate in units of $\sqrt2$. This leaves rational coefficients after the final inner product. Map all three variables affinely to the unit interval. For a polynomial of degree at most $d$, the change from powers to Bernstein coefficients uses matrix entries $\binom ij/\binom dj$ for $j\le i$. Use degrees $d,d,d-1$ for time, strength $a$ and $g$. Convexity bounds the polynomial by its smallest and largest coefficients. The remainder is at most $6t[(6+2a_{\max})t]^d/d!$. Indeed
+\[
+ D(t)/g=t\int_0^1 e^{-t(1-v)H}(6uu^\top)e^{-tvA}\,\dt v.
+\]
+Differentiate the integrand $d$ times and bound the exponentials by one. The product rule gives $6[(1-v)\|H\|+v\|A\|]^d$, with both norms bounded by $6+2a_{\max}$. Taylor's bound now applies. The table \ttt{ports_box.csv} records twice the endpoint values of $a$ and one hundred times the endpoint values of $t$. Even bounding all absolute tails by an extra factor $(1-(6+2a_{\max})t/(d+1))^{-1}$ gives an upper bound below $-.00187$ for the first directional response divided by $g$, and a lower bound above $.20714$ for the second. The 672 other checks in \ttt{ports_fixed.csv} compare full 24-state permutation calculations and the two-coordinate formula, including exponential controls, within $4\,10^{-13}$.
+
+\subsection{From opposite population signs to a decision}
+The finite design in \ttt{protocol/PORTS_TRIAL.md} followed the exploratory search. Only the simulated sampling checks were prospective. Use two independent arms of $n_s$ releases each. Pair by release index, reusing each endpoint for both directions. For each direction let $U=(x^\top P_t y-y^\top P_t x)^2\in[0,4]$ and let $D_i$ be the alternative minus reference difference. Its range has width eight. With unbiased empirical variance $V$, the one-sided empirical Bernstein radius \cite{BernEmp} is
+\[
+  b=\sqrt{2V\log(2/u)/n_s}+\frac{56\log(2/u)}{3(n_s-1)},\qquad u=.0005 .
+\]
+Apply the published unit-interval bound to $(D_i+4)/8$ or its complement. Require $\bar D_-+b_-<0$ and $\bar D_+-b_+>0$. The error budget for both directions together is $.001$ per designated setting. A five-standard-error design calculation gives $86\,036$ per arm in the negative direction, without a coverage guarantee.
+
+Using seed 1601288, draw paired multinomial counts on the $24^2$ possible joint endpoints for 4,096 repetitions per setting. The joint criterion passed in $3594/4096$ at $120\,000$ per arm, with exact one-sided 95 percent binomial lower endpoint $.86869$ above the planned $.80$. It passed in $4095/4096$ at $240\,000$, above the secondary $.95$ criterion. For replacement of an entire endpoint with a uniform permutation with probability $\ell$ common to both arms, each true difference is multiplied by $1-\ell$. With 5 percent replacement, $4084/4096$ passed at the larger budget. Matched replacements at $2,5,10,20$ percent gave sample means within five Monte Carlo standard errors of the prediction. No joint detections occurred for exponential times, equalized exits or two reference arms. Unmatched 5 percent replacement in the alternative arm alone changes the first mean to $+.01299$ and gives zero detections. At $g=.25$ just $1$ and $10$ repetitions pass for the two budgets. The four outer corners give $83$ to $3859$ detections at $120\,000$. The sign certificate does not guarantee power. All 30 rows are in \ttt{ports_power.csv}.
+
+\block{Independent single-tracer runs}
+Estimate $M$ separately at $s=t/3$ and $2s$. Reflection of sites 1 and 2 makes its projected off-diagonal entries zero. For each unit profile $v$ launch at $i$ with probability $|v_i|/\|v\|_1$ and record $\|v\|_1\sgn(v_i)v_j$ at destination $j$. Its mean is $v^\top e^{-sL}v$. Use two independent means for the determinant at $2s$ and four for the squared determinant at $s$. Take their product difference before clipping. The range width is $2\|v\|_1\|v\|_\infty$, equal to $2,8/3,70/27$ for $x,y_-,y_+$ respectively. Use this in place of eight in the empirical bound with each tail budget $.001/12$ to each of the six means, clip their intervals to $[0,1]$ and propagate products, intersecting the defect interval with $[0,1/4]$. The latter follows by variance on $[0,1]$.
+
+Seed 1601289 gives 4,096 replicates per setting. Both detectors have $d_D(t/3)=.01767623\ldots$, so the actual suppression $.0113672\ldots$ fits below $2d_D$. For the negative detector $10^5$ draws per mean gave a positive lower endpoint just 171 times. At $10^6$ draws per mean this rose to 4,096, with median upper endpoint for $2d_D$ of $.04837$. All reported intervals contained the target, also in the comparison at $s=t/2$ (\ttt{ports_tracer.csv}). That last comparison does not use the constant two. These controlled preparation counts do not estimate the accuracy of the dusty-plasma archive.

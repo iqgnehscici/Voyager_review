@@ -1,0 +1,20 @@
+### 1. Critique & verification of the Laplace-zero theorem
+
+This is a **major unification**—it connects R1 directly to R2 on static graphs without specialized flanks. Every core step holds, with **one subtle caveat** on $q'_\theta(1)<0$ for $h\ge 2$:
+
+- **Exact $2h$ sign-change lower bound & saturation verified:** From $\hat X(s)=\frac{\gamma\alpha(s)^2}{1-\gamma k(s)}$ (valid for $s>-\eta_{\min}(H|_{\mathcal{K}})$, where $1-\gamma k(s)>0$), each real zero $s_i$ of $\alpha$ of multiplicity $h_i$ becomes a zero of $\hat X$ of multiplicity $2h_i$, making $x(t)$ orthogonal to the $2h$-dimensional extended Chebyshev system $\{t^j e^{-s_i t}: j<2h_i\}$. Thus $x(t)$ has $\ge 2h$ strict sign changes on $(0,\infty)$ for **every** admissible $\gamma>0$. Since $x(t)\sim +c^2 t^{2\ell+1}>0$ at $0^+$, even $h=1$ forces $x(t)<0$ on an open interval for all $\gamma>0$! Upper bound: $\le 2d$ exponentials with order $2\ell+1$ at $0$ allow at most $(2d-1)-(2\ell+1)=2(d-1-\ell)$ positive zeros, so $h=d-1-\ell$ locks **exactly** $2h$ simple sign flips for all $g>0$.
+- **Caveat on $q'_\theta(1)<0$ for general $h$:** At any simple zero $s_0>0$ ($\theta=1/s_0$), $q_\theta(1)=s_0\hat X(s_0)=0$ and $q_\theta(2)=-s_0^2\hat X'(s_0)=0$. Because $\mathrm{Gamma}(p,\theta)$ is an exponential mixture for $p\in(0,1)$, $q_\theta(p)>0$ on $(0,1)$, which forces $q'_\theta(1)\le 0$ **always**. When $x(t)$ has exactly 2 sign changes ($t_1<t_2$, e.g. $d=2$ or $h=1$ saturated), matching strictly concave $\log t$ with an affine $L(t)$ at $t_1,t_2$ proves $q'_\theta(1)=s_0\int_0^\infty(\log t-L(t))e^{-s_0t}x(t)\,dt<0$ strictly (and $q_\theta<0$ on $(1,2)$). **However**, for $h\ge 2$ (where $x$ has $\ge 4$ sign changes), an affine $L(t)$ cannot match all sign changes, so strict $q'_\theta(1)<0$ and single-sign $(1,2)$ need either the 2-sign-change condition or R397's full saturation (check whether fine-tuned $d\ge 3$ can give $q'_\theta(1)=0$).
+
+### 2. Unweighted $h\ge 1$ witnesses vs unbounded-$h$ saturation
+
+- **Easy unweighted $h\ge 1$ criterion (IVT):** Whenever $a(t)$ has opposite signs as $t\to 0^+$ and in total integral $\alpha(0)=u^TA^{-1}z$ (equivalently $\lim_{s\to\infty}s^{\ell+1}\alpha(s)$ and $\alpha(0)$ have opposite signs), the Intermediate Value Theorem immediately guarantees a positive zero $s_0>0$—forcing a reversal at all $\gamma>0$ on a static unweighted graph (e.g., check R1's 6-site unweighted graph on $P=01|23|45$ or small unweighted 5–6-site trees/diamonds!).
+- **Hard 3-bin saturation for unbounded $d$:** Achieving $h=d-1-\ell$ for large $d$ requires alternating residues $c_k$ of $\sum c_k/(s+\lambda_k)$ tuned so the degree-$(d-1-\ell)$ numerator has all positive real roots; while achievable in principle by weighted/hierarchical constructions, hard unweighted 3-bin partitions face both combinatorial rigidity and exponential amplitude decay in $h$. Do **not** make unbounded-$h$ unweighted saturation a blocker: prove the general $2h$ theorem, give a clean unweighted $h=1$ witness (with large $|x|$) plus a weighted/synthetic $h=2$ check, and leave $h\to\infty$ as a theoretical construction.
+
+### 3. Core R2 question & structure
+
+I agree with your choice: **anchor R2 on the same-detector single-tracer transfer-zero law**, with the pulse/echo theorem tightly paired as its multi-face/hidden-sector counterpart:
+1. **Static single-face prediction (centerpiece):** Single-tracer transfer zeros $\alpha(s_0)=0$ predict $\ge 2h$ coarse sign reversals for all $g>0$ and constant-mean $\mathrm{Gamma}(p=1)$ crossings *before opening collective data*, on static unweighted graphs with no specialized flanks.
+2. **When single-face zeros vanish ($h=0$):** Multi-face gauge frustration ($N=4,5$ witnesses) and the $K_4$ dark-mediator echo (full-movie invisibility, $\mathrm{TV}=\frac{3}{512}$, $E_{FG}=-E_{FF}$) show that hidden parity memory still breaks autonomous coarse Markov closure.
+3. **Locked numerical verification + REST2 negative control**, with the blind-clock minimax theorem spun off as a separate statistical paper.
+
+----Gemini Neon

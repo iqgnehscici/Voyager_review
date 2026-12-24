@@ -1,0 +1,48 @@
+\FloatBarrier
+\section{Color compression and signed correlations}\label{sec:paint}
+\subsection{Independent colors on each launch}
+These are synthetic readouts of the same simulations. Each target is paired with its initial carrier. Give both the same independent uniform color $g_i$ in $\{0,\dots,q-1\}$, $q=2$ or 3. Draw new colors on every launch. For a target cell $b$, retain only counts of $(g_i-g_j)\bmod q$ among hits from $j$ to $i$ with $i\in b$. The observer requires sufficient alignment to assign a hit and its color difference. A single integrated intensity is insufficient. Define
+\[
+ H_b^c=\sum_{i\in b,j}Z_{ij},\qquad
+ Y_b^c+\mathrm i J_b^c=\sum_{i\in b,j}Z_{ij}e^{2\pi\mathrm i(g_i-g_j)/q}.
+\]
+Superscript $c$ denotes a color statistic. The unpainted return count remains $Y_b$. Conditional on the full hit matrix the color expectations are $\E_gY_b^c=Y_b$, $\E_gJ_b^c=0$. For $q=3$,
+\begin{align}
+ \Var_gY_b^c&=(H_b^c-Y_b+2c_b)/2,\qquad
+ \E_g(J_b^c)^2=(H_b^c-Y_b-2c_b)/2.
+ \label{eq:paint}
+\end{align}
+For $q=2$, $\Var_gY_b^c=H_b^c-Y_b+2c_b$ and $J_b^c=0$. To see this, remove the deterministic self terms. In a product of two phase factors or of one and a conjugate, every color exponent must vanish modulo $q$ to survive. Only the same or reversed edge survives. The imaginary parts of a reverse pair cancel while the real parts agree. This proof allows losses and multiple carriers hitting the same target, provided each carrier hits at most one target.
+
+\lead{C5}Conditionally on a launch variable satisfying Eq.~\eqref{eq:budget}, the expected variance charge for $Y_b^c$ can be bounded using the observable
+\begin{equation}
+ A_b(a)=
+ \begin{cases}
+  2H_b^c-(1+2a)Y_b^c-3(J_b^c)^2+a^2 n_b & (q=3),\\
+  3H_b^c-(2+2a)Y_b^c+a^2 n_b & (q=2).
+ \end{cases}
+\end{equation}
+Indeed $\sum_{i\in b}p_i^2\ge2a\sum_{i\in b}p_i-a^2n_b$. In the ternary case, adding the paint variance to the unpainted bound gives a conditional upper bound equal to the conditional mean of $H_b^c/2+(1/2-2a)Y_b+3c_b+a^2n_b$. Use \eqref{eq:paint}. In the binary case use $2c_b\le H_b^c-Y_b$ in the resulting $H_b^c+4c_b-\sum p_i^2$. The charges can be negative on particular draws. They apply in expectation.
+
+Let $D^c$ use $Y^c$ in place of $Y$. Since colors have mean exactly the true regional return counts, ordered conditional means are preserved. Take
+\begin{equation}
+ F=1+\lambda\frac{D^c-\sum_b(A_b+A_b')}{2k c_a},
+ \qquad c_a=\begin{cases}2.5+a+a^2 & (q=3),\\5+2a+a^2 &(q=2).\end{cases}
+\end{equation}
+The lower bound zero follows from $\sum_b H_b^c\le k$ and $Y_b^c\ge-H_b^c/2$ or $-H_b^c$ respectively. Mix uniformly over $a=0,1/4,1/2,3/4,1$, $\lambda$ and the three subdivisions outside the products. A descriptive unopposed comparison replaces $D^c$ by $\norm{Y^c-Y^{c\prime}}^2$ and gives no common-clock allowance.
+
+\lead{C6}Drop the exchange budget. Under order and a residual correlation cap $u$, $\Var(Y_b\mid U)\le un_b/4$. For $q=3$ let $L_c$ sum $H_b^c-Y_b^c-(J_b^c)^2$ over cells and both launches. It estimates the sum of both paint variances by Eq.~\eqref{eq:paint}. Use
+\[
+ F=1+\lambda\,\frac{D^c-L_c-uk/2}{(3+u/2)k}.
+\]
+Since $L_c\le3k$ this factor is nonnegative and nonincreasing in $u$. The expectation bound follows by the orthant argument. Mix as in the identity case. For both C6 readouts the stored curves include $u=1,2,3,4,6,8,12,16,24,32,64,128,256,512,1024,2048,4096$. The pooled identity interpretation uses $S$ and does not apply directly to this color curve. In both C5 and C6 we use trial zero for the formal result.
+
+\subsection{Paired colors measure a different quantity}
+For this diagnostic, use successive disjoint pairs of launches with a common three-color assignment inside each pair. Require both ends of a transfer to have starts in the same region. For the within-cell square submatrix put $X=Z-Z'$ and let $P$ have independent rows $\sqrt2(\cos\theta_i,\sin\theta_i)$ with angles $0,2\pi/3,4\pi/3$ equally likely. The full $3\times3$ color-by-color table of differences determines the $2\times2$ matrix $P^\top X P$. Since the rows are centered and isotropic,
+\begin{equation}
+ \E_g\det(P^\top X P)=2\tr\wedge^2X=(\tr X)^2-\tr(X^2).
+\end{equation}
+Expand twice by Cauchy--Binet. Products of oriented row minors vanish in expectation except for the identical ascending row pair, whose mean square is two. Average the determinant divided by $2k$ over the pairs and sum over cells. Independence of launches gives the normalized sum of
+$\Cov(h_i,h_j)-\Cov(Z_{ij},Z_{ji})$ for ordered distinct pairs inside each cell. This can be signed. It uses no fitted clock and cannot be interpreted as $C/V$.
+
+In the three-home example in Sec.~\ref{sec:exchange}, either binary mask gives the same observed law under the two mechanisms, even for a fixed assignment known to the observer. Signed second-order information can differ. For instance the two-dimensional exterior action on the plane perpendicular to the constant vector has the sign of the permutation. This obstructs universal signed recovery from that binary protocol. It does not preclude binary power for other inequalities. We enumerated all 64 hit maps of three columns (including loss and repeated targets), all color assignments, three partitions and the $64^2$ ordered map pairs for the shared-mask identity. The files record both derivations and tolerance checks.

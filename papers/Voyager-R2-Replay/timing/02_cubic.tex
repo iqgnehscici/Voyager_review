@@ -1,0 +1,59 @@
+
+\subsection{Reduction of the third moment to one scalar}
+Choose $W$ with orthonormal columns spanning the centered plane in $\R^3$, and set
+\[
+ M=W\T K W,\quad R_i=K_{ii}-\tr K/3,\quad
+ A=3\sum_i R_i^2 .
+\]
+Let $\Pi$ be symmetrization of three tensor slots of $\R^2$. Write $\Delta$ for a difference at the same $x$, evaluated at $u$ minus its value at zero. The third moment satisfies
+\begin{align}
+ \Delta\E M^{\otimes3}&=b(I-\Pi),\label{eq:scalar}\\
+ -\Delta\kappa_3(D)=4b,\qquad
+ \Delta\Cov(D,A)&=\tfrac43 b.\label{eq:cube}
+\end{align}
+
+To prove this, first apply the third tensor of the propagator to $f^{\otimes3}$ for a color profile $f$. For three distinct sites the symmetric input uses unordered triple transport, determined by the binary movie. With two coincident sites the input is an ordered pair with profiles $f^2,f$, still color profiles. The preceding compressed two-particle result applies here against any products of color profiles at output, since multiplying any two at coincident sites gives another color profile. Coincidence of all three sites uses single-tag transport. By polarization the difference annihilates the symmetric cube.
+
+The remaining four dimensions consist of two copies of the standard two-dimensional representation of slot permutations. There is no fully alternating tensor in dimension two. On the antisymmetric part for slots 1 and 2, simultaneous color action is $\bigwedge^2\R^2\otimes\R^2$, the ordinary color plane twisted by determinant. This action commutes with the difference operator. It contains a rotation by $2\pi/3$ and a reflection, induced by translation and coordinate interchange. Any real matrix commuting with both is scalar. Permuting the slots moves these two dimensions onto subspaces spanning the four-dimensional complement. Commutation with all slots proves \eqref{eq:scalar}.
+
+Because $\tr M=2n-D$, tracing \eqref{eq:scalar} gives $\Delta\E(\tr M)^3=4b$. Tracing with a transposition of slots gives zero since its trace on the full tensor and the symmetric cube are both four. Consequently $\Delta\E\tr M\,\det M=2b$ by the two-dimensional determinant identity. For the third contraction, sum the entries $[(i,j,j),(i,k,k)]$ over $i,j,k=1,2$. The identity contributes $4$. Symmetrizing contributes $(2\cdot4+4\cdot2)/6=8/3$. Thus $\Delta\E\tr M\,\|M\|_F^2=4b/3$. Directly in the basis $(1,-1,0)/\sqrt2,(1,1,-2)/\sqrt6$ one finds $A=\|M\|_F^2/2-\det M$. These relations and equality of lower moments give \eqref{eq:cube}. Here $\kappa_j$ denotes a cumulant.
+
+\subsection{Two attempts}
+
+Use $z_f=xr_f$ for an integrated per-sense weight. Set $F_2=\sum_f z_f^2=a(1+u^2)/6$. At any site $v$ write $x_v=\sum_{f\ni v}z_f=x$ and put $r_{vw}=\sum_{f\supset vw}z_f=x/3$ on each neighboring pair. The ordered masses of distinct face pairs sharing two and one sites are
+\[
+ L=\sum_{v<w} r_{vw}^2-3F_2=a-3F_2,\qquad
+ P=\sum_v x_v^2-3F_2-2L=2a-L .
+\]
+Here the symbol $P$ in this display denotes a mass, not the random permutation. In particular $L+P=2a$ for every $u$. Each pair with a shared site can create a change in the three diagonal counts relative to their mean. The following table follows by multiplying the two cycles, using a positive sense for motion $0\to1\to2\to0$ in color space.
+\begin{center}\small
+\begin{tabular}{llllr}
+\toprule
+Faces & Shared colors & Same sense $(D,R)$ & Opposite $(D,R)$ & Mean $D^3$ \\
+\midrule
+Equal & All & $3,0$ & $0,0$ & $13.5$\\
+One site & $i$ & $5,v_i$ & $4,-v_j$ or $4,-v_k$ & $94.5$\\
+Two sites & $i,j$ & $4,-v_k$ & $2,v_i$ or $2,v_j$ & $36$\\
+Disjoint & None & $6,0$ & $6,0$ & $216$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Here $v_i=e_i-\one/3$ and $i,j,k$ are distinct. For instance a same-sense pair meeting on color $i$ sends the particle stepping twice into the third class. Five particles change class, with only one of origin $i$, so $R=v_i$. With opposite senses the doubly moved particle instead returns to its own color. The sense choices within a column have equal masses. The net chronological sign for a $D=4$ outcome is zero, since the signed transfer count is a multiple of three with even parity. For $D=5$ its absolute value is three.
+
+In the second order expansion, each ordered pair has multiplier two from the four senses and the factor $1/2$ for time order. Contributions from the common exponential and one attempt cancel in the difference. The change in $F_2$ is $au^2/6$ and those of $P,L$ are three and minus three times this change. Hence
+\begin{align}
+ \Delta\E D^3
+ &=2(13.5+3\cdot94.5-3\cdot36-216)\,au^2/6+O(axu^2)\notag\\
+ &=-9au^2+O(axu^2),\qquad
+ \Delta\Cov(D,A)=3au^2+O(axu^2).\label{eq:small}
+\end{align}
+The uniform remainder in $n$ uses the connected expansion in Section~\ref{sec:sparse}, applied to the third cumulant. Reflection makes each polynomial even in $u$. Two derivatives obey the same exponential-in-degree bound there. A direct Taylor expansion of the raw probabilities at fixed $n$ would not justify the uniform error.
+
+\subsection{An independent randomized delay}
+At exposure exponential of rate $s>0$, the averaged third tensor is
+$s X\T(sI-L_0-uV_1)^{-1}X$ with $X=(VW)^{\otimes3}$ and $L_0+uV_1$ the generator for three sites advanced by the same rotation. This is a symmetric matrix because the senses have equal rates. Split the three-site space under the class-preserving reflection, which fixes $X$. The unperturbed generator is block diagonal and $V_1$ is off-diagonal with lower block $B$. Write $A_\pm=(sI-L_0)|_\pm$ and $Y=B A_+^{-1}X$. The difference after averaging is
+\[
+ s u^2 Y\T(A_--u^2 B A_+^{-1}B\T)^{-1}Y .
+\]
+The Schur complement is strictly positive for $|u|\le1$. Conjugate by $A_-^{-1/2}$ and use its geometric series. This proves nonnegativity, monotonicity and convexity of the averaged $b$ in $u^2$. Increase is strict if $Y\ne0$. For each finite lattice $Y$ is rational in $s$ and nonzero at large $s$ by \eqref{eq:small}. There are at most finitely many exceptional positive $s$. Averaging over an interval of rates removes these exceptions. Positivity at every \emph{fixed} delay does not follow from the resolvent argument. The result concerns a raw third tensor averaged over delays, rather than an inference from a single observed stopping time.
+

@@ -1,0 +1,57 @@
+\pstart
+\subsection{Independent permutations of bounded size}\label{sec:gates}
+
+A constraint on mechanisms follows when exposures consist of independent random permutations. This is a restriction on a stochastic representation. The number of particles in an elementary force term does not give such a bound.
+
+Fix a start and, if applicable, a control $U$. Let the experiment consist of a finite sequence of random permutations independent given this information. At each stage the set of at most $a$ sites on which the gate can act is prescribed, although the permutation on that set may be random. Each hit is a function of that carrier's final site. Separate independent detection errors can be represented by extra one-carrier gates. A gate that first randomly selects a remote pair from many possibilities is \emph{not} in general supported on just two prescribed sites.
+
+Reveal the gates in time order, and form the vector Doob martingale of the final hit indicators. After fixing the past, varying the current permutation can change the final position probabilities of at most $a$ carriers, since all future permutations can be coupled identically. If $d_j$ denotes the change of the conditional prediction, orthogonality of martingale differences therefore gives a covariance of factor width at most $a$ in the sense of Ref.~\cite{boman},
+\[
+ \Cov(h\mid U)=\sum_j\E(d_jd_j^\top\mid U),
+ \qquad \|d_j\|_0\le a.
+\]
+Cauchy--Schwarz within cells and summation over cells give
+\[
+ \sum_b\Var(Y_b\mid U)
+ =\sum_j\E\left[\sum_b\left(\sum_{i\in b}d_{ji}\right)^2\middle|U\right]
+ \le a\sum_i\Var(h_i\mid U).
+\]
+A deterministic collection of independent inhomogeneous Poisson clocks on prescribed supports with finite total intensity satisfies the same inequality. Split time so the maximum integrated total rate in a subinterval tends to zero, use a fixed order of clocks within each subinterval, and bound the probability of any double event by half the sum of squared interval intensities. Bounded second moments pass to the limit. Motion-dependent rates and shared recording errors require a different argument.
+
+\lead{Three versions of the clock}
+With no common control, $2D_\Pi\le\|Y-Y'\|^2$ gives $\delta_\Pi\le a/2$. This constant is attained in the limit by many independent cells of size $a\ge2$ each applying a cyclic shift or doing nothing with fixed nondegenerate probabilities, with hits defined as exact returns. The two signs then have the same empirical squared sum per cell in the limit. If only the conditional means are ordered, Theorem~\ref{thm:share} and $H\le I$ give $\delta_\Pi\le a$ whenever the order is imposed at this $\Pi$.
+
+An intermediate hypothesis restores the smaller constant. Require the conditional count distributions in every cell to be ordered by first-order stochastic dominance, in a common direction for each pair of values of the control, up to null sets. For independent $X\le_{\rm st}Y$,
+\[
+ \E[(X-Y)_+^2]\le\min\{\Var X,\Var Y\}.
+\]
+Indeed replace $Y$ by an independent copy of $X$ or $X$ by an independent copy of $Y$ to increase this expectation. The resulting positive half of a squared iid difference has expectation equal to the variance. For two launches choose the direction against this order. The minimum of the two conditional variances is bounded by their average. Averaging and summing gives $2I\delta_\Pi\le V$, so $\delta_\Pi\le a/2$ for such gates. Even without a gate budget this stronger hypothesis gives $C/V\ge 1-1/(2\delta_\Pi)$ for $\delta_\Pi>0$. The liquid tests impose only the order of means.
+
+\pstart
+\subsection{Where the two constants separate}
+Take $b_*$ cells each containing two disjoint pairs and a shared equiprobable control $P,Q$. Given the control all pair swaps have independent Poisson clocks. At unit time take their two even-parity probabilities to be
+\[
+ P=(.95,.55),\qquad Q=(.90,.60).
+\]
+A probability $p$ corresponds to integrated rate $-\log(2p-1)/2$. For exact returns both conditional means in each test cell are three. Add one cell with $\lceil b_*^{2/3}\rceil$ more pairs, each with even probability $.55$ under $P$ and $.95$ under $Q$. Thus all cell means are ordered. With $T$ half the number of returns in a test cell, direct enumeration gives
+\begin{center}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Control pair & $P,P$ & $Q,Q$ & $P,Q$ & $Q,P$\\
+\midrule
+$\E (T-T')_+^2$ & $.295$ & $.330$ & $.32125$ & $.30375$\\
+\bottomrule
+\end{tabular}
+\end{center}
+In comparisons between controls, the extra cell puts a square of order $b_*^{4/3}$ on the side favoring $Q$ with probability tending to one. The minimum therefore selects the $.32125$ direction from the test cells. A wrong sign has exponentially small probability by the independent-pair bound. Under identical controls the extra cell contributes only $O(b_*^{2/3})$ in expectation. The two test sides converge to the same value per cell by the law of large numbers in this case. Using the two unconditional even probabilities $.925$ and $.575$ in the disagreement count,
+\[
+ \frac{\E D_\Pi}{4b_*}\to .316875,\qquad
+ \frac{\E S}{2b_*}\to .6275,\qquad
+ \delta_\Pi\to\frac{507}{502}>1.
+\]
+Here $a=2$. The strengthened conclusion fails even for independent swaps conditional on the control. The two choices change the relative pair rates. This does not settle stochastic dominance under a common time rescaling of a fixed generator.
+
+\lead{Relation to a binary movie}
+On disjoint triples compare three swaps of rate $g$ each with both rotations of rate $g$ each. Every two-color configuration has the same outgoing rates in both processes. Count exact individual returns within each triple and take one cell per triple. Put $\exp(-3gt)=1/4$. In both mechanisms $\E S=3/2$ per triple. The variances of the number of returns are $21/16$ for swaps and $9/4$ for turns. For 64 independent triples the corresponding values of $\delta_\Pi$ are $.743$ and $1.289$ to three decimals. To reproduce these values, convolve the distribution of $x|x|$ for the per-cell return difference $x$ over 64 copies and use
+$2D_\Pi=\sum_b x_b^2-\big|\sum_b x_b|x_b|\big|$. The \code{gate_checks.py} calculation uses rational probabilities. Testing exact returns requires access to more than the binary movie. No equality between this construction and glass trajectories is assumed.
+

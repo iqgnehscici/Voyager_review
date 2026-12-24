@@ -1,0 +1,90 @@
+\section{A strict finite comparison with shared frames}\label{sec:relay}
+The next experiment takes $\ell=h$. Read one site at time zero and another one frame later. Keep the second until the first change or $J_0$ comparisons. Return to the first one frame later, even on timeout. Now treat the final pair of frames as the start of a new search, reversing the roles of the two sites. After $m'=M_{\rm win}$ searches pad to the deadline. The resources are exactly
+\begin{equation}
+ K=m'+1,\qquad T=(1+m'(J_0+1))h .\label{eq:share}
+\end{equation}
+The value of $K$ in this example can equivalently be imposed by $D=T/K$. There is a single return between searches. A return gap, called the bridge below, affects two successive scores.
+
+\begin{proposition}[Same resources, different achievable errors]\label{prop:finite}
+On the specified triangle with $r=1/32$, $h=1/4096$, $J_0=1024$ and $m'=8192$, a causal detector has equal-prior error below $0.082886$. Every preprogrammed detector has error above $0.093384$. The cost is 8193 changes with at most $8\,396\,802$ frames including time zero.
+\end{proposition}
+
+\subsection{The rule and a six-state transfer}
+The following is a computer-assisted proof. Take the marginal scores $L_x$ in the preceding section at $\ell=h$ and let $S=\sum_{i=1}^{m'}L_{x_i}$. Declare the collective alternative with probability $1/(1+e^{-S})$. The rule uses only the two readings at the outer site and the trigger information from each search. $S$ need not be the joint log likelihood. Its finite-sample analysis must include the shared bridges.
+
+Write permutations as maps from new locations to former locations. In each local frame name the outer site 0 and the inner site 1. The third site is 2. Let $p',q'$ be the incoming bridge permutation in these coordinates and the outgoing one in the \emph{next} coordinates. Each has distribution $\nu_z$ given by the three class probabilities in \cref{sec:trimer}. The two independent increments have this law even at a return initiated by a trigger, since the return gap starts at a stopping time. An independent seed provides all decision randomization.
+
+By relabeling the occupants, start each calculation with ordered names $(0,1,2)$. Put $\sigma=(02)$ and $\kappa=(01)$. A trigger at $j$ has mass $p_j$. Given this event, take an independent hidden swap parity $e$ with $\E(-1)^e=\beta_z^{j-1}$ and a single step $U\sim\nu_z$ conditional on $U(1)\ne1$. Just after the change the ordered names are $y=p'\circ\sigma^e\circ U$. The inner readings are $p'(1)$ and $y(1)$. The outer ones are $0$ and $y(\kappa(q'(1)))$. Check whether exactly one of this last pair is the color missing in the inner pair. This finite sum, together with the timeout of probability $(1-q)^{J_0}$, defines $R_z(x\mid p',q')$. For example, summing over both bridges recovers \cref{eq:hit}. The odd-parity contribution at bin $j$ carries the weight $q[(1-q)\beta_z]^{j-1}$.
+
+Conditional on all the bridges, each score uses a fresh interior stream. This follows by sampling the incoming permutation, then the interior stopped stream, then a fresh outgoing permutation and continuing. Neither $j$ nor the local outcome law requires any other information about earlier mark names. Thus for $s_0=1/2$, $s_r=-1/2$, set
+\[
+ \mathcal M_z(t)_{p'q'}=\nu_z(q')\sum_x R_z(x\mid p',q')e^{(s_z+it)L_x}.
+\]
+The transform of the total score is $\nu_z^\top\mathcal M_z(t)^{m'}\one$. Using the logistic rule, the exact error is
+\begin{equation}
+ P_{\rm fb}=\tfrac14\sum_{z=0,r}\int_\R \sech(\pi t)
+ \Re\{\nu_z^\top\mathcal M_z(t)^{m'}\one\}\,\dt t .\label{eq:sech}
+\end{equation}
+Indeed the conditional error given $S$ is $e^{s_z S}\sech(S/2)/2$. The Fourier integral of $\sech(\pi t)$ at $S$ is $\sech(S/2)$, by $u=e^{2\pi t}$ and the integral $\int_0^\infty u^{a-1}(1+u)^{-1}\dt u=\pi/\sin(\pi a)$ at $a=1/2+iS/(2\pi)$.
+
+\subsection{An upper integral with outward rounding}
+Entrywise absolute values and matrix multiplication of nonnegative matrices give an upper bound on the integrand after removing $\sech(\pi t)$. Replace each entry by its value at zero frequency except the identity-to-identity entry. For that entry before multiplying by $\nu_z(\Id)$ define
+\[
+ w_x=R_z(x\mid\Id,\Id)e^{s_z L_x},\quad W=\sum_x w_x,\quad
+ W_j=\sum_x w_x L_x^j.
+\]
+On $A\le|t|\le B$ the squared modulus is
+\begin{align}
+ W^2-2\sum_{x<y}w_xw_y[1-\cos(t(L_x-L_y))]
+ \ \le\ W^2-2 A^2 U .\label{eq:band}
+\end{align}
+Here $x<y$ only counts unordered pairs once. Since $1-\cos u\ge\max(0,u^2/2-u^4/24)$, the following are admissible:
+\begin{align}
+ U_* &= w_*\sum_{x:\,B^2L_x^2<12}
+      w_x L_x^2(1/2-B^2L_x^2/24),\\
+ U_{\rm all}&=(W W_2-W_1^2)/2
+       -B^2(W W_4-4 W_1 W_3+3 W_2^2)/24 .
+\end{align}
+The second expression follows by expanding the differences squared and to the fourth power. Dropping any of the nonnegative terms of $U_*$ is allowed. A negative summand in $U_{\rm all}$ also preserves the inequality since the corresponding cosine loss is nonnegative. Use the square root of the upper bound in \cref{eq:band} times $\nu_z(\Id)$ in that entry. Raise the positive upper matrix to $m'$ and multiply by the exact band weight
+\[
+ \frac4\pi[\arctan(e^{-\pi A})-\arctan(e^{-\pi B})].
+\]
+Use the zero-frequency matrix for $|t|\ge6$ and the same weight with $A=6$, $B=\infty$. This encloses \cref{eq:sech} without a smoothness estimate for quadrature.
+
+\block{Numerical specification}
+\ttt{code/relay.py} uses $U_*$ and step $1/16$. The secondary \ttt{code/relay_refine.py} uses $\max(U_*,U_{\rm all})$ and step $1/64$. Both use 256-bit Arb ball arithmetic via python-flint. The initial set is $h=2^{-j'}$ for $j'=8,10,12,14$, $r=2^{-k}$ for $k=3,\ldots,8$, $J_0=1/(4h)$ and $m'=c/r^2$ for $c=1,2,4,8,16$. The sign test subtracts the upper integral from \cref{eq:pre} in interval arithmetic. A binary64 copy of each bound is for plotting only. All interval outputs are in \ttt{results/relay_certificate.csv} and \ttt{results/relay_tight.csv}.
+
+\begin{table}[htb]
+\centering\small
+\begin{tabular}{@{}rrrrrr@{}}
+\toprule
+$r$&$m'$&$K$&Preprogrammed lower&First upper&Refined upper\\\midrule
+$1/64$&16\,384&16\,385&0.181583&0.182730&0.161526\\
+$1/64$&32\,768&32\,769&0.097938&0.073940&0.062382\\
+$1/32$&8192&8193&0.093384&0.097204&0.082886\\\bottomrule
+\end{tabular}
+\caption{All rows use $h=2^{-12}$. Bounds are rounded outwards. The first row was designated before the grid and was initially unresolved. The second and third rows illustrate other settings. The third proves Proposition~\ref{prop:finite}.}
+\label{tab:finite}
+\end{table}
+
+Twenty-eight of 120 comparisons were initially strict. After seeing the initial outcomes we tightened the integral on \emph{all} 120 without changing the decisions. This gave 36 strict comparisons, including the originally designated one. The last row of \cref{tab:finite} is a selection after that calculation, using the smallest certified switch count and the coarser tied spacing. Failure of either enclosure to separate the errors leaves that comparison unresolved.
+
+\subsection{Independent path checks}
+A direct two-search enumeration that retains the permutation coordinates agrees with the transfer probabilities to $5.7\times10^{-15}$ in absolute error. The maximum deviation of a joint probability from the product of its marginals exceeded $4\times10^{-5}$ for one coarse check. The first implementation omitted the no-change probability in the odd part of the transfer. A marginal consistency check stopped it. The correction and the separate sign error in an early full-state calculation are recorded in \ttt{checks/MASK_errors.md}.
+
+For the path check we drew exponential event times of total rate $3-z/2$ and chose among the three residual swaps and two rotations in proportion to their rates, applying all events before each relevant reading. No outcome was sampled from \cref{eq:hit}. We used 4096 paths per hypothesis at each design and again at double the spacing with fresh seeds. The same stream per path supported a specific preset comparison that always waits $J_0$ comparisons and ignores all intermediate readings. Its score uses a single inner gap $J_0h$ and two outer gaps $h$. Table~\ref{tab:path} reports the expectation of the randomized error conditional on the score, averaged across paths, with standard error $\sqrt{(s_0^2/n_0'+s_1^2/n_1')}/2$ using within-class sample variances of the errors and class sample sizes $n_i'$.
+
+\begin{table}[htb]
+\centering\small
+\begin{tabular}{@{}rrrrrrr@{}}
+\toprule
+$k$&$j'$&$c$&Feedback error&SE&Preset minus feedback&Feedback at $2h$\\\midrule
+5&12&8&.07924&.00203&.37887&.08698\\
+6&12&4&.15522&.00253&.32122&.16791\\
+4&8&4&.27372&.00276&.20343&.30521\\
+5&10&16&.02282&.00114&.39579&.03381\\\bottomrule
+\end{tabular}
+\caption{Direct Poisson simulation. The last column uses the same search length $1/4$ and one extra frame duration per return at the slower cadence. Its deadline differs. The preset column is for a single comparator. Only \cref{eq:pre} applies to every preprogrammed schedule.}\label{tab:path}
+\end{table}
+
+No run exceeded either resource limit. For the first row the 95\% normal interval was $[.07525,.08322]$ and actually randomizing each decision gave $.07886$. The registered alarm of exceeding the upper certificate by four estimated standard errors never fired. These paths are an implementation check. The finite error comparison follows from the analytic enclosures.

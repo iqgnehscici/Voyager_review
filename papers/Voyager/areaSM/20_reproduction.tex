@@ -1,0 +1,57 @@
+\section{Replication map and evidence status}\label{sec:replay}
+\subsection{Rebuild order}
+The archive uses \ttt{code/}, \ttt{protocol/}, \ttt{results/}, and \ttt{figures/} at a common root. Run in a copy if retaining the original output. We used Python 3.11.15, NumPy 2.4.2, SciPy 1.17.1, NetworkX 3.6.1, Matplotlib 3.10.8, mpmath 1.3.0, python-flint 0.9.0 and a C++17 compiler with unsigned 128-bit integers (Apple Clang 17). Set the BLAS and OpenMP thread counts to one. Time postprocessing and plots do not select a subset of graphs. No remote data are needed to reproduce the calculations here.
+
+The following commands assume the project root. \ttt{code/core.py} and \ttt{code/area_tools.py} supply common matrix construction, coordinates and output. C++ drivers are built by the listed scripts. The interval histogram checks generate instrumented copies of the integer propagator in a temporary build directory. The four-particle calculation uses large dense eigensystems. Running the three hosts sequentially avoids simultaneous workspace allocations.
+{\small
+\begin{verbatim}
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+python code/area_atlas.py
+python code/area_four.py
+python code/area_four_check.py
+python code/area_pool.py
+python code/area_interval.py
+python code/area_hist.py
+python code/area_counter.py
+python code/area_allfaces.py
+python code/area_noise_local.py
+python code/area_noise_large.py
+python code/area_noise_hist.py
+python code/area_noise_read.py
+python code/area_failure.py
+python code/area_division.py
+python code/area_internal.py
+python code/area_internal_check.py
+python code/area_verify.py
+python code/area_alias.py
+python code/area_loss.py
+python code/area_trials.py calibrate
+python code/area_trials.py test
+python code/area_fourth.py validate
+for i in 1 2 3; do python code/area_fourth.py prep "$i"; done
+python code/area_fourth.py hash
+for i in 1 2 3; do python code/area_fourth.py test "$i"; done
+python code/area_plots.py
+\end{verbatim}}
+The two test drivers verify \ttt{AREA_FORECAST.sha256} and \ttt{AREA_D2_FORECAST.sha256}. The latter includes numerical eigensystem traces. The checks are deliberately byte sensitive. If a different math library changes a final decimal, compare the regenerated values and use the archived, hash-verified numerical inputs for the original trajectory experiment. Keep any newly generated forecasts in a separate directory. Float tables should be compared numerically under different libraries. The integer search thresholds and interval inequalities can be checked without sampling new cohorts. In CSV readers keep the string \texttt{null} as a literal reference arm, rather than treating it as missing.
+
+\subsection{Which file supports which claim?}
+All CSV file stems in the following table carry the prefix \ttt{area_}. Each source calculation is keyed by its own input indices. For four-site cells $0,1,2,3,4,5$ correspond to O,I,II,III,IV,V. In the histogram files arm 0 is the reference and arms 1--4 the four designated diversions. In the square comparison the additional cell index $-1$ denotes the composite decision. Never combine the two conventions without this shift.
+
+\begin{center}\small
+\begin{tabularx}{\linewidth}{@{}p{.29\linewidth}p{.24\linewidth}X@{}}
+\toprule
+Letter statement & Basis & Tables or qualification\\\midrule
+Binary ambiguity and tracer area & Sections S1--S3, proofs & \ttt{atlas}, \ttt{divisions}, \ttt{noise_local}, \ttt{relabel}. Exact identities for the assumed clocks.\\
+Fast-link classes & S5--S6, proofs & \ttt{four}, \ttt{four_mass}, \ttt{read_sweep}. Finite precision ratios at prescribed rates.\\
+Timing with imperfect readout & S7--S9, proofs & \ttt{noise_flat}, \ttt{noise_cubic}. Order law for one family and controlled leading-coefficient check.\\
+Optimal fixed-lag information & S10--S13, proofs & \ttt{pool}, \ttt{unfold}, \ttt{atlas}. The convergence statement has fixed positive lower and upper lag bounds.\\
+Small-size check & S14, S18 & \ttt{edges}, \ttt{calibrate}, \ttt{forecast}, \ttt{trials}, \ttt{cohorts}, \ttt{runs}, \ttt{fourth_check}, \ttt{d2g1_*} through \ttt{d2g3_*}. Simulations with uncertainty.\\
+Finite timing contrast & S15--S17 & \ttt{interval}, \ttt{hist}, \ttt{counter}, \ttt{allfaces}. Directed bounds, retrospective.\\
+Misread thresholds & S17 & \ttt{noise_hist}, \ttt{noise_middle}, \ttt{noise_tables}, \ttt{noise_bits}, \ttt{failure}, \ttt{noise_squares}. Reused host and new read channels.\\
+Unknown stationary read error & S9 and S17 & \ttt{internal_cut}, \ttt{internal_nodes}, \ttt{internal_bounds}, \ttt{internal_cross}, \ttt{internal_alias}, \ttt{internal_loss}. All thresholds frozen in \ttt{AREA_INTERNAL_RULE.sha256} before the audit.\\
+Material interpretation & S19 & Literature motivation only. No measured test of the bound or of a Poisson mechanism.\\
+\bottomrule
+\end{tabularx}
+\end{center}
+The schematic uses a three-site teaching example and row probability vectors. The finite comparison uses the enclosure and constructive tables. Error-filter and convergence panels read the corresponding bit and cubic files. The three-outcome figure uses the independent Fourier check, the equal-probability illustration and the two series of upper bounds from all nodes of the interval calculation. No target exponent or prefactor was fitted to a test outcome. Local protocol hashes document the calculation order. They do not constitute registration with an independent time-stamping authority. All proofs and numerical audits in this draft require external scientific review.

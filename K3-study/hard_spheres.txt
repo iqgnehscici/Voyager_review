@@ -1,0 +1,106 @@
+7328988003
+members 10079
+categories [('DATA_PACKAGE/DATA/data_HS_pf_0.58_N_2000/data_propensity', 2406), ('DATA_PACKAGE/DATA/data_HS_pf_0.58_N_100000/data_propensity', 2101), ('DATA_PACKAGE/DATA/data_HS_pf_0.53_N_100000/data_propensity', 601), ('DATA_PACKAGE/DATA/data_HS_pf_0.54_N_100000/data_propensity', 601), ('DATA_PACKAGE/DATA/data_HS_pf_0.56_N_100000/data_propensity', 601), ('DATA_PACKAGE/DATA/data_HS_pf_0.55_N_100000/data_propensity', 599), ('DATA_PACKAGE/DATA/data_HS_pf_0.57_N_100000/data_propensity', 597), ('DATA_PACKAGE/DATA/data_HS_pf_0.58_N_2000/data_CS', 384), ('DATA_PACKAGE/DATA/data_HS_pf_0.53_N_100000/data_CS', 237), ('DATA_PACKAGE/DATA/data_HS_pf_0.57_N_100000/data_CS', 223), ('DATA_PACKAGE/DATA/data_HS_pf_0.54_N_100000/data_CS', 219), ('DATA_PACKAGE/DATA/data_HS_pf_0.55_N_100000/data_CS', 217), ('DATA_PACKAGE/DATA/data_HS_pf_0.56_N_100000/data_CS', 217), ('DATA_PACKAGE/DATA/data_HS_pf_0.58_N_100000/data_CS', 216), ('DATA_PACKAGE/DATA/data_HS_pf_0.58_N_2000/DATA', 12), ('DATA_PACKAGE/DATA/data_HS_pf_0.53_N_100000/DATA', 3), ('DATA_PACKAGE/DATA/data_HS_pf_0.54_N_100000/DATA', 3), ('DATA_PACKAGE/DATA/data_HS_pf_0.55_N_100000/DATA', 3), ('DATA_PACKAGE/DATA/data_HS_pf_0.56_N_100000/DATA', 3), ('DATA_PACKAGE/DATA/data_HS_pf_0.57_N_100000/DATA', 3), ('DATA_PACKAGE/DATA/data_HS_pf_0.58_N_100000/DATA', 3), ('DATA_PACKAGE/DATA/READ_ME', 1)]
+README files ['DATA_PACKAGE/READ_ME', 'DATA_PACKAGE/CODES/READ_ME', 'DATA_PACKAGE/DATA/READ_ME', 'DATA_PACKAGE/FIGURES/FIG_2/READ_ME', 'DATA_PACKAGE/FIGURES/FIG_5/READ_ME', 'DATA_PACKAGE/FIGURES/FIG_3/READ_ME', 'DATA_PACKAGE/FIGURES/FIG_4/READ_ME', 'DATA_PACKAGE/FIGURES/FIG_6/READ_ME', 'DATA_PACKAGE/FIGURES/READ_ME', 'DATA_PACKAGE/FIGURES/FIG_1/READ_ME']
+small system examples ['DATA_PACKAGE/DATA/data_HS_pf_0.58_N_2000/DATA/run_1001/meandistdata_fcofm.dat', 'DATA_PACKAGE/DATA/data_HS_pf_0.58_N_2000/DATA/run_1001/snap.sph', 'DATA_PACKAGE/DATA/data_HS_pf_0.58_N_2000/DATA/run_1001/writetimes.dat', 'DATA_PACKAGE/DATA/data_HS_pf_0.58_N_2000/DATA/run_1002/meandistdata_fcofm.dat', 'DATA_PACKAGE/DATA/data_HS_pf_0.58_N_2000/DATA/run_1002/snap.sph', 'DATA_PACKAGE/DATA/data_HS_pf_0.58_N_2000/DATA/run_1002/writetimes.dat', 'DATA_PACKAGE/DATA/data_HS_pf_0.58_N_2000/DATA/run_1003/meandistdata_fcofm.dat', 'DATA_PACKAGE/DATA/data_HS_pf_0.58_N_2000/DATA/run_1003/snap.sph', 'DATA_PACKAGE/DATA/data_HS_pf_0.58_N_2000/DATA/run_1003/writetimes.dat', 'DATA_PACKAGE/DATA/data_HS_pf_0.58_N_2000/DATA/run_1004/meandistdata_fcofm.dat']
+example trajectory ['DATA_PACKAGE/DATA/data_HS_pf_0.58_N_100000/data_propensity/run_1001/Prun1_fcom/snapshots/mov.n100000.v65891.0699.t100000.00.sph', 'DATA_PACKAGE/DATA/data_HS_pf_0.58_N_100000/data_propensity/run_1001/Prun1_fcom/snapshots/mov.n100000.v65891.0699.t1.00.sph', 'DATA_PACKAGE/DATA/data_HS_pf_0.58_N_100000/data_propensity/run_1001/Prun1_fcom/snapshots/mov.n100000.v65891.0699.t2.00.sph', 'DATA_PACKAGE/DATA/data_HS_pf_0.58_N_100000/data_propensity/run_1001/Prun1_fcom/snapshots/mov.n100000.v65891.0699.t50.00.sph']
+codes ['DATA_PACKAGE/CODES/READ_ME', 'DATA_PACKAGE/CODES/code_EDMD/code_grow/mdgrow.c', 'DATA_PACKAGE/CODES/code_EDMD/code_grow/Makefile', 'DATA_PACKAGE/CODES/code_EDMD/code_grow/mdgrow.h', 'DATA_PACKAGE/CODES/code_EDMD/code_grow/mt19937ar.c', 'DATA_PACKAGE/CODES/code_EDMD/code_single/mdSingle_logtime.c', 'DATA_PACKAGE/CODES/code_EDMD/code_single/mdSingle.c', 'DATA_PACKAGE/CODES/code_EDMD/code_single/mdSingle.h', 'DATA_PACKAGE/CODES/code_EDMD/code_single/mt19937ar.c', 'DATA_PACKAGE/CODES/code_Propensity/propensity.h', 'DATA_PACKAGE/CODES/code_Propensity/Propensity.c', 'DATA_PACKAGE/CODES/code_Propensity/ex_propensity_HS', 'DATA_PACKAGE/CODES/code_structural_MC_relaxation/ex_MC_restr', 'DATA_PACKAGE/CODES/code_structural_MC_relaxation/code_SD_cage/direction_cage.h', 'DATA_PACKAGE/CODES/code_structural_MC_relaxation/code_SD_cage/Direction_cage_radiuscell_wrtcage.c', 'DATA_PACKAGE/CODES/code_structural_MC_relaxation/code_MC/MC_meanvalue_cellist_vor_HS.c', 'DATA_PACKAGE/CODES/code_structural_MC_relaxation/code_MC/MC_meanvalue_cellist.h', 'DATA_PACKAGE/CODES/code_structural_MC_relaxation/code_MC/mt19937ar.c', 'DATA_PACKAGE/CODES/code_structural_MC_relaxation/code_MC/MC_meanvalue_cellist_HS.c', 'DATA_PACKAGE/CODES/code_structural_MC_relaxation/code_MC_partially_frozen/MC_meanvalue_cellist_HS_partially_frozen.h', 'DATA_PACKAGE/CODES/code_structural_MC_relaxation/code_MC_partially_frozen/mt19937ar.c', 'DATA_PACKAGE/CODES/code_structural_MC_relaxation/code_MC_partially_frozen/MC_meanvalue_cellist_HS_partially_frozen_radiuscell.c', 'DATA_PACKAGE/CODES/code_structural_MC_relaxation/ex_MC_restr_vor', 'DATA_PACKAGE/CODES/code_structural_MC_relaxation/ex_MC_restr_part_frozen', 'DATA_PACKAGE/CODES/code_structural_MC_relaxation/ex_comp_part_frozen_SD']
+_2000/ count of folders by number of snapshots Counter()
+launch counts by start Counter()
+[]
+_100000/ count of folders by number of snapshots Counter({30: 50})
+launch counts by start Counter({'DATA_PACKAGE/DATA/data_HS_pf_0.58_N_100000/data_propensity/run_1001': 50})
+['DATA_PACKAGE/DATA/data_HS_pf_0.58_N_100000/data_propensity/run_1001/Prun10_fcom/snapshots/mov.n100000.v65891.0699.t100000.00.sph', 'DATA_PACKAGE/DATA/data_HS_pf_0.58_N_100000/data_propensity/run_1001/Prun10_fcom/snapshots/mov.n100000.v65891.0699.t1.00.sph']
+examples at N=2000 ['DATA_PACKAGE/DATA/data_HS_pf_0.58_N_2000/data_propensity/run_1001/meandistdata_fcofm.dat', 'DATA_PACKAGE/DATA/data_HS_pf_0.58_N_2000/data_propensity/run_1001/Prun10_fcom/cofm.n2000.v1317.8215.sph', 'DATA_PACKAGE/DATA/data_HS_pf_0.58_N_2000/data_propensity/run_1001/Prun10_fcom/init.sph', 'DATA_PACKAGE/DATA/data_HS_pf_0.58_N_2000/data_propensity/run_1001/Prun10_fcom/seed.txt', 'DATA_PACKAGE/DATA/data_HS_pf_0.58_N_2000/data_propensity/run_1001/Prun10_fcom/variables_EDMD.dat']
+DATA_PACKAGE/CODES/READ_ME /***********************************/
+Read me 
+/***********************************/
+The CODES folder contains the following codes
+
+
+code_EDMD
+/***********************************/
+/***********************************/
+	Code in this folder contains code for the event driven molecular dynamics simulations used to initialize the initial glass configurations and measure the propensity. This code is an alteration to the code of the paper Smallenburg, F. (2022). Efficient event-driven simulations of hard spheres. The European Physical Journal E, 45(3), 22. We refer to this paper and the corrsponding datapackage for mor information.
+	
+	The folder contains two subfolders:
+		- "code_grow": grows particles in an EDMD simulation until the desired packing fraction is reached. 
+		- "code_single": runs a standard EDMD simulation. "mdSingle.c" is used to equilibrate the glass snapshot (in the NVT ensemble, i.e. thermostat = 1 in the code) and "mdSingle_logtime.c" is used to measure the propensity (in the NVE ensemble, i.e. thermostat = 0 in the code) by writing out the coordinates at log time intervals. For each equilibrated snapshot, 50 independent simulations are performed and stored in "../../DATA/data_HS_pf_*_N_*/data_propensity/run_*/Prun*_fcom", where the * in "Prun*_fcom" runs from 1 to 50. NOTE: In this datapackage, due to their large file size, the snapshots of the system that are required to compute the propensity (the "mov.n*.sph" files) are only included for the large system at η=0.58. 
+		
+
+
+
+code_Propensity
+/***********************************/	
+/***********************************/	
+	This code is use to measure the propensity based on the 50 independent simulations of the dynamical evolution of a glass starting in from the same initial snapshot (see"../../DATA/data_HS_pf_*_N_*/data_propensity/run_*/Prun*_fcom", where the * in "Prun*_fcom" runs from 1 to 50). 
+	NOTE: In this datapackage, due to their large file size, the snapshots of the system that are required to compute the propensity (the "mov.n*.sph" files) are only included for the large system at η=0.58. This means that within the code to compute the propensity can be executed solely for that system (to do so, execute "ex_propensity_HS"). The code read the "mov.n*.sph" files located in "../../DATA/data_HS_pf_*_N_*/data_propensity/run_*/Prun*_fcom/snapshots" and for every timestep, computes the propensity by averaging the absolute distance travelled over all 50 runs.
+	
+
+
+
+code_structural_MC_relaxation
+/***********************************/	
+/***********************************/	
+	In this folder the codes to measure the CS are stored. All codes are Monte Carlo simulations, where the movement of particles is restrained, either by restricting a particles center of mass to its approximate Voronoi cell, or by restricting a particles center of mass to a sphere around its intial positions. Each code first performs equilibration steps, after which measurement steps are performed to compute the CS. The folder contains the following subfolders: 
+	
+		- "code_MC": codes used to measure the unfrozen CS. "MC_meanvalue_cellist_HS.c" adopts the spherical restriction method, while "MC_meanvalue_cellist_vor_HS.c" adopts the Voronoi restriction method. To run the codes use respectively "ex_MC_restr" and "ex_MC_restr_vor". These execution files make a directory in the "DATA" subfolder corresponding to a system with the same packing fraction and systemsize, and copy the correct initial configuration file to that directory (provided that for those systems equilibrated snapshots are present). The code outputs a file "snap_MC.sph" (radial restriction) or "snap_MC_vor.sph" (voronoi restriction) that contains the measured CS.
+		
+		- "code_MC_partially_frozen": The code "MC_meanvalue_cellist_HS_partially_frozen_radiuscell.c" measures the CS in an unfrozen cavity, while the rest of the system is pinned to its intial position. The cage center of each particle is measured in an individual simulation, where the unfrozen cavity is centered at the initial position of that particle. After the cage center of a specific particle is measured, the code resets the coordinates to the initial positions and computes the cage center in an unfrozen cavity for the next particle. 
+		 In the current version of the code, also the positions of a particle during the measurements steps are written out to a file. This allows us to measure the standard deviation of the cage centers. To run the code, run "ex_MC_restr_part_frozen". This execution file makes a directory for that cavity size (freezing radius) in the "DATA" subfolder corresponding to a system with the same packing fraction and systemsize, and copies the correct initial configuration file to that directory (provided that for those systems equilibrated snapshots are present) to run the simulation. In addition, in the execution file, the number of particles for which the cage center is measured is set by "runNpar=...". The code outputs the CS "sn
+DATA_PACKAGE/DATA/READ_ME /***********************************/
+Read me 
+/***********************************/
+The DATA folder contains all relevant data. Each folder is structured as followed: 
+
+
+- "data_HS_pf_*_N_**" 
+
+Contains all data for one systemsize and packing fraction. The token * represents the packing fraction, and the token ** the number of particles. 
+Note that each folder described below contains subfolders named "run_*". For all the large systems, only one run is considered. However, for the smaller system consisting of 2000 particles, more runs (i.e. indepedent systems) were included in order to make a fair statistical comparison between the large nnd the small system.
+
+"NOTE: the data used to measure the CS in the cavity and the SD in the cavity is stored in two different subfolders (see below). The reason is that we measure the CS for 2000 particles and the SD in for 1000 particles in seperate simulations."
+
+Dach subfolder "data_HS_pf_*_N_**", is structured as follows: 
+	
+	- "DATA_run_*"
+	/***********************************/
+	/***********************************/
+	 'Summary' folder that stores some of the important data on the glass, in order to have the data quickly accesible. For each  run_*, it contains: 
+		- "snap.sph" which is the equilibrated initial snapshot
+		- "meandistdata_fcofm.dat" which stores the propensity. Each line in the file correspons to a timestep and each collumn to a particle. I.e. the crossing betwen row n and collumn m contain the propensity of particle m at timestep n.
+		- "writetimes.dat" contains the timesteps at which the propensity is measured. I.e. the number at line n corresponds to the time at which line n in "meandistdata_fcofm.dat" is measured
+	
+	
+	
+	- "data_CS/run_*"
+	/***********************************/
+	/***********************************/
+	 Contains all CSs in the frozen and unfrozen system for run *. It contains the following folders:
+		
+		/***********************************/
+		- "freezeradius_*" contains the data and codes for the CS as measured in cavities of size * (see READ_ME "CODES" for more information) using the spherical restriction method. 
+			
+			Within the folder one finds: 
+			- "filelocationMC_freeze.txt" and "paramMC_freeze.txt" which contain information used by the codes to run the simulation
+			- "snap.sph": The initial equilibrated snapshot
+			- "MC_freeze.sh" and "mdMC" used to compile and run the code
+			- "MC_meanvalue_cellist_HS_partially_frozen_radiuscell.c" and "MC_meanvalue_cellist_HS_partially_frozen.h", "mt19937ar.c", which are the codes to run the simulation, also found in "../../../../../CODES/code_MC_partially_frozen"
+			- "parameters_MC_freeze_radiuscell.dat" variables writte out by the simulation at the end. 
+			- "snap_MC_freeze*_radiuscell.sph" the CS for the analyzed particles. 
+		
+		/***********************************/
+		- "freezeradius_*_SD_cage" contains the data and codes for the SD of the cage centers as measured in cavities of size * . Note that we only evaluate these for the big systems. 
+		        NOTE: the subfolder "/SNAPSHOTS" with all the "pos_runP_*.dat*" containing particle coordinates to measure the SD are not included due to their large filesizes in this datapackage. The file containing the analyzes SD, "normcage_radiuscell_wrtcage.dat", is however included. 
+			
+			Within the folder one finds: 
+			- "direction_cage.h" and "Direction_cage_radiuscell_wrtcage.c" which are codes to analyze the SD of the cage centers(see also "../../../../../CODES/code_SD_cage"). It bases itself on the positions of a particle during the cagestate measurent.
+			- "filelocationMC_freeze.txt", "paramMC_freeze.txt", "paramcagerwrtcage.txt" information used by the codes to run the simulation
+			- "snap.sph": The initial equilibrated snapshot
+			- "MC_freeze.sh", "MC_cage_rwrtcage.sh", "mc", "mdcagerwrtcage" and "mdMC" used to compile and run the codes
+			- "MC_meanvalue_cellist_HS_partially_frozen_radiuscell.c" and "MC_meanvalue_cellist_HS_partially_frozen.h", "mt19937ar.c", which are the codes to run the simulation, also found in "../../../../../CODES/code_MC_partially_frozen" 
+			- "parameters_MC_freeze_radiuscell.dat" which are variables provinding information on the simulation, written out by the simulation. 
+			- "normcage_radiuscell_wrtcage.dat" contains the SD for each analyzed particle. Each row contains respecively, the particle number, the number of measurement the SD is based on,  <|dr|^2>,  <|dr|> and \sqrt(<|dr|^2> - <|dr|>^2). "NOTE that this last term is not the SD we plot in the paper. This is the SD of the absolute vector, while we look at the SD of the vector".
+		
+		/***********************************/	
+		- "unfrozen*" contains the data and codes for the for the CS as measured in unfrozen system (see READ_ME "CODES" for more information). Note that each of the "unfrozen*" folders measures a CS based on the same initial configuration: The different simulations are used to estimate the errors associated with the measured CSs. Th

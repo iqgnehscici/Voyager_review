@@ -1,0 +1,56 @@
+\section{A nested change of order with the motion held fixed}\label{a:ladder}
+
+\subsection{The nine-site experiment}
+Place three centers $x_0,x_1,x_2$ on a triangle. Each has a leaf $y_i$ and a leaf $z_i$. All nine bonds have unit rate. Transfer $g$ on the central triangle. Every preparation uses the same sites, same leaf contacts and same transfer. The detection pattern changes by successively merging cells. All $y$ start with the same label and all $z$ with another until the final merge. For case names, subscripts mark the first visible order, with $0$ reserved for blindness. In the table each leaf column gives one color repeated three times.
+\begin{table}[ht]
+\centering
+\begin{tabular}{@{}lcccccl@{}}
+\toprule
+Case & $x_0x_1x_2$ & $y$ & $z$ & $q_f$ & $j_{q_f,f}$ & First term of $\Delta\E J_{q_f}(t)$\\\midrule
+L2 & $ADE$ & $B$ & $C$ & 2 & 0 & $gt/12$\\
+L3 & $ADD$ & $B$ & $C$ & 3 & 1 & $gt^3/21$\\
+L4 & $AAA$ & $B$ & $C$ & 4 & 2 & $2gt^5/105$\\
+L0 & $AAA$ & $B$ & $B$ & $\infty$ & --- & none at any age\\
+\bottomrule
+\end{tabular}
+\caption{Resolution changes both the lowest spatial moment and the short-time power. The derivative at zero vanishes already in L3. L0 has identical complete binary trajectories under the two motions.}\label{a:tab}
+\end{table}
+
+\begin{figure}[ht]\centering
+\figfile{active_ladder}
+\caption{The launch labels and the first excess of the normalized factorial return moment on one fixed network. The light central triangle is the only place with a new clock. Each arrow identifies labels for all subsequent experiments.}
+\end{figure}
+
+The factor in L4 is sensitive to normalization. With four marks a nonzero alternating orbit needs exactly two marked centers and one marked leaf on each of two arms. The class of the marked center colors, the choice of which color is omitted, and whether a leaf has changed are all counted. There are 72 signed classes with magnitude two. Hence $\|\Alt_f \Aa_4^2 x_4\|^2=72\cdot4/6=48$ and $6\cdot48/(\binom94\,5!)=2/105$. Below we derive the entire table without enumerating a stochastic path.
+
+\subsection{An extension to arbitrarily many orders}
+For this subsection only, change the face clock. On $r\ge3$ central positions, an event of rate $\nu$ applies a uniformly sampled odd permutation in the reference. In the alternative use an even permutation with probability $\eta$ and the original odd law otherwise. Include the identity among the even outcomes. Thus $\Aa-\Hh=2\nu\eta\Alt$, with
+$\Alt=(r!)^{-1}\sum_{p\in S_r}\sgn(p)U(p)$.
+For $r=3,\nu=3,\eta=g$ this is precisely the unit triangle substitution, including a null event. For $r>3$ even the reference allows collective events. Arbitrarily high order in the next theorem is proved for this extended model.
+
+The host has $r^2$ sites, $r$ centers and $r-1$ leaves per arm. The only other clocks are unit swaps of each leaf with its center. Leaf type $t=1,\ldots,r-1$ carries a distinct label $B_t$ common to that type on every arm. No leaf color is an initial center color. Merge $k+1$ centers to the same label $A$, leaving the others distinct. Choose the merged sets nested as $k$ increases.
+
+\begin{theorem}[A whole sequence of first visible moments]\label{a:general}
+For $0\le k\le r-1$ the first visible order is $q=r-1+k$ and its depth is $j=k$. After $k=r-1$, merging any two leaf colors makes the entire movie blind. At the first visible order the first term of the deterministic-age excess is
+\begin{equation}\label{a:coefficient}
+ \Delta\E J_q(t)
+ =\frac{2\nu\eta\,(k+1)(r-1)_k\,2^k r(k!)^2}
+ {r!\binom{r^2}q(2k+1)!} t^{2k+1}+O(t^{2k+2}),
+ \qquad (r-1)_k=\frac{(r-1)!}{(r-1-k)!}.
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+\emph{Lower limit on marks.} Fewer than $r-1$ specified centers leave two wildcards. The sign sum vanishes. If fewer than $r-1+k$ marks are used, at most $k-1$ exterior marks remain whenever a sign is possible. Among the $k+1$ merged arms two are unmarked outside the center. Exchanging the entire two arms is a symmetry of the preparation and the reference generator. On a partial output of this kind the exchange acts as an odd center permutation. Pairing the terms of the alternating sum, the coefficient is zero at every power.
+
+\emph{Lower limit on depth.} Each leaf move can reduce the number of central copies of $A$ by at most one. Permuting the centers leaves that number fixed. After fewer than $k$ events at least two copies remain. The full-word signed projection is therefore zero and so are its restrictions.
+
+\emph{First witness.} In $k$ events choose $k$ different merged arms and transfer one leaf of a different type on each to the corresponding center. Specify those $k$ leaves, all now $A$, and all the centers except the one remaining $A$. To reach that exterior word all $k$ swaps must occur. The $k!$ orders give the same sign and no alternative center assignment is possible with those leaf readings. This proves both thresholds. At the final merge there are fewer than $r$ colors. Every full word has repeated colors on the centers so the generator correction is zero.
+
+\emph{Counting the coefficient.} At the minimum order and depth the only contributions have $r-1$ specified centers, with one wildcard, and $k$ specified leaves on distinct merged arms. This follows from the same untouched-arm symmetry. Only histories transferring $k$ distinct leaf types into $k$ different merged centers can survive. The exterior readings specify leaves which either received $A$ or retained their original type. In the former case that type is forced onto its center. Remove the corresponding rows and columns of the center assignment problem. If $s$ exterior readings remain unaltered, the $s+1$ remaining merged arms receive $s$ distinct transferred types and one $A$. There is one arm without an exterior reading. The alternating sum over admissible assignments is a determinant of zeros and ones. The unmarked row consists of ones. Each other row forbids its own recorded type when present. Subtracting the unmarked row shows that the $s$ prohibitions must name exactly the $s$ distinct types. Otherwise the determinant vanishes, and when they do so its absolute value is one. This fixes the set of types even if one transferred type is omitted by the center wildcard.
+
+Choose the arm with no exterior mark in $k+1$ ways, inject the types onto the marked arms in $(r-1)_k$ ways, choose forced or forbidden independently, then omit one of $r$ center labels. These specify distinct signed classes. Each has alternating sum of magnitude $k!$. Within a class the $r!$ distinct ordered center words carry signed coefficients of equal modulus $k!/r!$. The squared norm is thus the number of classes times $(k!)^2/r!$. Substituting $2\nu\eta$ in place of $6g$ in \eqref{a:jetform} proves \eqref{a:coefficient}.
+\end{proof}
+
+\block{What changes at the detector}
+For a single candidate face the exponent for preparations at $b=0$ increases by exactly one for each merger in this sequence. This follows from the proof of \eqref{a:priceone}, since every even permutation is the product of two odd ones, and at a repeated initial label it can be replaced on that word by one odd permutation. The alternative strength can be specified by $\eta\ge\eps$. In the measurement with only swaps and triangles, Table~\ref{a:tab} proves attainability up to four. We leave the largest possible order of that restricted model open.

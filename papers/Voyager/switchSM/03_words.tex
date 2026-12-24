@@ -1,0 +1,51 @@
+\section{Which spatial distinctions have to survive?}\label{sec:words}
+Let the device have a \emph{fixed} menu $\mask=\{B_1,\ldots,B_m\}$ of spatial masks. The detector uses the unscaled counts of colors $0$ and $1$ in one mask per reading. A site $i$ has binary address
+\begin{equation}
+ a_i=(\one_{\{i\in B_1\}},\ldots,\one_{\{i\in B_m\}}).
+\end{equation}
+This definition concerns the union of the available settings, including ones which might remain unused in a particular realization. The menu is independent of the unknown specimen. Conditional on the chosen menu all guarantees below are worst case over the model. Randomly inventing a previously unavailable mask during the movie would change this constraint.
+
+\subsection{A common invisible pair}
+Suppose $a_i=a_j$ and the admissible models include a uniform complete graph with one active triple $ijk$. Give every particle a distinct identity, even when its color is shared. Identify configurations related by exchanging sites $i,j$. Every allowable reading is a function on the resulting classes. These classes evolve as an autonomous Markov chain. An internal $ij$ swap is invisible. An exchange of an identified member of the pair with $k$ can occur either by its swap with $k$ or by one orientation of the rotation. Their rates sum to the common reference rate. Exchange with an exterior site has the same rate from $i$ or $j$. Every other move is unchanged. Thus even observing the entire continuous path of classes cannot distinguish the two laws. This argument uses the same pair for all settings and is valid under feedback.
+
+\subsection{A first derivative seen with only two settings}
+Choose $c,b$ uniformly among ordered \emph{distinct} settings from a separating menu, so $m\ge2$. In \cref{eq:two} use unscaled centered indicators. Centering cancels in the changes. For the equal gaps $s,s,s$ put $q_1(s)=\E Y$ and
+\begin{align}
+ \rho_f&=\Prb_{c,b}\{i,j,k\text{ have three distinct two-bit addresses in }(c,b)\},\quad f=\{i,j,k\},\nonumber\\
+ e_*&=p\min_f\rho_f,\qquad a_* = p\sum_f r_f\rho_f .\label{eq:admission}
+\end{align}
+The minimum here is over \emph{all} triples. Any three distinct corners of a binary cube are affinely independent. Indeed a line through two corners has only the two allowed values of its affine parameter in a coordinate where they differ. A two-row minor of the two difference vectors is therefore nonzero. Its absolute determinant is one because any three distinct corners of a square form a triangle of area $1/2$. This proves $\rho_f\ge 2/[m(m-1)]$ and $e_*>0$.
+
+Consider at most one jump. A swap produces collinear changes of the two histograms. A rotation outside the middle gap leaves the inner count unchanged. In the middle gap a rotation of a non-rainbow triple again gives collinear changes. On a rainbow triple, the first two color changes, arranged now as columns across the two settings, are two successive differences of the projected corners, possibly in reverse order. Thus $Y=1$ if and only if the three projected corners differ. All remaining paths have probability $O(s^2)$ at bounded rates. We obtain
+\begin{equation}
+ q_1(0)=0,\qquad q_1'(0)=a_*,
+ \qquad a_*=0\ \text{under swaps},\quad a_*\ge e_*r\ \text{under rotations}. \label{eq:deriv}
+\end{equation}
+The derivative is a population property. It is not observed by granting an instantaneous frame in the decision experiment.
+
+\subsection{Number of settings at fixed illuminated area}
+Separating families are classical \cite{Katona}. Their use here rests on an implication for a dynamical statistical experiment, proved in \cref{sec:price,sec:program,sec:feedback}. The following elementary counts isolate what is combinatorial.
+\begin{enumerate}
+ \item At least $m=\lceil\log_2 N\rceil$ masks are necessary by counting words. To attain the bound with exactly $\lfloor N/2\rfloor$ sites per mask, use $\lfloor N/2\rfloor$ disjoint complementary pairs of length-$m$ words as site rows. For odd $N$ first leave out the pair consisting of the all-zero and all-one words, then add just the zero row. There are enough pairs since $N\le 2^m-1$ for odd $N\ge3$. Every column has the required weight. E.g.\ at $N=5$ the five rows can be $000,001,110,010,101$. Mask size fixes column sums, not row sums.
+ \item If masks must be intervals in a prescribed site order, scan the \emph{positions} from outside one end of the line to outside the other. Each interval enters and exits at most once. The address can change at most $2m$ times and returns to zero. There are at most $2m$ distinct addresses. Take $m=\lceil N/2\rceil$, $k=\lfloor N/2\rfloor$, and the $m$ intervals of length $k$ starting at $1,\ldots,m$. The settings containing site $i$ form the integer interval $[\max(1,i-k+1),\min(i,m)]$, empty only for $i=N$. All rows are distinct. A union of at most $g$ intervals per setting gives the analogous lower bound $\lceil N/(2g)\rceil$.
+ \item Nested masks have at most $m+1$ rows. Prefixes of lengths 1 to $N-1$ attain $N$. Singleton masks also need $N-1$ settings, since two never-read sites collide.
+\end{enumerate}
+The interval condition is on the optics. It does not force nearest-neighbor jumps. A strictly nearest-neighbor exchange chain on a line has no triangles and is outside the alternative. The bounds count distinct addresses and settings, irrespective of travel costs. Spatially complementing any mask preserves the statistical experiment.
+
+\subsection{Fixed regions on a given graph}\label{sec:fixed}
+A nonseparating menu can still work on a particular graph. Here is an explicit contrast. For one binary cut let $b=P\one_B$, $x=b\wedge Lb$, and $a_i(B)$ the total rate from site $i$ to the opposite side. Define $\mathcal S_B=x^\top Jx$. The inner product with the unit oriented boundary of a face splitting $ij|k$ is $\pm(a_i(B)-a_j(B))/\sqrt3$, since $(L\one_B)_i$ is $a_i(B)$ inside and $-a_i(B)$ outside. The projection $P$ changes only a gradient, orthogonal to triangle boundaries. A face on just one side contributes zero. Then
+\begin{align}
+ \mathcal S_B&=\sum_{f\text{ split }ij|k}r_f(a_i(B)-a_j(B))^2 ,\\
+ (3/p)(C_{bb}-C_{bb}^0)&=s^3\mathcal S_B+O(rs^4),\qquad u=v=s.
+\end{align}
+The second line follows from $b\wedge M(s)b=-sx+O(s^2)$ and $e^{-sH_2}-e^{-sA_2}=sJ+O(rs^2)$ at fixed rates. A positive coefficient gives order four at some positive gaps, including some multiples of any given grid interval by the interpolation argument in \cref{sec:program}.
+
+For a fair independent membership bit per site, write $d_i=L_{ii}$. Each split $ij|k$ occurs with probability $1/4$. Conditional on it, the difference of the two exit weights is $w_{ik}-w_{jk}$ plus independent fair multiples of $w_{il}-w_{jl}$ for $l\notin f$. Hence
+\begin{equation}
+ 16\E\mathcal S_B
+ =\sum_f r_f\sum_{ij|k}\left\{
+ (d_i-d_j+w_{ik}-w_{jk})^2+\sum_{l\notin f}(w_{il}-w_{jl})^2\right\}. \label{eq:fair}
+\end{equation}
+If swapping $i,j$ is not an automorphism of the weighted graph, either a nonzero exterior difference can be toggled, or a fixed internal difference remains. The conditional probability of a nonzero value is at least $1/2$. If any of a triple's transpositions fails to preserve the graph, at least two do, since any two generate the third. Thus at least a quarter of fair masks have order four whenever any active triangle fails full exchangeability.
+
+Conversely if every active triangle is fully exchangeable, on each active triangle fix a transposition preserving the chosen binary mask. Any conditional future word built by applying successive reference semigroups and count indicators to the constant function is invariant under all the chosen transpositions. Consequently each $D_f$ kills every such word. Duhamel's formula or induction through the word gives equality of all fixed-mask movies. The quarter bound is sharp on the unit complete four-site graph with one extra unit of edge weight on $03$ and active face $012$. If sites $1,2$ share a side, use their symmetry. If $0,3$ share a side, the extra exchange is internal, and the complete-graph reference propagates functions of the common count histogram to such functions. All these functions are killed by the perturbation. On the remaining quarter of masks the displayed cubic coefficient is positive.

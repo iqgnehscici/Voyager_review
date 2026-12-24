@@ -1,0 +1,2 @@
+n 5 overlap 0.50329 Xi/limit/cut [('raw', 0.6887, 0.486, 3.171), ('group', 0.6351, 0.4415, 1.0)]
+{'formal': False, 'screen_PSL': False, 'screen_waves': False, 'raw': False, 'group': False, 'wave_margin': False, 'wave_supported': False, 'L_totals': False, 'L_transfer': False, 'all_scientific_criteria': False}

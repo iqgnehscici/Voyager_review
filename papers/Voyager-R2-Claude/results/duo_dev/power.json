@@ -1,0 +1,39 @@
+{
+  "synthetic": 10236,
+  "power": {
+    "044": {
+      "n": 32,
+      "development_mean": 0.9983333333333333,
+      "development_range": [
+        0.9666666666666667,
+        1.0
+      ],
+      "target_bits": 2,
+      "grid": 169,
+      "minimum_true_mean_for_formal_information_bound": 0.730266438257078,
+      "required_observed": 0.9200159311862,
+      "successes_for_no_ties": 884,
+      "conservative_power_if_development_mean_holds": 0.9994483586710143,
+      "empirical_start_power": 1.0,
+      "replicates": 50000,
+      "empirical_se": 0.0
+    },
+    "056": {
+      "n": 32,
+      "development_mean": 0.8975,
+      "development_range": [
+        0.7666666666666667,
+        1.0
+      ],
+      "target_bits": 1,
+      "grid": 136,
+      "minimum_true_mean_for_formal_information_bound": 0.4887060382364903,
+      "required_observed": 0.7248793359353276,
+      "successes_for_no_ties": 696,
+      "conservative_power_if_development_mean_holds": 0.976188510224901,
+      "empirical_start_power": 1.0,
+      "replicates": 50000,
+      "empirical_se": 0.0
+    }
+  }
+}

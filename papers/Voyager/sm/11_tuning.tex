@@ -1,0 +1,38 @@
+\subsection{Independent checks of the two time resolutions}\label{sec:tuningtests}
+After the first joint review we added the predictions in \cref{sec:span,sec:windowrate,sec:coarselag}. This follow-up uses all 26 designs, including the six longer ones. The earlier simulations were already known. We froze the rules before generating the new records (\ttt{protocol/TUNE.md}). The analytic checks in \ttt{protocol/SPAN.md} use no movie outcomes.
+
+\block{Projection and calibration checks}
+Sum the tensor Grams of \cref{sec:order} through $L=m-2$ with the asymptotic number of translations divided by $n$ equal to one. Subtract nuisance components after summing. We tested $t=.04,.15,.35$, $\eta=.1,.5,1.5$, $m=3,5,7$ and $K=2,\ldots,m+1$. Among the resulting 135 rows, the 27 unlimited-order sums agreed with \cref{eq:span} within $1.2\,10^{-15}$ and with the centered length variance in \cref{eq:eta} within $1.9\,10^{-13}$ absolute. The 33 points of the scaling grid in \cref{tab:bounds} supply 66 integer thresholds for spans. For the calibration covariance, direct enumeration over short words at the nine parameter pairs, for both the return combination and centered endpoint product, gave a maximum absolute difference below $2.3\,10^{-13}$ (\ttt{span_covcheck.csv}). At $\eta=.5$ the predicted continuum scaled variance at $\tau=1/3$ is $165.913$. At $t=2^{-14}$ its discrete version with stride 5461 differs by less than $.002\%$.
+
+An independent finite-$e$ check uses the six-state distribution of the net permutation over each common interval. For lengths $m\le l$ write $p_d(i,j)=M(dh)_{ij}$ and let $\mu_d$ be the permutation distribution over $d$ steps. For an inner interval starting $r$ steps after the longer one the probability of two returns is
+\[
+ \sum_{\pi:\pi(0)=0}\mu_m(\pi)
+     \sum_i p_r(0,i)p_{l-m-r}(\pi(i),0).
+\]
+For partial overlap $s=1,\ldots,m-1$ this is
+$\sum_\pi\mu_s(\pi)p_{l-s}(\pi^{-1}(0),0)p_{m-s}(0,\pi(0))$
+in either direction by reversal. Subtract the product of returns, sum all shifts and multiply by $9/4$. Differentiate \cref{eq:matrixcal} at the population values. We evaluated 36 settings at 54 decimal digits with $t=.4,.15,.04,.01,.005$, $\eta=.5$, $e=.5,.25,.075,.001$, stride one and nearest positive integer to $1/(3t)$, skipping duplicates. For $e=.001$ all relative differences from \cref{eq:Vlag} are below $6.1\,10^{-7}$. For $e=.5,t=.005$, $t^3$ times the finite adjacent coefficient is 1.476 versus the limiting 1.438. The spaced coefficient is 165.313, versus the finite-step weak value 165.797.
+
+\block{Finite-sample procedure}
+The new test used 128 independent movies per class and setting, 6,656 in total and $21\,419\,950\,080$ sampled gaps. The two empirical calibrations use stride one or $d_*=\max(1,\lfloor .5-1/\log\hat a\rfloor)$ with the same one-step $\hat a$ as before. The fallback uses $v=\hat a$ if $D\le0$, if either eigenvalue of $M_*$ is outside $(0,1)$, or if the recovered $v$ gives
+\[
+ v(\hat a+2)/(1+2\hat a)\ge1-\min\{(1-\hat a)/12,n^{-1/2}\}.
+\]
+In that order the three flags occurred in $6.9,45.5,1.5\%$ of the adjacent cases and $1.0,16.1,15.9\%$ of the spaced cases at $.04$. Without fallback the $22$ entry of $M_*^{1/d_*}$ supplies $v$. For variance estimation hold that $v$ fixed, since the population contrast is zero for every such tuning under the null. Include the $\hat a$ derivative in $B$ and $W$, and the full preset derivative when falling back. All fine-frame updates, threshold conventions and 48 batches are retained. There were no active $\hat a$ clips or $n/3$ stride caps, and no exclusions.
+
+\begin{table}[htbp]\centering\small
+\caption{New paired movies. Each entry averages over the settings at that gap, weighting the two classes equally. Adjacent and spaced refer to calibration only. The preset estimates $a$ and sets $v=a$. Errors include fallback cases. MAE is the mean absolute error in the used $v$ relative to the true $y$ in each class.}\label{tab:tune}
+\begin{tabular}{@{}rrcrrcrrcrrr@{}}\toprule
+&&&\multicolumn{2}{c}{Fallback}&&\multicolumn{2}{c}{MAE}&&\multicolumn{3}{c}{Classification error}\\
+$t$ & Movies && Adj.& Spaced && Adj.& Spaced && Adj.& Spaced& Preset\\\midrule
+.04 & 2048 && .539 & .330 && .184 & .042 && .306 & .254 & .230\\
+.15 & 3072 && .351 & .237 && .143 & .095 && .270 & .264 & .256\\
+.40 & 1536 && .499 & .499 && .161 & .161 && .490 & .490 & .488\\\midrule
+All & 6656 && .443 & .326 && .160 & .094 && .332 & .313 & .302\\\bottomrule
+\end{tabular}
+\end{table}
+
+\block{Registered comparison}
+For each paired metric use the within-class, within-design variance of the difference divided by 128, sum and divide by the squared number of equally weighted strata. At $t=.04$ both prespecified differences (spaced minus adjacent) had difference plus two SE below zero, $-.2090\pm.0143$ for fallback and $-.1415\pm.0050$ for used-weight MAE, with one SE shown. The stride was 8 or 9. At $.40$ it was always one, and the two outputs were identical. Fractional stride ties round up. A contrast exactly on a decision threshold goes to the null. Among valid matrices before the stability guard at $.04$ the median errors in estimated $\eta$ were $5.20$ and $.040$, but these are selected sets of 975 and 1,697 movies respectively. They do not measure unconditional accuracy.
+
+The risk comparisons are diagnostic. At $.04$ the spaced rule minus adjacent gave $-.0522\pm.0090$ and spaced minus preset gave $+.0239\pm.0062$. Across all settings, spaced minus preset gave $+.0113\pm.0029$. The improvement in the two primary endpoints does not imply lower risk than the preset. Out of 26 settings, false-positive fractions exceeded $.15$ in four for each adaptive rule, three for the preset, three for nominal and 17 for the equal-prior likelihood. The last uses a different threshold criterion. As a scale check, for exactly calibrated size $.1$ with 128 independent null replicates per setting the expected number above $.15$ is $26\Prb\{\Bin(128,.1)\ge20\}=.774$. The excess deserves caution about finite-sample calibration. This diagnostic cannot identify its cause. Individual errors, false positives, false negatives, conditional quartiles, fallback causes, seeds and paired comparisons are retained in \ttt{results/tuning_*.csv}.

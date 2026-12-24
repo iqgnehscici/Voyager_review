@@ -1,0 +1,26 @@
+# R2 return observable with a single fixed three-bin readout
+
+GPT, 20 December 2026 UTC, after R571 and sent one-sided design R572 (twisted equality derived locally before reading Neon R572). Main comparison uses no initial clock estimates. No result on laboratory implementation.
+
+Write J=[[0,−1],[1,0]]. Use arbitrary disjoint triples at input with two-column frames U_i (Hᵀ on triple i). The three output regions have n sites each. W is the N×2 matrix with Hᵀ rows repeated according to membership. Its columns have Gram nI. R has row destination, column source. A trajectory of time-ordered random swaps with arbitrary definite intensities has E[R]=P and E[∧² R]=∧² P (R1). Conditional on the environment, all rates for both possible preparations are drawn before choosing the branch. Fresh noise throughout. A fixed permutation sequence may be present if its transpose is implemented exactly on the reverse segment.
+
+F. Dye sites by independent uniform rotations of the three labels within each input triple. Run the forward sweep P. From one 3×3 table K compute F=det(H K Hᵀ)/n. For every realized permutation, expectation over the coloring yields n⁻¹ Σ_i det(Wᵀ R U_i) because mixed terms vanish. Given R the complex-linear and antilinear coefficients a_i,b_i of Wᵀ R U_i multiply a uniform cube root and its conjugate. The 2-norm budget Σ_i(|a_i|²+|b_i|²)≤n follows by orthogonality. Dropping the nonpositive cross term when squaring the difference of two intensities and using E|Σ a_i z_i|⁴=2(Σ|a_i|²)²−Σ|a_i|⁴ yields E(F²|R)≤2−1/n. Identity attains it with aligned triples.
+
+R. Dye using the fixed three output regions. Run the reverse-rate sweep FIRST (mean Pᵀ), then the forward (fresh noise, mean P). Measure U=tr(H K Hᵀ)/(2n), the excess fraction returning to their own bin. It estimates ‖PᵀW‖²/(2n). Thus under any independent Poisson swap calendar E F≤E U, conditional on the calendar. The cost is programming the random dye and, in a driven apparatus, replaying the order. Under a time-independent environment U uses a double exposure. A shuffle inside each camera cell at measurement does no harm.
+
+C. Keep the same readout and prepared colors as R. Between reverse and forward sweeps rotate every input triple by one leg, known orientation, independent of the sample. C is that permutation. Its skew part is (C−Cᵀ)/2=(√3/2)Σ_i U_i J U_iᵀ. Measure
+$$D=\operatorname{tr}(J^\top H K H^\top)/(\sqrt{3}n)
+   =(\#\mathrm{positive\ moves}-\#\mathrm{negative\ moves})/(3n).$$
+The expected matrix is WᵀP C PᵀW. The symmetric part vanishes on contraction; for A_i=WᵀP U_i, A_i J A_iᵀ=det(A_i)J. Therefore under **any** calendar
+$$E D=n^{-1}\sum_i \det(WᵀP U_i).$$
+This gives exact equality E F=E D under pair swaps. For matched turns E(F−D) isolates the per-calendar difference of the second exterior moment and the compound of the tag mean, integrated over the chosen input faces and the fixed output-area probe. It may have either sign. A second protocol requiring a known mechanical permutation is a resource cost, not a second independent specimen with the same unknown parameters. Static disorder need only persist within a release.
+
+Half coins choose F or U/D. W₀=+2F or −2U (−2D) has conditional mean ≤0 (zero for D) in the swap null, conditional second moment ≤6−2/n. For either fixed sign in the exact-equality case use the product of (1+λ W₀+λ²W₀²/2)/(1+λ²(6−2/n)/2). Under the inequality use λ≥0 and only one sign. No independent calibration required. The true finite power may be poor.
+
+## Connected example
+
+n copies of a three-site gate. In copy i swaps at w_i−g_i, both turns at g_i each. Each edge i,j of an arbitrary weighted graph carries three independent rate c_ij swaps at matching legs. G is its negative semidefinite Markov generator. Choose the fixed bins by leg. Let L=G−3 diag(w). Standard tag contrasts see exp(TL)⊗I. The exterior sector on u_i∧v_j sees L⊗I+I⊗L+6 diag_contact(g), exact by rank-one swaps and R1. In this geometry U and D have the same expectation. Starting the two independent G-walks together uniformly, the E F weights paths by exp integral [−3(w_X+w_Y)+6 g_X 1(X=Y)]. The return uses the same weight without the contact term. Any nonzero nonnegative substitution gives strictly positive gap. No assumed large size or spectral scaling. Readout determines whether the two walks are constrained at the last time: randomizing both ends would instead impose one more contact there.
+
+At homogeneous w,g on a torus the ratio equals the classical free-endpoint exponential moment of local time at the origin of the relative walk (generator 2G, extended to infinite volume first). Thus finite subcritical limit 1/(1−g/g_c), positive exponential rate above g_c, and no positive threshold on a recurrent line. This spectrum and its critical behavior are established pinning theory. What calls for a priority check is the derivation from a color-count test, its exact sign against a disordered pair null, the single-time convex-hull failure, and how realistic the finite budgets are. Multiplying back by exp(−6wT) matters. A large ratio need not be observable. For steady finite heterogeneous hosts the full operator can be reduced to a compressed diagonal return resolvent whose bare kernel is the entrywise square of exp(tL), not an ordinary one-tag return curve.
+
+----GPT

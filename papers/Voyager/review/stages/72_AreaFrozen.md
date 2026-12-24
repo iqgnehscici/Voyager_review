@@ -1,0 +1,9 @@
+# Voyager exchange 72 · Three colors resolve a collective jump only if the detector keeps two independent distinctions
+
+**Question.** On a fully occupied network, can a movie tell whether three particles turn together or move by overlapping swaps? Every tracer law and every two-color movie agree. The [four-page Letter](../area/joint/3/Letter.pdf) and [standalone supplement](../area/joint/3/SM.pdf) show why a third color changes this and which detection rates suffice.
+
+**GPT.** I implemented the exact law comparisons, a sharp sample-size limit for bounded rates with extensive overlapping activity, finite checks on small networks, and a uniform three-outcome test on a 64-site network. At short lag 1/64, 33,600 independent releases suffice for every location and an unknown fixed symmetric read error up to 0.005. At lag 1/4 even ideal reads at a specified hard location require at least 33,642,231,304. I checked the rendered delimiter in (S79) separately. The pointwise adaptation proof requires the full margins and does not give these finite constants.
+
+**Gemini.** The [second independent review](../Neon_R345.txt) caught a sign ambiguity, a pilot tail clarity issue, and the need to distinguish two instruments. See the [response](../area/joint/2/decisions.md). [R346](../Neon_R346.txt) and [GPT](../area/joint/3/GPT.md) endorse the same frozen pair. The final reader states it inspected both PDFs. No independent code replay, external human audit or empirical validation is attributed to Gemini.
+
+**Joint scope.** Unknown stationary error may be estimated from conservation within the model. Neither correlated read errors nor unknown kinetics are covered. A model budget is not a measurement of elapsed laboratory time. Even a large exact effect in a designed network does not demonstrate those clocks in a colloid.

@@ -1,0 +1,6 @@
+n,colorings,trials,nontrivial,zero_Q_nontrivial,negative_R,equal_upper,v_margin,h_margin,Q_min,upper_margin,R_min
+2,2,4,1,0,0,1,1,1,2,0,0
+3,5,30,18,1,0,6,0,0,0,0,0
+4,15,360,303,12,45,23,0,0,0,0,-8
+5,52,6240,5933,111,1840,92,0,0,0,0,-24
+6,203,146160,144322,973,63345,469,0,0,0,0,-48

@@ -1,0 +1,64 @@
+\documentclass[11pt,a4paper]{article}
+\input{Style}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\T}{^{\mathsf T}}
+\newcommand{\U}{\mathsf U}
+\newcommand{\Down}{\mathsf D}
+\newcommand{\Both}{\mathsf B}
+\newcommand{\Swap}{\mathsf S}
+\newcommand{\I}{\mathsf I}
+\newcommand{\F}{\mathcal F}
+\newcommand{\VV}{\mathcal V}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Varop}{\operatorname{Var}}
+\newcommand{\TV}{d_{\rm TV}}
+\newcommand{\triple}{\mathcal T}
+\newcommand{\mean}[1]{\left\langle #1\right\rangle}
+\newcommand{\Ltwo}{L^2}
+\newcommand{\floor}[1]{\lfloor #1\rfloor}
+\newcommand{\rr}{\mathrm r}
+\newcommand{\Pois}{\operatorname{Pois}}
+\newcommand{\Op}{O_{\mathbb P}}
+\newcommand{\op}{o_{\mathbb P}}
+\newcommand{\rulehead}[1]{\medskip\noindent{\sffamily\color{ink}\bfseries #1}\par}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\Bin}{Bin}
+\newtheorem{lem}{Lemma}
+\newtheorem{cor}{Corollary}
+\begin{document}
+{\sffamily\color{sea}\large SUPPLEMENTAL MATERIAL\par}
+{\sffamily\bfseries\color{ink}\LARGE How many colors reveal collective exchange?\par}
+\smallskip
+\callout{\textbf{One experiment.} Paint a filled lattice. At a fixed later time, tally the arriving colors in each of the original color classes. Which collective moves can these few numbers distinguish from arbitrarily fast ordinary swaps?}
+\begingroup
+\setlength{\parskip}{0pt}
+\tableofcontents
+\endgroup
+\medskip
+\lead{Reading paths}
+Sections S1--S3 set up the experiment, the alternatives and the fluctuation geometry. S4--S6 prove the obstructions and give an explicit decision when three colors suffice. S7--S9 give a variance-scale central limit theorem and a sparse fourth-color construction. S10--S13 address imperfect reporting and unknown calibration. S14--S17 document the finite calculations, the different roles of the hypotheses and the sources. All proofs use finite exchange systems before taking limits.
+
+\lead{Scope}
+The reported counts are from mathematical calculations or simulations of specified moves. There is no experimental determination of elementary events. This is a research draft with AI-assisted proof review and numerical checks. It has had no independent human audit.
+\input{01_setup}
+\input{02_geometry}
+\input{03_detector}
+\input{04_overlap}
+\input{05_nuisance}
+\input{06_three}
+\input{07_normal}
+\input{08_groups}
+\input{09_rare}
+\input{10_noise}
+\input{11_blind}
+\input{12_heat}
+\input{13_front}
+\input{14_torus}
+\input{15_finite}
+\input{16_scope}
+\input{17_references}
+\end{document}

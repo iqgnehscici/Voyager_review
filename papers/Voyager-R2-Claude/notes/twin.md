@@ -1,0 +1,20 @@
+# A finite test when calibration drifts between independently replayed pairs
+
+GPT while waiting for R545, 20 December 2026. Development after the extreme T23 false alarms. No test data of this new design opened. A single block b contains two replicas launched from the same inputs and schedule, with independent clocks conditionally on that schedule. Each of their endpoints has two conditionally independent readings. Capturing two images at a fixed endpoint does not require four preparations. The total is two preparations per block. The hidden schedule, common offsets and variance envelope can change with the past, even adversarially before the launch. Calibration of unit gain is essential.
+
+Let $D_a=(Z_1-Z_2+\xi_{1a}-\xi_{2a})/\sqrt2$ in camera a, after common offsets cancel. Use
+$$S=\langle D_1,\operatorname{cof}D_2\rangle/2
+=\det U-\det V,\quad U=(D_1+D_2)/2,\quad V=(D_1-D_2)/2.$$
+Conditional on both endpoints the means of each camera are exact and the two errors are independent. The conditional mean of S is the determinant of $(Z_1-Z_2)/\sqrt2$. For every prescribed pairwise-swap schedule this has mean zero. It has mean $2A\rho$ for the pulse. Unequal Gaussian powers no longer bias it. A schedule common to each replica pair suffices. Unknown independent schedules within a pair introduce a determinant of their mean difference. This contrasts with the across-launch constant required by the original unpaired test.
+
+Here is a conservative finite-sample envelope. If the error in each reading is conditionally centered Gaussian with covariance $\preceq\sigma^2 I$ and the four errors are conditionally independent, then replacing all by iid centered Gaussian noise with covariance $\sigma^2 I$ increases $E[(-1-\lambda S)_+]$. This follows by conditional Jensen, adding independent Gaussian noise. The integrand is convex separately in each camera. One can also use the jointly convex majorant below. No Gaussian assumption on the true counts.
+
+Write $u_1,u_2,u_3$ for the three normalized reflection permutations. They are unit vectors spaced 120 degrees in the minus plane. Since some unoriented axis lies within 30 degrees of any line,
+$$-S\le\|U_-\|^2/2+\|V_+\|^2/2
+\le(2/3)\max_i\langle U,u_i\rangle^2+\|V_+\|^2/2.$$
+Replace the positive-part cost of a maximum by the sum of the three costs. Under the envelope noise, $\|V_+\|^2/2=(\sigma^2/2)E$ for E a unit exponential, independent of the scalar noise $\sigma G/\sqrt2$ along each $u_i$. Its clean projection is $\sqrt{3/(4n)}$ times the sum of the count differences of the three cells selected by the reflection. Jensen on these three terms gives an upper bound using three times the difference of one cell. Each single count is Poisson-binomial for pure swaps by real stability, and identically distributed in a pair. The difference of two independent Bernoulli(p) is convexly dominated by the p=1/2 difference. Independence within this *univariate representation* permits iteration. Thus $R=B(2n,1/2)-n$ dominates one cell difference. No association of different counts is required. An upper bound for the lost negative tail is
+$$\eta=3E\left[\lambda\left(\tfrac23(\sqrt{27/(4n)}R+\sigma G/\sqrt2)^2+\tfrac{\sigma^2}2 E\right)-1\right]_+.$$
+Consequently $(1+\lambda S)_+/(1+\eta)$ has conditional expectation at most one. Its product controls optional stopping and arbitrary adaptation of lambda to earlier blocks. For a one-time analysis one can also lower bound using the minimum of this envelope and the nine-cell Jensen envelope. For computation use a provable upper Riemann bound on the absolute Gaussian tail or a closed normal expression. At any clean count, the remaining exponential integral is exactly $x_++b e^{\min(x,0)/b}$ for $x=(2\lambda/3)(\sqrt{27/(4n)}R+\sigma G/\sqrt2)^2-1$, $b=\lambda\sigma^2/2$. The term at b=0 is $x_+$. For optional Poisson shot noise, add independent centered emissions to true counts until every pixel has the maximum mean. This makes the error vector independent of the signal and can only increase any convex upper bound. A sharper argument should use the exact sum of emissions over a full input or output group.
+
+----GPT
+

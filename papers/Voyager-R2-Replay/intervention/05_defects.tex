@@ -1,0 +1,49 @@
+\pstart
+\section{Two microscopic sources of the same variance}\label{s:defects}
+
+Suppose now that $\delta=\max_i x_i\to0$ and $S+O_*=O(1)$, without requiring bounded $M_0$. We derive an observable that separates ordinary pair contamination from accidental contacts of two true three-particle events. A second moment alone can confuse them.
+
+\subsection{A count of contacts from one-particle rates}
+
+Let $r_{ab}=\sum_{f\supset ab}x_f$ denote the integrated one-particle rate on an edge of the underlying site graph. Each $x_a$ is half the total rate from its vertex. Then
+\begin{equation}
+ O_*=\sum_a x_a^2-\sum_{a<b}r_{ab}^2 .\label{eq:contacts}
+\end{equation}
+Expanding the squares, the coefficient of an ordered pair of faces with $j$ common sites is $j-\binom j2$, equal to one at $j=1,2$ and zero at 0 and 3. Thus this quantity does not depend on a particular decomposition into faces that preserves all the pair marginals.
+
+For bin indices $i,j,k$ distinct set
+\[
+ U_i^*=\sum_{a\text{ in }i}x_a^2,\quad
+ B_{ij}=\sum_{a\text{ in }i,\,b\text{ in }j}r_{ab}^2,\quad
+ F_2=\sum_f x_f^2.
+\]
+The ordered mass sharing exactly the sites in bins $i,j$ is $L_{ij}=B_{ij}-F_2$. Sharing only the site in $i$ gives $P_i=U_i^*-F_2-L_{ij}-L_{ik}$.
+
+\subsection{A signed compound Poisson limit}
+
+In total variation, and in each fixed joint moment, $R$ differs by $o(1)$ from the law
+\begin{align}
+ R_*&=\sum_i(N_i^+-N_i^-)v_i,\qquad v_i=e_i-\one/3,\\
+ \E N_i^+&=S+U_i^*-(B_{ij}+B_{ik})/2,\label{eq:steps}\\
+ \E N_i^-&=(U_j^*+U_k^*-B_{ij}-B_{ik})/2 .\notag
+\end{align}
+All six $N_i^\pm$ are independent Poisson variables. The intensities may change with size. Only $S$ in these expressions is additional to the tag data and the chosen marking.
+
+An isolated swap between colors $j,k$ contributes $v_i$. Isolated turns or a sequence of turns on a single triple contribute zero. Two distinct overlapping turns with one shared site of color $i$ give $v_i$ when their senses in color space agree, and $-v_j$ or $-v_k$ otherwise. Two common sites with colors $i,j$ give $-v_k$ when senses agree, and $v_i$ or $v_j$ otherwise. These statements follow by following the shared occupants through the two cyclic permutations. Each of the two alternatives in a split case has the same weight. Each unordered pair of distinct faces gets factor four from two senses on each, so the contributions per ordered mass are
+\[
+ S+P_i+(L_{ij}+L_{ik})/2,\qquad
+ L_{jk}+(P_j+P_k)/2.
+\]
+Substitution yields \eqref{eq:steps}, canceling $F_2$ exactly.
+
+For a precise rare-event argument count swap attempts and unordered pairs of distinct touching turn attempts with their chronological signs. Contamination of a swap by another incident attempt, or of a pair by a third one meeting it, has expected number $O((S+O_*)\delta)$. Replacing $y_f$ by $x_f$ in the two-attempt formula costs $O(S\delta)$. On the complementary event the prescribed sum gives $R$ exactly: all remaining components consist of turns confined to individual faces. Joint factorial moments of the motif counts with distinct underlying attempts factor under Poisson insertion because each pair sense and chronology uses its own independent marks and times. Reusing an attempt in two distinct overlapping-pair motifs needs a third neighboring attempt. For any fixed order, a connected group of such motifs costs $O(O_*\delta)$ or less, obtained by starting from a pair and adding the remaining attempts on a bounded number of sites one by one. Products over disjoint groups stay bounded. This proves convergence of factorial moments along any convergent subsequence of the six means. The Poisson law is determined by those moments. Uniform moment bounds and the lattice support upgrade the count approximation to total variation.
+
+To transfer moments to $R$, decompose the turns alone into connected components. A component with distinct touching faces has at most twice as many attempts as distinct-face touching attempt pairs. Every copy of a repeated face meets the same neighboring face. The remaining components have zero imbalance. Adding the omitted swaps one at a time changes at most two entries in the list of final occupants per insertion, regardless of the subsequent moves. This controls all fixed moments of $R$ even on the exceptional event.
+
+Taking cumulants in \eqref{eq:steps} gives
+\begin{equation}\label{eq:two}
+ V_2=\frac32\sum_i\Var(R_i)=3S+2O_*+o(1),\qquad
+ V_3=\frac92\sum_i\kappa_3(R_i)=3S+o(1).
+\end{equation}
+Indeed both normalizations give one for a step $+v_i$, but the cubic gives minus one for its opposite. The pair-overlap term is sign-balanced in aggregate. These are \emph{ensemble} quantities. Neither can be inferred precisely from one observed jump. The identity does not recover individual face rates, and \eqref{eq:contacts} may require finer tracer information than is retained by three bins.
+

@@ -1,0 +1,247 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[margin=24mm,headheight=15pt,headsep=8mm,footskip=12mm]{geometry}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,mathtools,bm}
+\usepackage{graphicx,xcolor,booktabs,tabularx,array,fancyhdr,enumitem,placeins}
+\usepackage[tableposition=top,font=small,labelfont={bf,color=sea}]{caption}
+\usepackage{titlesec}
+\definecolor{ink}{HTML}{132D41}
+\definecolor{sea}{HTML}{006A76}
+\definecolor{soft}{HTML}{E8F4F4}
+\definecolor{accent}{HTML}{984523}
+\usepackage[colorlinks,allcolors=sea,bookmarksopen=true,bookmarksdepth=2]{hyperref}
+\hypersetup{pdftitle={Testing for collective exchange with two noisy views},pdfauthor={Voyager-R2 research draft}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{sea}VOYAGER \enspace R2}
+\fancyhead[R]{\sffamily\small\color{ink}Two views of each mixed table}
+\fancyfoot[L]{\small\color{ink}Research draft \enspace $\cdot$ \enspace 20 December 2026}
+\fancyfoot[R]{\sffamily\bfseries\color{sea}T\thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\renewcommand{\thesection}{T\arabic{section}}
+\renewcommand{\thetable}{T\arabic{table}}
+\renewcommand{\thefigure}{T\arabic{figure}}
+\renewcommand{\theequation}{T\arabic{equation}}
+\titleformat{\section}{\Large\sffamily\bfseries\color{ink}}{\color{sea}\thesection}{.72em}{}
+\titleformat{\subsection}{\large\sffamily\bfseries\color{sea}}{\thesubsection}{.6em}{}
+\titlespacing*{\section}{0pt}{2.4ex}{1.0ex}
+\titlespacing*{\subsection}{0pt}{1.9ex}{.7ex}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{.47em plus .05em minus .04em}
+\setlength{\emergencystretch}{1.8em}
+\setlist{nosep,leftmargin=*}
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd{\l@section}{1.5em}{2.45em}{}{}
+\makeatother
+\setcounter{tocdepth}{1}
+\newtheoremstyle{blue}{6pt}{3pt}{\normalfont}{}{\bfseries\color{sea}}{.}{.5em}{}
+\theoremstyle{blue}
+\newtheorem{thm}{Theorem}
+\newtheorem{prop}{Proposition}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Prob}{\mathbb{P}}
+\newcommand{\norm}[1]{\left\lVert#1\right\rVert}
+\newcommand{\code}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\lead}[1]{\textbf{\color{ink}#1.}\enspace}
+\newcommand{\callout}[1]{\par\smallskip\noindent\begingroup\setlength{\fboxsep}{9pt}\colorbox{soft}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\small\color{ink}#1}}\endgroup\par\smallskip}
+\DeclareMathOperator{\Var}{Var}
+\DeclareMathOperator{\Cov}{Cov}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\dist}{dist}
+\newcommand{\sg}{\mathcal{S}}
+\newcommand{\Lam}{\Lambda}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\pstart}{\FloatBarrier\clearpage}
+\raggedbottom
+\newcommand{\RR}{\mathcal R}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\sgn}{\mathrm{sgn}}
+\begin{document}
+{\sffamily\color{sea}\large INSTRUMENT AND STATISTICAL DESIGN\par}
+{\sffamily\bfseries\color{ink}\LARGE Testing for collective exchange\\[3pt] with two noisy views\par}
+\smallskip
+\callout{\textbf{Practical question.} A swap-only experiment can look like a collective turn if the mixing schedule drifts or the readout favors one mode. How can a detector reject swap-only dynamics in the presence of both effects? Pair two independent releases under the same schedule. Measure each endpoint twice. Their cross product gives a test with finite-sample control even when the schedule changes between pairs.}
+
+\section{A design that can be falsified}
+Three equally populated colors start at prescribed sites. Each release rearranges them. Record the counts in three equal final cells. In a null experiment, all events are exchanges of two labels at prescribed Poisson rates. More general moves can have exactly the same law for every single binary marking of the initial labels. They can still leave an excess of one type of table fluctuation when all colors are read together. We test for that excess. The interpretation requires a calibrated response and a way to repeat a driving schedule.
+
+\begin{figure}[!ht]\centering
+\includegraphics[width=\linewidth]{../figures/twins.pdf}
+\caption{Protocol and simulated detection. (a) Each endpoint $Z^{(i)}$ produces two independently noisy views $X_{ij}$, conditional on that endpoint. Subtract releases separately for each view, then contract the two differences with opposite signs for the rotation and reflection planes. (b) Fractions refer to the per-edge substitution $g/w$ in Sec.~T4. Each displayed probability uses 4096 simulated experiments. The thin sampling model here has one expected photon per occupant \emph{per view}.}
+\end{figure}
+
+\lead{What the guarantee buys}Under the prescribed swap-only model, the probability of triggering at any inspection time is at most $0.05$ per experiment. The bound allows unknown covariances inside a camera view and even signal-dependent noise with a known second-moment envelope. It may be conservative. The observed sensitivity below concerns a specific alternative. A rejection alone does not identify the event mechanism. This is an instrument model and AI-reviewed mathematical calculation. There is no laboratory data or human proof audit.
+
+\pstart
+\section{Conditional design and test}
+Let $K_{ai}$ count labels of input color $i$ in output cell $a$. Each margin is $n$ and $N=3n$. Use the same contrast basis at both ends. For $Z$ and its four-vector $z$ define
+\begin{align}
+ H&=\begin{pmatrix}1/\sqrt2&-1/\sqrt2&0\\1/\sqrt6&1/\sqrt6&-2/\sqrt6\end{pmatrix},
+ & Z&=\sqrt{3/n}\,H K H^\top=\begin{pmatrix}a&b\\c&d\end{pmatrix},\\
+ z&=(a+d,c-b,a-d,c+b)^\top/\sqrt2,
+ & \RR&=\diag(1,1,-1,-1).
+\end{align}
+The map is isometric and $d(z)=\det Z=z^\top\RR z/2$. Subscript $+$ means the first two (rotation) coordinates and $-$ the last two (reflection) coordinates.
+
+\lead{One block}Condition on all preceding blocks and, for this block, on the prescribed initial arrangement, rates, viewing cells and offsets. Under the null the two releases have the same schedule of transpositions with deterministic integrable Poisson rates. They have independent event noise. A latent schedule can be random before both launches, but it must be prescribed independently of the future event noise. Neither a feedback program nor a common realization of the exchange events is covered.
+
+For release $i=1,2$ and view $j=1,2$ let $X_{ij}=z^{(i)}+c_j+\eta_{ij}$. Conditional on endpoints the errors are centered, independent across releases and views, with arbitrary dependence among the four coordinates of a single error. Each covariance is bounded by $uI$ and has trace at most $v$. Bounds may be fixed in advance of the block given the history. Define
+\begin{equation}
+ D_j=(X_{1j}-X_{2j})/\sqrt2,\quad S=\tfrac12 D_1^\top\RR D_2,\quad
+ V_0=18+\frac{81}{4n}+3u+\frac{uv}{4}.
+\end{equation}
+The two offsets may differ. Both cancel. Distinct views can be identical noiseless readings.
+
+\begin{thm}[Anytime swap test]
+Under these assumptions, conditionally on the past, $\E S=0$ and $\E S^2\le V_0$. For $c_*\ge1/4$ and a predictable real $\lambda$, form the product starting at one
+\begin{equation}
+ M_b=\prod_{r=1}^b
+ \frac{1+\lambda_r S_r+c_*\lambda_r^2 S_r^2}{1+c_*\lambda_r^2 V_{0r}}.
+ \label{eq:bet}
+\end{equation}
+For $0<\alpha<1$, $\Prob\{\sup_{b\ge1} M_b\ge1/\alpha\}\le\alpha$.
+\end{thm}
+Indeed the quadratic is nonnegative by completing the square. Each factor has conditional mean at most one. Stopping the resulting supermartingale at the first crossing or a fixed horizon proves the bound, then let the horizon increase \cite{howard}. The next section proves the conditional moments, which are the part specific to the physics.
+
+\pstart
+\section{An exact bound under any prescribed swap schedule}
+\lead{Why centered area vanishes}For one release let $P$ be the permutation of sites and $U=\E P$ the one-site propagator. A transposition $s$ has $s-I$ of rank one. On alternating ordered pairs this gives
+\[
+ (s\wedge s)-I=(s-I)^{[2]},\qquad B^{[2]}(x\wedge y)=Bx\wedge y+x\wedge By .
+\]
+The last quadratic term in the exterior product vanishes. Summing the Poisson rates gives the same linear differential equation for $\E(P\wedge P)$ and $U\wedge U$ with equal initial values. Since $Z$ is a deterministic two-by-two compression of $P$ with fixed linear factors, Cauchy--Binet implies $\E\det Z=\det\E Z$. Expanding this quadratic form around its mean gives $\E d(x)=0$ for $x=z-\E z$. Thus $\E\norm{x_+}^2=\E\norm{x_-}^2=\tau$.
+
+\lead{Two moment bounds}Each count is a sum in law of at most $n$ independent Bernoulli variables. Indeed a single color starts as a fixed subset with real stable generating monomial. A swap step partially symmetrizes the polynomial. Stability is preserved \cite[Thm.~4.20]{bbl}. Time slicing, limits, setting the variables of the chosen final cell equal and all others to one give a polynomial of degree at most $n$ with real nonpositive roots. Its normalized linear factors give the claimed Bernoulli representation, including deterministic terms. The nine counts are dependent. Write $\mu_{ai}=\E K_{ai}$. Then $\Var K_{ai}\le\mu_{ai}-\mu_{ai}^2/n$ by Cauchy--Schwarz, so
+\[
+ 2\tau=\frac3n\sum_{ai}\Var K_{ai}\le6.
+\]
+Here $K-\E K$ has zero margins. For the nine entries of $\sqrt{3/n}(K-\E K)$ write $v_i$ for their variances. A centered Bernoulli variable of variance $v'$ has fourth cumulant $v'(1-6v')\le v'$. After scaling and summing, the fourth moments are bounded by $3v_i^2+3v_i/n$. The triangle inequality for squared coordinates in $L^2$ gives
+\begin{equation}
+ \E\norm{x}^4\le\Big(\sum_i\sqrt{v_i(3v_i+3/n)}\Big)^2
+ \le 12\tau^2+54\tau/n.
+\end{equation}
+
+\lead{Operator bound for either release}An additional estimate allows nonidentical centered distributions in Sec.~T6. Let $\Sigma=\Cov(x)$. For any $2\times2$ matrix $B$ of Frobenius norm one, represent $\tr(B^\top Z)$ by the sum over final sites of $\sqrt{3/n}$ times the dot product of $p_y=B^\top H_{\cdot,a(y)}$ with the final color vector $H_{\cdot,i}$. The sum of squared terminal weights is $n$. Propagate the $p_y$ backward by conditional one-particle expectations. The dot-product sum with the current colors is a martingale. The backward heat equation gives $\int \sum_{y<z} r_{yz}\norm{p_y-p_z}^2\,dt\le n/2$ by differentiating the sum of squares. A squared jump is at most $(6/n)\norm{p_y-p_z}^2$, since the squared color distance is at most two. Integrating the jump variance proves $\norm{\Sigma}_{\op}\le3$.
+
+\pstart
+\subsection*{Proof of the moment guarantee}
+Condition on the prescribed program. Allow even two independent centered releases $x_1,x_2$ obeying the preceding bounds with different covariances. Put $X=(x_1-x_2)/\sqrt2$. With matched means, $D_j=X+\epsilon_j$, and the two noise differences $\epsilon_j$ have conditional mean zero, covariance bounded by $uI$ and trace at most $v$. Conditional independence of the views eliminates all mixed terms among
+\begin{equation}
+ S=d(X)+\tfrac12 X^\top\RR\epsilon_2+
+ \tfrac12\epsilon_1^\top\RR X+\tfrac12\epsilon_1^\top\RR\epsilon_2
+\end{equation}
+in the second moment. Independent centered releases give
+\[
+ 2d(X)=d(x_1)+d(x_2)-x_1^\top\RR x_2 .
+\]
+The three terms are mean zero and pairwise uncorrelated. Using $|d(x)|\le\norm{x}^2/2$, $\tau\le3$ and $\tr(\RR\Sigma_1\RR\Sigma_2)\le3\tr\Sigma_2\le18$,
+\[
+ \E d(X)^2\le\tfrac14\big[2(108+162/n)/4+18\big]
+ =18+81/(4n).
+\]
+The next two terms contribute at most $2u\E\norm X^2/4\le3u$. For the last one, condition on endpoints and bound the covariance product trace by $uv$. This gives Theorem~1. Neither Gaussianity nor a symmetric score distribution was used.
+
+\section{Predictions for a pulse and two counting cameras}
+To simulate a physical alternative use $n$ independent triples each containing the three colors, one in each of three final cells. A tile is initially the cyclic permutation of offset $s$, with $n/3$ of each offset. Each edge of a triple swaps at rate $w-g$ and each oriented turn occurs at rate $g$, with $0\le g\le w$. Here $w>0$ and $3\mid n$. For any binary painting the minority on a nonconstant triple has rate $w$ to either other site. Hence even the complete binary movie has the same law for all $g$.
+
+Write $q=e^{-3wT}$, $h_s=q^{2(1-g/w)}$ (independent of offset) and $A=3(1-q^2)/2$. At duration $T$ the initial permutation occurs with probability $(1+4q+h_s)/6$, each other cyclic permutation with $(1-2q+h_s)/6$ and each reflection with $(1-h_s)/6$. To see this, the total flip rate of the permutation sign is $3(w-g)$ and the centered one-particle mean attenuates by $q$. The three conjugacy classes relative to the initial permutation have centered traces $2,-1,0$. These identities and total probability determine all three weights.
+
+The determinant of the centered-plane action of a tile equals its sign, and its mean matrix has determinant $q^2$. Independent centered tiles add in expected determinant. Therefore
+\begin{equation}
+ \E S=3(h_s-q^2)=2A\rho,\qquad
+ \rho=(h_s-q^2)/(1-q^2).
+\end{equation}
+At $q=1/\sqrt3$, $A=1$. This expectation does not require any gain fit to the responses.
+
+\pstart
+\subsection*{Photon and read noise}
+Given $K$, let one observed count be $\mathrm{Poisson}(\gamma K_{ai})/\gamma$ with independent draws across cells, colors and views. Apply the contrast transform. Writing $B$ for the isometric embedding from the four contrasts into the nine original coordinates, the conditional covariance is
+\[
+ (3/\gamma) B^\top\diag(\mathrm{vec}(K/n))B .
+\]
+The matrix $K/n$ is doubly stochastic, a convex combination of permutation matrices. At each vertex the four eigenvalues before division by $\gamma$ are $0,1,1,2$. For instance for the identity the three scaled contrast rows have Gram entries $3(\delta_{ij}-1/3)^2$, with diagonal $4/3$ and off-diagonal $1/3$. Column or row permutations rotate coordinates without changing the eigenvalues. Thus $u=2/\gamma$ and $v=4/\gamma$ suffice. Independent additive read noise of variance $\sigma^2$ on each positive coordinate adds $\sigma^2$ to $u$ and $2\sigma^2$ to $v$. This example separates the effects of a finite photon mean and anisotropic read noise. A split of a Poisson stream into independent streams requires counting the means \emph{after} splitting. A fixed photon total or shared gain fluctuations can violate conditional independence.
+
+\section{Finite challenge and two failed controls}
+We fixed \code{protocol/30_twin.md} at 02:53 UTC on 20 December 2026 after seeing failures of a single-view comparison on earlier simulations. This is an internally locked follow-up. Use $\alpha=.05$, $\lambda=.08$, $c_*=.26$, $\gamma=1$ when photons are present, and $\sigma=1$ on the specified read-noise arms. The outcome is a first crossing at or before $L/2$ blocks. Horizons $L=16,32,64,128,256,512$ are prefixes of one experiment. At $n=12,48,192$ the four preselected targets each required an estimated crossing probability of at least $0.80$. The unit of cost is a release, with two readings per release.
+
+\begin{table}[!ht]\centering\small
+\caption{All twelve minimum-power targets. Each entry is a rejection frequency and its unadjusted 95\% Wilson interval from 4096 independent simulated experiments. The four cases were chosen in advance. All pass by point estimate.}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrccc@{}}
+\toprule
+Readout&$g/w$&$L$&$n=12$&$48$&$192$\\\midrule
+Direct&1&128&1 [.999,1]&1 [.999,1]&1 [.999,1]\\
+Photons&1&256&1 [.999,1]&1 [.999,1]&1 [.999,1]\\
+Direct&.50&512&.956 [.949,.962]&.974 [.969,.979]&.984 [.980,.987]\\
+Photons&.75&256&.953 [.946,.959]&.969 [.963,.974]&.968 [.962,.973]\\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+\lead{The cost of protection}The smallest observed frequency among these targets was $3903/4096$. The half-substitution case with $n=192$ reached only $0.610$ at $L=256$ with direct counts and $0.246$ with photons. A setting that passes at one horizon need not be informative at half the cost. Monte Carlo tests a named set of conditions. The analytic guarantee controls the full swap null within the assumptions.
+
+\pstart
+\subsection*{Which failures the design repairs}
+Run an informal comparator on the first view only. For all $L$ observations subtract their pooled mean, take determinants $d_i$ of the residuals and compare $\sqrt L\,\bar d/\max(\mathrm{sd}_L(d), L^{-1/8})$ to $1.6448536$, with no rejection at zero standard deviation. This reference can confuse the effect with drift or measurement errors. Its ordinary Gaussian calibration does not give the finite bound of Theorem~1.
+
+\begin{table}[!ht]\centering\small
+\caption{All 16 simulated cases at $n=192,L=256$. Here $\mathrm{Drift}$ means all tiles start at offset zero and $q$ is .2 or .8 with equal probability, shared within a pair unless labeled broken. Read noise acts on the positive plane. The last two rows intentionally violate assumptions.}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrll@{}}
+\toprule
+Condition&$g/w$&Single view&Paired crossing\\\midrule
+Direct&0&.04736&0\\
+Direct&.50&1&.61011\\
+Direct&.75&1&1\\
+Direct&1&1&1\\
+Photons&0&.05005&0\\
+Photons&.50&.99561&.24561\\
+Photons&.75&1&.96802\\
+Photons&1&1&1\\
+Uniform independent tiles&0 (limit)&.05688&.00049\\
+Drift&0&1&0\\
+Independent read noise&0&1&0\\
+Drift and read noise&0&1&0\\
+Photons and read noise&0&.99658&.00024\\
+Photons and read noise&1&1&1\\\midrule
+Broken pairing, independent drift&0&1&1\\
+Broken split, same read noise&0&1&.85571\\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+\lead{Admissible controls}Across all horizons and sizes the largest observed null crossing fraction was $3/4096$ for uniform independent tiles ($n=12,L=512$). No estimate triggered the .065 alarm. Zero out of 4096 provides only finite Monte Carlo precision. A pointwise Wilson upper limit is about $0.00094$ there. The theoretical .05 guarantee is per experiment. It cannot be replaced by the empirical maximum.
+
+\lead{Broken controls}With independent $q$ across twins, the mean difference contributes $\E S=3n(.8-.2)^2/4$. This is $51.84$ at $n=192$. With identical Gaussian noise in the two views of a single release, the noise alone contributes one unit to $\E S$. Both produce large false-positive frequencies. These failures put the requirements on the apparatus in observable terms.
+
+\pstart
+\section{When the guarantee changes}
+\lead{Limited drift within pairs}Given the hidden schedules, allow independent swaps in each twin with different programs. Suppose that for each view, the unscaled conditional mean difference between the two releases has norm at most $b$ in the $z$ coordinates. The error envelope still holds with independent centered views conditional on endpoints. In the preceding calculation write
+\[
+ D_j=X+\epsilon_j+p_j,\qquad \norm{p_j}\le b/\sqrt2 .
+\]
+Here $p_j$ is fixed given the programs, including any offset mismatch. Write $S=S_0+L_1+C$ where $S_0$ is the matched-centered expression and
+\[
+ L_1=\tfrac12[X^\top\RR(p_1+p_2)+\epsilon_1^\top\RR p_2+p_1^\top\RR\epsilon_2],
+ \quad C=p_1^\top\RR p_2/2.
+\]
+The three linear terms are uncorrelated. The operator bound in Sec.~T3 gives $\E L_1^2\le b^2(3/2+u/4)$ and $|C|\le b^2/4$. Use Cauchy--Schwarz for the sum of $S_0$ and $L_1$, which may correlate. Thus the same nonnegative numerator in Eq.~\eqref{eq:bet} is valid with denominator
+\[
+ 1+|\lambda| b^2/4+c_*\lambda^2
+ \left[\big(\sqrt{V_0}+b\sqrt{3/2+u/4}\big)^2+b^4/16\right].
+\]
+A bound on $b$ must come from the design or independent calibration. This extension was not one of the power tests. It does not remedy a broken camera split.
+
+\lead{Why a symmetry shortcut fails}Even direct noiseless scores can be skewed. Start at a diagonal table of size $n=3$ per cell, with three disjoint swap edges joining separate copies of cell pairs 12, 23 and 31. Let each final interchange have probability $1/4$, realizable by a Poisson clock of integrated rate $(\log 2)/2$. Differences $\xi_i$ of the two releases' indicators are independent, with mass $3/16$ at each of $\pm1$. On the centered plane the three edge vectors have squared length two and pairwise squared area three, giving
+\[
+ S=\frac9{2n}(\xi_1\xi_2+\xi_2\xi_3+\xi_1\xi_3).
+\]
+Its first three raw moments are $0,243/256,2187/2048$. One cannot assume reflection symmetry of $S$ to obtain a different significance level.
+
+\lead{Reproduction}Run \code{code/twin.py} and \code{code/twin_figures.py} from the R2 root. PCG64 streams $(301256,n,\mathrm{case})$, batches of 64, cases in protocol order. All 288 rows are in \code{results/twin/cameras.csv}, including fixed-time frequencies, first two moments and intervals. The exact skew check and all six permutation vertices are in \code{results/twin/checks.json}.
+\begingroup\small\setlength{\parskip}{0pt}
+\begin{thebibliography}{2}
+\bibitem{bbl} J. Borcea, P. Br\"and\'en, and T. M. Liggett, \href{https://arxiv.org/abs/0707.2340}{J. Am. Math. Soc. \textbf{22}, 521 (2009)}.
+\bibitem{howard} S. R. Howard, A. Ramdas, J. McAuliffe, and J. Sekhon, \href{https://arxiv.org/abs/1808.03204}{Probab. Surv. \textbf{17}, 257 (2020)}.
+\end{thebibliography}\endgroup
+\end{document}

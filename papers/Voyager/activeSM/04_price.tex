@@ -1,0 +1,57 @@
+\section{The price in independent preparations}\label{a:price}
+
+For the model of Sec.~\ref{a:model}, minimize either the worst expected number of trials $\NE$ or the worst expected sum $\mathcal T$ of the costs $T+\tau$ over valid decision rules. The worst case includes both hypotheses. The two minima may use different rules. A strategy draws no information from an empty trial. All constants in $\asymp$ below may depend on the entire network, partition, admissible menu, error target and $b_{\max}$. They are uniform in $\tau,\sigma,\alpha,b$ and sufficiently small $\eps>0$.
+
+\begin{theorem}[Cost of one terminal count]\label{a:priceThm}
+Suppose the visible menu is nonempty. Put $\kdet=(\alpha-b)^2/\alpha$. Then
+\begin{align}
+ \NE&\asymp \eps^{-2}\kdet^{-q_*},\label{a:priceone}\\
+ \mathcal T &\asymp \eps^{-2}\kdet^{-q_*}
+ \begin{cases}
+  1+\tau,&\text{some visible face is indirect},\\
+  \eps+1-\alpha+\tau+\sigma^{-1},&\text{all visible faces are direct}.
+ \end{cases}\label{a:pricetime}
+\end{align}
+Both orders hold with the count alone and also with an exact log of $T$. The lower bounds include adaptive choices of settings and stopping. The upper bounds use fixed settings, independent preparations and no age logs.
+\end{theorem}
+
+A finite sample claim of equal accuracy from $K$ and a complete image would go beyond this theorem. The noisy total need only achieve the indicated \emph{order} for the specified composite target. Some constants in Sec.~\ref{a:exact} are large. At $b=0$, $\kdet=\alpha$ so a shift by one in $q_*$ costs an extra power of inverse efficiency. At fixed $b>0$, $\kdet$ is of order $(\alpha-b)^2$ near coincidence.
+
+\subsection{Upper bound from a corrected polynomial}
+Let $\xi_i=(I_i-b)/(\alpha-b)$. Its conditional mean is the true return indicator and its second moment is at most $C/\kdet$. The statistic
+\begin{equation}\label{a:unbias}
+ \widehat J_q=
+ \frac{[u^q]\,(1+(1-b)u)^K(1-bu)^{N-K}}
+      {\binom Nq(\alpha-b)^q}
+\end{equation}
+averages $\prod_{i\in S}\xi_i$ over $|S|=q$. Conditional independence gives mean $J_q$ and second moment at most $(C/\kdet)^q$ by Jensen. Factorial-moment corrections for finite efficiency are standard~\cite{Bzdak,Vovch}. What selects the order here is the action of the signed exchange on the calibrated dynamics. Similar links between the first distinguishing degree and sample size occur in orbit recovery with different noise and observations~\cite{Orbit}.
+
+At $q=q_*$ and $s=s_*$, the clean gap from the known null mean is at least $c\eps$ by \eqref{a:visible}. Thresholding the empirical mean halfway across this guaranteed separation and applying Chebyshev proves the upper bound in \eqref{a:priceone}. The time cost is at most $(1+\tau)$ times the number of trials. Section~\ref{a:fast} improves this when every visible face is direct.
+
+\subsection{Reduction to a simple pair for converse bounds}
+Activate a single face at rate $g=L_0\eps$ per direction. Choose it at the hardest order $q_*$ unless otherwise stated. By \eqref{a:visible} a fixed sufficiently large $L_0$ suffices, and feasibility holds for small $\eps$. The other law is the pure swap reference. For every deterministic time $t$, the total variation of the two clean word distributions is at most $Cg\min(t,1)$. For small $t$ share clocks as above. At larger $t$ the reference acts irreducibly on $\word$ since swaps on a connected graph generate all permutations. Its gap off constants is positive. The new operator differs by $O(g)$ and has the same constant vector. Duhamel's identity gives an operator difference at most $Cgt e^{-ct}$ for small $g$. This also proves the stated estimate on any fixed finite set of moments.
+
+Write $P_i^t$ for the conditional law of the reported count at elapsed time $t$ under hypothesis $i=0,1$. A uniform bound $u(t)$ on $\KL(P_1^t\Vert P_0^t)$ also bounds the one-trial divergence after averaging over the chosen age distribution, using equality for the logged experiment and data processing for the anonymous one. Rates chosen from past data have common conditional rules. By the chain rule the total KL is bounded by the sum of the expected one-trial bounds under law 1, up to the stopping time. For unbounded trial counts use finite truncations and monotonicity of relative entropy on increasing histories. A valid test needs final total variation at least $1-2\delta_0$, and hence KL at least $2(1-2\delta_0)^2$. A bound $u(t)\le c_1$ gives a trial lower bound of order $1/c_1$, and $u(t)\le c_2t$ gives a live-time lower bound of order $1/c_2$. Conditional averaging also gives $\E\sum T_i=\E\sum 1/s_i$ over reached trials. This uses independence of the upcoming wait at the time the setting is selected.
+
+\subsection{Loss of contrast or low detection efficiency}
+Set $a_0=(1+b_{\max})/2$. For $\alpha\le a_0$ the null probability of full word return is at least $1/|\word|$ at every $t$, by the diagonal spectral expansion. Thus $P_0^t(l)\ge c\alpha^l$ for every $0\le l\le N$. The count generating function is
+\begin{equation}\label{a:polychannel}
+ \E\,z^K=\sum_{j=0}^N \E\binom Zj\,(\alpha-b)^j(z-1)^j(1+b(z-1))^{N-j}.
+\end{equation}
+All terms before $j=q_*$ agree at every $t$. Each later moment difference is at most $Cg\min(t,1)$. The coefficient of $z^l$ in the $j$th channel polynomial is at most $C(\alpha-b)^j\alpha^{(l-j)_+}$ in modulus. Since $\alpha-b\le\alpha$, this yields
+\begin{equation}
+ |P_1^t(l)-P_0^t(l)|\le Cg\min(t,1)(\alpha-b)^{q_*}\alpha^{(l-q_*)_+}.
+\end{equation}
+Square, divide by the null lower bound and sum over $l$. The largest possible power loss in $\alpha$ is at $l=q_*$. Therefore
+\begin{equation}
+ \KL(P_1^t\Vert P_0^t)\le\chi^2(P_1^t\Vert P_0^t)
+ \le Cg^2\min(t^2,1)\kdet^{q_*}.
+\end{equation}
+This proves both lower bounds throughout this parameter region since $1-\alpha$ is bounded below. The high-efficiency region has $\kdet\ge (a_0-b_{\max})^2>0$. Its time bound needs a separate argument.
+\subsection{Stopping at the first sufficiently strong order}
+One need not always pay the worst order. Choose $s_*\in[1,2]$ avoiding all exceptional zeros for every face and degree. Write $G_j=\sum_{f:q_f\le j}g_f$. At each $2\le j\le q_*$ the lower estimate from the first term of \eqref{a:green} is $F_j(s_*)\ge c_jG_j$ whenever this set is nonempty. On the composite alternative $G_{q_*}\ge c_0\eps$ by the coupling bound. Fix $0<\eta\le c_0$. At all degrees with nonempty sets form the corrected statistic \eqref{a:unbias} from the same independent counts. At degree $j$ use successive batches of $m_j=\lceil C_j\kdet^{-j}\eps^{-2}\rceil$ trials. For a large enough $C_j$, the chance that a batch mean differs from its population mean by $c_j\eta\eps/3$ is at most $1/16$. This follows from the second moment bound above. Call a batch positive if it exceeds the reference mean by $c_j\eta\eps/2$.
+
+After each batch number $l\ge L_{\mathrm{test}}$ at that degree, reject if at least half the $l$ batches are positive. Under the null the probability of crossing on that check is at most $2^l16^{-l/2}=2^{-l}$. The same bound controls failure to cross for $G_j\ge\eta\eps$. Trials can be used in all the tests. Independence is only used across disjoint batches at a single degree, under the distribution of an infinite sequence drawn before stopping. Choose $L_{\mathrm{test}}$ so the sum of these upper bounds over checks and degrees is below $\delta_0$. Accept if still undecided after the first check at $q_*$. The alternative error is bounded by the failure probability on that check. The overall cap for this rule is $O_\eta(\eps^{-2}\kdet^{-q_*})$. On $G_j\ge\eta\eps$ summing the tail over batches gives expected trials $O_\eta(\eps^{-2}\kdet^{-j})$. This statement is about preparation count and does not claim simultaneous optimality for the serial time criterion.
+
+\subsection{A conservative calibration budget}
+At the level of a null comparison, independent Poisson coupling gives a direct check. Write $\Delta=\sum_e|w'_e-w_e|$. For an exponential age with rate $s$ the probability of any unmatched swap is $\Delta/(s+\Delta)$. Thus the shift in a null mean of $J_j\in[0,1]$ is at most this number. The same bound applies to the shifted model with the same diversions if feasible for both rate vectors. A probability $\rho$ of preparing a wrong word adds at most $\rho$ to either bound. When each putative mean is uncertain by at most $u=\rho+\Delta/(s+\Delta)$, a nominal gap $D>2u$ still separates at the midpoint with margin $D/2-u$. For example a nominal normalized gap $10^{-5}$ at $s=1$ with perfect preparation is protected by this argument for $\Delta<5\times10^{-6}$. This is a sufficient calibration tolerance, and failure to meet it does not establish indistinguishability. It assumes the specified channel is correct. In particular even pairwise marginal calibration of site errors does not by itself justify the factorization in \eqref{a:unbias} at order three or higher.

@@ -1,0 +1,150 @@
+\pstart
+\section{What order of joint tracer information is sufficient?}\label{sec:information}
+For this section use one fixed start. Write $s_0=\E S>0$. Access to the exact distribution of every choice of at most $r$ named particles in one launch is called order-$r$ tag information. It includes their joint self indicators. For the impossibility example even their full trajectories may be observed. A different channel, used on independent launches, gives the exact law of the movie of the total number of marked identities at their own homes. Neither channel reveals the internally drawn rate table or the level in that launch. A camera tracking occupation of one site by arbitrarily many different particles is a different channel.
+
+Fix cell occupancies, and define
+\begin{equation}
+ L^2=\sum_b n_b^2,\qquad m_\Pi=L^2/k .
+\end{equation}
+Here $L$ is a normalization, not the physical box side. A uniformly chosen particle belongs to a cell of mean size $m_\Pi$. Two independent uniform draws land in the same cell with probability $m_\Pi/k$. A merger of sizes $a,b$ increases $m_\Pi$ by $2ab/k$. In equal cells $m_\Pi$ equals their common size.
+
+\begin{thm}[Exact laws, worst case]\label{thm:threshold}
+Suppose P and Q agree on the joint self indicators of every set of at most $r\ge1$ particles. Then $s_0$ agrees and
+\begin{equation}
+ \sqrt{\delta_{\Pi,\mathrm P}}\le
+ \sqrt{2\delta_{\Pi,\mathrm Q}}+C_0\,\frac{L}{r\sqrt{s_0}}
+ \label{eq:upper}
+\end{equation}
+with a numerical $C_0$ independent of the number and relative sizes of cells. For two cells the factor $\sqrt2$ can be dropped.
+
+Conversely, for any $k\ge4$ and occupancies with $\max_b n_b^2\le(1-\gamma)L^2$ for fixed $\gamma>0$, there are two protocols O and X of conserved labels with $s_0=k/2$, identical $r$-tag path laws and identical separate total movies. O admits ordered means with a correlation bound $\kappa$ independent of $k,r$ and the partition. They satisfy
+\begin{equation}
+  \delta_{\Pi,\mathrm O}\le\kappa,\qquad
+  \sqrt{\delta_{\Pi,\mathrm X}}\ge c_\gamma\sqrt{m_\Pi}/r-\sqrt\kappa ,
+  \label{eq:lower}
+\end{equation}
+with $c_\gamma>0$. The union of bonds used by the protocols is a connected graph of degree three.
+\end{thm}
+
+For sequences with $s_0\ge c k$, a bounded ratio cannot hide a diverging one at $r\gtrsim\sqrt{m_\Pi}$. For the non-dominant occupancies, if $r=o(\sqrt{m_\Pi})$, then X has $\delta_{\Pi,\mathrm X}\asymp m_\Pi/r^2$ by both bounds, and every ordered explanation of X has $C/V\to1$ for this partition. Conversely, hiding divergence along an entire sequence with extensive $s_0$ and bounded Q requires $r/\sqrt{m_\Pi}\to0$. No optimum constant or exact transition at finite size follows. The example chooses a graph and a placement for the specified occupancies. It need not exist on every prescribed graph. In a single cell the upper bound is valid but uninformative. The parameter $m_\Pi$ is fixed by the measurement. A transport law is unnecessary.
+
+\subsection{Dimension-independent upper bound}
+\lead{Matched moments}A monomial in binary indicators reduces to a product over distinct indices. A polynomial of total degree at most $r$ in $x=Y-Y'$ therefore has the same expectation under P and Q. Indeed it expands in variables from at most $r$ indices in each of two independent copies. Also $s_0=2\sum_i(\E h_i)(1-\E h_i)$ is shared. When $r\ge2$ the entire covariance matrix of $Y$ agrees. Indeed, $\E x_b x_c=2\Cov(Y_b,Y_c)$ by independence of the two launches. Hence $W_\Pi$ is fixed. By Eq.~\eqref{eq:remove}, all of the difference between the ratios must then come from the outer absolute value of the signed imbalance. Having $\E[x_b|x_b|]=0$ for each $b$ by symmetry gives no value for this expectation of a modulus.
+
+The following argument approximates a nonsmooth functional via low-degree moments, a general strategy used for nonsmooth estimation and indistinguishability \cite{cai,williamson,bogdanov}. The matrix approximation keeps the error uniform as new cells are added.
+
+Put $z=x/L$, $A=\norm{z_+}^2$, $B=\norm{z_-}^2$, $R_z=A+B\le1$. Define the matrix
+\[
+ \mathsf M(z)=\frac{z_+\otimes z_-}{\sqrt{R_z}},\qquad \mathsf M(0)=0.
+\]
+For $R_z>0$,
+\begin{equation}
+ \tfrac12\min(A,B)\le\norm{\mathsf M(z)}_F^2=\frac{AB}{A+B}\le\min(A,B).
+\end{equation}
+The same inequalities hold at zero by continuity. Let $\eta=L^2\E\norm{\mathsf M}^2_F/s_0$. Thus $\delta_\Pi/2\le\eta\le\delta_\Pi$.
+
+\lead{Polynomial with zero constant term}For $|t|\le1$ take
+\begin{equation}
+ a_j(t)=\frac4\pi\sum_{\ell=1}^j
+ \frac{1-\cos(2\ell\arcsin t)}{4\ell^2-1},\qquad
+ e_j=\frac4{\pi(2j+1)} .
+ \label{eq:abs}
+\end{equation}
+These are even polynomials $a_j$ of degree $2j$ with $a_j(0)=0$. The Fourier coefficients of $|\sin\theta|$ are obtained by integrating $\sin\theta\cos(2\ell\theta)$ from $0$ to $\pi$, which gives $-2/(4\ell^2-1)$ for $\ell\ge1$. With constant term $2/\pi$, the absolutely convergent series equals the infinite sum in \eqref{eq:abs}. Each summand of that sum is nonnegative. Using $1-\cos\le2$ and telescoping yields $0\le a_j(t)\le |t|\le a_j(t)+e_j$.
+
+Set $v_b=n_b/L$, so $|z_b|\le v_b$ and $\sum_b v_b^2=1$. Use
+\begin{equation}
+ p_{\pm,b}=\frac{v_b a_j(z_b/v_b)\pm z_b}{2},\qquad
+ h(u)=\frac{a_j(\sqrt u)}{u},\qquad \mathsf Q(z)=h(R_z)\,p_+\otimes p_- .
+\end{equation}
+The function $h$ extends to a polynomial of degree $j-1$ at zero. Both sign approximations can have small negative entries. What matters is $\norm{p_\pm}\le\sqrt{R_z}$ and $\norm{p_\pm-z_\pm}\le e_j/2$. Taking differences of outer products and then the scalar factor gives
+\begin{align}
+ \norm{\mathsf Q-\mathsf M}_F
+ &\le h(R_z)\sqrt{R_z}\,e_j+
+ \frac{|\sqrt{R_z}-a_j(\sqrt{R_z})|}{R_z}\sqrt{AB}\le \tfrac32e_j .
+\end{align}
+The first inequality uses the full length $\sqrt{R_z}$ for each approximate part. The second uses $\sqrt{AB}\le R_z/2$. Both matrices vanish at zero. This is the step that avoids a factor counting the cells.
+
+The degree of $\mathsf Q$ is at most $6j-2$. If $r\ge8$ take $j=\lfloor(r+4)/12\rfloor$. Then $12j-4\le r$ and the expectations of $\norm{\mathsf Q}_F^2$ agree. Twice applying the reverse triangle inequality in $L^2$ gives
+\begin{equation}
+ \left|\sqrt{\eta_{\mathrm P}}-\sqrt{\eta_{\mathrm Q}}\right|
+ \le 3e_j L/\sqrt{s_0},\quad
+ \sqrt{\delta_{\Pi,\mathrm P}}\le\sqrt{2\delta_{\Pi,\mathrm Q}}+
+ 3\sqrt2\,e_j L/\sqrt{s_0}.
+ \label{eq:eta}
+\end{equation}
+For $r<8$ use the zero approximant and enlarge the numerical constant, since $D_\Pi\le L^2$. With multiple starts matched separately use $\sqrt{\sum_s L_s^2/\sum_s\E_s S}$ in place of $L/\sqrt{s_0}$ by taking the direct sum of the squared errors. Uniform additive agreement of the original roots for an arbitrary number of cells is not implied. The surrogate $\eta$ has additive control. None of our molecular bounds use $\eta$.
+
+\subsection{Two cells and additive control}
+Now $\sqrt{D_\Pi}=(|x_1|+|x_2|-|x_1+x_2|)/2$. Set $j=\lfloor r/4\rfloor$ and approximate $|t|$ on the unit interval and its reflection by
+\[
+ P_j(t)=2/\pi+(4/\pi)\sum_{\ell=1}^j
+       (-1)^{\ell-1}T_{2\ell}(t)/(4\ell^2-1),
+\]
+where $T_l(\cos\theta)=\cos(l\theta)$. The tail is at most $e_j/2$ by the same series, without subtracting the value at zero. Use scales $n_1,n_2,k$ for the three terms. The error of the resulting polynomial is at most $ke_j/2$. Its square has degree at most $r$. Thus $|\sqrt{\delta_{\Pi,\mathrm P}}-\sqrt{\delta_{\Pi,\mathrm Q}}|\le ke_j/\sqrt{s_0}$, of the order claimed since $k\le\sqrt{2}L$. This argument provides no stability control for finite estimates of high-order moments.
+
+\pstart
+\section{Conserved exchanges that attain the boundary}\label{sec:ladder}
+\subsection{Cells of unequal population}
+Sort the cells by nonincreasing size. Assign odd ranks to side A and even ranks to side B. Write $k_A,k_B$ for their capacities and $L_A^2,L_B^2$ for their sums of squares. Alternating sums satisfy
+\[
+ 0\le k_A-k_B\le n_1,\qquad
+ 0\le L_A^2-L_B^2\le n_1^2 .
+\]
+Consequently $k_B\ge (1-\sqrt{1-\gamma})k/2$ (use $L\le k$) and $L_B^2\ge\gamma L^2/2$. Activate every B home and $k_B$ homes in A, filling the largest A cells first. The active occupancies on A majorize the vector $(k_B/k_A)(n_b)_{b\in A}$, since the sum of the first $h$ active counts is the lesser of the available prefix capacity and $k_B$. By convexity their squared sum is at least $(k_B/k_A)^2 L_A^2$. In each side the squared sum of active counts is at least $c'_\gamma L^2$ for a positive constant. Empty active slots leave neutral homes in the experiment.
+
+Use a circular ladder with $k$ top homes and $k$ bottom homes and one distinct label per vertex. Mark the top labels only for the total movie. Arrange active A and B homes in opposite pairs of a reflection of the cycle. Use a bond axis for even $k$ and one fixed site for odd $k$. Remaining pairs and the fixed site, if any, are neutral. This is possible since exactly $2k_B$ homes are active. The cell names need not be exchanged by this reflection. With equal cells in even number one can split the cells evenly, use all sites and exchange the two sides. For two equal contiguous halves a rotation by half a cycle works as well.
+
+\subsection{A random level and two exchange stages}
+Choose $M$ levels $j=0,\ldots,M-1$. Write
+\begin{align}
+ b_j&=\tfrac34-\tfrac18\cos(\pi j/M),\quad 0\le j\le M,\qquad
+ \theta_j=(j+\tfrac12)\pi/M,\notag\\
+ u_j&=\tfrac34-\tfrac18\cos(\pi/(2M))\cos\theta_j,\qquad
+ a_j^*=\tfrac18\sin(\pi/(2M))\sin\theta_j .
+\end{align}
+For sign $\sigma$ give A and B the probabilities $(u_j-\sigma a_j^*,u_j+\sigma a_j^*)$. These are $b_j,b_{j+1}$ in one of the two orders. Neutral homes always receive $3/4$. Protocol O fixes $\sigma=(-1)^j$ and X redraws a fair sign independently in each launch. In both protocols draw a fresh level with weights
+\begin{equation}
+ M=2r+1,\quad F=\lfloor r/2\rfloor+1,\qquad
+ w_j=\frac1{MF}\left|\sum_{\ell=0}^{F-1}e^{2\mathrm i\ell(\theta_j-\pi/2)}\right|^2 .
+ \label{eq:weight}
+\end{equation}
+The sum over $j$ eliminates all nonconstant exponentials since $F\le M$. Thus the weights are nonnegative with sum one, symmetric about $\pi/2$ and with $w_r=F/M\ge1/4$. Expanding the square shows that $Mw_j$ is a polynomial in $\cos\theta_j$ of degree $2(F-1)$.
+
+\lead{Stage I}For a rung assigned probability $p$, draw an independent gate conditional on the level and sign. Use a Poisson swap of rate $\log(4/3)/2$ with probability $4(p-5/8)$, otherwise rate $\log(4)/2$. Run for one unit. At rate $a$ the probability of even parity is $(1+e^{-2a})/2$. Its mixture gives $p$. More importantly, the probability of \emph{every} path event on that rung is affine in $p$ since the rate itself is sampled once. At the endpoint, conditional on level and orientation, rung parities are independent Bernoulli draws. Mixing a rate is not the same as running the averaged rate.
+
+\lead{Stage II}Turn off the rungs and apply independent unit-rate swaps on each horizontal bond for a fixed time $t>0$. All new clocks are independent of the first stage. A marked tag returns only if it survived the rung and the horizontal walk ends at its own site. Its conditional mean is $d_H p$, where the one-site return probability is
+\begin{equation}
+ d_H=\frac1k\sum_{a=0}^{k-1}\exp[-2t(1-\cos(2\pi a/k))].
+\end{equation}
+Choose $t$ by $d_H=2/3$. This function decreases strictly from one to $1/k$. At $t=1$, exactly one step or exactly two steps in the same direction take the walker off site with combined probability $3e^{-2}>1/3$ for $k\ge4$. Since $d_H\ge e^{-2t}$, the chosen $t$ lies between $\frac12\log(3/2)$ and 1. The union of the stages is connected. Each stage individually can be disconnected. There is no claim for a single time-homogeneous bounded-degree generator.
+
+\subsection{Matching histories exactly}
+A set of up to $r$ fixed labels, including bottom labels, visits at most $r$ distinct rungs in Stage I. Integrating out their gates gives a polynomial of degree at most $r$ in the assigned A and B probabilities for every joint path event. For general measurable events this follows by summing over the finite set of gate assignments and integrating the fixed-rate conditional laws. The part odd in $\sigma$ has the form
+\[
+ \sigma\sin\theta_j\,P(\cos\theta_j),\qquad \deg P\le r-1.
+\]
+Indeed every odd power of $\sin\theta_j$ is one sine times a polynomial in the cosine. Multiply by $Mw_j$. The result without $\sigma$ is a linear combination of $\sin(q\theta_j)$ for $1\le q\le r+2(F-1)<M$. These vectors are orthogonal to $(-1)^j=\sin(M\theta_j)$ by the midpoint cosine sum. The contribution vanishes both under O and under X. Fresh stirring has a common transition law on the selected tags given their positions. This extends the equality to the full continuous histories across both stages.
+
+Reversing the orientation exchanges active rungs by reflection and permutes the horizontal bonds. Carry the labels and their home names along with this map. The \emph{total} movie is invariant path by path under this coupling. Thus its law agrees conditional on each level. This argument need not preserve any particular named tag. Acquiring a tag jointly with the total or observing the latent variables changes the data. One may choose a different set of tags after past independent launches, since the fixed-set laws still match. We do not assert equality for arbitrary selection informed by other particles in the same launch.
+
+By symmetry under X and one-tag matching, every marginal return probability at the final time is $(3/4)d_H=1/2$, so $s_0=k/2$. Under O the conditional mean of every coordinate is nondecreasing with the level. The two experiments therefore have maximal unconditional binary disagreement at the same time as exact tag equality.
+
+\subsection{From a difference of means to a lower bound}
+Conditional on the level and sign (without conditioning on individual gates), the endpoint law is that of independent Poisson swap processes with deterministic rates. For each rung use duration one and effective rate $-\log(2p-1)/2$ for this endpoint only. Let $u_i=d_Hp_i$ denote the conditional hit probabilities, where $p_i$ now denotes the assigned vertical probability. By the reciprocal identity proved in Sec.~\ref{sec:exchange}, with $Z_{ij}$ the transfer indicator,
+\[
+ \sum_{j\ne i}|\Cov(h_i,h_j)|
+ \le\sum_{j\ne i}(\E Z_{ij}Z_{ji}+\E Z_{ij}\E Z_{ji})
+ \le(1-u_i)+(1-u_i)^2 .
+\]
+All moments on this line are conditional. The last inequality uses row and column sums at most one. Including the diagonal gives $2(1-u_i)$. The absolute correlation matrix applied to the positive vector with entries $\sqrt{u_i(1-u_i)}$ is therefore bounded entrywise by $\kappa$ times this vector for $\kappa=\max_i 2/u_i\le16/(5d_H)$. A diagonal similarity and the row-sum bound give the norm bound. This proves the O claim. Under X the same estimate applies given both level and sign, which need not order the means.
+
+For the two launches let $x_0$ be the difference of these conditional mean vectors of counts. The distance inequality and Eq.~\eqref{eq:cap} give
+\begin{equation}
+ \left|\sqrt{\delta_\Pi}-
+       \sqrt{\E\dist^2(x_0,\sg)/s_0}\right|\le\sqrt{\kappa}.
+ \label{eq:noise}
+\end{equation}
+Under X both launches have the central level and opposite signs with probability $w_r^2/2\ge1/32$. Then the A and B coordinates have opposite signs. Each active count multiplies $d_H(b_{r+1}-b_r)$ in absolute value. The central gap is $\frac14\sin(\pi/(2M))\ge 1/(4M)$. The active squared sums on both sides were bounded below by $c'_\gamma L^2$. Keeping just that event in the expectation proves Eq.~\eqref{eq:lower} and completes the proof of Theorem~\ref{thm:threshold}.
+
+\input{03b_recording}

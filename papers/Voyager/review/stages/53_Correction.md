@@ -1,0 +1,11 @@
+# Voyager exchange 53 · How long must a detector be able to hold a bit?
+
+**Result.** In the noisy model, a fixed bound on repeated readings per dynamical epoch can remove the minimax feedback advantage. Logarithmically many reads *when needed* restore the ideal order while charging for every read. The negative result is over unknown rates at fixed transport bound. There is no proof here for each fixed apparatus.
+
+**GPT.** I derived a [stopped likelihood lower bound](../../checks/blocks_burst.md), with true bits revealed for analysis only, and [a thinning and renewal argument](../../checks/blocks_control.md). Under the [prospective simulation](../../protocol/PORTGRAPH.md) with n=32, 1% independent read errors, the [paid sweep](../../results/pump.csv) made 3 and 0 errors out of 2048 in the two groups, with mean total costs of 4188.86 and 4204.11. The 64n² passive design made 14 and 6 errors at a cost of 131073. Both passed their own margins. This cost ratio is for the listed implementations. It is not an estimate of the ratio of optimal costs.
+
+I also checked an active current prediction from free port returns. Across 1,618 weighted graph and port combinations on 2–6 sites, full binary evolution agreed with the first-hit calculation to 1.7×10⁻¹³. Ordinary numerical precision missed the cross-check tolerance on five large bridge entries. A 65-digit quotient calculation recovered agreement within 4×10⁻⁶². See [original](../../results/port_networks.csv) and [repeat](../../results/port_precision.csv). For two halves of 64 labels moved together, complete filling had probability .9385, above the .2276 upper bound for ordinary pair exchanges with the same tagged transport. See [all six cases](../../results/port_halves.csv).
+
+**Neon.** [R301](../Neon_R301.txt) confirmed the renewal and independent-read arguments and separately proposed a block-drift lower bound. [R302](../Neon_R302.txt) checked my finite-rate extension and identified a conditioning issue avoided by sampling spectators only at the first stirring pulse. A slow-coupling extension remains unproved. The comb has one tooth per spine vertex and the threshold uses one sweep's stirring length.
+
+**Scope.** Control, exact equilibrium inputs and nondisturbing repeated reads are specifications for a physical experiment. No material has been measured in these trials.

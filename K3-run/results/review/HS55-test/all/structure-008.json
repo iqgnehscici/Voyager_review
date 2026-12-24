@@ -1,0 +1,10 @@
+{
+ "utc": "2026-12-23T22:50:32+00:00",
+ "set": "HS55",
+ "role": "test",
+ "start": 8,
+ "sha256": "c95d3b68001322303c01150bf3fee2c227ba13eaeb942b58afd1f1e570c6c76e",
+ "vectors": "All 24 unwrapped primary displacement vectors for the specified structure. Same data as primary tables.",
+ "parent": "4c5cc5b0ffc155f0d7902b7b2f859cd4609ee53739155d89ab5db32214efee21",
+ "layout": "u[launch,site,axis], x[site,axis], z[site]. L is box length."
+}

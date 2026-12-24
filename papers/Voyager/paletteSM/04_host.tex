@@ -1,0 +1,39 @@
+\section{Two triangles on a single connected host}\label{p:host}
+Build $M\ge2$ unit triangles. Add one swap $T$ of rate $r\ge0$ on bond $12$ within the first. Independently add transpositions of rate $c/N$ to every pair, $c>0$ fixed. The reference has positive tracer gap at least $c$ because its last Laplacian is $c(I-\one\one^\top/N)$. Divert one unit on the first triangle (fast) or any other specified triangle (ordinary). The data are independently painted RGB tables, and the reference and alternatives are supplied. No site address is supplied with a table entry. We run each binary comparison separately.
+
+\begin{theorem}[Placement]\label{th:placement}
+For the two placements and $0<x\le1$, with
+$B(x)=\max\{1/x,M,M^2x^2\}$, the respective preparation costs have orders
+\[
+ R_{\rm ordinary}\asymp_c B(x),\qquad
+ R_{\rm fast}\asymp_c e^{4rx} B(x).
+\]
+Over arbitrary positive adaptive delays the optimal counts have orders $M$ and $M+r$. Both optima can be attained in order at constant accumulated waiting. Its optimal order is one.
+\end{theorem}
+\begin{proof}
+The complete-graph bath is central in the permutation algebra. Conjugating its clocks by any permutation merely relabels the list. It may act last in distribution. Even after losing all spatial addresses this bath defines a common stochastic postprocessing of $D$. In a single bath event sample two sites uniformly without replacement by sampling from the multiplicities of table entries. Exchange the terminal colors in those entries. Iterate independently a Poisson number of times with mean $cx(N-1)/2$.
+
+The additional transposition $T$ commutes with the isolated unit triangle laws. On the fast triangle, left multiplication by $T$ negates the signed difference in \eqref{eq:laws} before painting. Averaging its parity attenuates the entire signed difference by $v=e^{-2rx}$. This is an exact equality of signed permutation laws and survives projection and the common bath. On an ordinary face only the unchanged first group has the extra swap. For an isolated unit triangle, the difference of expected $F$ is $6h$, since there are two turn probabilities changing by $h$ each and each counts three sites. The complete bath acts on $\wedge^2\one^\perp$ by the factor $e^{-2cx}$. The constant-containing sector has unchanged tracer motion, so \eqref{eq:trace} proves
+\begin{equation}
+ \Delta\E J^2=(4/9)h e^{-2cx}
+ \begin{cases}1&\text{ordinary},\\ v&\text{fast}.\end{cases}
+ \label{eq:atten}
+\end{equation}
+
+For the moment upper bound, move $T$ to the end of the whole process. With that clock omitted the exits are bounded by $2+c$ and $H=O_c(M)$, so \eqref{eq:moment} applies. Multiplying by $T$ changes $F$ by at most four, since two successor links change and only their sources and those sources' predecessors can change their two-step return. If neither endpoint was moved by the original clocks, adding $T$ only creates a dimer and cannot change $F$. The probability that some clock touched either endpoint is $O_c(x)$. Thus $\E F^2\le C_c(q+q^2)$ with $q=Mx^2+x$ even with the extra clock. Apply \eqref{eq:f}, \eqref{eq:atten} and the calibrated second-moment test. Its cost has the claimed upper order since $(q+q^2)/x^2\asymp B(x)$.
+
+For lower bounds omit the bath by data processing. For the ordinary diversion reveal the entire first group's table separately. This leaves $M-1$ reference groups with one change, covered by Theorem~\ref{th:prices}. For the fast diversion the reference law with $T$ dominates the one without it multiplied by $(1+v)/2$. Thus the squared distance is bounded by
+\[
+ C v^2\min(1/M,\,1/(M^2 y^2)),\qquad y=\min(1,x),
+\]
+using the exact signed difference and \eqref{eq:cubic}. We also need $O(v^2 y)$. For $x\ge1$ this follows already. For $x<1$ and $v\ge1/2$ use the ordinary coupling bound $5x$. For $v<1/2$ reveal the first group's table, but not which site has which initial color. Conditional on a rainbow, both rotation masses in its reference law are at least $(1-v)h/2$ since an odd fast exchange acting on a specific ordinary transposition gives each turn. All three transposition masses are at least $h/2$. The identity has mass bounded below by a constant. Only these cells change, by at most $vh$ conditionally, giving $\chi^2\le C v^2 x$. This would not be the appropriate comparison if a lossless movie of this group were also supplied.
+
+It follows that the largest possible one-release squared Hellinger distance for the fast placement is at most $C/(M+r)$, since $\min(x,1)e^{-4rx}\le x e^{-4rx}\le 1/(4er)$ for $r>0$. The ordinary maximum is bounded by $C/M$. Coupling the differing clocks until they first ring gives the lower bound on total time. For the upper bounds choose $x=1/(M+r)$ or $1/M$ in the appropriate arm. These are fixed prescribed lags. No search over unknown $r$ is included.
+\end{proof}
+
+\block{What is local in this argument}
+An added swap $T=(12)$ on any graph cuts the signed endpoint response by $e^{-2rx}$ for a single triangle containing both sites if $W_{1j}=W_{2j}$ at every other site. To see this, the reference and changed generators commute with $T$ by conjugation. Their difference is supported in the sign space of that triangle and is killed on both sides by $I+T$. They therefore agree on the $+1$ space of $T$, and the new factor is scalar on its $-1$ space. Away from these equalities the sign component can feed slower sectors. It is not sufficient merely that both sites be fast.
+
+If the unaugmented exits are bounded by $K$ and this is the only added swap, the same fixed-delay upper bounds follow on every such twin-symmetric graph with a unit diversion. For a face containing the fast edge use \eqref{eq:bounded} before attenuation. For other faces let $P_+$ project onto the $+1$ space of the transposition in the alternating representation. A face meeting at most one endpoint of the swap has $\|P_+u_f\|^2\ge1/2$, by direct expansion (an exchanged triangle shares at most its unchanged edge). By convexity of the trace exponential, \eqref{eq:trace} is at least $6x\langle u_f,e^{-x A}u_f\rangle$ using the full reference. On $P_+$ the fast swap vanishes in the positive generator and the residual operator has norm at most $4K$. The reference commutes with $P_+$, so the last inner product is at least $e^{-4Kx}/2$. In the fourth moment argument one may no longer commute $T$ past an ordinary change. Delete all occurrences of the fast edge first. The sites outside components touching its endpoints remain as before. The two old components can include vertices charged to $6Z+3U$ plus at most four further vertices from isolated swaps or singletons. These four need be charged only when some nonfast event touches the endpoints, with probability $O_K(x)$. This proves the required moment bound. The explicit host supplies matching worst-case orders in this calibrated class for $K\ge3$ by taking $c=1$.
+
+The graph class in the next section has a specific budget $H\le6M$. The fixed-gap host here is not a witness for that sharp constant. Even before adding $r$, a fixed $c$ changes $H$ to $(6+12c+3c^2)M+O_c(1)$ by expanding the pair products in \eqref{eq:H}.

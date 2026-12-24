@@ -1,0 +1,48 @@
+\section{What can one monitored site tell us?}\label{sec:contact}
+Parts I and II deal with exact population responses. Here each observation costs time. Consider two nearby possible capacities $M=n$ and $M=n+1$ with equal prior probabilities. A single fixed port $o$ is visible. The observer knows the two candidate sizes, the stationary bit mean $0<q<1$ and the actuation and error parameters specified below. Initially the hidden system is at equilibrium. Each unit pulse operates one of two gates, called $K$ for stirring and $H$ for reservoir contact. Neither acts during the other's pulse. In this part the names denote the operations themselves. The hidden state is not supplied to the experimenter. The objective is equal-prior average error below fixed $\varepsilon\in(0,1/2)$. We give the order of the deterministic worst-case total budget, with constants that may depend on the fixed parameters and $\varepsilon$. Markov truncation of procedures with uniformly bounded expected budget gives the corresponding lower orders at fixed error after choosing a sufficiently large fixed truncation factor.
+
+\begin{enumerate}
+\item \textbf{Endpoint pairs.} Every trial uses an independent equilibrium start. Only the bit before and after a word of pulses is read. The word can be chosen after seeing its initial bit and earlier trials. No intermediate read can be used to select the lag. Starting another trial with the previous endpoint would change the observation class.
+\item \textbf{Passive movie.} All pulse boundaries are recorded. The schedule and length within a trial are fixed before the interior observations, possibly using the starting bit. New independent trials may use the completed earlier films. Ending the entire experiment early is allowed, as unused steps may be padded without using their results.
+\item \textbf{Feedback.} After each measured bit, the observer can choose either gate or restart. Restarts give independent draws from the same equilibrium. Repeated looks while holding the hidden state fixed will be costed separately when noisy readings are considered.
+\end{enumerate}
+A pulse costs one. For the error-free bounds a reading at its boundary and an initial reading can be included at fixed cost without changing the orders. Fresh bits without any pulse have the common law Bernoulli$(q)$ and cannot convey capacity. There is no free access to the internal clock rings. Continuous fine monitoring and arbitrary interleaving during pulses are outside this experiment.
+
+\subsection{Two models that should be distinguished}
+In the \emph{known contact family} use the path of Sec.~N7, with fixed $q,\theta>0$ ($q<1$) and retentions $\ell,r\in(0,1)$ independent of $n$. On a $K$ pulse retain the bit with probability $\ell$, otherwise redraw it with probability $J/M$ of one at fixed total $J$. On an $H$ pulse retain it with probability $r$, otherwise redraw with probability $D_k=(k+\theta q)/(M-1+\theta)$ at fixed spectator count $k=J-f$. The product equilibrium version, denoted $\theta=\infty$, takes $D_k=q$. These formulas specify which parameters are known; the path integer is the object being tested. In particular observing a single unknown rational proportion cannot determine an unrestricted integer denominator.
+
+In the \emph{heterogeneous family} start with independent Bernoulli$(q)$ marks on all $M$ sites. Permutation events are independent of the occupancy with stationary independent increments, such as permutation clocks of fixed rates \cite{Kovchegov}. One stirring pulse gives the same symmetric one-tag transition $P=e^{-L}$ for every initial identity, with connected positive Laplacian $L$. The other pulse refreshes just the port with fixed known probability $\alpha>0$ from Bernoulli$(q)$, retaining it otherwise. No assumption about a relaxation rate for the full permutation is used. Pair exchanges alone suffice for the hardest examples below. The complete graph with each pair exchanging at rate $\gamma/M$ gives the product version of the known contact with $\ell=e^{-\gamma}$, since the marked position is redrawn uniformly at rate $\gamma$ on the tagged-bit and count classes. Unknown stirring is a larger comparison class.
+
+\subsection{A measurable relation between passive return and a controlled current}
+For now suppose the port can be set exactly to a desired bit after every stirring step. Keep an identity attached to each hidden site content, carrying its current bit. $K$ permutes these identities, while the contact can change the bit of the current identity. Let $G_j=(P^j)_{oo}$, equivalently the normalized equilibrium autocorrelation of the port under stirring alone. From an empty initial population set the port to one at epochs $0,\ldots,T$. The cumulative number $C_T$ of upward changes is $M-U_T$, where $U_T$ counts identities never seen at those epochs. This coupling requires no observation of the identities.
+
+Write $h_j$ for the sum over all initial sites of probabilities of a tag first hitting the port at epoch $j$. Uniform stationarity and the renewal decomposition give
+\begin{equation}
+ h_0=1,\qquad h_j=1-\sum_{i<j}h_iG_{j-i},\qquad
+ \E C_T=\sum_{j=0}^T h_j,\qquad
+ \sum_{T\ge0}z^T\E C_T=\frac{1}{(1-z)^2\sum_{j\ge0}z^jG_j}.
+\end{equation}
+From product equilibrium the expected current is multiplied by $1-q$. For two physical laws with corresponding coefficient series $h,h'$ the difference of expected-current series equals $(G'-G)hh'$. Since each $h_j\in[0,1]$ and $\sum h_j=M$, the absolute error at $T$ is at most
+\[
+ \min\{(T+1)(T+2)/2,\ MM'\}\max_{j\le T}|G_j-G'_j|.
+\]
+This is propagation of errors between physical curves. Feeding unconstrained empirical covariances through an inverse series may be unstable.
+
+\begin{proposition}
+Put $m_T=\E U_T=M-\E C_T$ for filling from empty. For pure pair interchanges,
+\begin{equation}\label{eq:coverage}
+ 1-e^{-m_T}\le \Prb(U_T>0)\le\min(1,m_T).
+\end{equation}
+The upper estimate holds for all the heterogeneous mechanisms above. The lower estimate can fail under collective events with the same one-tag transport.
+\end{proposition}
+\begin{proof}
+The upper bound is Markov's inequality. The lower argument is a direct special case of negative dependence under symmetric exclusion \cite{BBL}. For clarity let $z_i$ indicate that the identity now at $i$ has visited the port. These marks are exchanged on every swap and the port is set to one at each recording epoch. Let $p_i=\E z_i$, $a_S=\E\prod_{i\in S}z_i$, $b_S=\prod_{i\in S}p_i$. Between observations $a$ evolves by the conservative exchange generator on subsets, in the usual derivative convention $\dot a=\mathcal L a$. Direct differentiation gives
+\[
+ \dot b_S-(\mathcal L b)_S
+ =\sum_{\{i,j\}\subset S}w_{ij}(p_i-p_j)^2
+   \prod_{v\in S\setminus\{i,j\}}p_v\ge0.
+\]
+Positivity propagates $a\le b$, and setting the port to one preserves this inequality by removing that coordinate from every affected product. Hence $\Prb(U_T=0)\le\prod p_i\le e^{-m_T}$. The same proof of the probability bound through equality of the binary transition laws covers legal equal-direction triangle substitutions on paired clocks.
+
+For a counterexample take two halves of size $b$ with the port in the first. Over $T=b^2$ stirring units swap the halves simultaneously at rate $\log b/T$ and independently reshuffle each half uniformly at rate $\log b$. Each event has symmetric one-tag action after averaging its marks. With probability $1/b$ there is no half exchange, so $m_T\ge1$. Yet with probability tending to one the first exchange is more than $10b\log b$ from either endpoint and more than that duration before the next exchange if there is one. Indeed each short interval has probability $O(\log^2 b/b)$ of an exchange, also after the first by the memoryless law. Each of the two resulting long intervals has at least $8b\log b$ whole steps with independent uniform redraws with probability tending to one. A union bound over the $b$ coupons from each half gives $\Prb(U_T>0)\to0$. The same tagged generator is implementable by pair rates equal to its off-diagonal rates in the derivative convention. Thus equality of all one-tag data and of this mean current does not determine the chance of a completed sweep.
+\end{proof}

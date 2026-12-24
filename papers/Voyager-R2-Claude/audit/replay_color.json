@@ -1,0 +1,225 @@
+{
+  "python": "3.11.15 | packaged by conda-forge | (main, Mar  5 2026, 16:59:26) [Clang 19.1.7 ]",
+  "tasks": [
+    {
+      "task": "clockplot/clock_plot",
+      "seconds": 13.435
+    },
+    {
+      "task": "trimer/trimer_exact",
+      "seconds": 1.255
+    },
+    {
+      "task": "trimer/trimer_grid",
+      "seconds": 0.593
+    },
+    {
+      "task": "trimer/simulate",
+      "seconds": 63.937
+    },
+    {
+      "task": "trimer/trimer_score",
+      "seconds": 2.404
+    },
+    {
+      "task": "palette/palette_design",
+      "seconds": 1.142
+    },
+    {
+      "task": "palette/simulate",
+      "seconds": 54.697
+    },
+    {
+      "task": "palette/palette_score",
+      "seconds": 1.144
+    },
+    {
+      "task": "rare/rare_design",
+      "seconds": 1.143
+    },
+    {
+      "task": "rare/simulate",
+      "seconds": 94.034
+    },
+    {
+      "task": "rare/rare_score",
+      "seconds": 2.491
+    },
+    {
+      "task": "rare/rare_cross",
+      "seconds": 2.96
+    },
+    {
+      "task": "stress/stress_design",
+      "seconds": 0.969
+    },
+    {
+      "task": "stress/stress_score --test",
+      "seconds": 1.019
+    },
+    {
+      "task": "stress/simulate",
+      "seconds": 3.246
+    },
+    {
+      "task": "stress/stress_score",
+      "seconds": 7.193
+    },
+    {
+      "task": "colorplot/color_plots",
+      "seconds": 2.561
+    },
+    {
+      "task": "photo/photo_audit",
+      "seconds": 1.755
+    },
+    {
+      "task": "photo/photo_lattice",
+      "seconds": 1.07
+    },
+    {
+      "task": "photo/photo_small",
+      "seconds": 3.493
+    },
+    {
+      "task": "photo/photo_grid",
+      "seconds": 0.27
+    },
+    {
+      "task": "photo/simulate",
+      "seconds": 24.163
+    },
+    {
+      "task": "photo/photo_score",
+      "seconds": 2.675
+    },
+    {
+      "task": "returnplot/return_plots",
+      "seconds": 1.452
+    },
+    {
+      "task": "cubic/cubic_grid",
+      "seconds": 0.272
+    },
+    {
+      "task": "cubic/cubic_operator",
+      "seconds": 3.663
+    },
+    {
+      "task": "cubic/cubic_peak",
+      "seconds": 35.471
+    },
+    {
+      "task": "cubic/simulate",
+      "seconds": 476.255
+    },
+    {
+      "task": "cubic/cubic_score",
+      "seconds": 9.645
+    },
+    {
+      "task": "timingplot/timing_figures",
+      "seconds": 10.873
+    }
+  ],
+  "inputs": [
+    "audit/rare_pre.sha256",
+    "audit/stress_pre.sha256",
+    "results/echo/sweep.csv",
+    "results/tuned/clock_cost.csv",
+    "results/tuned/split_cross.csv"
+  ],
+  "comparison": {
+    "identical": [
+      "results/cubic/batches.csv",
+      "results/cubic/boxes.csv",
+      "results/cubic/calibration.csv",
+      "results/cubic/cases.csv",
+      "results/cubic/constants.csv",
+      "results/cubic/contrasts.csv",
+      "results/cubic/exponential.csv",
+      "results/cubic/fixed.csv",
+      "results/cubic/matched.csv",
+      "results/cubic/mesh.csv",
+      "results/cubic/operator.csv",
+      "results/cubic/operator_checks.json",
+      "results/cubic/outcome.json",
+      "results/cubic/paths.in",
+      "results/cubic/peak.json",
+      "results/cubic/probe.csv",
+      "results/cubic/smallx.csv",
+      "results/cubic/states.csv",
+      "results/palette/cases.csv",
+      "results/palette/checks.json",
+      "results/palette/common.json",
+      "results/palette/confusion.csv",
+      "results/palette/decision.json",
+      "results/palette/local.csv",
+      "results/palette/means.csv",
+      "results/palette/moments.csv",
+      "results/palette/paired.csv",
+      "results/palette/paths.in",
+      "results/palette/structure.csv",
+      "results/photo/batches.csv",
+      "results/photo/contrast.csv",
+      "results/photo/finite.json",
+      "results/photo/finite_camera.csv",
+      "results/photo/gate_d.csv",
+      "results/photo/grid.csv",
+      "results/photo/minors.csv",
+      "results/photo/outcome.json",
+      "results/photo/paths.in",
+      "results/photo/rates.csv",
+      "results/photo/rates_batch.csv",
+      "results/photo/six.csv",
+      "results/photo/stats.csv",
+      "results/photo/thin.csv",
+      "results/photo/torus.csv",
+      "results/photo/torus_diff.csv",
+      "results/photo/units.csv",
+      "results/rare/cases.csv",
+      "results/rare/confusion.csv",
+      "results/rare/crossed.csv",
+      "results/rare/crossed_pairs.csv",
+      "results/rare/decision.json",
+      "results/rare/geometry.csv",
+      "results/rare/leakage.csv",
+      "results/rare/paired.csv",
+      "results/rare/paths.in",
+      "results/rare/tests.csv",
+      "results/stress/cases.csv",
+      "results/stress/decision.json",
+      "results/stress/differences.csv",
+      "results/stress/geometry.csv",
+      "results/stress/moments.csv",
+      "results/stress/paths.in",
+      "results/stress/scores.csv",
+      "results/stress/tests.csv",
+      "results/trimer/cases.csv",
+      "results/trimer/check.json",
+      "results/trimer/classification.csv",
+      "results/trimer/coeff.csv",
+      "results/trimer/decision.json",
+      "results/trimer/moments.csv",
+      "results/trimer/moments_mc.csv",
+      "results/trimer/paths.in",
+      "results/trimer/signed.csv",
+      "figures/clock_constant.pdf",
+      "figures/clock_constant.png",
+      "figures/color_compound.pdf",
+      "figures/color_compound.png",
+      "figures/color_geometry.pdf",
+      "figures/color_geometry.png",
+      "figures/color_recall.pdf",
+      "figures/color_recall.png",
+      "figures/color_reporting.pdf",
+      "figures/color_reporting.png",
+      "figures/return_compare.pdf",
+      "figures/return_compare.png",
+      "figures/splitclock.pdf",
+      "figures/splitclock.png"
+    ],
+    "different": [],
+    "new": []
+  }
+}

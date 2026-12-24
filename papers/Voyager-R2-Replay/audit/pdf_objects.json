@@ -1,0 +1,169 @@
+{
+  "pypdf": "6.21.4",
+  "files": {
+    "mixing/Mixing.pdf": {
+      "pages": 4,
+      "byte_equal": true,
+      "rebuilt_sha256": "f51a839ada5a58e4ffcdfb1acce84659fcf144a7718d305e4f85e6ad1fff5830",
+      "different_indirect_objects_or_keys": [],
+      "links": {
+        "internal": 23,
+        "uri": 19
+      }
+    },
+    "mixsm/MixingSM.pdf": {
+      "pages": 45,
+      "byte_equal": true,
+      "rebuilt_sha256": "1ad76362d4ebeee0ab3d6283fcbeee60a7d3e26c6103a2d188c7d587e44e0f1c",
+      "different_indirect_objects_or_keys": [],
+      "links": {
+        "internal": 165,
+        "uri": 18
+      }
+    },
+    "paper/Letter.pdf": {
+      "pages": 4,
+      "byte_equal": true,
+      "rebuilt_sha256": "6e1e873971884e19a52358000e1ac7051d406f956d8d611a6ad71109a33c4d79",
+      "different_indirect_objects_or_keys": [],
+      "links": {
+        "internal": 36,
+        "uri": 17
+      }
+    },
+    "sm/SM.pdf": {
+      "pages": 39,
+      "byte_equal": true,
+      "rebuilt_sha256": "23513f43a78c53f5ef5273e73082ab2d3bd94eba2bf0f80f98295cb74c850fef",
+      "different_indirect_objects_or_keys": [],
+      "links": {
+        "internal": 106,
+        "uri": 30
+      }
+    },
+    "palette/Palette.pdf": {
+      "pages": 4,
+      "byte_equal": true,
+      "rebuilt_sha256": "c34a4c6d111bf32cf29f23ebea1caca14a24c0873ac64a46e0615c6862f9a73c",
+      "different_indirect_objects_or_keys": [],
+      "links": {
+        "internal": 20,
+        "uri": 5
+      }
+    },
+    "palsm/PaletteSM.pdf": {
+      "pages": 36,
+      "byte_equal": true,
+      "rebuilt_sha256": "e5a8d30976793acc920b0da4f0016323fd9fb565034bb295aead4357943cf983",
+      "different_indirect_objects_or_keys": [],
+      "links": {
+        "internal": 121,
+        "uri": 11
+      }
+    },
+    "ranking/Rank.pdf": {
+      "pages": 4,
+      "byte_equal": true,
+      "rebuilt_sha256": "358a9844edc514922b65f7e8f782bdf2e3966b27bf812e775b1d9c3a23e6e20c",
+      "different_indirect_objects_or_keys": [],
+      "links": {
+        "internal": 30,
+        "uri": 19
+      }
+    },
+    "ranksm/RankSM.pdf": {
+      "pages": 56,
+      "byte_equal": true,
+      "rebuilt_sha256": "38ef2299deae823f3fa8c7a5575b1b130bd277e1cc3c1eea55ef3943e590d3c3",
+      "different_indirect_objects_or_keys": [],
+      "links": {
+        "internal": 155,
+        "uri": 34
+      }
+    },
+    "guide/Guide.pdf": {
+      "pages": 100,
+      "byte_equal": true,
+      "rebuilt_sha256": "c927f580a5af93c7ee311353eddec7529c8ed8f3d407a5f14801d91a5b57eaba",
+      "different_indirect_objects_or_keys": [],
+      "links": {
+        "internal": 18,
+        "uri": 3
+      }
+    },
+    "companion/Exchange.pdf": {
+      "pages": 17,
+      "byte_equal": false,
+      "rebuilt_sha256": "f0ce75fe1e627cd603c017bf69dd94319d6f650f74c91307082d6b761b7676cc",
+      "different_indirect_objects_or_keys": [
+        "/CreationDate",
+        "/ModDate",
+        "cross-reference stream"
+      ],
+      "links": {
+        "internal": 20,
+        "uri": 6
+      }
+    },
+    "detector/Detector.pdf": {
+      "pages": 33,
+      "byte_equal": true,
+      "rebuilt_sha256": "ce4763100f05378ceae0f1531bfbeaa3ba7e8596b8475a4e9ec9ba56ff519373",
+      "different_indirect_objects_or_keys": [],
+      "links": {
+        "internal": 42
+      }
+    },
+    "detector/Twins.pdf": {
+      "pages": 7,
+      "byte_equal": true,
+      "rebuilt_sha256": "5c8ffa6059971893110955908e2a36b758665dedd2cad1bfb54b49f1b50843bc",
+      "different_indirect_objects_or_keys": [],
+      "links": {
+        "internal": 3,
+        "uri": 2
+      }
+    },
+    "intervention/Assignment.pdf": {
+      "pages": 8,
+      "byte_equal": true,
+      "rebuilt_sha256": "331f24b7a804f2dcf75a73e9ac73e3d0c29997f77badd56c37a6bee4d19d880a",
+      "different_indirect_objects_or_keys": [],
+      "links": {
+        "internal": 4,
+        "uri": 4
+      }
+    },
+    "intervention/Return.pdf": {
+      "pages": 19,
+      "byte_equal": true,
+      "rebuilt_sha256": "44b030b991c82de1c5c38edac5cb2986e92dffeefce198195ad80bb6aa6f324f",
+      "different_indirect_objects_or_keys": [],
+      "links": {
+        "internal": 42,
+        "uri": 4
+      }
+    },
+    "timing/Timing.pdf": {
+      "pages": 15,
+      "byte_equal": true,
+      "rebuilt_sha256": "737670c59fc73ca6b6da4a3a3b8f19a4d0555f014e86b042295dec901efa6f15",
+      "different_indirect_objects_or_keys": [],
+      "links": {
+        "internal": 38
+      }
+    },
+    "stats/TimeTags.pdf": {
+      "pages": 4,
+      "byte_equal": false,
+      "rebuilt_sha256": "12f54ee7d472775a06a240a83eac97e272e7f18f122d40be731267d8686c32ef",
+      "different_indirect_objects_or_keys": [
+        "/CreationDate",
+        "/ModDate",
+        "cross-reference stream"
+      ],
+      "links": {}
+    }
+  },
+  "scope": "Validated internal page targets and local URI equality. No web access or citation-content check. Object comparison concerns indirect objects as serialized by pypdf."
+}

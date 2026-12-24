@@ -1,0 +1,74 @@
+\section{The duration law and its converse}\label{sec:price}
+
+\subsection{Resource accounting and risk}
+Choose one reference unit of time $t_0$ independent of the test separation. In all duration formulas replace laboratory times by times divided by $t_0$ and rates by rates multiplied by $t_0$. In particular $h+r$ in these coordinates would be $h_{\rm lab}/t_0+r_{\rm lab}t_0$. The unit does not vary along a small-rate limit.
+
+Let $0<a\le b<\infty$. The unknown reference $w$ has connected support and rates in $\{0\}\cup[a,b]$. The alternative has any eligible triangles with $r_f\ge0$, $\sum r_f=r$ and the same class of reference weights in \cref{eq:match}. The gross separation $r$ is specified. The two errors below can use different least favorable references. At each $t=0,h,\ldots,\lfloor T/h\rfloor h$ the controller chooses a mask using its independent random seed and observations through $t-\ell$ inclusive. Negative times provide no observations. Latency $\ell\in\{h,2h,\ldots\}$ allows a return at the next frame when $\ell=h$. For $\ell=\infty$ the schedule must be chosen independently of all observations. Both decoders have the full record including the settings. The device may change the mask at most $K=\lfloor T/D\rfloor$ times on any path, $D>0$. Initial selection is free. Changes can be bunched. A deterministic duration pads any shorter realization.
+
+For a fixed menu define the achievable error and clock
+\begin{equation}
+ \mathcal E_\ell(T)=\inf_{\pi,\phi}\tfrac12\left\{
+   \sup_w\Prb_{w,0}^{\pi}(\phi=1)+
+   \sup_{w,(r_f)}\Prb_{w,(r_f)}^{\pi}(\phi=0)\right\},\qquad
+ T_\ell^*=\inf\{T:\mathcal E_\ell(T)\le\eps\}. \label{eq:risk}
+\end{equation}
+The infimum is over feasible controllers $\pi$ and terminal tests $\phi$. We take $0<\eps<1/2$. All upper bounds can make each error at most $\eps$. Every lower bound uses a single pair and therefore applies also if one minimizes the larger error.
+
+\begin{theorem}[Addresses and duration]\label{thm:bank}
+Fix $N$, positive color totals, $a,b$, a finite menu and $0<h_0<\infty$. For the full graph class just defined, a repeated address gives $T_\ell^*=\infty$ at every sufficiently small $r>0$. Otherwise, uniformly for $0<h\le h_0$, $0<D<\infty$ and the specified delays as $r\downarrow0$,
+\begin{equation}
+ T_\ell^*\ \asymp\ \frac{h+r+D/G}{r^2},\qquad
+ G=1+\log\left(1+\frac{\min(1,D)}{\ell+r}\right).
+ \label{eq:price}
+\end{equation}
+Here $G=1$ if $\ell=\infty$. The order constants may depend on the fixed quantities and $\eps$. The duration lower bound for a restricted class needs only one matched pair with one active fully exchangeable triangle, including equality of all its exterior connections. The collision converse needs this symmetry on a face containing the particular collision. Sufficiency holds on every connected support in the class.
+\end{theorem}
+
+The collision part is proved in \cref{sec:words}. In the order comparison, the limit is a weak collective clock at fixed system size. Neither the likelihood calculation nor the multiplicative constants are asserted to be efficient in $N$. In particular the separate exact cardinality statements for each $N$ cannot be inserted as exponents into a joint limit with $N\to\infty$.
+
+\subsection{What even full coverage would cost}
+Take one matched pair with the activity on one face. Couple all clocks at their common rates. The chance of even one unmatched event is at most $C r T$, giving $T\gtrsim r^{-1}$ at fixed error. For $h\ge r$, give the detector the initial labeled state and every \emph{net permutation} in a grid gap. These increments are independent. For one prescribed permutation let $m'$ be the smallest number of supported swaps producing it. Its reference probability for small $h$ is at least $c h^{m'}$. The derivative of its probability with respect to $z\in[0,r]$ is $O(h^{m'-1})$ for $m'\ge2$. Indeed a path using $j$ rotations and $u$ ordinary swaps has $2j+u\ge m'$ since every rotation admits a two-swap factorization. Differentiating a rotation factor costs at most a constant times $j z^{j-1}h^{j+u}$ before the Poisson factorial. This is $O(h^{m'-1})$ for $z\le r\le h$. Derivatives on the residual rates or the holding factor cost no more, and summing the absolutely convergent finite-rate series preserves the bound. For $m'=0,1$ the derivative is $O(h)$. Reference probabilities stay uniformly positive on compact intervals of positive $h$.
+
+Summing squared probability differences divided by reference probabilities now bounds the squared Hellinger distance of one increment by $C r^2$. Affinities multiply over $\lfloor T/h\rfloor$ increments. Total variation is at most a constant times the Hellinger distance. A rejection risk bounded away from $1/2$ thus needs $T\gtrsim h/r^2$. Both arguments survive any postprocessing of these observations, including causal scheduling.
+
+\subsection{One hidden bit per constant setting}
+Assume sites $i,j,k$ on the active triangle are exchangeable in the reference, with internal edge rate $w$. On each constant-mask run choose a pair on the same side, say $i,j$, and relabel the third site $k$. A run starts at a frame and ends at the first frame with a different setting or the last frame, whichever comes first. At a switch this final frame starts the next run. Add zero-length runs if necessary. The full configuration at a common boundary is revealed once. A run of zero length supplies no additional information.
+
+Supply the observer with \emph{more} data for bounding its performance. Give the ordered identities at the beginning and end of a run and the entire intervening continuous path modulo exchanging $i,j$. The path specifies each visible change, even an exchange between particles of the same color. Its conditional law given the initial ordered state is common, by the quotient construction of \cref{sec:words}. In particular the count $M_x$ of exchanges between the hidden pair and $k$ up to elapsed time $x$ has constant intensity $2w$ under either law. This is a Poisson stream in the experiment continued indefinitely with this same pair. Do not condition its count to be Poisson given a random stopping time.
+
+To track the remaining uncertainty, transport a reference ordering of the two slots through the quotient jumps by using swaps only. From the other ordering, the compatible swap is the conjugate by $(ij)$, so the relative bit is preserved in such a step. The unobserved internal swaps at rate $w-z/2$ flip that bit. When one of the two particles exchanges with $k$, a rotation is an alternative lift, of rate $z/2$ out of the combined rate $w$, and it reverses the bit relative to that swap. These marks are independent conditional on the quotient path since the two rates are independent of the lift. The same is true of the invisible swap stream. Thus for run duration $\tau$ and $m'=M_\tau$, the conditional endpoint bit takes values $\pm1$ with mean
+\begin{equation}
+ B_z(\tau,m')=e^{-(2w-z)\tau}(1-z/w)^{m'},\qquad z\in\{0,r\}.
+ \label{eq:bit}
+\end{equation}
+The run boundary is determined from the admissible controller, its seed, past history and the quotient path. It cannot use the newly revealed endpoint to decide whether to end this run. Hence \cref{eq:bit} still holds at that boundary. At a new setting the oracle starts from the actual ordered state and may choose a new hidden pair.
+
+\subsection{The stopped relative entropy bound}
+For $\tau>0$ the conditional relative entropy of the null bit with respect to the alternative bit is bounded by the chi-squared divergence
+\begin{align}
+ \kl_0(\tau,m')&\le\frac{(B_r-B_0)^2}{1-B_r^2}
+ \le C r^2\frac{e^{-c\tau}(m'+\tau)^2}{\min(1,\tau+r m')}. \label{eq:KLone}
+\end{align}
+Indeed $|\partial_z B_z|\le C e^{-c\tau}(\tau+m')$ for $0\le z\le r\le w/2$ and $B_r^2\le e^{-c'(\tau+r m')}$. For deterministic $\tau$, $\E M_\tau^2=2w\tau+(2w\tau)^2$. Dropping $r m'$ from the denominator gives expected divergence $\le C r^2$ \emph{uniformly in the run length}. Conditioning on a seed allows randomized preprogrammed schedules.
+
+For a causal run all switch decisions through elapsed time $\ell$ are known at the start conditional on the full past, starting configuration and seed, including the initial histogram. If the run ends by then use the deterministic bound. Otherwise $\tau\ge\ell$. From \cref{eq:KLone}, the cost divided by $Cr^2$ is at most
+\[
+ 1+\frac{e^{-c'\tau}M_\tau^2}{\tau+r}.
+\]
+For $M_\tau\ge1$ this follows by distinguishing $\tau\le1$ from $\tau>1$ and decreasing $c'$ if needed. Write the square as a sum of $2M_{x-}+1$ over its jumps. For $x\le\tau$ replace the exponential by $e^{-c'x}$ and the denominator by $\max(x,\ell)+r$ to bound the second term by
+\begin{equation}
+ \int_0^\infty\one_{\{x\le\tau\}}\,
+ \frac{e^{-c'x}(2M_{x-}+1)}{\max(x,\ell)+r}\,\dt M_x .
+ \label{eq:stopped}
+\end{equation}
+On the continued quotient path the integrand is predictable, in particular $\one_{\{x\le\tau\}}$ is left continuous and adapted. Replace $\dt M_x$ by $2w\,\dt x$ under expectation, by conditioning on each past increment or by the Poisson compensator. For the $M_{x-}$ term only, drop the stopping indicator \emph{after} that replacement. The resulting bound is finite uniformly because $\E M_{x-}=2wx$ at deterministic $x$. For the constant term keep the indicator. Splitting the path integral at $\ell$ and 1 bounds it by
+\[
+ C\left[1+\log\left(1+\frac{\min(1,\tau)}{\ell+r}\right)\right].
+\]
+This expression is concave in $\tau$. Conditional relative entropies add, since the quotient portion given the history is common and the full starting state is known after each boundary. Padding with zeros up to $k=1+\lfloor T/D\rfloor$ terms and using the sum of durations $\le T$ yields
+\begin{equation}
+ \kl(\mathbb P_0^{\rm oracle}\Vert\mathbb P_r^{\rm oracle})
+ \le C r^2 k\left[1+\log\left(1+\frac{\min(1,T/k)}{\ell+r}\right)\right].
+ \label{eq:KLall}
+\end{equation}
+This is a bound after summation, not a common cap with $T/k$ substituted into each conditional experiment. If $k\le2$, the right side vanishes uniformly as $r\to0$. Otherwise $k\le2T/D$ and $T/k\le D$. Pinsker's inequality and the fixed target risk require $T\gtrsim D/(r^2 G)$. Together with full coverage this proves the lower bound in \cref{eq:price}. At infinite delay one can use the deterministic bound alone.

@@ -1,0 +1,43 @@
+{
+  "cases": 96,
+  "maxerr": 2.6645352591003757e-14,
+  "maxround": 0.4038023865780652,
+  "groups": {
+    "1_swap": {
+      "min_gap": 0.20634542539211453,
+      "fails_steady": 0,
+      "fails_area": 0,
+      "maxJ": 1.1276618312424807e-16
+    },
+    "1_mixed": {
+      "min_gap": -0.09792579658624978,
+      "fails_steady": 1,
+      "fails_area": 16,
+      "maxJ": 9.049102344436255e-17
+    },
+    "1_turn": {
+      "min_gap": -0.704970338088994,
+      "fails_steady": 16,
+      "fails_area": 16,
+      "maxJ": 1.1276618312424807e-16
+    },
+    "3_swap": {
+      "min_gap": 0.002595149825412091,
+      "fails_steady": 0,
+      "fails_area": 0,
+      "maxJ": 0.0016105130895986855
+    },
+    "3_mixed": {
+      "min_gap": 0.002509102608498348,
+      "fails_steady": 0,
+      "fails_area": 16,
+      "maxJ": 0.0016105130895987308
+    },
+    "3_turn": {
+      "min_gap": -0.04431908678238683,
+      "fails_steady": 16,
+      "fails_area": 16,
+      "maxJ": 0.001610513089598741
+    }
+  }
+}

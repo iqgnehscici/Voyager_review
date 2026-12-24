@@ -1,0 +1,161 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[margin=23mm,top=23mm,bottom=23mm,headheight=15pt,headsep=13pt,footskip=24pt]{geometry}
+\usepackage{amsmath,amssymb,mathtools,booktabs}
+\usepackage{newtxtext,newtxmath}
+\usepackage[scaled=.94]{sourcesanspro}
+\usepackage{microtype,fancyhdr,xcolor,hyperref}
+\definecolor{ink}{HTML}{142C3A}\definecolor{teal}{HTML}{086659}
+\definecolor{graytext}{HTML}{435C6A}\definecolor{pale}{HTML}{EBF4F2}
+\definecolor{alert}{HTML}{973F21}
+\hypersetup{colorlinks=true,urlcolor=teal,linkcolor=teal,pdftitle={Can velocity constraints explain the projected rank signal?},pdfauthor={Independent K3 study}}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=15\fi
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\bfseries\color{teal}K3\quad / \quad INDEPENDENT GLASS TEST}
+\fancyhead[R]{\small\sffamily\color{graytext}SUPPLEMENTARY DERIVATION}
+\fancyfoot[L]{\small\sffamily\color{graytext}Post-result analysis\quad / \quad24 December 2026}
+\fancyfoot[R]{\small\sffamily\bfseries\color{ink}\thepage\quad / \quad 4}
+\renewcommand{\headrulewidth}{.55pt}\renewcommand{\footrulewidth}{.4pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt plus .2pt}
+\setlength{\abovedisplayskip}{6.8pt}\setlength{\belowdisplayskip}{6.8pt}
+\newcommand{\bigtitle}[1]{{\color{ink}\fontsize{20}{23}\selectfont #1\par}\vspace{2pt}}
+\newcommand{\smalltitle}[1]{\par\vspace{2pt}{\sffamily\large\bfseries\color{teal}#1\par}\nobreak\vspace{-2pt}}
+\newcommand{\boxtext}[1]{\par\begingroup\setlength\fboxsep{9pt}\colorbox{pale}{\parbox{\dimexpr\textwidth-2\fboxsep\relax}{\sffamily #1}}\par\endgroup}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\Id}{\mathrm{Id}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\bvec}{\mathbf}
+\newcommand{\norm}[1]{\lVert#1\rVert}
+\newcommand{\source}[2]{\href{#1}{\underline{#2}}}
+\raggedbottom
+\begin{document}
+\color{ink}
+\bigtitle{Can velocity constraints explain the projected rank signal?}
+\boxtext{\textbf{Conclusion for the specified preparation.} Fixing kinetic energy and total momentum induces dependence before any collision. Allowing each ten-particle group to respond arbitrarily to all its own initial velocities raises the private-input ceiling from $1$ to at most $1.09874$. The previously calculated lower limit at packing fraction $0.58$ is $1.12722$. The remaining margin is small.}
+
+\smalltitle{The question}
+Fix an initial structure and the partition chosen from its coordinates. The measurement ranks disjoint groups of ten particles, each contained in one cell. In group $i$ let $\Phi_i$ contain the constant and the first axial sine and cosine along each of the three box axes. Project its unwrapped displacement matrix $U_i$ onto the orthogonal complement of these columns and score the squared Frobenius norm divided by nine. In
+\[
+ U_i=\Phi_i A_i+E_i,
+\]
+the coefficients $A_i$ can depend on anything. They disappear under this projection. The question concerns the possible sources of the residual group scores.
+
+\textbf{Enlarged model.} Each score may depend on the fixed structure, the full tuple of ten velocities in its own group, and arbitrary private randomness. The private inputs are independent across groups and independent of the velocities. A common strictly increasing recalibration of all scores in each launch is harmless. The $N$ equal-mass, three-dimensional velocities are uniform at fixed positive energy and zero total momentum. Successive launches are independent. No score is permitted to use another group's velocity except through a term the projection removes or a transformation leaving every ranking unchanged.
+
+\smalltitle{What is bounded}
+There are $n$ scored groups, with counts $n_c$ in the initial cells. A group's rank $R_i$ contributes $(R_i-1/2)/n$ to its cell total. Ties follow fixed IDs. Write $Y$ for the vector of totals and $H_{ij}$ for the binary comparison of two groups in different cells. Let $\lambda$ be the largest eigenvalue over occupied centers $c$ of the following matrices, rounded upward on the $10^{-6}$ grid,
+\[
+ G_c=\sum_a(n_a/n)(e_c-e_a)(e_c-e_a)^T .
+\]
+For two independent launches use $W=\norm{Y-Y'}^2$ and $D=(\lambda/n)\sum_{i<j}(H_{ij}-H'_{ij})^2$, summing eligible pairs only. The ratio $\Xi_G=\sum_s\E_s W/\sum_s\E_s D$ pools expectations over the fixed starts $s$. Assume a positive denominator.
+
+The two measurements give different restrictions. For the variance ratio we allow one group per additional input in the entire box. For a separate within-cell covariance we allow the same input to reach one group in each of many cells. The larger class can have a ratio above $1.09874$. It need not have the measured within-cell covariance.
+
+\smalltitle{What the result leaves open}
+Collisions can carry influences across groups. A shorter wave can survive the seven-column projection. A common random temperature, latent preparation variable, or rejection rule based on the whole draw may break the assumptions. The argument gives no size of an elementary event.
+
+{\small\color{graytext}This derivation followed the primary decisions. It uses their original limits and no new fit, launch, delay or error allocation. The velocity extension was not part of the local study lock. It merits independent mathematical review.}
+\newpage
+
+\bigtitle{A correlation bound for two velocity blocks}
+Partition all $N=Mk$ particles into $M$ equal blocks of $k$ particles. Complete any unused particles into additional blocks. Put $q=3k$, $b=1/(M-1)$ and $d=q(M-1)-3$. We use $k=10$ or $20$ and $M\ge100$. Divide the velocities by their fixed global norm. The full vector is uniform on a unit sphere in dimension $Mq-3$.
+
+\smalltitle{The conditional law}
+Choose orthonormal coordinates for a block's internal contrasts and its three mean directions in the zero-momentum space. For one spatial component, project the unit block indicator off the normalized all-ones vector and divide by $\sqrt{1-1/M}$. Two distinct normalized block indicators have dot product $-b$. Internal contrasts have zero dot product with every other block's coordinates. Thus each block is observed through an invertible rescaling of its original tuple. Write its coordinates as $x=(p,w)\in\R^3\oplus\R^{q-3}$.
+
+Set $B=\operatorname{diag}(-bI_3,0)$ and $C=(I-B^2)^{1/2}$. After the first projection is fixed, the rest is uniform on a sphere of radius $\sqrt{1-|x|^2}$ in dimension $d$. The residual directions of the second block have Gram matrix $C^2$. Its conditional expectation operator is therefore
+\begin{equation}
+ Kf(x)=\E f\left(Bx+\sqrt{1-|x|^2}\,C U\right),
+ \label{eq:law}
+\end{equation}
+where $U$ is the first $q$ coordinates of a uniform unit direction in $\R^d$. The operator is self-adjoint for the common block marginal by exchangeability. Nonnegativity of the variance of $\sum_{i=1}^M f(x_i)$ gives $K\succeq-b\Id$ on centered functions.
+
+\smalltitle{Upper bound on the centered space}
+Define
+\begin{equation}
+ \kappa=\max\left\{b^2,\ b^3+\frac{(q+2)b}{d},\
+ \left[b+\left(\frac{q(q+2)}{d(d+2)}\right)^{1/4}\right]^4\right\}.
+ \label{eq:kap}
+\end{equation}
+We claim $K\preceq\kappa\Id$ on centered $L^2$. Polynomials are dense on the compact ball. Symmetry of $U$ makes each degree filtration invariant. Self-adjointness therefore makes each successive orthogonal difference invariant. The highest homogeneous part of any degree-$m$ eigenpolynomial in that difference is a nonzero eigenvector, with the same eigenvalue, of
+\begin{equation}
+ T_mP(z)=\E P\left(Bz+\mathrm i\sqrt{z^Tz}\,C U\right).
+ \label{eq:top}
+\end{equation}
+Only even powers of $U$ survive. This is the top-degree term of (\ref{eq:law}) continued to complex arguments, with either sign of the square root.
+
+\textbf{Degrees one and two.} The linear image has eigenvalues $-b$ and zero. In degree two the image consists of quadratic forms in $p$ and multiples of $|w|^2$. Traceless forms in $p$ have eigenvalue $b^2$. On $|p|^2,|w|^2$ the columns give
+\[
+ \begin{pmatrix} b^2-u&-v\\ -u&-v\end{pmatrix},
+ \qquad u=3(1-b^2)/d,\qquad v=(q-3)/d .
+\]
+Conjugation by $\operatorname{diag}(\sqrt u,\sqrt v)$ turns the matrix into $\operatorname{diag}(b^2,0)$ minus a positive semidefinite matrix. Thus every positive eigenvalue here is at most $b^2$.
+\newpage
+
+\bigtitle{Controlling all degrees and the rank comparisons}
+\textbf{Degree three.} The image is spanned by harmonic cubics in $p$ and $p_j$ times the two squared lengths. The former have eigenvalue $-b^3$. On each remaining pair the matrix is
+\[
+ \begin{pmatrix}-b^3+bu' & bv \\ bu'&bv\end{pmatrix},
+ \qquad u'=5(1-b^2)/d .
+\]
+Indeed, $\E U_iU_j=\delta_{ij}/d$ and $\Delta_p(p_j|p|^2)=10p_j$. The maximum absolute row sum is bounded by the second entry of (\ref{eq:kap}). Every nonzero eigenvalue occurs on the image.
+
+\smalltitle{A uniform bound from degree four onward}
+Give $z=a+\mathrm i c$ the norm $L(z)=\norm{[a\ c]}_{\op}$, the largest singular value of the real two-column matrix. Multiplying by a complex phase preserves this norm. Choose the phase so $a\perp c$ and $|a|\ge |c|$. Put $t=(|a|^2-|c|^2)^{1/2}$. For $y=Bz+\mathrm i t C U$,
+\[
+ [\Re y\ \Im y]=[B\ C]\begin{bmatrix}a&c\\0&tU\end{bmatrix}.
+\]
+The first matrix has orthonormal rows. The second has orthogonal columns of lengths at most $|a|=L(z)$ because $|U|\le1$. The triangle inequality also gives $L(y)\le (b+|U|)L(z)$. Thus the norm of (\ref{eq:top}) on homogeneous polynomials with the supremum norm over $L(z)\le1$ satisfies, for every $m\ge4$,
+\[
+ \norm{T_m}\le \E\min(1,b+|U|)^m
+ \le \E(b+|U|)^4
+ \le \left(b+\left[\frac{q(q+2)}{d(d+2)}\right]^{1/4}\right)^4 .
+\]
+The final step uses the $L^4$ triangle inequality. In fact $|U|^2$ has the law of $V/(V+W)$ for independent chi-squares on $q$ and $d-q$ degrees of freedom, by projecting a normalized Gaussian. This is a beta law with second moment $q(q+2)/[d(d+2)]$. This proves (\ref{eq:kap}) in all degrees. For the parameters used here $\kappa\le b$, so the centered operator norm is at most $b$.
+
+\smalltitle{From blocks to a variance}
+For centered functions of separate blocks, the variance of a sum is at most $C_M$ times the sum of individual variances, where
+\[
+ C_M=1+\max\{b,(M-1)\kappa\}.
+\]
+Indeed the block matrix with identity diagonal and $K$ off diagonal acts by $\Id+(M-1)K$ on the common index direction and $\Id-K$ on its complement. Insert zero functions for unused blocks. Given one full block, the remaining velocities have a common shift and scale of the same constrained law for $M-1$ blocks. The bound $C_{M-1}$ thus applies conditionally.
+
+Fix one structure. First average each comparison over all private inputs. The centered conditional comparison $X_e$ depends only on its two velocity blocks. Project it in $L^2$ as
+\[
+ X_e=g_{ei}(x_i)+g_{ej}(x_j)+r_e,\qquad
+ \E[r_e\mid x_i]=\E[r_e\mid x_j]=0.
+\]
+The lower norm bound $\|g_i+g_j\|_2^2\ge(1-b)(\|g_i\|_2^2+\|g_j\|_2^2)$ follows from $\norm{K}\le b$. In particular this sum of centered single-block subspaces is closed.
+\newpage
+\bigtitle{Bounds for the two recorded measurements}
+Let $J_g,J_r$ sum the edge variances of the two orthogonal parts with weight $\lambda/n$. Write $v_e=(e_{c(i)}-e_{c(j)})/n$ for the cell vector of an oriented comparison. At each endpoint, the matrix with incident columns $v_e/\sqrt{\lambda/n}$ has squared norm at most one by the definition of the star $G_c$. Sum these centered endpoint vectors over blocks using $C_M$ and the projection inequality. This bounds the expected squared norm from the $g$ terms by $C_M J_g/(1-b)$.
+
+For the remaining part let $R_i=n^{-1}\sum_{e\ni i}\pm r_e$, with the incidence sign at $i$. Conditional on $x_i$ the summands are centered functions of distinct other blocks. Consequently $\E R_i^2\le C_{M-1}n^{-2}\sum_{e\ni i}\E r_e^2$. Sum within each cell by Cauchy--Schwarz, counting each edge twice. The result is at most $2C_{M-1}\rho J_r$ where $\rho=\max_c n_c/n$. We used $\lambda\ge1$, seen by the Rayleigh quotient of the centered indicator of a least-occupied nonempty cell in its star, restricting to occupied cells.
+
+By the triangle inequality in $L^2$ and Cauchy--Schwarz the two parts together satisfy
+\[
+ \E\Big\|\sum_e v_eX_e\Big\|^2
+ \le\left(\sqrt{C_M J_g/(1-b)}+\sqrt{2C_{M-1}\rho J_r}\right)^2\le a(J_g+J_r).
+\]
+For the conditional variance over private inputs at fixed velocities, decompose each comparison into orthogonal terms on the independent inputs. Any term involving a particular input has support only on edges at that input's group. The same star norm bounds its variance contribution by its edge budget with coefficient one. The two budgets add by total variance. Taking the maximum $\rho$ across structures gives
+\[
+ \boxed{\quad\Xi_G\le a=\frac{C_M}{1-b}+2 C_{M-1}\rho.\quad}
+\]
+At $N=2000$, $k=10$, $M=200$, $C_M<1.007024$ and $C_{M-1}<1.007065$. At $0.58$, $\rho=4/93$ and $a<1.09874$. The original one-sided 99\% limit $l=1.127224$ implies a minimum relative error $(l-a)/(l+a)$ of about 1.28\% in at least one total. At $0.55$ the descriptive lower limit $0.92487$ does not exceed the corresponding ceiling $1.09921$.
+
+\smalltitle{Two comparisons within the same cell}
+Allow each extra independent input to reach at most one group per cell, with fixed possible recipients. Two comparisons $X,Y$ of four distinct groups within one cell then use disjoint extra inputs. Conditional on the velocities they are independent. Each conditional mean uses only its own 20 velocities. For $k=20$, $M=100$, (\ref{eq:kap}) gives $\kappa<0.000155<b=1/99$. Hence
+\[
+ |\Cov(X,Y)|\le b\sqrt{\Var(X)\Var(Y)}\le 1/396=0.002525\ldots .
+\]
+The existing pointwise 99.5\% lower limit on positive mean covariance at $0.58$ is $0.01438$. It uses disjoint pairs of launches and remains applicable. The hypergeometric tail requires independence and cannot be carried over. If the only relaxation is to allow shared extra inputs, a fraction $f$ of the weighted quartets sharing one across the two comparisons can have mean covariance at most $f/4+(1-f)/396$. Thus $f$ must be at least about 4.79\% for a matching law. This implication cannot increase the guaranteed error in the two variance totals.
+
+\smalltitle{Checks and scope}
+{\small The \texttt{post/block\_bound.py} script uses rational upper bounds and checks polynomial sectors through degree 16. The proof covers every degree. Compare the single-velocity spectrum in \source{https://arxiv.org/pdf/0705.3729}{Carlen, Geronimo and Loss}, Eqs.~7.10--7.11 and Theorem~8.1, and the spherical projection representation in \source{https://arxiv.org/pdf/0805.1046}{their Jacobi paper}, Sec.~2.2. The variance argument adapts Voyager R2, Ranks SM Sec.~2. The block extension here is a supplementary derivation. No assertion of priority or external verification is intended.}
+\end{document}
+

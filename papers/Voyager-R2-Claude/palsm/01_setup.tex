@@ -1,0 +1,62 @@
+\clearpage
+\section{A single table and a uniform decision problem}\label{s:setup}
+
+Take the sites $\Lambda=(\Z/\ell\Z)^2$ with $\ell$ divisible by three. Write $3n=\ell^2$, $e_1=(1,0)$, $e_2=(0,1)$ and use the following elementary triangles, one of each kind per base $p$:
+\[
+ U_p=\{p,p+e_1,p+e_2\},\qquad
+ D_p=\{p+e_1+e_2,p+e_1,p+e_2\}.
+\]
+Use one particle per site with no vacancies. An event permutes the particles on its support. All Poisson clocks are independent. We absorb the duration into the nonnegative event weights and run to time one. For the turn mechanisms, the weights of \emph{each} cyclic sense are
+\begin{equation}\label{eq:gates}
+ z_{U_p}=(1+u)x/6,\qquad z_{D_p}=(1-u)x/6.
+\end{equation}
+We must report $\U$ if $u=1$, $\Down$ if $u=-1$, $\Both$ if $u=0$. Thus $\Both$ has both supports operating, not a random choice of support made once for an entire sample. In all three cases clockwise and counterclockwise weights agree. The fourth class $\Swap$ consists of steady Poisson \emph{transpositions}, of arbitrary nonnegative integrated rates $w_{ij}=w_{ji}$ on arbitrary pairs unless restricted. Steady means constant rates over the exposure. The rates can change with size. The graph need not be connected.
+
+\subsection{What the observer gets}
+
+Before the launch choose a map $b:\Lambda\to\{0,\dots,q-1\}$. Color the particles by $b$ at time zero. If $P$ is the final permutation matrix (destination row), $V_{ai}=\one\{b(a)=i\}$, $n_i=\sum_a V_{ai}$, record
+\begin{equation}\label{eq:K}
+ K=V\T P V,\quad K_{ij}=\#\{\text{particles from class }j\text{ now in class }i\},
+ \qquad Z=K-\diag(n_i).
+\end{equation}
+Every row and column sum of $Z$ is zero. This leaves $(q-1)^2$ free entries, only four when $q=3$. The instrument knows the margins and can compute $Z$. It cannot identify particles or isolate a subset of the sites in a bin afterwards. The initial spatial classes and the classes of the readout coincide. Extra destination bins, two launches, or marking a time history constitute other experiments. A color denotes a distinguishable symbol. There is no constraint here on spatial programming cost.
+
+A rule knows $x,\ell$ and the experimental family, but not the selected mechanism or its rates under $\Swap$. Its masking and decision may be privately randomized, independently of the physical process. The delay is prescribed and known to the nuisance class. For a specified swap class $\mathcal S_n$ define
+\begin{align}
+ \mathcal R_n(b,\widehat a)=
+ \max\left\{\max_{a\in\{\U,\Down,\Both\}}\Prob_a(\widehat a\ne a),
+ \ \sup_{w\in\mathcal S_n}\Prob_w(\widehat a\ne\Swap)\right\}.
+\end{align}
+The probabilities include the masking and decision randomness. In particular the supremum is taken \emph{outside} averaging over the private mask. A uniformly consistent sequence has $\mathcal R_n\to0$.
+
+\subsection{The scales and the conclusions}
+
+Throughout the main results take
+\begin{equation}\label{eq:scale}
+ m=nx\longrightarrow\infty,\qquad nx^2=O(1).
+\end{equation}
+Then $x\to0$. The expected number of turns is $2m$. The weights incident to each site sum to $x$ per sense. The expected number of pairs of attempts sharing a site is bounded by $\frac12\sum_i(2x)^2=6nx^2$. The target count includes each intersecting pair once. Its upper bound sums over shared sites, possibly counting the same pair more than once. We do not send the probability of a collision to zero on the whole lattice.
+
+\begin{thm}[Four colors and reporting errors]\label{th:main}
+For all steady swaps, encode with up to four colors including at most $k$ sites of color 3. Allow independent loss of each report with probability $d$ and, given retention, replacement by a uniform color with probability $e$. These probabilities are the same at all sites. Under \eqref{eq:scale}, vanishing worst-case error is possible if and only if
+\begin{equation}\label{eq:triple}
+ kx\to\infty,\qquad d\to0,\qquad e/x\to0.
+\end{equation}
+Necessity already holds for a nuisance restricted to nearest neighbors. Sufficiency holds even with a single sequence of rules that knows $k,x$ but neither error rate nor their envelopes, in the sense of consistency along every sequence obeying \eqref{eq:triple}.
+\end{thm}
+
+The cap is an upper bound on a designated fourth color. The observer can of course permute the color names. In the unrestricted four-color experiment choose $k=3n$. For three colors $k=0$. If $x=z/\sqrt n$ at fixed $z>0$, the cap must exceed $\sqrt n$ by a diverging factor. This describes a sample-size limit. It does not guarantee good accuracy at any specified finite $k$. The last two conditions concern the reporting channel, not biased particle motions or errors of spatial registration.
+
+\begin{thm}[Three colors with a budget on ordinary motion]\label{th:three}
+On the same torus take perfect reporting. The swap family may be all graphs with a specified upper bound $r_n$ on the largest integrated incident rate. Alternatively it may be all graphs with a specified cap $v_n$ on the expected number $\VV$ of sites in active components of size at least three, defined in S5. One may include the matched homogeneous swap mechanism separately. Then three colors suffice exactly when
+\[
+ r_n=o(1)\quad\text{in the first family},\qquad
+ v_n=o(m)\quad\text{in the second family}.
+\]
+The same thresholds hold for the specified reporting channel with known error probabilities if $d\to0$ and $e/x\to0$. Two colors cannot distinguish the three turn mechanisms, even with their full binary occupation histories.
+\end{thm}
+
+Here and below the necessity for a budget class uses \emph{every} graph satisfying the budget. A single fast edge is not a proof that any particular experiment needs four colors. All failure statements concern the stated maximum error, without a lower bound on how frequently any one disorder realization occurs in nature.
+
+\lead{Proof map}
+S2 gives the binary obstruction. S4 proves the joint lower bound for arbitrary masks. S5 puts its adversaries inside the two budgets. S6 constructs a three-color decision. S7 and S8 supply the normal approximation used in S9 for the fourth color. S10 proves necessity and calibrated sufficiency under reporting errors. S11--S13 give the uncalibrated version and a counterexample to a stronger variance inequality.

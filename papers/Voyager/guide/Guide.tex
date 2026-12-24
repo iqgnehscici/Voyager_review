@@ -1,0 +1,125 @@
+\documentclass[UTF8,11pt,a4paper,fontset=fandol,scheme=chinese]{ctexart}
+\usepackage[left=21mm,right=21mm,top=21mm,bottom=21mm,headheight=17pt,headsep=5mm,footskip=11mm]{geometry}
+\usepackage{amsmath,amssymb,mathtools,bm,booktabs,longtable,tabularx,array,graphicx}
+\usepackage[table]{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc,shapes.geometric}
+\usepackage[most]{tcolorbox}
+\usepackage{fancyhdr,caption,enumitem,xurl}
+\definecolor{navy}{HTML}{10324C}
+\definecolor{ink}{HTML}{183043}
+\definecolor{pearl}{HTML}{EDF5F3}
+\definecolor{teal}{HTML}{096D6C}
+\definecolor{clay}{HTML}{AA4529}
+\definecolor{haze}{HTML}{576E80}
+\usepackage[bookmarksnumbered,colorlinks,linkcolor=teal,urlcolor=teal,citecolor=teal,pdftitle={Voyager：从两个颜色到时空粗粒化}]{hyperref}
+\renewcommand*\familydefault{\rmdefault}
+\ctexset{section={format=\raggedright\Large\bfseries\color{navy},name={第,章},number=\arabic{section},beforeskip=7pt,afterskip=12pt},
+subsection={format=\raggedright\large\bfseries\color{teal},beforeskip=12pt,afterskip=5pt},
+subsubsection={format=\raggedright\normalsize\bfseries\color{navy},beforeskip=9pt,afterskip=2pt}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{teal}\textbf{VOYAGER}\enspace / \enspace 粗粒化与集体运动}
+\fancyhead[R]{\small\color{haze}\nouppercase{\leftmark}}
+\fancyfoot[L]{\footnotesize\color{haze}图动力学重整化\enspace ·\enspace 研究讲义}
+\fancyfoot[R]{\sffamily\bfseries\color{teal}\thepage}
+\renewcommand\sectionmark[1]{\markboth{第\thesection 章\quad #1}{}}
+\renewcommand{\headrulewidth}{.25pt}
+\linespread{1.11}
+\setlength\parskip{2.15pt plus .6pt}
+\raggedbottom
+\setlength\emergencystretch{3em}
+\setlength{\tabcolsep}{5pt}
+\setcounter{tocdepth}{1}
+\setlist{itemsep=3pt,topsep=4pt,leftmargin=1.85em}
+\allowdisplaybreaks[1]
+\renewcommand{\arraystretch}{1.22}
+\captionsetup{hypcap=false,font=small,labelfont=bf,labelsep=quad}
+\numberwithin{equation}{section}
+\newtcolorbox{focus}[1]{enhanced,breakable,colback=pearl,colframe=teal,arc=1pt,boxrule=0pt,borderline west={2.1pt}{0pt}{teal},top=5pt,bottom=6pt,right=8pt,left=8pt,colbacktitle=pearl,coltitle=teal,fonttitle=\bfseries,title={#1},before skip=9pt,after skip=8pt,toptitle=6pt}
+\newtcolorbox{care}[1]{enhanced,breakable,colback=clay!5,colframe=clay,arc=1pt,boxrule=0pt,borderline west={2.1pt}{0pt}{clay},top=4pt,bottom=6pt,right=8pt,left=8pt,colbacktitle=clay!5,coltitle=clay,fonttitle=\bfseries,title={#1},before skip=9pt,after skip=8pt,toptitle=6pt}
+\newcommand{\bk}[1]{\par\medskip\noindent{\color{navy}\bfseries #1}\par\nobreak}
+\newcommand{\start}[2]{\clearpage\section{#1}\noindent{\color{haze}\small #2}\par\medskip}
+\newcommand{\src}[1]{\par\smallskip\noindent{\small\color{haze}核对位置\enspace #1}\par}
+\newcommand{\file}[1]{\nolinkurl{#1}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Pp}{\mathbb P}
+\newcommand{\R}{\mathbb R}
+\newcommand{\one}{\mathbf1}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\dd}{\mathrm d}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\Var}{Var}
+\DeclareMathOperator{\Cov}{Cov}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\sgn}{sgn}
+\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\TV}{TV}
+\DeclareMathOperator{\Exp}{Exp}
+\graphicspath{{../figures/}}
+\begin{document}
+\setlength{\abovedisplayskip}{8pt plus 2pt minus 2pt}\setlength{\belowdisplayskip}{8pt plus 2pt minus 2pt}
+\color{ink}
+\hypersetup{pageanchor=false}
+\begin{titlepage}
+\thispagestyle{empty}
+\noindent{\sffamily\color{teal}\large\bfseries VOYAGER\hfill RESEARCH NOTES\quad 01}\par
+\bigskip\hrule height .8pt
+\vspace*{18mm}
+\noindent{\bfseries\color{navy}\fontsize{28}{40}\selectfont 粗粒化以后，\\哪些运动仍会留下痕迹？\par}
+\bigskip
+\noindent{\Large\color{teal}双色电影、集体交换与观测时间的重整化\par}
+\vspace{9mm}
+\noindent\begin{tikzpicture}[x=1cm,y=1cm,>=Stealth]
+\foreach \a/\l in {0/起点,5.35/两体交换,10.7/三体循环}{
+\begin{scope}[xshift=\a cm]
+\coordinate (u) at (.5,.6);\coordinate(v) at (3.5,.6);\coordinate(w) at (2,3.22);
+\draw[navy!35,line width=1.1pt] (u)--(v)--(w)--cycle;
+\ifdim\a pt=0pt
+  \foreach \p/\m/\co in {u/A/clay,v/B/teal,w/C/teal}{\node[circle,fill=\co,text=white,minimum size=11mm,font=\sffamily\bfseries\large] at (\p){\m};}
+\else
+\ifdim\a pt<9pt
+  \foreach \p/\m/\co in {u/B/teal,v/A/clay,w/C/teal}{\node[circle,fill=\co,text=white,minimum size=11mm,font=\sffamily\bfseries\large] at (\p){\m};}
+  \draw[navy,very thick,<->] (1.14,.6) -- (2.86,.6);
+\else
+  \foreach \p/\m/\co in {u/C/teal,v/A/clay,w/B/teal}{\node[circle,fill=\co,text=white,minimum size=11mm,font=\sffamily\bfseries\large] at (\p){\m};}
+  \foreach \s/\t in {u/v,v/w,w/u}{\draw[->,navy,very thick,shorten <=6.5mm,shorten >=6.5mm] (\s)--(\t);}
+\fi\fi
+\node[text=navy] at (2,-.57) {\l};
+\end{scope}}
+\end{tikzpicture}\par
+\vspace{12mm}
+\noindent{\large 遮住箭头和字母，右边两幅画的颜色完全相同。\par}
+\smallskip
+\noindent 若连整部双色电影都不能告诉我们究竟有几个粒子一起移动，这种微观差别还会影响哪些宏观测量？\par
+\vspace{15mm}
+\noindent{\color{teal}\rule{28mm}{1.2pt}}\par
+\noindent 从三个位置的手算出发，理解两粒子相关性、Hodge 分解和消去局部自由度后的记忆，再回到六组真实颗粒轨迹。
+\vfill
+\noindent\textbf{从零开始的中文精读讲义}\quad 原理、手算、图像与可复核的数据\\
+{\color{haze}\small 主线对应英文空间粗粒化论文，另列关联研究。研究草稿，证明尚待人工同行复核。}
+\end{titlepage}
+\hypersetup{pageanchor=true}
+\setcounter{page}{1}
+\section*{这份讲义怎么读}
+你可以只带着两个问题往下读。第一个问题是，给定两种不同的运动规则，相机有没有机会分辨它们？第二个问题是，如果没有机会，忘掉这种差别以后，对另一个测量的预测会不会出错？这两个问题的答案可能恰好相反。
+\begin{focus}{最短的阅读路线}
+先用三枚硬币和两支彩笔做第一章的实验。接着读第二章的方差和第六章的六点例子。最后读实测记录那一章，看看即便方向预测准确，也可能缺少机制证据。想弄清楚重整化群和 Hodge 分解的读者，请按顺序补上中间的线性代数。
+\end{focus}
+文中把证据分成四层。写作“定理”时，指在列出的数学条件内有推导。写作“计算核验”时，指已知答案的例子、穷举、区间证明或独立复跑。写作“实测”时，要区分直接记录的位置与用这些位置重算的统计量。写作“设想”时，说明仍缺哪项对照。所有人工设计的读出都会标明。不同推导有时重用字母，章首会交代含义。
+\begingroup\small\tableofcontents\endgroup
+\input{01_movie}
+\input{02_variance}
+\input{03_hodge}
+\input{04_merge}
+\input{05_clock}
+\input{06_twins}
+\input{07_flow}
+\input{08_scaling}
+\input{09_observed}
+\input{10_moments}
+\input{11_trials}
+\input{12_paint}
+\input{13_repeat}
+\input{14_evidence}
+\input{15_readout}
+\end{document}

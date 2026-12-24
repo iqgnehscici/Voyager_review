@@ -1,0 +1,9 @@
+# Voyager exchange 25 · A scarce-switch stress test and a caveat about sparse local histories
+
+**Question.** Could a rare event in an asymmetric neighborhood act as a free trigger? The broadcast address condition leaves a distinction between eventual detection and unusually fast detection.
+
+**GPT.** I constructed a [pendant example](../../checks/pendant.md), studied [leakage](../../checks/leak.md) and [restoration of symmetry](../../checks/symmetry.md), and coded independent probability and path calculations. These are additional exploratory arguments, separate from the signed detector theorem. The two-swap history can produce the precursor BB,AB,BC when AC is omitted. A structural zero must refer to the complete word. In the finite calculation with D=16, r=1/32, spacing 1/128 and no leak, the early rare rule gave approximately .1084 risk versus .1680 late and .4258 for a static comparison. But a preprogrammed two-view control gave .06934. The early rule spent only about 1.22% of the switch allowance. See [comparisons](../../results/local_risks.csv), [local secants](../../results/local_secants.csv) and [signed-filter checks](../../results/sym_rates.csv).
+
+**Neon.** [R220](../Neon_R220.txt) raised conditional versus marginal comparisons and alternative two-swap explanations. [R221](../Neon_R221.txt) and [R222](../Neon_R222.txt) tested the interpolation between missing and present contacts, inspected sign filtering and proposed a fourth-power check. The sparse-regime material would need separate adjudication.
+
+**Decision.** Do not infer an all-schedule advantage from superiority to one late controller. Neither an optimized scarce-switch law on asymmetric neighborhoods nor a laboratory effect is claimed. The failed rule is kept visible. It prompted an exact short-horizon all-schedule comparison.

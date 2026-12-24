@@ -1,0 +1,45 @@
+\begin{table}[ht]
+\centering\small
+\caption{\label{tab:G8}G8, held-out public simulation records. The columns headed G1 and uniform give lower endpoints under the prior of Eq.~\eqref{eq:charge} and equal index weights, respectively. Only G1 was used for decisions. Last column omits the correction entirely and has no inferential status. The pooled ratio uses all uncapped pairs. Endpoints are truncated down.}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Question & Pooled & Adjusted $E$ & G1 & Uniform & No charge\\
+\midrule
+$.44$, $F>2/3$ &.90209&$1.24\times10^{58}$ &.790539&.732095&.898155\\
+$.44$, $\Xi>2$ &6.19592&$2.74\times10^{100}$ &3.698792&3.057383&6.031194\\
+$.56$, $F>1/2$ &.64650&$6.39\times10^9$ &.541442&.148637&.635383\\
+$.56$, $\Xi>1.10$ &1.80792&$1.25\times10^{48}$ &1.524410&.964589&1.770459\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\lead{Outcome}
+All four adjusted values exceed 80, including the primary prediction at $.44$. The lower limit there excludes a description by independent sources each reaching at most three pre-ranking scores. The $\Xi$ endpoint at $.56$ excludes independent private inputs without global velocity constraints but does not exclude a two-site source. The stronger uniform penalty would retain both cold decisions and resolve neither warm decision. The last two columns illustrate the cost of withholding prior time information and of erroneously treating the indices as given in advance.
+
+\pstart
+\begin{figure}[ht]
+\centering
+\includegraphics[width=\linewidth]{../figures/rank_external.pdf}
+\caption{\label{fig:archive}Independent simulator, 40 structures per state. Points are ratios per structure (small, displaced horizontally for clarity) and pooled ratios (dark). Bars are the registered lower bounds. Dashed lines mark the respective decision thresholds. (c) Changing the time correction on exactly the same observations. Only the G1 bars carry the four registered decisions. Neither the listed times nor the simulated dynamics match the common-time G7 comparison.}
+\end{figure}
+
+\lead{Audit}
+The roster and the 2,400 initial velocity arrays passed the distinctness checks. No exact within-species ties or displacements outside half a period in any component occurred. Maximum center-of-mass speed was below $2.3\times 10^{-16}$ and the largest within-file standard deviation of total initial kinetic energy was below $6.6\times10^{-12}$. The last two quantities suggest strong preparation constraints. They do not determine a velocity law. There is no velocity-sphere exclusion claim for this archive.
+
+The two panels provide $40\times435=17,400$ measured pairs each, of which 491 and 0 were capped. They do not constitute 17,400 independent observations. Respective $B$ values are 2025 and 2025, and $C_Q$ values are 2091 and 2092. Index ranges are 126--151 and 52--54, in zero-based notation. The observed time ranges are $1245.120$--$12236.973$ and $1.437$--$1.725$. The costs $-\log P(\widehat{\mathbf j})$ are 140.634 and 42.915 in natural units. They are subtracted before comparing to $\log80$.
+
+\begin{center}\small
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Pair averages and fractions & $.44$ & $.56$\\
+\midrule
+$\widehat W$ &5242.6434&1691.8913\\
+$\widehat D_{\rm ord}$ &846.1441&935.8198\\
+$\widehat Q$ &513.3300&598.0871\\
+Same-species disjoint part divided by $\widehat W$ &.61725&.43988\\
+Between-species part divided by $\widehat W$ &.28484&.20661\\
+\bottomrule
+\end{tabular}
+\end{center}
+The finer split is descriptive and was checked after the decisions. The second implementation accumulates comparison probabilities over the 30 launches directly rather than counting inversions of all pairs. Weighted sums over particles, cells and species agreed with the first implementation for all 80 starts. Figure~\ref{fig:archive} shows the choices that matter most to an interpretation of these records.
+

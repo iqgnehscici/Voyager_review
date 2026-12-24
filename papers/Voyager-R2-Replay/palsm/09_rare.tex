@@ -1,0 +1,58 @@
+\pstart
+\section{One rare fourth color and two local readings}\label{s:rare}
+
+Here we prove the constructive part of Theorem~\ref{th:main} with perfect reports. We give two scales, one for deciding against all ordinary schedules in the steady class and a smaller one for identifying the support. Neither requires a single-particle transition matrix as an input.
+
+\subsection{A protected spatial group}
+
+Take a square side $a$ divisible by three and let $s=a^2/3$. Choose by rounding down so that $s\le k$ and
+\[
+ H_0=sx\sim\min(kx,m^{1/3})\longrightarrow\infty .
+\]
+There is room since $a^2/\ell^2=H_0/m\to0$. Paint by $c$ except in the square with integer coordinates in $[1,a+2)^2$. There paint by $d_{\rm t}$ after relabeling $0,1,2$ to $0,3,1$ in that order. This is code R. The sites marked 3 in the square have residues $(0,0),(0,2),(2,0)$ modulo three. Thus none lie on a boundary coordinate equal to 1 modulo three. The $s$ rare sites are arranged in complete $D$ trimers and the one-step neighborhood of every one carries the intended pattern. Each has two neighbors in each of classes $0,1,3$. Positions outside this neighborhood can be changed for other design purposes. The local argument also works with separated selected trimers when every neighbor still obeys this pattern.
+
+Write $K$ first for the unmerged table. Read the two integer coordinates
+\begin{equation}\label{eq:XY}
+ X=K_{03}-K_{30},\qquad Y=K_{03}+K_{30}-K_{13}-K_{31}.
+\end{equation}
+There are $2s$ incident edges of type $30$ and $2s$ of type $31$. Each visible up triangle incident to a rare site is bichromatic and uses two such edges of one type. Thus there are $s$ up triangles of each type. There are $2s$ tricolored down faces incident to 3. An up turn contributes zero to $X$ and $\pm2$ to $Y$. A visible down turn contributes $\pm1$ to $X$ and zero to $Y$.
+
+The probability that \emph{any} collision disturbs these coordinates is $O(sx^2)$, since one attempted face must touch a site of color 3 and a second must touch that face. This tends to zero. Thus $(X,Y/2)$ can be coupled up to $o(1)$ error probability to two independent Poisson differences with the following rates per sign:
+\begin{equation}
+ X_0\sim\operatorname{Sk}((1-u)H_0/3),\qquad
+ Y_0/2\sim\operatorname{Sk}((1+u)H_0/3),\label{eq:sk}
+\end{equation}
+where $\operatorname{Sk}(\lambda)$ denotes $\Pois(\lambda)-\Pois(\lambda)$ with independent terms. In particular their zero probabilities are $p(\lambda)=e^{-2\lambda}I_0(2\lambda)$ by summing the squared Poisson probabilities. The asymptotic $p(\lambda)\sim1/\sqrt{4\pi\lambda}$ follows by Laplace's method on the characteristic-function integral.
+
+Call $\U$ at $X=0,Y\ne0$, $\Down$ at $X\ne0,Y=0$, and $\Both$ otherwise. At each pure endpoint the error in the isolated description is $p(2H_0/3)$, and at balance it is $2p(H_0/3)[1-p(H_0/3)]$. The local error vanishes in all three cases without requiring the absence of collisions elsewhere. We must still decide whether rotations occurred at all.
+
+\subsection{The rest of the image rejects ordinary exchange}
+
+Merge 3 into 0 in \emph{both} axes. For the unmodified rainbow map every pure turn produces additive diagonal deficit one in all three classes, contributes a fresh fair sign to $J$ and increments $D$ by three. The expected number of events touching the modified sites is $O(H_0)$. A crude bound by their number of attempts suffices since $H_0=O(m^{1/3})$. Thus
+\[
+ D_f/m,\ D/m\ \longrightarrow 6,\qquad
+ J/\sqrt m\ \Longrightarrow\ {\cal N}(0,3),\qquad
+ A=\Op(m^{2/3}).
+\]
+All unsquared errors relative to the additive rainbow description are $\Op(1+H_0)$. At this scale it is enough to declare a possible turn only when
+\begin{equation}\label{eq:perfect}
+ m\le D_f\le10m,\qquad J^2>m^{11/12},\qquad A\le m^{3/4}.
+\end{equation}
+Apply \eqref{eq:XY} on the original table if all three requirements hold. Otherwise call $\Swap$. The pure laws pass with probability tending to one. The $D_f$ gate is optional here. The proof under swaps uses only the other two gates. We include it to align with the noisy protocols. This proof uses simple asymptotic powers, distinct from the finite choices in S15.
+
+Under steady swaps $J$ is centered. If $3\tr\Cov(\Delta)\le m^{5/6}$, \eqref{eq:area} and Chebyshev give vanishing probability of reaching the skew threshold. Otherwise a deterministic unit projection of $\Delta$ has variance at least $m^{5/6}/9$. Its standardized fluctuations are asymptotically normal by Theorem~\ref{th:linear}, independent of any unknown size of the mean. The allowed interval has half-width $O(m^{3/8})=o(m^{5/12})$. The small-interval conclusion of S7 shows that the probability of reaching the diagonal cutoff tends to zero in this second case. No independence between gates or coordinates has been assumed. The argument applies along any nuisance sequence. This proves uniformity and completes the error-free result.
+
+\subsection{How far the geometry generalizes}\label{s:general}
+
+For a \emph{sufficient} condition beyond the torus use the two weighted triangle decompositions of S4 with $m\to\infty$ and $\Omega=O(1)$. Suppose a known domain carries internal $\U$ mass $h m\to\infty$, $h\to0$, and faces intersecting its interface have total weight $o(\sqrt{hm})$ under either support. Pair balance makes the internal $\Down$ mass $hm+o(\sqrt{hm})$ by summing the weights on all internal edges. Suppose internal faces admit three classes $0,3,1$ with all $\U$ faces bichromatic and all $\Down$ faces monochromatic or tricolored. Outside, let every face be tricolored with $0,1,2$. Exceptions of total weight $o(\sqrt{hm})$ are allowed.
+
+Sum internal edge weights between each pair of colors. Up to the stated error, the three $\U$ bichromatic weights are equal, each $hm/3$, and the $\Down$ tricolored weight is $2hm/3$. The error in the local forbidden coordinate from defects is $\op(\sqrt{hm})$ in unsquared units. The active $X$ and $Y/2$ have the same limits as \eqref{eq:sk} after division by $\sqrt{hm}$, with $H_0$ replaced by $hm$. Use thresholds on absolute values growing above the known scale of these errors and below $\sqrt{hm}$.
+
+On merging 3 into 0, the inner region makes only swaps between colors 0 and 1 or stays invisible, up to the errors. Thus with $v_2=e_2-\one/3$ the additive mean shift is $(4hm/3)v_2$ and the mean movement is $(6-10h/3)m$, to $o(\sqrt{hm})$. Define
+\begin{equation}\label{eq:center}
+ \rho_h=\frac{4h/3}{6-10h/3},\qquad
+ A_h=3\|\Delta-\rho_h Dv_2\|^2 .
+\end{equation}
+Under turns $A_h=\Op(hm)$ and $J/\sqrt m\Rightarrow{\cal N}(0,3)$. Take $D\in[m,10m]$, $J^2>c_1 h^{1/4}D$ and $A_h\le c_2 h^{3/4}D$ for fixed positive $c_1,c_2$. Under steady swaps it suffices to treat $\E D$ of order $m$ by \eqref{eq:size}. Split $3\tr\Cov(\Delta)$ at $m\sqrt h$. Below the split, \eqref{eq:area} controls $J$. Above it, the interval for a leading projection has width $O(\sqrt m h^{3/8})$ against standard deviation at least $c\sqrt m h^{1/4}$. Replacing the random correction $\rho_hD$ by $\rho_h\E D$ changes its center by $\Op(h\sqrt m)$, negligible at this scale. Apply S7 along any violating sequence. This proves the four-color sufficiency assertion under the specified geometry, without a site-count assertion for an arbitrary weighted fourth class.
+
+For a three-color extension assume \emph{separately} that the exterior supports the trimer pattern and the interior supports the rainbow code with the same three symbols. A trimer assignment on the interior does not imply this. Use perfect reports and a known interior mass fraction $h\sim\sqrt{a_n}$ for the appropriate budget in S6. Require the total weight of interfaces and defective faces to be $o(\sqrt{hm})$ in either law. The linear perturbations are then $\op(\sqrt{hm})$, including the $\Op(1)$ contacts. Thus under $\Down$ one has $A=\op(hm)=\op(m\sqrt{a_n})$, which suffices at the diagonal cut. Under $\U$ the interior gives the signed variance $3hm$ to leading order. All other nondegenerate limits of S6 survive with $f=h$, giving the stated three-color test. These constructions require a compatible coding, whereas the negative result S4 does not. A graph degree condition or a diffusion exponent alone would not supply the needed assignment.

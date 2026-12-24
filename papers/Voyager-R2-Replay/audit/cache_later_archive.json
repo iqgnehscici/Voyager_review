@@ -1,0 +1,125 @@
+{
+  "scope": "Cached reductions only. No new simulation or network fetch. A program that validates existing arrays may leave their modification times unchanged. Only rewritten files are counted below.",
+  "tasks": [
+    {
+      "task": "molecular_build --exact",
+      "seconds": 2.473
+    },
+    {
+      "task": "orbit_export",
+      "seconds": 8.291
+    },
+    {
+      "task": "temper_export",
+      "seconds": 0.705
+    },
+    {
+      "task": "rank_export",
+      "seconds": 4.675
+    },
+    {
+      "task": "step_export",
+      "seconds": 124.284
+    },
+    {
+      "task": "public_ranks pilot",
+      "seconds": 0.347
+    },
+    {
+      "task": "public_export pilot",
+      "seconds": 12.948
+    },
+    {
+      "task": "public_ranks reserved",
+      "seconds": 0.75
+    },
+    {
+      "task": "public_export reserved",
+      "seconds": 62.809
+    },
+    {
+      "task": "public_independent reserved",
+      "seconds": 19.539
+    },
+    {
+      "task": "address_roster retrieve",
+      "seconds": 0.836
+    },
+    {
+      "task": "duo_names",
+      "seconds": 0.284
+    },
+    {
+      "task": "duo_fetch",
+      "seconds": 0.641
+    },
+    {
+      "task": "duo_provenance",
+      "seconds": 0.087
+    },
+    {
+      "task": "duo_export_big",
+      "seconds": 4.438
+    },
+    {
+      "task": "duo_fields",
+      "seconds": 1.285
+    },
+    {
+      "task": "duo_info",
+      "seconds": 0.248
+    }
+  ],
+  "receipt_checks": {
+    "checks/address_receipt.json": {
+      "original": "7da9087a4e390818c4f0403be2b794b2eb939e247e5d275e2152b14c5e812c57",
+      "cached": "a1c577d4bb1abe417aeed6c283acfd0b1160bc06d405482539fd6fd41c5e3bff",
+      "canonical_sha256": "eb5b91670d3d12ae1951995ed197c24e7cb1588eb9df278faa3136f83ddbbc42"
+    },
+    "checks/pilot_receipt.json": {
+      "original": "d17b0457d64fc847a60654540cc892e964c433508c5cc8759c6e914cb33832e0",
+      "cached": "a80626977989d69023815ea809cdfe58f3cc98fd74bac093f9d14f9491e2a445",
+      "canonical_sha256": "236d9f16c63b0e7f9a7fec3232f710a87e618cbb163b501ed128d6fdbb238aca"
+    },
+    "checks/reserved_receipt.json": {
+      "original": "ba15d9ba0f99e0948c135b22e012772b680e143eb3f50d0f4ea7efd1f27f934b",
+      "cached": "c0a5b32f6361937fb2c0712e8b51bfd7419d962d552e13a1505e2794bc2ebdc8",
+      "canonical_sha256": "f977347a197fcd517fac9060f042737a43161b3f4781a035f3b31d757a523b0e"
+    }
+  },
+  "comparison": {
+    "same": [
+      "audit/reserved_independent.json",
+      "results/address/T044_first.npz",
+      "results/address/T044_last.npz",
+      "results/address/T056_first.npz",
+      "results/address/T056_last.npz",
+      "results/duo_dev/power.json",
+      "results/duo_dev/start.csv",
+      "results/duo_dev/summary.csv",
+      "results/orbits/early.npz",
+      "results/orbits/long.npz",
+      "results/pilot/T044.npz",
+      "results/pilot/T056.npz",
+      "results/ranks/T04685.npz",
+      "results/ranks/T056.npz",
+      "results/replication/T04685.npz",
+      "results/replication/T056.npz",
+      "results/reserved/T044.npz",
+      "results/reserved/T056.npz",
+      "results/step/T04685.npz",
+      "results/step/T056.npz",
+      "results/step/geometry.csv",
+      "results/step/inherited.csv",
+      "results/step/lambda.csv",
+      "results/step/panel.csv"
+    ],
+    "json_key_order": [
+      "checks/address_receipt.json",
+      "checks/pilot_receipt.json",
+      "checks/reserved_receipt.json"
+    ],
+    "different": [],
+    "extra": []
+  }
+}

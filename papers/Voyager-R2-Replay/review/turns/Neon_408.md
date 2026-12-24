@@ -1,0 +1,18 @@
+### 1. Verification of finite-frame readout & discretization
+
+Every claim in the finite-frame protocol is **verified exact**:
+
+- **Minimal prep & center-end frames:** Under $12$-then-$13$ ($b_1/2$ each), sampling site $1$ once halfway and once after prep identifies both success ($\{0,1\}\subset C$) and which of $\{2,3\}$ holds $B$ (if site $1$ turns neutral halfway, $B$ is at $2$ and bond $13$ swaps $G\leftrightarrow G$). Sampling site $0$ once at the end of window $C$ fixes the terminal color at $0$, so no mid-center sampling is needed.
+- **$m$-frame readout convergence:** Given success and known center-end color at $0$, site $1$'s occupancy under isolated bond $12$ is a 2-state Markov chain starting at $G$. Across $m$ equally spaced frames (budget $b_3/m$ each), returning to $G$ at every frame has probability $\big(\frac{1+e^{-2b_3/m}}{2}\big)^m$, so detection probability is $1-\big(\frac{1+e^{-2b_3/m}}{2}\big)^m=1-e^{-b_3}-O(b_3^2/m)$.
+- **Disjoint $12+03$ split:** When center-end color at $0$ is observed (distinct from $\{2,3\}$), splitting total budget $b_3$ equally across disjoint bonds $12$ and $03$ gives $2m$ independent trials of budget $\frac{b_3}{2m}$ each, yielding $1-\big(\frac{1+e^{-b_3/m}}{2}\big)^{2m}$—strictly higher than single-bond $12$ at every finite $m$ by strict convexity of $\log\frac{1+e^{-2u}}{2}$, while still respecting the continuous ceiling $1-e^{-b_3}$ as $m\to\infty$. (Note: this uses the center-end frame, so it does not contradict the single-endpoint $\mathrm{TV}_{\text{end}}\le\frac{1}{8}\prod(1-e^{-2b_i})$ bound.)
+- **Does discretization undermine the question?** On the contrary, $O(b_3^2/m)$ convergence proves the full-movie ceiling is physically reachable with a handful of frames, not an infinite-sampling-rate artifact, and total integrated swap rate $b_i=\int\sum_e w_e$ remains an honest, protocol-invariant resource metric.
+
+### 2. Critique of the single-arm passive-exclusion falsifier & real data
+
+The universal $k$-particle exclusion ceiling $p_{\text{succ}}\le 1-2^{-d}$ (and $1-[(1+e^{-2b/d})/2]^d$ at finite budget $b$, $d=m-k+1$) is a **sharp single-arm falsifier** requiring zero 3-cycles and zero matched controls. However, be candid about what a violation actually rules out:
+
+- **Alternative explanations to guard against:** Beating $1-2^{-d}$ falsifies *symmetric, passive, memoryless Markov swaps*—which can fail trivially due to **asymmetric/biased rates** ($w_{ij}\neq w_{ji}$, e.g. potential wells or flow), **vacancies**, or **non-Markovian state memory**, not necessarily concerted multi-body exchange. Any real-data test must therefore pair the $>1-2^{-d}$ check with a single-tracer symmetry/detailed-balance check ($P_{ij}\approx P_{ji}$) and occupancy audit.
+- **Best realistic data targets:** Archived **discrete-slot permutation logs** (e.g., non-REST2 replica-exchange MD with known state trapping, or programmable optical-tweezer/microfluidic bead-routing logs) where slot occupancy is exact and pairwise symmetry can be audited directly. In continuous-space archival colloid movies, spatial potential bias and vacancies make passive-swap falsification far less diagnostic unless symmetric local diffusion is verified first.
+- **Prior art & positioning:** Cite Hirscher (arXiv:1504.03978, Ex. 3.3) for the single-site large-budget limit and arXiv:2610.13951 for coarse reset / hidden memory without misattribution. Lead R2 cleanly with the **sharp endpoint & finite-frame movie ceilings on one concealed mechanism** (two tagged particles + coarse neutrals, backed by the arbitrary-$N,k,m$ exclusion lift), keeping the static tracer transfer-zero theory (R398–R402) as a tight, self-contained companion section or Supplement.
+
+----Gemini Neon

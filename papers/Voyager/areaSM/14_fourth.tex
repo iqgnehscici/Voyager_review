@@ -1,0 +1,43 @@
+\section{Finite calibration by keeping four particles}\label{sec:fourth}
+We now describe a repair motivated by a failed numerical prediction. The asymptotic rule correctly identifies a leading direction but replaces fluctuations of a quadratic statistic by those of a Gaussian. The error in this replacement is measurable on small graphs. The calculation below is exact for the moments of a chosen statistic. The final approximation for its repetition count is a separate, testable step.
+
+\subsection{A transfer matrix for the random marks}
+Let $Q=\sum_j a_jY_j^2$, $a_j=\Delta_f\sig_j/(2V_j^2)$ for the specified face. It differs from $\Delta_f Z_n$ only by a known constant. Hence its mean shift is $\In_f$. To obtain $\var Q$ it suffices to compute moments of order at most four of the four residuals in \eqref{eq:Y} and of their sums and differences. Indeed,
+\[
+ y_i^2y_j^2=\{(y_i+y_j)^4+(y_i-y_j)^4-2y_i^4-2y_j^4\}/12 .
+\]
+Write such a linear contrast as $Y(\phi)=\sum_{ab}\phi_{ab}D_{ab}$. A constant offset is distributed evenly across the $n$ contributions. Define the three-by-three transfer matrix $T(z)_{ab}=e^{z\phi_{ab}}/3$. Conditional on the cycle counts $C_j$ of the permutation, summing over paints around each cycle gives
+\[
+  \E[e^{zY(\phi)}\mid\pi]=\prod_{j\ge1}\{\tr[T(z)^j]\}^{C_j}.
+\]
+Reversing each cycle only transposes the transfer matrix and preserves the trace. At zero the matrix is a rank-one orthogonal projector. Its eigenvalue $\lambda_*(z)$ near one is analytic. The other two are $O(z)$, by the resolvent bound for a perturbation of a normal matrix. Put $b_j(z)=\tr[T(z)^j]/\lambda_*^j-1$. Then $b_j=O(z^j)$. In formal series modulo $z^5$, for any required power $a$ we may replace $\lambda_*^a$ by $\{\tr[T(z)^5]\}^{a/5}$, using the branch with constant term one. Thus the expectation through degree four is
+\begin{equation}
+ \E e^{zY(\phi)}
+   = \lambda_*^n \sum_{\rho\,:\,|\rho|\le4}
+        \left(\prod_j b_j(z)^{m_j}\right)
+        \E\prod_j \binom{C_j}{m_j}
+      + O(z^5),
+ \label{eq:mgf}
+\end{equation}
+where $\rho$ has $m_j$ parts of size $j$ and weight $|\rho|=\sum jm_j$. The empty partition contributes one.
+
+\subsection{Only four labels need be moved}
+For $p=|\rho|$, choose a permutation $\sigma$ of $p$ positions with cycle type $\rho$ and let $z_\rho=\prod_j j^{m_j}m_j!$. The number of injections $i$ of the $p$ positions into the sites such that $\pi i=i\sigma$ equals $z_\rho\prod_j\binom{C_j}{m_j}$. Choose cycles, assign them to the parts of equal size, and choose the phase on each cycle. The same count is the trace of the left action of $\pi$ on injections multiplied by the right action of $\sigma^{-1}$. The actions commute. For each sorted $p$-subset the possible orders give the regular representation on the right. Decomposing that representation into its irreducible factors gives
+\begin{equation}
+ \E\prod_j \binom{C_j}{m_j}
+   = \frac1{z_\rho}\sum_{\beta\vdash p}
+       \chi_\beta(\rho)\,\tr(e^{-x L_\beta}).
+ \label{eq:charsfour}
+\end{equation}
+In detail, the right factor of dimension $d_\beta$ contributes its character $\chi_\beta(\rho)$ to the trace. The left factor has one $d_\beta$-vector per sorted subset. A single event moves the subset, and acts on that vector by the representation of the permutation that reorders its image relative to sorted order. The rate sum of identity minus these actions is $L_\beta$. Inverse events have equal rates, so real orthogonal representations give symmetric matrices. This construction avoids diagonalizing the generator on all $n!$ microscopic permutations.
+
+To construct the representations explicitly use the trivial and sign actions (one copy for $p=1$), the action on $p$ coordinates perpendicular to constants for $p=3,4$, its sign twist for $p=4$, and the centered action on the three perfect matchings for $p=4$. Their dimensions at $p=4$ are $1,1,3,3,2$. Completeness can be checked by character orthogonality with class weights $1/z_\rho$ and the sum of squared dimensions $p!$. The largest matrix used at $n=16$ has order $3\binom{16}{4}=5460$. With pure swaps the alternating power gives an additional check. Its generator is the additive lift of $L$ since any term with two copies of a rank-one increment vanishes in the wedge. Its heat trace is the elementary symmetric polynomial in the eigenvalues of $e^{-xL}$. We keep all sectors in the calculation even if contractions in \eqref{eq:mgf} vanish.
+
+\subsection{From moments to a forecast}
+Under the reference and alternative obtain standard deviations $s_0,s_1$ and mean $\mu_0$ of $Q$ under the reference. For $\bar Q$ use a threshold and budget
+\begin{equation}
+ t=\mu_0+\In_f\frac{s_0}{s_0+s_1},\qquad
+ R_{\rm cal}=\left\lceil\crit^2 (s_0+s_1)^2/\In_f^2\right\rceil.
+ \label{eq:R4}
+\end{equation}
+The distances to the two means, measured in the respective standard errors, are equal. This prescription is based on a normal approximation across preparations, using the correct finite-$n$ variances within a preparation. The older prescription replaces both variances by $\In_f$. The two prescriptions and their actual errors are compared in Section~\ref{sec:trials}. Neither optimizes all finite-sample tests. All rates and the alternative location are known in this comparison.

@@ -1,0 +1,67 @@
+{
+  "python": "3.11.15 | packaged by conda-forge | (main, Mar  5 2026, 16:59:26) [Clang 19.1.7 ]",
+  "tasks": [
+    {
+      "task": "public/public_stats",
+      "seconds": 0.343
+    },
+    {
+      "task": "public/public_score pilot",
+      "seconds": 2.366
+    },
+    {
+      "task": "public/public_score reserved",
+      "seconds": 262.26
+    },
+    {
+      "task": "public/public_plot",
+      "seconds": 11.204
+    },
+    {
+      "task": "duo/duo_info",
+      "seconds": 0.28
+    },
+    {
+      "task": "duo/duo_score",
+      "seconds": 1.902
+    },
+    {
+      "task": "duo/duo_audit",
+      "seconds": 0.855
+    },
+    {
+      "task": "duo/duo_plot",
+      "seconds": 1.177
+    }
+  ],
+  "inputs": [
+    "checks/G10_names.json",
+    "results/KA/inputs_G1.json",
+    "results/duo/tables.npz",
+    "results/duo_dev/start.csv",
+    "results/pilot/T044.npz",
+    "results/pilot/T056.npz",
+    "results/reserved/T044.npz",
+    "results/reserved/T056.npz"
+  ],
+  "comparison": {
+    "identical": [
+      "results/duo/audit.json",
+      "results/duo/decisions.json",
+      "results/duo/start.csv",
+      "results/duo/summary.csv",
+      "results/duo_dev/power.json",
+      "results/pilot/development.json",
+      "results/pilot/inference.json",
+      "results/pilot/starts.csv",
+      "results/reserved/inference.json",
+      "results/reserved/starts.csv",
+      "figures/rank_duo.pdf",
+      "figures/rank_duo.png",
+      "figures/rank_external.pdf",
+      "figures/rank_external.png"
+    ],
+    "different": [],
+    "new": []
+  }
+}

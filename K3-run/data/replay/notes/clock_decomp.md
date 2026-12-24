@@ -1,0 +1,49 @@
+# A scale question that survives exact matching of microscopic statistics
+
+R428–444. Conditional descriptions and different experiments. This text is a proof record, including work developed before viewing outcomes and possible diagnostics. It does not add a molecular test to the timestamped set.
+
+## A comparison at two ends
+
+A sample comprises k starting probes. In a repeat of an initial structure define h_i as an indicator of self-return and R_b as their sum over initial cell b. The total is R. Distinguish R_b from the number of arbitrary carriers arriving in b. Conditional on an arbitrary launch variable U write p_i(U)=E(h_i|U), y_b(U)=E(R_b|U). The one-order hypothesis requires that the conditional y vectors form a componentwise chain. A common clock with any increasing cellwise functions has this property. The definition permits ties, heterogeneity and non-Gaussian noise. It does not constrain the support or units of U, and must be accompanied by a restriction on the residuals. Forming U by sorting the global R does not imply this property at smaller cells. A scalar U driving different cells in opposite directions escapes this class.
+
+Take two independent repeats at the same initial structure. Let Δ_i=h_i−h'_i, u_b=Σ_{i∈b} Δ_i. Write
+$$d(u)^2=\min(\|u_+\|^2,\|u_-\|^2)=D,\qquad S=\sum_i\Delta_i^2.$$
+Here d is the distance to the union of the two closed coordinate orthants of constant sign. Distance to a set is 1-Lipschitz, even for a nonconvex set. Under ordering the true conditional difference belongs to that union. Consequently E D ≤ 2Σ_b E Var(R_b|U) by projection on the true difference. If conditional correlations of individual h have spectral norm ≤m almost surely, then E D ≤ 2mΣ_i E p_i(1−p_i) ≤ m E S. This includes arbitrary partitions into conditionally independent clusters of at most m probes and sparse covariance of maximum degree m−1, by block trace or by the maximum absolute row sum. In a deterministic conditional coordinate set its variance to zero and use zero rows. The implication is one-way. The population ratio E D/E S bounds the least uniform cap needed by an ordered representation. A uniform cap at k always exists by choosing constant U. If S vanishes the case is trivial. A scalar with opposite loadings or an elastic field can generate a large ratio without irreversible collective exchanges.
+
+## Exact finite-order blind pair
+
+Fix r≥1 and two cells of n probes, each with a private auxiliary site. For unit observation delay, draw J with masses 2^{-r} binom(r,j), j=0,…,r. Set a=1/(4r+6) and s_j=1/2+(2j+2)a. The two cells have conditional self probabilities s_j±a σ. Use independent Poisson swaps at the private sites at respective rates −log(2p−1)/2, finite and nonnegative since 1/2<p≤1. Unmarked auxiliary occupants are never counted. A missed tag has an unambiguous private location. The system conserves all labels. The full launch variable determines the rates. Both systems are mixtures of independent pair clocks.
+
+* O has σ=(−1)^J. Both cells are nondecreasing with J since the grid step is 2a. It admits ordered residual cap 1 at all spatial resolutions.
+* X redraws a fair sign independently of J. It admits a scalar encoding, with no order constraint.
+
+At fixed j the generating function of R is the product of two nth powers of Bernoulli generating functions with probabilities s_j±a. It is invariant under the sign. Thus the entire global overlap histogram agrees, even conditional on J. At a fixed endpoint any event involving at most r private pairs has conditional probability a polynomial of degree at most r in the two probabilities, including events with specified misses. Its odd part in the sign is σ times a polynomial in j of degree at most r−1. The alternating binomial identity annihilates that polynomial. The full joint marginal of any r labeled endpoint pairs agrees. This includes all ordinary pair correlation functions at this delay for r≥2. It does not assert equality of resolved path laws, of the tagged events conditional on J or of a global count jointly with r tags.
+
+For two independent X launches the event of equal J and opposite signs has probability h_r=(1/2)binom(2r,r)/4^r. There the conditional means of the two count differences are ±2an. The sum of their variances is at most n over both cells and both launches. The reverse L² triangle inequality and Lipschitz property give
+$$E_X D/E_X S\ge h_r(2a\sqrt n-1)_+^2,$$
+because E S≤n. This forces an order-n residual cap at the two-cell view for fixed r. In contrast any singleton partition has D≤S/2 pathwise and the single-cell view has D=0. This is a population statement. Repeats must be independent within the same ensemble to estimate it. No recovery of a unique length or claim that the material has one preferred partition follows.
+
+## Exchange-restricted residuals and mergers
+
+For a block return count expose mutual transfers Z_ij Z_ji. The conditional version of the exterior identity in glass.md implies
+$$\operatorname{Var}(R_b|U)\le\sum_{i\in b}p_i(1-p_i)+2E(c_b|U)$$
+where c_b counts unordered reciprocal pairs entirely in b. For general emission the *same* linear destination response must apply to each retained carrier up to a scalar independent thinning per column. Arbitrary carrier-specific localization rules do not in general preserve the identity. The null can be imposed as a variance inequality without a physical emission model. Use B=S+2(c+c') including every pair in the launch, hence E D≤E B and B≤2k. Conditional on U, deterministic rates are allowed to differ for each launch. The D-versus-mS test does not use this bound and does not require exchanges at all.
+
+For a nested partition Π define the weighted squared distance D_w by dividing each squared term by the number n_b of initial probes in its cell before taking the smaller of the two sums. The noise charge B_w weights each Δ_i² and each **incident** mutual hit at the same inverse occupancy, including cross-cell hits. For any merger, (u+v)_+²/(n+n')≤u_+²/n+v_+²/n' by Cauchy, likewise for negative parts. D_w and B_w both decrease pointwise. The gap need not. At singletons D_w≤S/2, one cell gives zero distance. At intermediate scales a positive mean gap precludes the ordered noise model. Without ordering and retaining the conditional variance bound, the mean weighted squared distance of the latent difference from order is at least
+$$(\sqrt{E D_w}-\sqrt{E B_w})_+^2$$
+by the same Lipschitz argument. A sample plug-in is not a confidence limit. Partitions, origins and cells may be data-independent functions of the starting structure. The merger maps compose by summing cell counts. This gives a consistency inequality under spatial coarse-graining. It does not supply a fixed point, critical exponent or renormalized microscopic Markov generator.
+
+An alternative null assumes conditional means in a fixed affine r-plane. It need not be ordered. Conditional mean covariance then has rank ≤r. Project onto the orthogonal complement of that span and use the trace of the residual covariance, bounded by Σ Var h_i +2E Σ c_b. The sum of eigenvalues below the r largest is the least trace left after deleting r axes. As an infimum of linear functions it is concave, hence the corresponding unbiased sample covariance tail underestimates the population tail in expectation. This justifies the rank test without fitting an axis on the same data and treating it as fixed.
+
+## Measuring without retaining identities
+
+Paint each carrier and its own home with the same independent uniform color. For fresh paint per launch keep the three cyclic counts per target cell. Write H_b for arrivals, and Y_b+iJ_b for the sum of the corresponding third roots of unity, target minus source. Multiple hits in a row and missed carriers are allowed, with at most one hit per carrier. For a fixed hit matrix the nonself terms have zero mean. Independence and root orthogonality leave only a repeated or reversed directed edge in a second moment. Thus
+$$E_C Y_b=R_b,\quad E_C J_b=0,\quad \operatorname{Var}_C Y_b=(H_b-R_b+2c_b)/2,\qquad E_C J_b^2=(H_b-R_b-2c_b)/2.$$
+Paint variance is estimated by H−Y−J². With two colors the real variance is H−R+2c. Once launch as well as color is averaged at fixed U, a valid upper estimate of Var(Y_b|U) in the ordered exchange model is the conditional expectation of
+$$2H_b-(1+2\alpha)Y_b-3J_b^2+\alpha^2n_b,\qquad 3H_b-(2+2\alpha)Y_b+\alpha^2n_b$$
+for three and two colors respectively. Indeed Σ p_i²≥2α E R_b−α² n_b, and 2c_b≤H_b−R_b. For a general residual correlation cap m use H−Y−J² plus m n_b/4. These budgets are unbiased upper bounds **in expectation**, not nonnegative sample variances. The nonnegative betting factors use upper bounds on the charges.
+
+For a different readout reuse a shared painting across two launches. Now require both ends of a transfer inside the same subcell. Retain the full 3×3 table. Let C have independent rows of two-dimensional vectors with length √2 and angles 0,2π/3,4π/3. For X=Z−Z' in a subcell, det(CᵀXC) is computable from the table difference. Binet–Cauchy and independent isotropic rows give E_C det(CᵀXC)=2 e₂(X) where e₂ is the sum of principal two-minors. Indeed the covariance of two oriented row minors vanishes unless the same ascending pair occurs, and the expected square for that pair is 2. Divide by 2k, sum over cells and average over launches. This estimates the signed difference between return covariance and reciprocal-transfer covariance summed over ordered distinct site pairs within cells, per probe. This is not a common-clock test. The exact blind triangle of R1 obstructs any universal two-color signed reconstruction in the single-painting movie model. Binary random colors can still have statistical power against the different bounded-noise hypothesis.
+
+All derivations are internal. No experiment on laboratory particles or external peer audit is implied.
+

@@ -1,0 +1,24 @@
+{
+  "case": "HS58",
+  "n": 80,
+  "studies": 2000,
+  "equal": true,
+  "passed": {
+    "raw": 2000,
+    "group": 2000,
+    "E2": 2000,
+    "E4": 2000,
+    "rawW": 0,
+    "rawD": 2000,
+    "cageW": 1914,
+    "cageD": 2000,
+    "transferW": 0,
+    "transferD": 2000,
+    "physics": 2000,
+    "L": 0,
+    "transfer": 0,
+    "joint_available": 0
+  },
+  "validation_sha": "4010c78f0d1245d8ecd6d97adc6ea0e8a1317cf05510e8199774c1786eae386c",
+  "table_sha": "928032438a6b6e08304966cbc193dd98285d783db8e33038ec73d1931199f196"
+}

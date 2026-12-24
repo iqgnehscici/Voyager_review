@@ -1,0 +1,110 @@
+\subsection{When can a decision about the next view first help?}\label{sec:five}
+There is a sharp example with no large clock and no numerical optimization. We use the known unit triangle throughout this subsection. Every proper nonempty region is equivalent to reading one spot, by the known totals. Constant readings can be replaced by readings at the preceding or next spot without spending extra changes, then ignored. Denote by $V$ the total variation between the two complete records, optimized over the indicated schedules. The equal-prior error is $(1-V)/2$. Randomization cannot increase the maximum since revealing the independent seed gives a mixture of deterministic experiments.
+
+\begin{proposition}[Four readings to detect, five to benefit from reacting]\label{prop:five}
+Let $0<r\le1$, $h>0$, $\alpha=e^{-3h}$, $Z_z=\alpha^{2-z}$ for $z=0,r$, $\Delta=Z_r-Z_0$, $X=Z_0+Z_r+2\alpha$. With at most one move every record is blind. With four readings and at least two moves allowed, the optimal value for all latencies is
+\[
+ V_4=\tfrac12\alpha^2\Delta .
+\]
+With five readings and \emph{at most two moves}, the preset and next-frame optima satisfy
+\begin{equation}
+ \frac{V_{\rm pre}}{V_4}=\max\!\left(1,\frac{Z_0+Z_r+16\alpha}{9}\right),
+ \qquad
+ \frac{V_{\rm next}}{V_4}=\frac{2+\max(1,X)}{3} . \label{eq:five}
+\end{equation}
+A delay of two or more frames gives $V_{\rm pre}$. Next-frame use gives a strict advantage exactly when $X>1$. With \emph{four} moves available in five frames the preset and reactive optima agree for every $h,r$ above.
+\end{proposition}
+
+\begin{proof}
+\emph{Parity bookkeeping.} For a given last reading two of the six hidden permutations remain. Record the unnormalized total probability $A_z$ and its parity-weighted difference $U_z$, with a fixed ordering of sites and colors. Initially these are $(1/3,0)$ for each of the three answers. On six states the transition matrix is
+\begin{equation}
+ P_z=\alpha I+(1-\alpha)\one\one^\top/6+(Z_z-\alpha)\sigma\sigma^\top/6,\label{eq:perm}
+\end{equation}
+where $\sigma$ is the column of permutation signs. This follows by the three transition probabilities above. Set
+\[
+ d'=\alpha/2,\quad t'=(2+\alpha)/6,\quad q'=(1-\alpha)/3,\quad
+ e_z=(Z_z-\alpha)/3,\quad u_z=e_z+d'.
+\]
+In the coordinates $(A_z,U_z)$ the three possible answer matrices are
+\begin{equation}
+ E_z=\diag(q',e_z),\quad
+ D_z^\pm=\begin{pmatrix}t'&\pm d'\\ \pm d'&u_z\end{pmatrix},\quad
+ S_z=\diag(q'+2d',e_z+2d') . \label{eq:twoorder}
+\end{equation}
+A move gives $E_z$ on an identical answer and $D_z^\pm$ on the other two. The sign is that of the single order compatible with both different sites and both different answers. A stay gives $S_z$ on a repeated answer and $E_z$ on either change. For example the identity term of \cref{eq:perm} survives on one configuration for $D_z^\pm$, two for $S_z$ and none for $E_z$. The distinction between the two possible new sites just interchanges the signs assigned to the two new answers.
+
+At most one move leaves the mass $A_z$ independent of $z$ forever, since $U_z$ vanishes until that move and cannot feed back into $A_z$ thereafter. In four readings the difference in terminal mass is zero unless both the first and last gaps have a move with a change of answer. Otherwise its absolute value is $d'^2\Delta/9=\alpha^2\Delta/36$. This follows by traversing \cref{eq:twoorder}. On the middle step the only differing entry is the lower right, with difference $\Delta/3$ irrespective of the answer. At most $3\cdot2\cdot3\cdot2$ leaves qualify, even for a decision tree. The pattern $c,b,b,c$ attains all of them.
+
+\emph{A budget of two changes.} Without loss, use the first move immediately. Until then the current ordering conditional on the observed color is fair, the prefix has common law, and an earlier start allows padding at the end. Conditional on any such prefix, the remaining optimum depends only on the number of available readings. The current color and site may be renamed arbitrarily by symmetry. Giving each of these conditional problems all the remaining time cannot hurt. This argument also applies at a fixed longer delay since the prefix supplies only common randomization. After the last move, continued observations at that spot have a common transition kernel conditional on its first color. Either choice of a different site for the last move gives the same variation. If the first move gives a repeat, $U_z$ is zero and the branch is blind.
+
+Otherwise the intervening readings at the second spot report repeats with probability $p'=(1+2\alpha)/3$ and changes with probability $1-p'$, independently from step to step under either hypothesis. Transport parity through each observed change by the reference swap. The two multipliers on its conditional bias are
+\[
+ b_z=(Z_z+2\alpha)/(1+2\alpha),\qquad c_z=(\alpha-Z_z)/(1-\alpha).
+\]
+After $i$ repeats and $j$ changes, define $R_{ij}=|b_r^i c_r^j-b_0^i c_0^j|$. For returning here the variation contribution, averaged over the initial answers, is $\alpha^2 R_{ij}/2$ times this branch's probability under the common repeat process. This factor follows from the two $d'$ entries in \cref{eq:twoorder}, the two initial nonrepeat answers, the two informative terminal answers, and the $1/2$ in variation.
+
+With a single intervening comparison, $p'R_{10}=\Delta/3$ and $(1-p')R_{01}=2\Delta/3$. In the five-reading problem there is time for a second comparison. The ratios of its conditional expected reward to the immediate reward are
+\begin{align}
+ [p'R_{20}+(1-p')R_{11}]/R_{10}&=X,\nonumber\\
+ [p'R_{11}+(1-p')R_{02}]/R_{01}&=(5\alpha-Z_0-Z_r)/3=:X'<1.
+\end{align}
+For the mixed term use the exact identity
+\[
+ (1+2\alpha)(1-\alpha)(b_0 c_0-b_r c_r)
+   =(Z_r-Z_0)(Z_0+\alpha+Z_r)>0.
+\] The strict inequality follows from $5\alpha-2\alpha^2<3$. A preset schedule must take either both continuations or neither. With a two-frame delay the choice is still made before the repeat indicator is available. Earlier answers can at most relabel the colors or give a blind branch. Next-frame use can wait selectively on a repeat. This proves \cref{eq:five}. Equivalently, with $d$ comparisons left before a mandatory return, the next-frame value in units of $\alpha^2/2$ obeys
+\[
+ V^{(0)}_{ij}=R_{ij},\qquad
+ V^{(d)}_{ij}=\max\{R_{ij},p' V^{(d-1)}_{i+1,j}+(1-p')V^{(d-1)}_{i,j+1}\}.
+\]
+For $n$ available frames start at $V^{(n-3)}_{00}$ after the first change of spot, including the averaging over initial answers in the prefactor.
+
+\emph{Four available moves.} A final move gives total absolute mass difference
+\[
+ q'|\Delta A|+2\max(t'|\Delta A|,d'|\Delta U|)\ \ge\ |\Delta A|,
+\]
+where $\Delta$ before a letter denotes its difference between the two laws. A final stay preserves $|\Delta A|$ and may tie. After the third reading $\Delta A=0$. Put $k'=\Delta U$ and $C=e_r k'+(e_r-e_0)U_0$. Dividing the summed absolute contrasts over the last two steps by $2d'$, a move followed by a move gives
+\[
+ H(C,k')=|C|+q'|k'|+2\max(t'|k'|,|C+d'k'|).
+\]
+A stay followed by a move gives $2|C|+|C+2d'k'|$. The first dominates since $|C|+|C+2d'k'|=2\max(d'|k'|,|C+d'k'|)$ and $t'\ge d'$.
+
+After two readings both $(A,U)$ are still common. On the following transition every child has $k'=(e_r-e_0)U$. Remove one shared $E_z$ child. The other two give $U_0'=u_0U\pm d'A$ on moving and $u_0U\pm d'U$ on staying. Since $|U|\le A$ and $H$ is convex in $C$, moving again dominates. Delaying the very first move leaves at most the four-reading value, already achievable with an immediate move and discarding a reading. Thus a preset schedule moving at every gap is optimal. This argument does not extend automatically to six readings.
+\end{proof}
+
+At $\alpha=9/16$, $r=1/2$, \cref{eq:five} gives
+\[
+ V_{\rm pre}=\frac{605799}{33554432},\qquad
+ V_{\rm next}=\frac{720981}{33554432}.
+\]
+The relative gain in variation is $158/831$, about $19\%$. The \emph{absolute error reduction} is only $0.00171635$. There is no large finite advantage in this example. At this point with three allowed moves the two optima have numerators $796311$ and $884277$ over the same denominator. With four moves both numerators are $986823$.
+\subsection{Read errors can change which feedback is useful}\label{sec:fiveerror}
+Assume the returned singleton color is misclassified with probability $\eta$, with either other answer equally likely, independently across frames. Complementary readings are decoded to singletons before corruption. Write $g=1-3\eta/2\in[0,1]$. Equivalently, independently keep the correct answer with probability $g$ and otherwise replace it by a uniform color. Fix an action and answer sequence. All marginal differences involving three or fewer true readings vanish, even with gaps. For a controller take the fixed sequence associated with a particular leaf.
+
+At four readings this gives exactly $g^4 V_4$ at any budget of at least two changes, since each leaf's signed probability difference scales by $g^4$. At five readings, for fixed actions let $d(y)$ be the clean signed difference for the answers $y=(y_0,\dots,y_4)$. Replace coordinate $i$ by $c$ to form $y^{i,c}$. The noisy difference is
+\begin{equation}
+ g^4\left[g\,d(y)+\frac{1-g}{3}\sum_{i=0}^4\sum_{c=0}^2 d(y^{i,c})\right] . \label{eq:affine}
+\end{equation}
+The summation uses the same actions even if changing a past answer would have changed a decision. This is the probability of the prescribed noisy leaf. After removing $g^4$, summing absolute differences over future answers and maximizing over allowed actions preserve convex piecewise linearity.
+
+At the same rational parameter point as above and with two moves, the exact results are shown in \cref{tab:noise}. Write $V=(g^4/2^{25})\max_i(A_i+B_i g)$, taking the maximum only among lines for the indicated schedule class.
+\begin{table}[ht]
+\centering
+\caption{\label{tab:noise}Optimal variation for five noisy readings of the unit triangle at $\alpha=9/16$, $r=1/2$. Nominal values at $g=0$ give zero after restoring the prefactor.}
+\begin{tabular}{@{}llrr@{}}\toprule
+Allowed use of history&Active range of $g$&$A_i$&$B_i$\\\midrule
+Preset&$[0,1/16]$&671409&$-209952$\\
+&$[1/16,59/80]$&664848&$-104976$\\
+&$[59/80,1]$&535815&69984\\\midrule
+Two frames late&$[0,107/128]$&769824&$-209952$\\
+&$[107/128,1]$&535815&69984\\\midrule
+One frame late&$[0,1]$&825957&$-104976$\\\bottomrule
+\end{tabular}
+\end{table}
+
+For an explicit way to check the entries, initialize a leaf with both signs of the affine expression in brackets in \cref{eq:affine} divided by two. If the next action is due at index $j$ and answers through $j-\ell/h$ have not yet been branched on, sum over the next unbranched answer first. Otherwise maximize over the at most three actions using the remaining move count. Once five actions are set, sum over all outstanding answers. For preset schedules no answer is branched on until that last step. For a sum take the union of knots and add the active lines on each interval. For a maximum take the upper envelope of the union of lines. All the quantities are rational. The complete enumeration uses the $33$ site words starting at site 0 with at most two changes and $243$ output words for each. The output tables retain also the individual trees.
+
+In particular a delay of two frames still beats every preset schedule precisely for $7/64<\eta<2/3$ in this example. Use $c,b,b$ initially. For the fourth reading wait on $b$ if the \emph{first two} observed colors agree and return to $c$ otherwise. End on $c$. Both choices respect the delay. On equal first answers the word $c,b,b,c,c$ gives zero variation, but the skipped reading in \cref{eq:affine} can give nonzero variation for $c,b,b,b,c$. The contribution of equal first answers to this latter word, in table units, is $104976(1-g)$. Adding it to $664848-104976g$ for the early-return word gives the first delayed line. The second line is attained by waiting regardless of the first answers. This explains how error can make delayed control comparatively useful while reducing \emph{absolute} performance. An ideal camera could simulate the read errors at will. In each of the three policy classes the optimal absolute error here strictly increases with $\eta$ on $[0,2/3]$, as follows by differentiating $g^4(A_i+B_i g)$ on its active intervals.
+
+\block{Independent checks}
+We used $\alpha=x^m$, $r=1/m$, $x\in\{1/2,3/4,9/10,19/20\}$ and $m\in\{1,2,4,8\}$. It used integer weights on six states with \cref{eq:perm} and noisy emission diagonals. At the leaves compute the absolute difference of the total masses. For presets keep a vector of values indexed by complete legal suffixes and add it coordinatewise over answers before maximizing at the root. For next-frame use maximize after each answer. For a two-frame lag maximize over the next setting before summing the current answers. The grid covers three to eight frames with two moves and extra budget controls in \ttt{five_grid.csv}. All 16 clean comparisons for five readings agreed exactly with \cref{eq:five}, 11 of them strict. Four readings tied throughout. All 16 tied with unrestricted changes at five. A separate sum over the $3^5$ color strings verified the prescribed simple policy. The noisy experiment used 12 error probabilities from 0 to $2/3$ at the specified rational point. The delayed advantage was not predicted in advance. In a follow-up, \ttt{ENVELOPE.md}, the parity matrices and exact piecewise linear calculation reproduced all the six-state results for the noisy grid and the four-move values. These are calculations on an ideal triangle. They give no error tolerance guarantee for \cref{eq:price} on a general specimen.

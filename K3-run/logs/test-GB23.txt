@@ -1,0 +1,35 @@
+GB23 frozen for descriptive comparison 2 af21d4305e55bddb801e220fcaceff0cb95983e63829fd480c5f7bb1257138e2
+2026-12-23T09:58:19+00:00 models\GB23 test 1 150 seconds 2.52
+2026-12-23T09:58:31+00:00 models\GB23 test 6 150 seconds 14.16
+2026-12-23T09:58:43+00:00 models\GB23 test 11 150 seconds 26.8
+2026-12-23T09:58:57+00:00 models\GB23 test 16 150 seconds 40.68
+2026-12-23T09:59:10+00:00 models\GB23 test 21 150 seconds 53.63
+2026-12-23T09:59:22+00:00 models\GB23 test 26 150 seconds 65.8
+2026-12-23T09:59:35+00:00 models\GB23 test 31 150 seconds 78.4
+2026-12-23T09:59:47+00:00 models\GB23 test 36 150 seconds 90.74
+2026-12-23T10:00:02+00:00 models\GB23 test 41 150 seconds 105.93
+2026-12-23T10:00:23+00:00 models\GB23 test 46 150 seconds 126.79
+2026-12-23T10:00:40+00:00 models\GB23 test 51 150 seconds 143.86
+2026-12-23T10:00:58+00:00 models\GB23 test 56 150 seconds 162.05
+2026-12-23T10:01:19+00:00 models\GB23 test 61 150 seconds 182.64
+2026-12-23T10:01:34+00:00 models\GB23 test 66 150 seconds 197.4
+2026-12-23T10:01:47+00:00 models\GB23 test 71 150 seconds 210.81
+2026-12-23T10:02:00+00:00 models\GB23 test 76 150 seconds 224.03
+2026-12-23T10:02:14+00:00 models\GB23 test 81 150 seconds 237.43
+2026-12-23T10:02:26+00:00 models\GB23 test 86 150 seconds 250.04
+2026-12-23T10:02:38+00:00 models\GB23 test 91 150 seconds 261.8
+2026-12-23T10:02:50+00:00 models\GB23 test 96 150 seconds 273.82
+2026-12-23T10:03:03+00:00 models\GB23 test 101 150 seconds 286.16
+2026-12-23T10:03:15+00:00 models\GB23 test 106 150 seconds 298.48
+2026-12-23T10:03:27+00:00 models\GB23 test 111 150 seconds 310.57
+2026-12-23T10:03:39+00:00 models\GB23 test 116 150 seconds 322.51
+2026-12-23T10:03:51+00:00 models\GB23 test 121 150 seconds 334.37
+2026-12-23T10:04:03+00:00 models\GB23 test 126 150 seconds 346.35
+2026-12-23T10:04:15+00:00 models\GB23 test 131 150 seconds 358.99
+2026-12-23T10:04:28+00:00 models\GB23 test 136 150 seconds 371.5
+2026-12-23T10:04:41+00:00 models\GB23 test 141 150 seconds 384.13
+2026-12-23T10:04:54+00:00 models\GB23 test 146 150 seconds 397.38
+2026-12-23T10:05:04+00:00 models\GB23 test 150 150 seconds 408.06
+n 150 overlap 0.42232 Xi/limit/cut [('raw', 12.0524, 11.799, 3.0081), ('group', 2.2526, 2.2128, 1.0)]
+{'formal': False, 'screen_PSL': False, 'screen_waves': False, 'raw': True, 'group': True, 'wave_margin': True, 'wave_supported': False, 'L_totals': False, 'L_transfer': True, 'all_scientific_criteria': False}
+GB23 450 views share the same MD inputs maximum difference 0.0

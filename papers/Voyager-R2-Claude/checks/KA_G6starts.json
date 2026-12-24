@@ -1,0 +1,322 @@
+[
+ {
+  "T": "04685",
+  "id": 19,
+  "group": 6,
+  "name": "public_dataset/temperature_04685/train/aggregated_data_19.pickle",
+  "generation": "1574187745822366",
+  "size": "32576303",
+  "md5Hash": "v0vIhlhmB3ud95LkyRtMow==",
+  "crc32c": "c5stjg=="
+ },
+ {
+  "T": "04685",
+  "id": 44,
+  "group": 6,
+  "name": "public_dataset/temperature_04685/train/aggregated_data_44.pickle",
+  "generation": "1574191560114147",
+  "size": "32576303",
+  "md5Hash": "eDhxP8LgGy9WcZJhIAd43g==",
+  "crc32c": "kCUuZg=="
+ },
+ {
+  "T": "04685",
+  "id": 69,
+  "group": 6,
+  "name": "public_dataset/temperature_04685/train/aggregated_data_69.pickle",
+  "generation": "1574191983920799",
+  "size": "32576303",
+  "md5Hash": "BWU2nJsrMq1T5LWhUHx3cg==",
+  "crc32c": "ESuSAA=="
+ },
+ {
+  "T": "04685",
+  "id": 94,
+  "group": 6,
+  "name": "public_dataset/temperature_04685/train/aggregated_data_94.pickle",
+  "generation": "1574192446178426",
+  "size": "32576303",
+  "md5Hash": "NGznE+Tj7wfzWglq8RSI7w==",
+  "crc32c": "3pFYaw=="
+ },
+ {
+  "T": "04685",
+  "id": 119,
+  "group": 6,
+  "name": "public_dataset/temperature_04685/train/aggregated_data_119.pickle",
+  "generation": "1574186536450930",
+  "size": "32576303",
+  "md5Hash": "UZZVY3H3/2PXfT2/cPzxIQ==",
+  "crc32c": "6rhvyQ=="
+ },
+ {
+  "T": "04685",
+  "id": 144,
+  "group": 6,
+  "name": "public_dataset/temperature_04685/train/aggregated_data_144.pickle",
+  "generation": "1574186965842024",
+  "size": "32576303",
+  "md5Hash": "jjoQqnx/2BAnEjrQm2uRpQ==",
+  "crc32c": "VqKSig=="
+ },
+ {
+  "T": "04685",
+  "id": 169,
+  "group": 6,
+  "name": "public_dataset/temperature_04685/train/aggregated_data_169.pickle",
+  "generation": "1574187388410205",
+  "size": "32576303",
+  "md5Hash": "9/mf0fzfLxIKvWQ+Mmq/IA==",
+  "crc32c": "tvbjAw=="
+ },
+ {
+  "T": "04685",
+  "id": 194,
+  "group": 6,
+  "name": "public_dataset/temperature_04685/train/aggregated_data_194.pickle",
+  "generation": "1574187822059475",
+  "size": "32576303",
+  "md5Hash": "ROU7scR53jw+ARziYzPsLQ==",
+  "crc32c": "vOy2qQ=="
+ },
+ {
+  "T": "04685",
+  "id": 219,
+  "group": 6,
+  "name": "public_dataset/temperature_04685/train/aggregated_data_219.pickle",
+  "generation": "1574188259086793",
+  "size": "32576303",
+  "md5Hash": "YjP4gctlUxIC6Aao2k32Zw==",
+  "crc32c": "aQH9Ow=="
+ },
+ {
+  "T": "04685",
+  "id": 244,
+  "group": 6,
+  "name": "public_dataset/temperature_04685/train/aggregated_data_244.pickle",
+  "generation": "1574188706623012",
+  "size": "32576303",
+  "md5Hash": "COiTbAy4sTu6/wYK/8sZdg==",
+  "crc32c": "6KnefQ=="
+ },
+ {
+  "T": "04685",
+  "id": 269,
+  "group": 6,
+  "name": "public_dataset/temperature_04685/train/aggregated_data_269.pickle",
+  "generation": "1574189108077901",
+  "size": "32576303",
+  "md5Hash": "GZeSf2DlpjFflSOi02hX1g==",
+  "crc32c": "kPQdgg=="
+ },
+ {
+  "T": "04685",
+  "id": 294,
+  "group": 6,
+  "name": "public_dataset/temperature_04685/train/aggregated_data_294.pickle",
+  "generation": "1574189565449594",
+  "size": "32576303",
+  "md5Hash": "IVJpGmvandwVr/8Yc3XM/Q==",
+  "crc32c": "/NfmMg=="
+ },
+ {
+  "T": "04685",
+  "id": 319,
+  "group": 6,
+  "name": "public_dataset/temperature_04685/train/aggregated_data_319.pickle",
+  "generation": "1574190018828688",
+  "size": "32576303",
+  "md5Hash": "Pd3DPHlwz6y6jyGbNcqVrA==",
+  "crc32c": "7exLbA=="
+ },
+ {
+  "T": "04685",
+  "id": 344,
+  "group": 6,
+  "name": "public_dataset/temperature_04685/train/aggregated_data_344.pickle",
+  "generation": "1574190456356458",
+  "size": "32576303",
+  "md5Hash": "FPQGGwRBgozGeEW+clmLzQ==",
+  "crc32c": "CylARg=="
+ },
+ {
+  "T": "04685",
+  "id": 369,
+  "group": 6,
+  "name": "public_dataset/temperature_04685/train/aggregated_data_369.pickle",
+  "generation": "1574190874802976",
+  "size": "32576303",
+  "md5Hash": "1ZNrVRp2GJ+WNxYdeZH5mw==",
+  "crc32c": "AGB4fg=="
+ },
+ {
+  "T": "04685",
+  "id": 394,
+  "group": 6,
+  "name": "public_dataset/temperature_04685/train/aggregated_data_394.pickle",
+  "generation": "1574191353025183",
+  "size": "32576303",
+  "md5Hash": "zhC/ZahibRbqbh7Ia4A9zg==",
+  "crc32c": "IkZsSg=="
+ },
+ {
+  "T": "056",
+  "id": 19,
+  "group": 6,
+  "name": "public_dataset/temperature_056/train/aggregated_data_19.pickle",
+  "generation": "1574212832426489",
+  "size": "32576231",
+  "md5Hash": "3HFhoYcwzY/v01+xIbduRA==",
+  "crc32c": "2p4Quw=="
+ },
+ {
+  "T": "056",
+  "id": 44,
+  "group": 6,
+  "name": "public_dataset/temperature_056/train/aggregated_data_44.pickle",
+  "generation": "1574216554014936",
+  "size": "32576231",
+  "md5Hash": "isZwIZ/PMrr4YoWbOMRpVA==",
+  "crc32c": "whqzRg=="
+ },
+ {
+  "T": "056",
+  "id": 69,
+  "group": 6,
+  "name": "public_dataset/temperature_056/train/aggregated_data_69.pickle",
+  "generation": "1574216972087813",
+  "size": "32576231",
+  "md5Hash": "77PC+VbfhkbdGygjHCjs8A==",
+  "crc32c": "FqCBBw=="
+ },
+ {
+  "T": "056",
+  "id": 94,
+  "group": 6,
+  "name": "public_dataset/temperature_056/train/aggregated_data_94.pickle",
+  "generation": "1574217383356835",
+  "size": "32576231",
+  "md5Hash": "/hR6/e7g2eao2bgXp3U9TA==",
+  "crc32c": "ko1AvA=="
+ },
+ {
+  "T": "056",
+  "id": 119,
+  "group": 6,
+  "name": "public_dataset/temperature_056/train/aggregated_data_119.pickle",
+  "generation": "1574211643104199",
+  "size": "32576231",
+  "md5Hash": "mWEI/wuqsSYb8gwfwAeDPQ==",
+  "crc32c": "JBm/jg=="
+ },
+ {
+  "T": "056",
+  "id": 144,
+  "group": 6,
+  "name": "public_dataset/temperature_056/train/aggregated_data_144.pickle",
+  "generation": "1574212084671553",
+  "size": "32576231",
+  "md5Hash": "Y7qA9cZvwqToswzs8E6fAQ==",
+  "crc32c": "fQK1sw=="
+ },
+ {
+  "T": "056",
+  "id": 169,
+  "group": 6,
+  "name": "public_dataset/temperature_056/train/aggregated_data_169.pickle",
+  "generation": "1574212488600656",
+  "size": "32576231",
+  "md5Hash": "JzpV1U11CfGd32JmCO+zGw==",
+  "crc32c": "RCrYRg=="
+ },
+ {
+  "T": "056",
+  "id": 194,
+  "group": 6,
+  "name": "public_dataset/temperature_056/train/aggregated_data_194.pickle",
+  "generation": "1574212914912469",
+  "size": "32576231",
+  "md5Hash": "QWtM8tQN+oXaPvhhQiRe7g==",
+  "crc32c": "Ar0C7g=="
+ },
+ {
+  "T": "056",
+  "id": 219,
+  "group": 6,
+  "name": "public_dataset/temperature_056/train/aggregated_data_219.pickle",
+  "generation": "1574213368617866",
+  "size": "32576231",
+  "md5Hash": "wPpsHIDvOdSkozw84zvOEA==",
+  "crc32c": "ZguJBA=="
+ },
+ {
+  "T": "056",
+  "id": 244,
+  "group": 6,
+  "name": "public_dataset/temperature_056/train/aggregated_data_244.pickle",
+  "generation": "1574213821869492",
+  "size": "32576231",
+  "md5Hash": "+7yBGWX1kVIDw+9lT+sJrg==",
+  "crc32c": "A62Lqg=="
+ },
+ {
+  "T": "056",
+  "id": 269,
+  "group": 6,
+  "name": "public_dataset/temperature_056/train/aggregated_data_269.pickle",
+  "generation": "1574214245602592",
+  "size": "32576231",
+  "md5Hash": "q+lCWFE4KHmtfAingw7w2w==",
+  "crc32c": "MFKWng=="
+ },
+ {
+  "T": "056",
+  "id": 294,
+  "group": 6,
+  "name": "public_dataset/temperature_056/train/aggregated_data_294.pickle",
+  "generation": "1574214679830245",
+  "size": "32576231",
+  "md5Hash": "bkC2UKDmZeqhCgu5BLh/Dg==",
+  "crc32c": "f65FWA=="
+ },
+ {
+  "T": "056",
+  "id": 319,
+  "group": 6,
+  "name": "public_dataset/temperature_056/train/aggregated_data_319.pickle",
+  "generation": "1574215099874575",
+  "size": "32576231",
+  "md5Hash": "Urwqm38S5P6ET/feqqJI2Q==",
+  "crc32c": "5OgM6A=="
+ },
+ {
+  "T": "056",
+  "id": 344,
+  "group": 6,
+  "name": "public_dataset/temperature_056/train/aggregated_data_344.pickle",
+  "generation": "1574215530995697",
+  "size": "32576231",
+  "md5Hash": "kT2bjiXKwf/eTnB6tSjYXQ==",
+  "crc32c": "s5ernw=="
+ },
+ {
+  "T": "056",
+  "id": 369,
+  "group": 6,
+  "name": "public_dataset/temperature_056/train/aggregated_data_369.pickle",
+  "generation": "1574215945718936",
+  "size": "32576231",
+  "md5Hash": "ugIaOL4C5aZqXW2FuclpoA==",
+  "crc32c": "cOdTew=="
+ },
+ {
+  "T": "056",
+  "id": 394,
+  "group": 6,
+  "name": "public_dataset/temperature_056/train/aggregated_data_394.pickle",
+  "generation": "1574216376190687",
+  "size": "32576231",
+  "md5Hash": "wJMPRmySBTCqyFspNTnZFA==",
+  "crc32c": "ZKGh4A=="
+ }
+]

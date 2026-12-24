@@ -1,0 +1,82 @@
+\pstart
+\section{Finite lattice calculations and a nonasymptotic lower bound}\label{s:finite}
+
+These calculations use the same marked triangular lattice throughout. The prospective tests were mathematical and numerical checks of stipulated laws. Labels were assigned from known coordinates. A reported hit rate is the fraction of independent repetitions on which a \emph{single} table gives the correct answer. We never give several tables of the same permutation to one classifier.
+
+\subsection{A pure three-way test and repeated estimation (T41)}
+
+At $\ell=3$ full enumeration of the 1,680 balanced three-colorings gives counts $18,324,996,324,18$ for signed tricolor differences $-6,-2,0,2,6$. All 36 extremizers at this size are among the trimer maps, reflections, translations and color permutations. At $\ell=6$ we propagated one tagged site and the ordered pair including coincidences. The generator on a pair of coordinates applies the same event to both, with its rate counted once. For instance to calculate $\E K_{ij}K_{ab}$, sum the transition probabilities of pairs initially in classes $j,b$ and finally in $i,a$. Apply the generator once and twice at zero for the two short-time coefficients. The maximal absolute residual of the prescribed checks was $4.55\times10^{-13}$, below $10^{-9}$. This includes mixed models with a fraction $\theta$ of each face rate replaced by equal weights on the three edges.
+
+For the pure test use $d_{\rm t}$ and \eqref{eq:stats}. Mark $J^2$ small at $m^{1/4}$ or below and $A$ small at $2m^{1/4}$ or below. Return $\U$ when only $J^2$ is small, $\Down$ when only $A$ is small, and $\Both$ otherwise. The following fractions and one-sided lower limits are for $\ell=768$, $x_*=.388/\sqrt n$. There were 65,536 independent launches per first-row law and 16,384 per second-row law. The second row matches the ordinary code's expected table at $x_*$. The multiplier was fixed before the new test.
+\begin{center}
+\begin{tabular}{lrrr}
+\toprule
+Exposure & $\Down$ & $\Both$ & $\U$\\
+\midrule
+$x_*$ & .91704 (.91416) & .87308 (.86961) & .98140 (.97996)\\
+$1.5x_*$ & .93481 (.92956) & .89294 (.88642) & .95319 (.94866)\\
+\bottomrule
+\end{tabular}
+\end{center}
+Every lower endpoint exceeds the .75 target. The rule has no ordinary-swap answer. Indeed at $\theta=1$ it routinely assigns the up support to a swap record. This motivated adding a fourth possible answer in T43. A degree of preference in the interior requires a different target.
+
+For independent banks with the trimer and its reflection, denoted by $d_{\rm t}$ and $d_{\rm r}$, a fixed fraction $1-\theta>0$ of the tag rate due to turns gives
+\[
+ \E J_{\rm t}^2/m\to(1-\theta)(1-u),\qquad
+ \E J_{\rm r}^2/m\to(1-\theta)(1+u).
+\]
+In the additive expansion only turns contribute to the skew. The error after normalization vanishes by bounded second moments of the number of collisions and Cauchy's inequality. For this bound, disjoint attempt pairs contribute a bounded product of means and pairs sharing an attempt have total weight $O(nx^3)$ by finite incidence. Use the difference of the two second moments divided by their sum, reflected first. At $x_*$ make 32 independent pairs of batches, using the first half of the bank for $d_{\rm t}$ and the second half for $d_{\rm r}$. The estimates average the 32 ratios. The Student intervals use 31 degrees of freedom.
+\begin{center}
+\begin{tabular}{rrrrr}
+\toprule
+$\theta$ & $u$ & Estimate & Lower & Upper\\
+\midrule
+0&$-.5$&$-.49813$&$-.51121$&$-.48505$\\
+0&0&.00629&$-.00918$&.02175\\
+0&.5&.49759&.48361&.51158\\
+.5&$-.5$&$-.49645$&$-.50934$&$-.48357$\\
+.5&0&.00277&$-.01079$&.01632\\
+.5&.5&.49193&.48064&.50323\\
+\bottomrule
+\end{tabular}
+\end{center}
+All intervals lie inside the allowed $u\pm.08$. We used $.05/12$ per decision across both parts of T41. Only the binomial part uses exact intervals. The bank comparison is a repeated-release estimate with approximate errors and no finite unbiasedness claim. The 53 cases and 1,851,392 launches include controls and alternative clock settings.
+
+\subsection{Pair-only islands compared with balance at a known size}
+
+The T43 and T44 files use $q$ for a grid parameter. In this section write $b_*=2,4,6,8$ for that parameter to avoid confusing it with the alphabet size. Set
+\[
+ m=b_*^4,\qquad \ell=\kappa m,\qquad \kappa\in\{3,12\},\qquad
+ n=\ell^2/3,\quad x=m/n,\quad h=1/b_*^2 .
+\]
+Construct a steady competitor with $3m$ disjoint downward triangles, each with swap rate 6 per edge. Split them equally among base residues $c=0,1,2$, both in a square of side $\ell/b_*$ (containing $3hm$ islands) and outside it. Triangles can be packed in cells of side 12 using relative base offsets $(1,1),(5,1),(9,1)$ and alternating translations by $(0,3)$ to balance parity. All other sites are idle. This is a \emph{deterministic} network, different from the priors of S4. The mean table discrepancies from the pure mechanisms are $O(1+me^{-18})$ at the stated settings. These are not identical site-resolved generators.
+
+For the trimer map alone exactly $2m$ of these islands are tricolored and the others invisible. Replace each visible island law by a uniform permutation. Its three-site probabilities in S4 show that the total variation cost for all these replacements is at most $4m e^{-18}$. Each island now contributes a nonzero increment with probability $5/6$ and, given that, all five types of S4 are equally likely. The balanced additive law has the same conditional increment distribution given a total of $\Pois(5m/3)$ increments. To justify coupling to the actual balance law, each of $6n$ faces can collide with itself and 12 other faces. Its attempt intensity counting both senses is $x/3$. Thus the mean number of intersecting unordered pairs is $13nx^2/3=13/\kappa^2$. The probability of any contact is bounded by this number. Write
+\[
+ C_m=\sum_{j=0}^{2m}
+ \min\left\{\Prob(\Pois(5m/3)=j),\ \Prob(\Bin(2m,5/6)=j)\right\}.
+\]
+Coupling the common count first gives the following lower bound for equal-prior error on this specific three-color map, for \emph{any} table classifier:
+\begin{equation}\label{eq:finitelower}
+ P_e\ \ge\ \tfrac12(C_m-13/\kappa^2-4m e^{-18}).
+\end{equation}
+At $b_*=8$ and $\kappa=12$ the result exceeds .251292429. This bound does not apply to every possible mask. It is separate from the much smaller general lower bound in S4.
+
+The code normalizes the scalar masses to one at their modes, recurs both ways with integer rounding outward in units $10^{-42}$, and bounds the omitted Poisson tail by a geometric series using the next ratio. The ratios of successive probabilities are $5m/(3j)$ and $5(2m+1-j)/j$. Divide lower weights by the upper sum and conversely. Use the first 128 terms of the positive series for $\exp(18)$ to bound the last term in \eqref{eq:finitelower}. This gives a rational certificate, retained in \code{common.json}.
+
+\subsection{A separate limit for this example}
+
+For the following limit only, let the island rate $w$ grow so $\sqrt m\,e^{-3w}\to0$. The law of each tricolored tile approaches uniform and the joint shift of the means from this approximation is $O(me^{-3w})=o(\sqrt m)$. The equality is on the central scale. A total variation coupling of every tile individually is unnecessary. Take $m$ integer as above, $m\to\infty$ and $nx^2$ bounded.
+
+Use the four linearly independent coordinates $D,J$ and two orthogonal components of $\sqrt3\,\Delta$. In the balanced additive law the five nonzero increment counts have means $m/3$ each, so $\E D=4m$ and $\Var D=10m$. In the island limit one uniform tile moves $0,2,3$ labels with probabilities $1/6,1/2,1/3$. The total variance is $2m$ at leading order and the same mean holds to $o(\sqrt m)$. In both cases all three other coordinates have zero means and leading covariance $mI_3$. Cross covariances with $D$ vanish by symmetry. Under balance an $\Op(1)$ change from contacts leaves the central limit unchanged.
+
+\lead{Why these normal limits determine the error}
+Take the integer lattice generated by the five increments. Any four generators form a basis because \eqref{eq:lattice} is their sole real relation, with primitive coefficients of absolute value one. This lattice contains all realized tables. For example a nonnegative integer off-diagonal circulation decomposes into directed simple cycles of lengths two and three. In this basis let $t\in[-\pi,\pi]^4$ be dual coordinates. For islands the characteristic function is bounded in modulus by $\exp(-c m\|t\|^2)$ for large $m$, since each tile has positive probabilities uniformly bounded below at zero and at every generator. Use $1-|\phi|^2=\E[1-\cos(t\cdot(X-X'))]$ with an independent copy.
+
+For the true balanced law, select a positive fraction of all faces of each necessary increment type, separated by disjoint one-face neighborhoods including all faces sharing a vertex. This is possible by using a fixed periodic subarray of bounded spacing and assigning a separate subarray to each residue type, omitting a fixed strip at seams. Condition on the event lists outside the selected centers. All centers with empty neighborhoods now contribute independent, additive increments, independent also of the remaining centers, which cannot interact with them. The clean-neighborhood indicators before conditioning are independent with probabilities at least $1-C x$. With probability at least $1-Ce^{-c n}$ there are at least $c n$ clean centers for each required increment. Each such center has probability bounded below at zero and at least $c x$ at its chosen increment. The same characteristic-function bound follows with an additive $C e^{-c n}$ error. This controls the true lattice residues even when the probability of a contact does not vanish.
+
+Fourier inversion after $t\mapsto t/\sqrt m$ and the ordinary central limit give uniform local convergence after multiplication by $m^2$ in lattice coordinates, by dominated convergence. On bounded scaled boxes there are $O(m^2)$ atoms. Outside, tightness gives arbitrarily small mass. Thus the sum of minimum masses tends to the Gaussian overlap. Only the variance of $D$ differs in that limit. With $c_0=\sqrt{5\log5/4}$ in the narrower standard-deviation units, the limiting error is
+\[
+ \tfrac12+\Phi(c_0/\sqrt5)-\Phi(c_0)=.315103537\ldots .
+\]
+The threshold is where the two one-dimensional normal densities coincide. This is a table limit, not the count-only overlap \eqref{eq:finitelower}. Keeping $w=6$ at arbitrarily large $m$ would not meet its centering assumption.

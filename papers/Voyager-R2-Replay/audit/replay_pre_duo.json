@@ -1,0 +1,1076 @@
+{
+  "python": "3.11.15 | packaged by conda-forge | (main, Mar  5 2026, 16:59:26) [Clang 19.1.7 ]",
+  "tasks": [
+    {
+      "task": "identity/record_cards",
+      "seconds": 0.602
+    },
+    {
+      "task": "identity/regional_returns --demo",
+      "seconds": 0.094
+    },
+    {
+      "task": "identity/regional_returns --input results/replay/G2_binary.npz",
+      "seconds": 0.253
+    },
+    {
+      "task": "identity/regional_returns --input results/replay/G4_binary.npz",
+      "seconds": 0.254
+    },
+    {
+      "task": "identity/pooled_integer",
+      "seconds": 2.281
+    },
+    {
+      "task": "scores/score_replay",
+      "seconds": 0.242
+    },
+    {
+      "task": "bounds/ladder",
+      "seconds": 5.719
+    },
+    {
+      "task": "bounds/ladder_cert",
+      "seconds": 0.023
+    },
+    {
+      "task": "bounds/tag_boundary",
+      "seconds": 35.226
+    },
+    {
+      "task": "bounds/occupancy_check",
+      "seconds": 2.654
+    },
+    {
+      "task": "graphs/exchange",
+      "seconds": 0.343
+    },
+    {
+      "task": "graphs/proof4",
+      "seconds": 1.153
+    },
+    {
+      "task": "graphs/rational_tracer",
+      "seconds": 2.025
+    },
+    {
+      "task": "graphs/shared_construct",
+      "seconds": 1.935
+    },
+    {
+      "task": "graphs/cohort predict",
+      "seconds": 0.992
+    },
+    {
+      "task": "graphs/cohort test",
+      "seconds": 30.687
+    },
+    {
+      "task": "graphs/feasible predict",
+      "seconds": 0.76
+    },
+    {
+      "task": "graphs/feasible test",
+      "seconds": 20.455
+    },
+    {
+      "task": "graphs/open_patch",
+      "seconds": 2.631
+    },
+    {
+      "task": "graphs/local_exact",
+      "seconds": 3.067
+    },
+    {
+      "task": "controls/parity",
+      "seconds": 2.538
+    },
+    {
+      "task": "controls/calibrate",
+      "seconds": 0.662
+    },
+    {
+      "task": "controls/echo_lab",
+      "seconds": 0.839
+    },
+    {
+      "task": "controls/preparation",
+      "seconds": 1.541
+    },
+    {
+      "task": "controls/forecast",
+      "seconds": 2.123
+    },
+    {
+      "task": "controls/metadata",
+      "seconds": 31.226
+    },
+    {
+      "task": "controls/rest2_control",
+      "seconds": 6.289
+    },
+    {
+      "task": "figures/paper_figures",
+      "seconds": 12.081
+    },
+    {
+      "task": "figures/supp_figures",
+      "seconds": 1.656
+    },
+    {
+      "task": "pulse/tricolor",
+      "seconds": 0.607
+    },
+    {
+      "task": "pulse/gridlaw",
+      "seconds": 32.745
+    },
+    {
+      "task": "pulse/finite_bath",
+      "seconds": 3.19
+    },
+    {
+      "task": "pulse/mixed_four",
+      "seconds": 0.058
+    },
+    {
+      "task": "pulse/rebin4",
+      "seconds": 1.991
+    },
+    {
+      "task": "pulse/pulse_mc",
+      "seconds": 13.279
+    },
+    {
+      "task": "pulse/sparse_score",
+      "seconds": 102.013
+    },
+    {
+      "task": "intervals/clock_mixing",
+      "seconds": 1.833
+    },
+    {
+      "task": "intervals/heterogeneous",
+      "seconds": 4.428
+    },
+    {
+      "task": "repeat/pivot",
+      "seconds": 0.713
+    },
+    {
+      "task": "repeat/pivot_extra",
+      "seconds": 0.68
+    },
+    {
+      "task": "repeat/restarts",
+      "seconds": 42.491
+    },
+    {
+      "task": "repeat/adaptive",
+      "seconds": 71.028
+    },
+    {
+      "task": "crossings/restore_exact",
+      "seconds": 1.071
+    },
+    {
+      "task": "crossings/restore_fft",
+      "seconds": 99.696
+    },
+    {
+      "task": "crossings/restore_mc",
+      "seconds": 2.423
+    },
+    {
+      "task": "crossings/restore_modes",
+      "seconds": 7.826
+    },
+    {
+      "task": "crossings/mark_exact",
+      "seconds": 5.86
+    },
+    {
+      "task": "crossings/spectrum_check",
+      "seconds": 2.306
+    },
+    {
+      "task": "geometry/singular_test",
+      "seconds": 27.472
+    },
+    {
+      "task": "geometry/keep_one",
+      "seconds": 20.624
+    },
+    {
+      "task": "gates/gate_checks",
+      "seconds": 0.15
+    },
+    {
+      "task": "gates/routed",
+      "seconds": 2.643
+    },
+    {
+      "task": "gates/agreement_replay",
+      "seconds": 14.736
+    },
+    {
+      "task": "orbits/assignment_exact",
+      "seconds": 0.058
+    },
+    {
+      "task": "orbits/orbit_power",
+      "seconds": 0.651
+    },
+    {
+      "task": "orbits/orbit_analysis --test",
+      "seconds": 0.653
+    },
+    {
+      "task": "orbits/orbit_analysis",
+      "seconds": 0.744
+    },
+    {
+      "task": "orbits/orbit_figures",
+      "seconds": 1.314
+    },
+    {
+      "task": "warm/temper_analysis --test",
+      "seconds": 0.343
+    },
+    {
+      "task": "warm/temper_analysis",
+      "seconds": 0.743
+    },
+    {
+      "task": "ranks/rank_analysis --test",
+      "seconds": 1.458
+    },
+    {
+      "task": "ranks/rank_cross --test",
+      "seconds": 1.056
+    },
+    {
+      "task": "ranks/rank_analysis",
+      "seconds": 2.628
+    },
+    {
+      "task": "ranks/rank_sensitivity",
+      "seconds": 1.446
+    },
+    {
+      "task": "ranks/rank_cross",
+      "seconds": 27.522
+    },
+    {
+      "task": "ranks/rank_geometry",
+      "seconds": 1.02
+    },
+    {
+      "task": "ranks/rank_independent",
+      "seconds": 9.231
+    },
+    {
+      "task": "ranks/rank_twins",
+      "seconds": 0.589
+    },
+    {
+      "task": "rankplot/rank_plots",
+      "seconds": 1.252
+    },
+    {
+      "task": "disjoint/disjoint",
+      "seconds": 5.881
+    },
+    {
+      "task": "step/step_score",
+      "seconds": 13.607
+    },
+    {
+      "task": "step/step_plots",
+      "seconds": 1.602
+    },
+    {
+      "task": "step/step_independent",
+      "seconds": 0.547
+    },
+    {
+      "task": "footprint/footprint",
+      "seconds": 0.563
+    },
+    {
+      "task": "footprint/foot_plot",
+      "seconds": 1.052
+    },
+    {
+      "task": "public/public_stats",
+      "seconds": 0.221
+    },
+    {
+      "task": "public/public_score pilot",
+      "seconds": 2.297
+    },
+    {
+      "task": "public/public_score reserved",
+      "seconds": 252.715
+    },
+    {
+      "task": "public/public_plot",
+      "seconds": 1.358
+    },
+    {
+      "task": "aperture/aperture --check",
+      "seconds": 1.845
+    },
+    {
+      "task": "aperture/panel_score",
+      "seconds": 150.765
+    },
+    {
+      "task": "aperture/panel_plot",
+      "seconds": 1.18
+    },
+    {
+      "task": "overlap/overlap_identity",
+      "seconds": 5.118
+    },
+    {
+      "task": "address/address_test first",
+      "seconds": 0.163
+    },
+    {
+      "task": "address/address_test last",
+      "seconds": 42.691
+    },
+    {
+      "task": "address/address_plot",
+      "seconds": 0.94
+    },
+    {
+      "task": "twin/twin",
+      "seconds": 131.597
+    },
+    {
+      "task": "twin/twin_figures",
+      "seconds": 1.226
+    },
+    {
+      "task": "tuned/tuned_moments",
+      "seconds": 6.608
+    },
+    {
+      "task": "tuned/tuned_rivals",
+      "seconds": 0.845
+    },
+    {
+      "task": "tuned/tuned_orthogonal",
+      "seconds": 2.799
+    },
+    {
+      "task": "tuned/tuned_marks",
+      "seconds": 23.354
+    },
+    {
+      "task": "tuned/two_cells",
+      "seconds": 44.213
+    },
+    {
+      "task": "near/near_law",
+      "seconds": 5826.691
+    },
+    {
+      "task": "boundary/boundary",
+      "seconds": 56.321
+    },
+    {
+      "task": "boundary/census_bounds",
+      "seconds": 8.133
+    },
+    {
+      "task": "boundary/boundary --compare",
+      "seconds": 0.027
+    },
+    {
+      "task": "echo/echo_core",
+      "seconds": 0.435
+    },
+    {
+      "task": "echo/echo_audit",
+      "seconds": 0.939
+    },
+    {
+      "task": "echo/echo_pin",
+      "seconds": 0.631
+    },
+    {
+      "task": "echo/ferrers_dev",
+      "seconds": 1.201
+    },
+    {
+      "task": "echo/echo_score",
+      "seconds": 1.441
+    },
+    {
+      "task": "clock/clock_bound",
+      "seconds": 7.738
+    },
+    {
+      "task": "clockplot/clock_plot",
+      "seconds": 1.014
+    },
+    {
+      "task": "photo/photo_audit",
+      "seconds": 1.472
+    },
+    {
+      "task": "photo/photo_lattice",
+      "seconds": 0.956
+    },
+    {
+      "task": "photo/photo_small",
+      "seconds": 2.857
+    },
+    {
+      "task": "photo/photo_grid",
+      "seconds": 0.203
+    },
+    {
+      "task": "photo/simulate",
+      "seconds": 20.114
+    },
+    {
+      "task": "photo/photo_score",
+      "seconds": 2.363
+    },
+    {
+      "task": "cubic/cubic_grid",
+      "seconds": 0.203
+    },
+    {
+      "task": "cubic/cubic_operator",
+      "seconds": 3.066
+    },
+    {
+      "task": "cubic/cubic_peak",
+      "seconds": 31.619
+    },
+    {
+      "task": "cubic/simulate",
+      "seconds": 209.405
+    },
+    {
+      "task": "cubic/cubic_score",
+      "seconds": 7.976
+    },
+    {
+      "task": "trimer/trimer_exact",
+      "seconds": 0.853
+    },
+    {
+      "task": "trimer/trimer_grid",
+      "seconds": 0.202
+    },
+    {
+      "task": "trimer/simulate",
+      "seconds": 25.198
+    },
+    {
+      "task": "trimer/trimer_score",
+      "seconds": 2.417
+    },
+    {
+      "task": "palette/palette_design",
+      "seconds": 0.907
+    },
+    {
+      "task": "palette/simulate",
+      "seconds": 34.865
+    },
+    {
+      "task": "palette/palette_score",
+      "seconds": 0.832
+    },
+    {
+      "task": "rare/rare_design",
+      "seconds": 0.917
+    },
+    {
+      "task": "rare/simulate",
+      "seconds": 57.83
+    },
+    {
+      "task": "rare/rare_score",
+      "seconds": 1.571
+    },
+    {
+      "task": "rare/rare_cross",
+      "seconds": 2.665
+    },
+    {
+      "task": "stress/stress_design",
+      "seconds": 0.751
+    },
+    {
+      "task": "stress/stress_score --test",
+      "seconds": 0.814
+    },
+    {
+      "task": "stress/simulate",
+      "seconds": 2.805
+    },
+    {
+      "task": "stress/stress_score",
+      "seconds": 6.056
+    },
+    {
+      "task": "stress/stress_spill",
+      "seconds": 0.665
+    },
+    {
+      "task": "front/front",
+      "seconds": 0.762
+    },
+    {
+      "task": "returnplot/return_plots",
+      "seconds": 1.22
+    },
+    {
+      "task": "timingplot/timing_figures",
+      "seconds": 8.884
+    },
+    {
+      "task": "colorplot/color_plots",
+      "seconds": 1.777
+    },
+    {
+      "task": "split/split_coeff",
+      "seconds": 2.646
+    },
+    {
+      "task": "split/split_identity",
+      "seconds": 0.814
+    },
+    {
+      "task": "split/split_law",
+      "seconds": 99.162
+    },
+    {
+      "task": "split/split_marks",
+      "seconds": 127.233
+    },
+    {
+      "task": "split/split_marks --summary",
+      "seconds": 0.609
+    },
+    {
+      "task": "fixed/fixed 6 1",
+      "seconds": 1.425
+    },
+    {
+      "task": "fixed/fixed 57 1",
+      "seconds": 1066.871
+    },
+    {
+      "task": "finite/finite_decision",
+      "seconds": 28.29
+    },
+    {
+      "task": "tuneplot/tuned_figures",
+      "seconds": 1.926
+    },
+    {
+      "task": "mixfig/mixing_figures",
+      "seconds": 1.325
+    },
+    {
+      "task": "mixfig/assay_figures",
+      "seconds": 1.405
+    }
+  ],
+  "inputs": [
+    "audit/rare_pre.sha256",
+    "audit/stress_pre.sha256",
+    "data/rest2.npz",
+    "results/KA/G1_044_bets.csv",
+    "results/KA/G1_044_cells.csv",
+    "results/KA/G1_044_controls.csv",
+    "results/KA/G1_044_shells.csv",
+    "results/KA/G1_044_stats.csv",
+    "results/KA/G1_044_sub0_raw.npz",
+    "results/KA/G1_044_tests.csv",
+    "results/KA/G1_04685_cells.csv",
+    "results/KA/G1_04685_controls.csv",
+    "results/KA/G1_04685_shells.csv",
+    "results/KA/G1_04685_stats.csv",
+    "results/KA/G1_050_cells.csv",
+    "results/KA/G1_050_controls.csv",
+    "results/KA/G1_050_shells.csv",
+    "results/KA/G1_050_stats.csv",
+    "results/KA/G1_056_cells.csv",
+    "results/KA/G1_056_controls.csv",
+    "results/KA/G1_056_shells.csv",
+    "results/KA/G1_056_stats.csv",
+    "results/KA/G2_04685_cells.csv",
+    "results/KA/G2_04685_controls.csv",
+    "results/KA/G2_04685_shells.csv",
+    "results/KA/G2_04685_stats.csv",
+    "results/KA/G2_050_bets.csv",
+    "results/KA/G2_050_cells.csv",
+    "results/KA/G2_050_controls.csv",
+    "results/KA/G2_050_shells.csv",
+    "results/KA/G2_050_stats.csv",
+    "results/KA/G2_050_sub0_raw.npz",
+    "results/KA/G2_050_sub1_raw.npz",
+    "results/KA/G2_050_tests.csv",
+    "results/KA/G2_056_cells.csv",
+    "results/KA/G2_056_controls.csv",
+    "results/KA/G2_056_shells.csv",
+    "results/KA/G2_056_stats.csv",
+    "results/KA/G3_050_cells.csv",
+    "results/KA/G3_050_controls.csv",
+    "results/KA/G3_050_shells.csv",
+    "results/KA/G3_050_stats.csv",
+    "results/KA/G4_050_bets.csv",
+    "results/KA/G4_050_cells.csv",
+    "results/KA/G4_050_stats.csv",
+    "results/KA/G4_050_sub0_average.npz",
+    "results/KA/G4_050_sub0_iid.npz",
+    "results/KA/G4_050_sub0_raw.npz",
+    "results/KA/G4_050_sub0_waves.npz",
+    "results/KA/G4_050_sub0_y.npz",
+    "results/KA/G4_050_tests.csv",
+    "results/KA/check_G4.json",
+    "results/KA/inputs_G1.json",
+    "results/KA/inputs_G2_04685.json",
+    "results/KA/inputs_G2_050.json",
+    "results/KA/inputs_G2_056.json",
+    "results/KA/inputs_G3_050.json",
+    "results/KA/run_G4.json",
+    "results/KA/run_T04685.json",
+    "results/KA/run_T050.json",
+    "results/KA/run_T056.json",
+    "results/address/T044_first.npz",
+    "results/address/T044_last.npz",
+    "results/address/T056_first.npz",
+    "results/address/T056_last.npz",
+    "results/colors/G2_detail.csv",
+    "results/colors/G2_raw_q2.npz",
+    "results/colors/G2_raw_q3.npz",
+    "results/colors/G2_seeds.csv",
+    "results/colors/G2_shared.npz",
+    "results/colors/G2_signed.csv",
+    "results/colors/G2_statistics.csv",
+    "results/colors/G2_tests.csv",
+    "results/colors/G4_detail.csv",
+    "results/colors/G4_iid_q2.npz",
+    "results/colors/G4_iid_q3.npz",
+    "results/colors/G4_raw_q2.npz",
+    "results/colors/G4_raw_q3.npz",
+    "results/colors/G4_seeds.csv",
+    "results/colors/G4_shared.npz",
+    "results/colors/G4_signed.csv",
+    "results/colors/G4_statistics.csv",
+    "results/colors/G4_tests.csv",
+    "results/colors/G4_waves_q2.npz",
+    "results/colors/G4_waves_q3.npz",
+    "results/depth/G2_curve.csv",
+    "results/depth/G2_limits.csv",
+    "results/depth/G2_stat.npz",
+    "results/depth/G4_curve.csv",
+    "results/depth/G4_limits.csv",
+    "results/depth/G4_stat.npz",
+    "results/exploratory/cage.csv",
+    "results/exploratory/cage_detail.csv",
+    "results/exploratory/cage_geometry.csv",
+    "results/orbits/early.npz",
+    "results/orbits/long.npz",
+    "results/pilot/T044.npz",
+    "results/pilot/T056.npz",
+    "results/ranks/T04685.npz",
+    "results/ranks/T056.npz",
+    "results/replay/G2_binary.npz",
+    "results/replay/G4_binary.npz",
+    "results/replication/T04685.npz",
+    "results/replication/T056.npz",
+    "results/reserved/T044.npz",
+    "results/reserved/T056.npz",
+    "results/reserved/inference.json",
+    "results/step/T04685.npz",
+    "results/step/T056.npz",
+    "results/step/inherited.csv",
+    "results/step/panel.csv",
+    "results/summary/cell_end.csv",
+    "results/summary/cell_times.csv",
+    "results/summary/color_signed.csv",
+    "results/summary/color_statistics.csv",
+    "results/summary/controls.csv",
+    "results/summary/decisions.csv",
+    "results/summary/endpoint.csv",
+    "results/summary/halfstep.csv",
+    "results/summary/paired.csv",
+    "results/summary/paired_cells.csv",
+    "results/summary/shared.csv",
+    "results/summary/shells.csv",
+    "results/summary/subscales.csv",
+    "results/summary/times.csv",
+    "results/tuned/finite_decisions.json",
+    "results/tuned/split_cross.csv"
+  ],
+  "comparison": {
+    "identical": [
+      "checks/assignment_exact.json",
+      "checks/connected.json",
+      "checks/exact_tracer.json",
+      "checks/gates.json",
+      "checks/leakage.json",
+      "checks/mixed_four.json",
+      "checks/occupancy.json",
+      "checks/orbit_power.csv",
+      "checks/pooled_exact.json",
+      "checks/rank_twins.json",
+      "checks/score_replay.json",
+      "checks/tag_boundary.json",
+      "checks/witness.json",
+      "results/address/batches.csv",
+      "results/address/calibration.csv",
+      "results/address/decisions.csv",
+      "results/address/forecast.json",
+      "results/address/forecast.sha256",
+      "results/address/starts.csv",
+      "results/aperture/adapt.csv",
+      "results/aperture/batches.csv",
+      "results/aperture/checks.json",
+      "results/aperture/floor.csv",
+      "results/aperture/population.csv",
+      "results/aperture/risk.csv",
+      "results/aperture/starts.csv",
+      "results/channels/baths.csv",
+      "results/channels/corner.csv",
+      "results/channels/corner.json",
+      "results/channels/degraded.csv",
+      "results/channels/event.csv",
+      "results/channels/event_ties.csv",
+      "results/channels/mergers.csv",
+      "results/channels/nine_exact.csv",
+      "results/channels/pulse.json",
+      "results/channels/rebin.csv",
+      "results/channels/rebin_test.csv",
+      "results/channels/rule.csv",
+      "results/channels/sparse.csv",
+      "results/channels/sparse.json",
+      "results/channels/tie.csv",
+      "results/cohort/checked.csv",
+      "results/cohort/flags.npz",
+      "results/cohort/independent.csv",
+      "results/cohort/predictions.csv",
+      "results/cohort/pretest.sha256",
+      "results/cohort/summary.json",
+      "results/crosspairs/decision.json",
+      "results/crosspairs/decomposition.csv",
+      "results/crosspairs/geometry.csv",
+      "results/crosspairs/geometry.json",
+      "results/crosspairs/independent.json",
+      "results/crosspairs/paired.csv",
+      "results/crosspairs/summary.csv",
+      "results/cubic/batches.csv",
+      "results/cubic/boxes.csv",
+      "results/cubic/calibration.csv",
+      "results/cubic/cases.csv",
+      "results/cubic/constants.csv",
+      "results/cubic/contrasts.csv",
+      "results/cubic/exponential.csv",
+      "results/cubic/fixed.csv",
+      "results/cubic/matched.csv",
+      "results/cubic/mesh.csv",
+      "results/cubic/operator.csv",
+      "results/cubic/operator_checks.json",
+      "results/cubic/outcome.json",
+      "results/cubic/paths.in",
+      "results/cubic/peak.json",
+      "results/cubic/probe.csv",
+      "results/cubic/smallx.csv",
+      "results/cubic/states.csv",
+      "results/disjoint/panel.csv",
+      "results/disjoint/parity.csv",
+      "results/disjoint/small.csv",
+      "results/disjoint/species.csv",
+      "results/disjoint/summary.json",
+      "results/echo/audit6.csv",
+      "results/echo/cases.csv",
+      "results/echo/checks.json",
+      "results/echo/connected.csv",
+      "results/echo/cube.csv",
+      "results/echo/endpoint.csv",
+      "results/echo/fast.csv",
+      "results/echo/ferrers_search.json",
+      "results/echo/growth.csv",
+      "results/echo/line.csv",
+      "results/echo/moments.csv",
+      "results/echo/optim.csv",
+      "results/echo/optim.json",
+      "results/echo/pin.json",
+      "results/echo/plane.csv",
+      "results/echo/samples.in",
+      "results/echo/score.json",
+      "results/echo/scored.csv",
+      "results/echo/sequences.csv",
+      "results/echo/summary.json",
+      "results/echo/sweep.csv",
+      "results/echo/tail.csv",
+      "results/echo/words.csv",
+      "results/feasible/changes.csv",
+      "results/feasible/forecast.csv",
+      "results/feasible/forecast.npz",
+      "results/feasible/pretest.sha256",
+      "results/feasible/report.json",
+      "results/feasible/tested.csv",
+      "results/flow/eigen.json",
+      "results/flow/fft_audit.csv",
+      "results/flow/integer.csv",
+      "results/flow/marked.csv",
+      "results/flow/marked.json",
+      "results/flow/mean_shift.csv",
+      "results/flow/mean_shift.json",
+      "results/flow/orthogonal.csv",
+      "results/flow/orthogonal.json",
+      "results/flow/spectrum_check.json",
+      "results/footprint.json",
+      "results/forecast/error.csv",
+      "results/forecast/seeds.csv",
+      "results/forecast/summary.json",
+      "results/front/audit.json",
+      "results/front/front.csv",
+      "results/ladder/chebyshev.csv",
+      "results/ladder/connected.csv",
+      "results/ladder/envelope.csv",
+      "results/ladder/envelope_moments.csv",
+      "results/ladder/moments.csv",
+      "results/ladder/small.json",
+      "results/ladder/vertical.csv",
+      "results/lift/routed.csv",
+      "results/lift/routed_binary.csv",
+      "results/lift/routing.json",
+      "results/local/counter.json",
+      "results/local/probes.csv",
+      "results/local/summary.json",
+      "results/local/test.csv",
+      "results/metadata/frames.csv",
+      "results/metadata/hellinger.csv",
+      "results/metadata/raw.npz",
+      "results/metadata/rows.csv",
+      "results/metadata/summary.json",
+      "results/mixclock/algebra.json",
+      "results/mixclock/cf.json",
+      "results/mixclock/cf_moments.csv",
+      "results/mixclock/cf_observables.csv",
+      "results/mixclock/directed.csv",
+      "results/mixclock/static.csv",
+      "results/mixclock/switch.csv",
+      "results/orbits/amplitude.csv",
+      "results/orbits/decision.json",
+      "results/orbits/paired.csv",
+      "results/orbits/profiles.csv",
+      "results/orbits/scores.csv",
+      "results/orbits/splits.csv",
+      "results/orbits/ten.csv",
+      "results/overlap/rational.csv",
+      "results/palette/cases.csv",
+      "results/palette/checks.json",
+      "results/palette/common.json",
+      "results/palette/confusion.csv",
+      "results/palette/decision.json",
+      "results/palette/local.csv",
+      "results/palette/means.csv",
+      "results/palette/moments.csv",
+      "results/palette/paired.csv",
+      "results/palette/paths.in",
+      "results/palette/structure.csv",
+      "results/parity/C1.csv",
+      "results/parity/C1.json",
+      "results/parity/C1_driven.csv",
+      "results/parity/C2.csv",
+      "results/parity/C2.json",
+      "results/parity/C3.json",
+      "results/parity/C3_bias.csv",
+      "results/parity/C3_readout.csv",
+      "results/photo/batches.csv",
+      "results/photo/contrast.csv",
+      "results/photo/finite.json",
+      "results/photo/finite_camera.csv",
+      "results/photo/gate_d.csv",
+      "results/photo/grid.csv",
+      "results/photo/minors.csv",
+      "results/photo/outcome.json",
+      "results/photo/paths.in",
+      "results/photo/rates.csv",
+      "results/photo/rates_batch.csv",
+      "results/photo/six.csv",
+      "results/photo/stats.csv",
+      "results/photo/thin.csv",
+      "results/photo/torus.csv",
+      "results/photo/torus_diff.csv",
+      "results/photo/units.csv",
+      "results/pilot/development.json",
+      "results/pilot/inference.json",
+      "results/pilot/starts.csv",
+      "results/ranks/decision.json",
+      "results/ranks/paired.csv",
+      "results/ranks/sensitivity.json",
+      "results/ranks/starts.csv",
+      "results/ranks/summary.csv",
+      "results/rare/cases.csv",
+      "results/rare/confusion.csv",
+      "results/rare/crossed.csv",
+      "results/rare/crossed_pairs.csv",
+      "results/rare/decision.json",
+      "results/rare/geometry.csv",
+      "results/rare/leakage.csv",
+      "results/rare/paired.csv",
+      "results/rare/paths.in",
+      "results/rare/tests.csv",
+      "results/repeats/finite.csv",
+      "results/repeats/known.csv",
+      "results/repeats/pivots.csv",
+      "results/repeats/repeats.json",
+      "results/repeats/reserve.csv",
+      "results/repeats/reserve_extra.csv",
+      "results/repeats/sparse_student.csv",
+      "results/repeats/sweep.csv",
+      "results/repeats/sweep.json",
+      "results/repeats/two.csv",
+      "results/repeats/weak.csv",
+      "results/repeats/weak.json",
+      "results/replay/first_pair.csv",
+      "results/replay/mask_summary.csv",
+      "results/replay/masks.csv",
+      "results/replay/scales.csv",
+      "results/replication/decision.json",
+      "results/replication/starts.csv",
+      "results/reserved/starts.csv",
+      "results/rest2.json",
+      "results/rest2_contrast.csv",
+      "results/rest2_mean.csv",
+      "results/rest2_rate.csv",
+      "results/shared_construct.json",
+      "results/singular/all.csv",
+      "results/singular/check.json",
+      "results/singular/keep.csv",
+      "results/singular/keep.json",
+      "results/step/curve.csv",
+      "results/step/decision.json",
+      "results/step/independent.json",
+      "results/step/legacy.csv",
+      "results/step/paired.csv",
+      "results/stress/cases.csv",
+      "results/stress/decision.json",
+      "results/stress/differences.csv",
+      "results/stress/geometry.csv",
+      "results/stress/moments.csv",
+      "results/stress/paths.in",
+      "results/stress/scores.csv",
+      "results/stress/spill.json",
+      "results/stress/tests.csv",
+      "results/trimer/cases.csv",
+      "results/trimer/check.json",
+      "results/trimer/classification.csv",
+      "results/trimer/coeff.csv",
+      "results/trimer/decision.json",
+      "results/trimer/moments.csv",
+      "results/trimer/moments_mc.csv",
+      "results/trimer/paths.in",
+      "results/trimer/signed.csv",
+      "results/tuned/boundary.csv",
+      "results/tuned/boundary.json",
+      "results/tuned/boundary_compare.csv",
+      "results/tuned/census_certificate.json",
+      "results/tuned/clock_cost.csv",
+      "results/tuned/clock_cost.json",
+      "results/tuned/finite_intervals.csv",
+      "results/tuned/fixed57.json",
+      "results/tuned/fixed6.json",
+      "results/tuned/launches.csv",
+      "results/tuned/marks.csv",
+      "results/tuned/marks.json",
+      "results/tuned/moments.csv",
+      "results/tuned/moments.json",
+      "results/tuned/near.csv",
+      "results/tuned/near.json",
+      "results/tuned/residuals.csv",
+      "results/tuned/residuals.json",
+      "results/tuned/rivals.csv",
+      "results/tuned/rivals.json",
+      "results/tuned/split.csv",
+      "results/tuned/split.json",
+      "results/tuned/split_A.csv",
+      "results/tuned/split_B.csv",
+      "results/tuned/split_coeff.csv",
+      "results/tuned/split_coeff.json",
+      "results/tuned/split_decision.json",
+      "results/tuned/split_identity.csv",
+      "results/twin/cameras.csv",
+      "results/twin/checks.json",
+      "results/visual/e_curves.csv",
+      "results/visual/global.csv",
+      "results/visual/occupancies.csv",
+      "figures/assays.pdf",
+      "figures/assays.png",
+      "figures/assignment.pdf",
+      "figures/assignment.png",
+      "figures/clock_constant.pdf",
+      "figures/clock_constant.png",
+      "figures/color_compound.pdf",
+      "figures/color_compound.png",
+      "figures/color_geometry.pdf",
+      "figures/color_geometry.png",
+      "figures/color_recall.pdf",
+      "figures/color_recall.png",
+      "figures/color_reporting.pdf",
+      "figures/color_reporting.png",
+      "figures/crossing.pdf",
+      "figures/crossing.png",
+      "figures/eighteen.pdf",
+      "figures/eighteen.png",
+      "figures/envelope.pdf",
+      "figures/envelope.png",
+      "figures/fifth.pdf",
+      "figures/fifth.png",
+      "figures/history.pdf",
+      "figures/history.png",
+      "figures/ladder.pdf",
+      "figures/ladder.png",
+      "figures/measuring.pdf",
+      "figures/measuring.png",
+      "figures/moving.pdf",
+      "figures/moving.png",
+      "figures/rank_external.pdf",
+      "figures/rank_external.png",
+      "figures/rank_grid.pdf",
+      "figures/rank_grid.png",
+      "figures/rank_lags.pdf",
+      "figures/rank_lags.png",
+      "figures/rank_pairs.pdf",
+      "figures/rank_pairs.png",
+      "figures/rank_panel.pdf",
+      "figures/rank_panel.png",
+      "figures/rank_result.pdf",
+      "figures/rank_result.png",
+      "figures/rank_shift.pdf",
+      "figures/rank_shift.png",
+      "figures/rank_transfer.pdf",
+      "figures/rank_transfer.png",
+      "figures/readout.pdf",
+      "figures/readout.png",
+      "figures/regions.pdf",
+      "figures/regions.png",
+      "figures/return_compare.pdf",
+      "figures/return_compare.png",
+      "figures/splitclock.pdf",
+      "figures/splitclock.png",
+      "figures/twins.pdf",
+      "figures/twins.png",
+      "figures/weighted.pdf",
+      "figures/weighted.png"
+    ],
+    "different": [],
+    "new": []
+  }
+}

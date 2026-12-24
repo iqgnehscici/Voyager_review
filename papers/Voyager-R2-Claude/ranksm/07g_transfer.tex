@@ -1,0 +1,88 @@
+\pstart
+\subsection{A prospective reversal on previously unused records}\label{sec:G9}
+
+\lead{A conditional fixed-table check}
+This evaluates sampling masks on fixed simulation tables. It supplies no independent physical measurement of the liquid.
+After T50 we asked whether the effect could be predicted in the Bapst archive using \emph{different} records from G8. For each temperature retain the first 24 groups of ten IDs in Sec.~\ref{sec:G8}. Exclude G1 and G8, use the same sampling algorithm with seed $[621511,T_{\rm code}]$ on the eight remaining IDs, and check for duplicate files, initial positions and velocities. Again take the final deposited delay. G9 uses species A alone. The delays range from $1494.888$ to $12236.973$ at $.44$ and from $1.437$ to $1.725$ at $.56$. In the third arm permute cell assignments on the colder data once per structure, using PCG64 with $[621512,44,\mathrm{ID}]$, keeping this assignment on all 30 launches. Every named trajectory, its order and the cell occupancies are preserved. The assignment of names to cells and the estimand both change.
+
+Use the first eight launches only for calibration. Score only the final 22, giving $24\binom{22}2=5544$ equally weighted pairs per arm. There are 64 masks per pair and design at each budget, with batches as in T50. We condition on this full finite table. The deposited times were determined using all launches. Hence no probabilistic independence between calibration and scoring of the physical quantities is assumed. Truth for each pair uses the complete ranks. Neither estimator receives that information.
+
+\begin{figure}[ht]
+\centering\includegraphics[width=\linewidth]{../figures/rank_transfer.pdf}
+\caption{\label{fig:transfer}G9. (a) Fixed-record comparison, with numerical integration limits usually smaller than the symbols. Lines join the only two tested budgets. (b) At 128 names the cold cell-selection term alone is larger than the uniform error. Shuffling changes both. (c) Relative departures from forecasts locked before the scoring slice. Shading denotes the specified tolerance.}
+\end{figure}
+
+\begin{center}\small
+\begin{tabular}{@{}lrrrrrrc@{}}
+\toprule
+Arm & $q$ & $V_U$ & $V_A$ & $J/V_A$ & $V_U/V_A$ & MC interval & Target\\
+\midrule
+Cold &8&204.306&45.978&.048&4.444&$[4.351,4.538]$&$>4$\\
+Warm &8&253.281&46.545&.006&5.442&$[5.349,5.536]$&$>4$\\
+Cold &128&.564&2.605&.840&.216&$[.213,.219]$&$<.5$\\
+Warm &128&.513&.424&.613&1.208&$[1.192,1.224]$&$>1$\\
+Shuffled cold&128&.337&.087&.366&3.882&$[3.828,3.935]$&$>1$\\
+\bottomrule
+\end{tabular}
+\end{center}
+All five specified directions cleared the numerical criterion. For the risk about the table average, the ratios in row order were $4.437,5.441,.238,1.207,3.863$. No intersection of fitted risk curves was used.
+
+\pstart
+\subsection{What can be predicted from the first eight launches?}
+
+For the 128-name design freeze the two forecasts
+\[
+ \widetilde V_U=c_U\overline H,\qquad \widetilde J=2(1-1/63)w_{\rm cal}^2.
+\]
+Here $c_U=.01042412789$ is the sum of the two T50 G6 uniform errors at 128 names divided by the sum of the two corresponding mean $H$ values. The second forecast uses Eq.~\eqref{eq:gaussJ} and the mean $W/N$ of all $24\binom82$ calibration pairs for each arm separately. It predicts the cell-selection cost alone. Before scoring, record both predictions and whether $\widetilde V_U<\widetilde J$. Require each numerical interval to be contained within $25\%$ of the forecast for agreement. Disjoint intervals give a miss. $J$ requires no mask Monte Carlo and is a point in this comparison.
+
+\begin{center}\small
+\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule
+ & $\bar H$ & $w_{\rm cal}$ & $w_{\rm test}$ & $\widetilde V_U$ & $V_U$ & $\widetilde J$ & $J$\\
+\midrule
+Cold &50.517&1.068&1.055&.527&.564&2.244&2.189\\
+Warm &50.526&.370&.368&.527&.513&.270&.260\\
+Shuffled cold&50.517&.130&.126&.527&.337&.033&.032\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The cold arm alone met the strict sufficient condition $V_U<J$, also singled out by the forecast. In the two remaining cases the error of the uniform estimator exceeded even that of the focal estimator, a stronger statement requiring the direct measurements. All three values of $J$ were within $3.7\%$ of their forecasts. This does not identify an underlying Gaussian field.
+
+\lead{Failed prediction}
+The uniform errors were $7.01\%$ above, $2.62\%$ below and $35.95\%$ below prediction, respectively. The last missed the tolerance, with an integration interval $[.3355,.3390]$ compared with the lower edge $.3949$ of the target. The identical prediction before and after shuffling missed an important change. Uniform sampling of names does not remove the dependence of the estimator on where they are assigned. The exact region sums and the set of comparisons eligible to enter them both change.
+
+\lead{Extent of the claim}
+There is one permutation per structure. The comparison fixes these permutations, with no test over a population of permutations. The cold table mean even exceeds the normalization $w\le1$ of Theorem~\ref{thm:mask}. The finite unbiasedness identities and Eq.~\eqref{eq:maskfloor} need no such normalization. Neither the theorem nor these comparisons imply a universal numerical gain, an optimum among all masks, a temperature effect at fixed delay, a causal physical mechanism, or accuracy on an experimental time series.
+
+\pstart
+\subsection{Matching the full fluctuation does not fix the error of a sparse observation}\label{sec:miss}
+
+The following mathematical example was constructed \emph{after} the G9 miss. It explains a possible limitation of low-dimensional forecasts without attributing the discrepancy to a specific cause.
+
+Take four cells $A,B,C,D$ of equal size $m\ge11$ in one species, so $H=3m/4$. Choose independently on each launch between two equiprobable total orders. For example, take the score of each site to be its position in the chosen order. From the first order obtain the second by reversing the first three sites, then reversing each of the next three adjacent pairs. Use the same two orders for the following two assignments of the nine active sites, padding each cell with idle sites to reach $m$.
+\[
+\begin{array}{lcccc}
+\text{I} & ABA & AA & BB & CD\\
+\text{II} & AAA & AB & BA & CD
+\end{array}
+\]
+On distinct orders, six pairs reverse. In either assignment just three cross cells. Two opposite $AB$ reversals sum to zero in the full regional contrast, leaving one $CD$ reversal. Thus $K=3$, $N^2W=2$ and $D$ agrees. On equal orders the three quantities vanish. The two observations have the same $H$, the same joint law of $(W,D)$, and $w=1/N^3>0$.
+
+The opposite $AB$ terms use $s=3$ distinct names in I and $s=4$ in II. In a uniform mask let $I_\pm$ indicate observing both endpoints of the respective reversal and put $p_j=\iota_j(N,q)$. Orthogonality of the $AB$ and $CD$ contrasts gives, on differing orders,
+\[
+ N^3\widehat w_U=X+Y_0,\quad
+ X=\frac{2(I_++I_-)}{p_2}-\frac{4I_+I_-}{p_s},\qquad Y_0=\frac{2I_{CD}}{p_2}.
+\]
+Using $\E I_\pm=p_2$, $\E I_+I_-=p_s$ gives $\E X=0$ and
+\[
+ \E X^2=\frac{16}{p_s}-\frac{24}{p_2}+\frac{8p_s}{p_2^2},\qquad
+ \Var(Y_0)=\frac4{p_2}-4.
+\]
+For $q/N\to0$ with $q\ge4$, the first term dominates and the covariance is negligible by Cauchy--Schwarz. The mask error vanishes when the orders agree. Thus the unconditional ratio of mask errors satisfies
+\[
+ \frac{V_U(\mathrm{II})}{V_U(\mathrm{I})}
+ \sim\frac{p_3}{p_4}=\frac{N-3}{q-3}.
+\]
+The full fluctuation is small in this construction. The statement is about a ratio for the specified uniform estimator. The combinatorial verification counts the $2^9$ active subsets with their exact multiplicities among uniform masks. For $N=44,\ q=4$, the exact ratio is approximately $43.48$.

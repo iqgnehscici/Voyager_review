@@ -1,0 +1,67 @@
+\section{How to gain the logarithm on an unknown network}\label{sec:feedback}
+
+Assume now that $G$ exceeds a sufficiently large fixed threshold. Put
+\begin{equation}
+ \Delta=h\lceil(\ell+r)/h\rceil,\quad s_i=i\Delta,\quad
+ L_0=c_0\min(1,D),\qquad J_i=\lfloor L_0/s_i\rfloor,\qquad
+ 1\le i\le2M_0 .
+\end{equation}
+Use $0<c_0\le1/4$ fixed. Because $\ell+r\le\Delta\le2(\ell+r)$, by choosing the threshold for $G$ large enough every $J_i$ exceeds any required fixed number and $\HH_{J_i}\asymp G$ uniformly in $i$. Write $s=s_i$ and $J_0=J_i$ locally. These are analysis spacings. The unused $h$-frames are available but ignored.
+
+\subsection{A trigger preserves a small-time coefficient}
+Choose fresh ordered distinct masks $c,b$ uniformly at the slot's start. Read $c$ at zero, then $b$ at $s$. Keep measuring $b$ every $s$ until the first changed histogram between $js$ and $(j+1)s$, $j=1,\ldots,J_0$. In that case read $c$ at $(j+2)s$. The decision to do so is known at least $\ell$ before the return. Use a fixed timeout otherwise. There are at most three changes per slot. A deterministic spacing $P_0=h\lceil6 D/h\rceil$ between starts accommodates every search and its switches, with $P_0\asymp D$ in this regime. The score ignores everything after the return.
+
+Let $Y_j$ be the squared determinant of the outer change and the triggering inner change if the first change occurs in bin $j$, zero otherwise. Thus $q_j(s)=\E Y_j$ gives precisely $q_1(s)$ of \cref{eq:deriv} at $j=1$. At most one $Y_j$ is nonzero. Put
+\begin{equation}
+ x_j=\frac{j-1}{J_0},\qquad f(x_j)=q_j(s)/s.
+ \label{eq:surv}
+\end{equation}
+These values are samples of a real exponential sum in $x$ with a uniformly bounded number $W_0$ of rates in a fixed compact interval. To verify this, condition on the masks, first outer histogram and initial inner histogram $y$. Propagating one step without a visible change uses the principal submatrix $P_y$ of $e^{s\gen_r}$ on \emph{all} words having $b$-histogram $y$. This is an unnormalized substochastic matrix. For $j-1$ comparisons with no change use $P_y^{j-1}$, followed by the unrestricted change and the return, including the determinant weight and requiring that the histogram differ. This is a bilinear matrix element with left and right factors independent of $j$. Conditioning on the fixed outer value is accounted for in both factors. A Rayleigh quotient bounds the eigenvalues of $P_y$ between $e^{-C s}$ and one. Each mode becomes $e^{-\lambda x_j}$ for $0\le\lambda\le C J_0s\le C L_0$. Summing over the finite choices yields the assertion, allowing arbitrary coefficients, including collisions. E.g.\ $W_0=m(m-1)d_\Omega^3$ is sufficient.
+
+\subsection{Extrapolation controlled by finitely many moments}
+\begin{lemma}\label{lem:ode}
+Fix a positive integer $b_0$ and $C_0<\infty$. For any real exponential sum $F$ with at most $b_0$ terms of rates in $[0,C_0]$, and all sufficiently large $J_0$ depending only on these two bounds, one has
+\begin{equation}
+ \|F\|_{\infty,[0,1]}+\|F'\|_{\infty,[0,1]}
+ \le C\max_{0\le k<b_0}
+ \left|J_0^{-1}\sum_{j=1}^{J_0} x_j^k F(x_j)\right|.
+ \label{eq:norm}
+\end{equation}
+\end{lemma}
+\begin{proof}
+Pad with zero coefficients to $b_0$ rates. The equation $\prod_{\alpha=1}^{b_0}(\partial_x+\lambda_\alpha)F=0$ has bounded companion matrix. Its solution and first derivative are uniformly bounded by a constant times the norm of the initial data $(F(0),\ldots,F^{(b_0-1)}(0))$. If the moments failed to control that norm for all sufficiently large grids, take grids with $J_0\to\infty$ and normalized initial data of norm one for which every displayed moment tends to zero. The rates and initial data have a convergent subsequence. Matrix exponentiation gives convergence in $C^1$ to a nonzero solution of the limiting equation, which may have repeated roots. Its first $b_0$ integral moments vanish.
+
+A nonzero such solution has at most $b_0-1$ distinct zeros. Induct on the order by applying Rolle's theorem to $e^{\lambda_1 x} F(x)$, whose derivative is the same positive exponential times a solution of one lower order. If that derivative vanishes identically then the original solution has no zeros. A polynomial of degree below $b_0$ with one root at each sign change can therefore be signed so that its product with the limiting solution has strictly positive integral. This contradicts the vanishing moments.
+\end{proof}
+
+Use $b_0=2W_0$ for a difference of candidate functions at one spacing. Since $\sum_j x_j/j\le1$, \cref{eq:norm} gives
+\begin{equation}
+ \left|\sum_j F(x_j)/j-\HH_{J_0} F(0)\right|
+ \le C \max_{k<b_0}\left|J_0^{-1}\sum_j x_j^k F(x_j)\right| .
+ \label{eq:remainder}
+\end{equation}
+This controls extrapolation by moments of the \emph{difference}. It avoids any assumption that the two candidates have similar microscopic rates or modes.
+
+\subsection{An estimator and its error}
+On each trial record
+\begin{equation}
+ U=\sum_{j=1}^{J_0}\frac{Y_j}{js},\qquad
+ V_k=\sum_{j=1}^{J_0}\frac{x_j^kY_j}{J_0 s}\quad(0\le k<b_0),
+ \label{eq:weighted}
+\end{equation}
+where $x^0=1$. For any alternative and pure candidate, \cref{eq:interpolate} selects some $i$ with the absolute difference in $q_1(s_i)/s_i$ at least $c r$. At this spacing $F(0)$ is this signed difference. In \cref{eq:remainder} the first sum and the moments are respectively the differences of the means of $U$ and $V_k$. Therefore at least one of the mean differences, at some tested spacing, has magnitude $\ge c' r G$. The detector retains all the indicated coordinates and compares its empirical mean vector to the compact model families as before.
+
+Uniformly conditional on the initial state, a nonzero $Y_j$ needs a ring in the $j$th comparison and either a rotation in it or a distinct further ring anywhere up to return. Its probability is at most
+\begin{equation}
+ C s\{r+(j+2)s\}\ \le C' j s^2 ,\label{eq:rareevent}
+\end{equation}
+by the first and second factorial moments of the clocks and $s\ge r$. The bound is \emph{before} conditioning on the trigger. Disjointness of triggering bins now gives
+\[
+ \E[U^2\mid X(0)]\le C\HH_{J_0},\quad
+ \E[V_k^2\mid X(0)]\le C,\quad
+ \E[|U|+|V_k|\mid X(0)]\le C J_0s .
+\]
+At deterministic starts the variance of an average of $M$ slots is thus at most $C[G+L_0^2/\min(1,P_0)]/M\le C'G/M$ by \cref{eq:slot}. Choose $M=\lceil C''/(r^2G)\rceil$. The finite union bound and separation prove the risk guarantee. Since $G\le1+\log(1+1/r)$, integer rounding is harmless uniformly. Time is $O(D/(r^2G))$. In this regime $(h+r)G\le C D$, so the cost is consistent with the full-coverage bound. This completes the proof of Theorem~\ref{thm:bank}.
+
+\block{Mechanism}
+A useful jump in one bin contributes on the scale $r s$. Under pure swaps an additional jump had to occur in a window of length about $js$. Dividing by $js$ brings the favorable early bins into the statistic. Both the gain in signal divided by $r$ and the variance bound are harmonic in the number of opportunities. The duration gain is one logarithm, not its square.

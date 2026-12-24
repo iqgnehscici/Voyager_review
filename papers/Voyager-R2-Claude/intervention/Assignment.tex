@@ -1,0 +1,260 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[margin=24mm,headheight=15pt,headsep=8mm,footskip=12mm]{geometry}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,mathtools,bm}
+\usepackage{graphicx,xcolor,booktabs,tabularx,array,fancyhdr,enumitem,placeins}
+\usepackage[tableposition=top,font=small,labelfont={bf,color=sea}]{caption}
+\usepackage{titlesec}
+\definecolor{ink}{HTML}{132D41}
+\definecolor{sea}{HTML}{006A76}
+\definecolor{soft}{HTML}{E8F4F4}
+\definecolor{accent}{HTML}{984523}
+\usepackage[colorlinks,allcolors=sea,bookmarksopen=true,bookmarksdepth=2]{hyperref}
+\hypersetup{pdftitle={What can a liquid remember about three assigned velocities?},pdfauthor={Voyager-R2 research draft}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{sea}VOYAGER \enspace R2}
+\fancyhead[R]{\sffamily\small\color{ink}Matched assignments \enspace/\enspace Molecular dynamics}
+\fancyfoot[L]{\small\color{ink}Research draft \enspace $\cdot$ \enspace 20 December 2026}
+\fancyfoot[R]{\sffamily\bfseries\color{sea}A\thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\renewcommand{\thesection}{A\arabic{section}}
+\renewcommand{\thetable}{A\arabic{table}}
+\renewcommand{\thefigure}{A\arabic{figure}}
+\renewcommand{\theequation}{A\arabic{equation}}
+\titleformat{\section}{\Large\sffamily\bfseries\color{ink}}{\color{sea}\thesection}{.72em}{}
+\titleformat{\subsection}{\large\sffamily\bfseries\color{sea}}{\thesubsection}{.6em}{}
+\titlespacing*{\section}{0pt}{2.4ex}{1.0ex}
+\titlespacing*{\subsection}{0pt}{1.9ex}{.7ex}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{.47em plus .05em minus .04em}
+\setlength{\emergencystretch}{1.8em}
+\setlist{nosep,leftmargin=*}
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd{\l@section}{1.5em}{2.45em}{}{}
+\makeatother
+\setcounter{tocdepth}{1}
+\newtheoremstyle{blue}{6pt}{3pt}{\normalfont}{}{\bfseries\color{sea}}{.}{.5em}{}
+\theoremstyle{blue}
+\newtheorem{thm}{Theorem}
+\newtheorem{prop}{Proposition}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Prob}{\mathbb{P}}
+\newcommand{\norm}[1]{\left\lVert#1\right\rVert}
+\newcommand{\code}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\lead}[1]{\textbf{\color{ink}#1.}\enspace}
+\newcommand{\callout}[1]{\par\smallskip\noindent\begingroup\setlength{\fboxsep}{9pt}\colorbox{soft}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\small\color{ink}#1}}\endgroup\par\smallskip}
+\DeclareMathOperator{\Var}{Var}
+\DeclareMathOperator{\Cov}{Cov}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\dist}{dist}
+\newcommand{\sg}{\mathcal{S}}
+\newcommand{\Lam}{\Lambda}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\pstart}{\FloatBarrier\clearpage}
+\raggedbottom
+\DeclareMathOperator{\Alt}{Alt}
+\begin{document}
+{\sffamily\color{sea}\large CONTROLLED INTERVENTION\par}
+{\sffamily\bfseries\color{ink}\LARGE What can a liquid remember about\\[3pt] three assigned velocities?\par}
+\smallskip
+\callout{\textbf{Result.} Assign the same three velocities to three nearby particles in all six ways. Two groups of assignments agree on everything a binary marking of the three inputs could report. A neighboring particle can nevertheless respond differently to the two groups. With smooth pair forces we calculate the first possible difference in its mean displacement. Its amplitude grows as the sixth power of time when the coefficient is nonzero.}
+
+\section{A prediction before the simulation}
+Imagine repeating one initial configuration with exactly the same energy and momentum. If the displacements simply added the effects of putting each velocity at each position, the two groups would give the same mean. A signed difference tests that description directly, without choosing how small a perturbation must be. It can be nonzero with only \emph{pair} interactions.
+
+\begin{figure}[!ht]\centering
+\includegraphics[width=\linewidth]{../figures/assignment.pdf}
+\caption{Independent short and long runs. (a) Direct neighbors, 32 velocity draws on 32 structures. Both symbols include the finite-step correction in Sec.~A3. A sixth power in the \emph{variance fraction} also follows because the ordinary displacement response starts at order three. The two data series almost coincide except at the earliest lag. (b) Means over 192 other complete sextets. Near and far shells use the initial distance to the three sources. The line at $1/5$ is a randomization reference. No curve was fitted.}\label{fig:one}
+\end{figure}
+
+\lead{What survives at a distance}At lag $0.99$ the far shell retains a mean nonadditive fraction of only $0.00788$. By $10.8$ that fraction is $0.19727$, close to the random naming reference of $0.20$. The signed response has grown, yet its size at late time is unexceptional among other balanced ways of naming the six outcomes.
+
+\lead{Scope}These are new simulations using public particle coordinates. The first panel tests an initial-force calculation. The second measures a loss of additive predictability. The limited test cannot establish glass specificity, a speed of spreading or a relation between this response and spontaneous spatial correlations. Computational checks and AI review only. Human audit pending.
+
+\pstart
+\section{Two indistinguishable ways to mark the inputs}
+Write $w_1,w_2,w_3$ for three velocities and $\pi(1)\pi(2)\pi(3)$ for the indices assigned to three slots. Other positions and velocities are identical in all six calculations. Fix any common output coordinates, for example the vector of unwrapped displacements at time $t$ for a particular list of nonsource particles. For the six output vectors $y_\pi$ use
+\begin{align}
+ E_+&=\{123,231,312\},& E_-&=\{132,213,321\},\\
+ \bar y&=\tfrac16\sum_\pi y_\pi,& A&=\Alt y=\tfrac16\sum_\pi\mathrm{sgn}(\pi)y_\pi,\\
+ V&=\tfrac16\sum_\pi\norm{y_\pi-\bar y}^2,&
+ R&=\norm{A}^2/V\qquad(V>0).
+\end{align}
+The two group means differ by $2A$. Uniform choice in either group puts each input in each slot with probability $1/3$. A binary mark on these inputs always has a repeated color. Interchanging the two same-color names bijects the groups while preserving the whole marked configuration. Thus any function of one binary painting has identical law at the input. Two paintings jointly, or two individually resolved names, need not have that property.
+
+\begin{prop}[Exact decomposition of an assignment response]
+With a uniform average on the six assignments, the fraction of centered output variance left by the best fit of the form $\sum_{j=1}^3\phi_j(\pi(j))$ is exactly $R$. Conditional on \emph{any} six outputs with $V>0$, randomly permuting their names gives mean $R=1/5$.
+\end{prop}
+\begin{proof}
+The indicator functions $\ind_{\{\pi(j)=a\}}$ span all these additive fits, including constants. A vector orthogonal to all indicators must assign opposite values to the two permutations fixing any slot--value pair. Transpositions of two remaining slots generate all permutations, so this vector is proportional to the sign function. The output projection on this complement is $\mathrm{sgn}(\pi)A$. Apply the argument componentwise. For a uniformly balanced vector $b$ of three plus and three minus signs, $\E bb^\top$ is $6/5$ times projection off the constant. Consequently $\E\norm{\sum_\pi b_\pi y_\pi/6}^2=V/5$. This averages the ten possible splits up to overall sign.
+\end{proof}
+
+\lead{Why the sign matters}If the three responses were arbitrary nonlinear functions of just their own input and still added, $A$ would be zero. Nonzero $A$ tests how the joint assignment matters. We condition on the assigned vectors throughout. Averaging the signed vector over exchangeable input names before squaring would erase it by symmetry. We set $R=1/5$ at $V=0$ for the bounded test. Such a convention carries no information about an absent response.
+
+\pstart
+\section{An initial-force calculation without a fitted scale}
+Work locally along a smooth trajectory of unit masses,
+$\ddot x_i=F_i=\sum_{j\ne i} f_{ij}(x_i-x_j)$. At the initial separations denote derivatives of $f_{ij}$ of orders one through four by $D_{ij},H_{ij},T_{ij},Q_{ij}$. Work away from collisions and switching surfaces, with at least five continuous force derivatives locally. Write $v_{ij}=v_i-v_j$, $a_i=F_i(0)$ and $J_i=\dot F_i(0)=\sum_j D_{ij}v_{ij}$. Subscripts on vector differences have the same convention.
+
+\begin{thm}[First allowed response of a nonsource]
+Let $S$ be the three assigned slots and $i\notin S$. With $u_i(t)=x_i(t)-x_i(0)$, set
+\begin{equation}
+ B_i=\frac1{180}\Alt\sum_j H_{ij}[v_{ij},J_i-J_j].
+\end{equation}
+Then $u_i-\bar u_i=t^3(J_i-\bar J_i)/6+O(t^4)$ and
+$\Alt u_i=t^6 B_i+O(t^7)$. Under velocity Verlet with step $h$ and $t=mh$, multiply these respective leading terms by
+$f_m=1-m^{-2}$ and $f_m g_m=(1-m^{-2})(1-4m^{-2})$.
+\end{thm}
+\begin{proof}
+Initial position and acceleration do not vary. The first derivative of a nonsource does not vary either. A jerk is additive. For any site $j$, $x_j^{(4)}$ sums terms $H_{jk}[v_{jk},v_{jk}]+D_{jk}a_{jk}$. The quadratic is symmetric in any two assigned velocities it involves and therefore has zero alternating part. At order five a nonsource has terms $T_{ij}[v_{ij}^3]$, $3H_{ij}[v_{ij},a_{ij}]$ and $D_{ij}J_{ij}$, each annihilated. Powers in a multilinear argument denote repetition. At order six the terms are
+\[
+ Q_{ij}[v_{ij}^4]+6T_{ij}[v_{ij}^2,a_{ij}]+3H_{ij}[a_{ij}^2]
+ +4H_{ij}[v_{ij},J_{ij}]+D_{ij}(x_i^{(4)}-x_j^{(4)}).
+\]
+Only the fourth term can survive, giving $4/6!=1/180$.
+
+The position recursion gives $x_m=x_0+mhv_0+h^2[mF_0/2+\sum_{l=1}^{m-1}(m-l)F_l]$, with time indices here. Its cubic coefficient comes from $\sum(m-l)l=m(m^2-1)/6$. In the alternating fourth-order force only the product of velocity and discrete jerk survives. Its displacement weight in units of $h^6$ is
+\[
+ \sum_{l=1}^{m-1}(m-l)l^2(l^2-1)/6=m^2(m^2-1)(m^2-4)/180.
+\]
+The other fourth-order displacement terms inside the force still have the symmetry above. Bounded derivatives give uniform remainders for small $t$ by the recursion, since each double sum of an $O((lh)^p)$ error is $O(t^{p+2})$.
+\end{proof}
+
+\pstart
+\section{Geometry of the coefficient and its exceptions}
+\lead{An oriented area}For $j,\ell\in S$ distinct, the alternating average of $v_j\otimes v_\ell$ equals
+\begin{equation}
+ \frac{\epsilon_{j\ell r}}{6}\,(w_1-w_3)\wedge(w_2-w_3),
+ \qquad p\wedge q=p\otimes q-q\otimes p,
+\end{equation}
+where $r$ is the remaining slot and $\epsilon_{123}=1$ with the alternating convention. Indeed the six terms in this wedge are precisely the signed assignments. In $180 B_i$ the only surviving terms are the contractions of these tensors with
+\[
+ (p,q)\ \longmapsto\ H_{ij}[p,(D_{i\ell}-D_{j\ell})q].
+\]
+This follows by retaining the coefficient of $v_\ell$ in $J_i-J_j$ and the coefficient of $v_j$ in $v_{ij}$. The two minus signs cancel. It provides a second way to calculate $B_i$ that does not subtract six nearly equal trajectories.
+
+\lead{A four-particle example}Place particle 4 at $(0,0)$, slots 1 and 2 at $(1,0)$ and $(1,1)$ and leave slot 3 isolated. Use only edges $41$ and $12$ with force $-k(\norm{r}-1)r/\norm r$. Then $D_{12}=\diag(0,-k)$ and the vertical component of $H_{41}[p,q]$ is $k(p_xq_y+p_yq_x)$. Thus $(B_4)_y$ is $k^2/1080$ times the oriented two-dimensional determinant of $w_1-w_3,w_2-w_3$. Even the input assigned to the isolated slot matters because the other two are sampled without replacement. A separate rational Taylor recursion in \code{code/assignment_exact.py} verifies six cases, including both area signs and zero.
+
+\lead{Where a power law can fail}Collinear velocities kill the area. Vector-affine forces give zero sign component at every time, since their dynamics is affine in the velocities. Radial springs with nonzero rest length can have a nonzero Hessian as in the example. For any fixed list of nonsources with
+$J_*=\sum_i\E_\pi\norm{J_i-\bar J_i}^2/36>0$ and $B_*=\sum_i\norm{B_i}^2>0$,
+\begin{equation}
+ R/g_m^2=t^6 B_*/J_*+O(t^7)\qquad(m\ge3).
+\end{equation}
+The energy sums can include several starting structures by stacking their signed and centered outputs. A linear projection gives the analogous formula only if its leading norms survive.
+
+\lead{More distant sites}Suppose a smooth local interaction graph is fixed for a short interval. At distance $d$ from $S$ the assignment variation is $O(t^{2d+1})$ by two integrations per edge. At $d\ge1$ the alternating part is $O(t^{2d+4})$. For $d\ge2$, expand the force about one fixed trajectory. The varying linear term from distance $d-1$ gives this bound after two integrations. The quadratic remainder gives $O(t^{4d})$ in displacement, which ties at $d=2$. Formally, bound all sites at distance at least $d$ together using the preceding bound at distance at least $d-1$. The induction for the ordinary variation starts at $O(t)$, and the uniform base for the alternating component is Theorem~1. These are upper orders, with no lower bound for distant sites.
+
+\pstart
+\section{Experiment and numerical controls}
+We used the publicly released positions, species and box sides of the Kob--Andersen mixture \cite{ka,bapst,bapsterr,repository}. At temperature $0.50$ the training indices were $1+25j$ and $13+25j$, $0\le j<16$. All 32 were used previously in spontaneous relaxation tests. We fixed this intervention and its score after those tests, before any of these new trajectories, in \code{protocol/16_orbits.md} (local timestamp 19 December 2026, 22:59 UTC). The initial positions are a fixed design. Only the new draws of velocities randomize the assignment experiment.
+
+\lead{Input}There are 4096 unit masses, 3277 A and 819 B. The three A particles closest to the box center are the sources, with index breaking any tie. Center an array of independent standard Gaussian velocities and rescale to $\sum_i |v_i|^2=3(4096-1)\,0.50$. Use PCG64 with seed tuple $(620474,50,\mathrm{id},\mathrm{draw})$. Hold all other velocities fixed. Assign the three selected velocities in all six ways. Total energy and momentum are unchanged in each sextet. Evolve without a thermostat. Use the given box with periodic boundary conditions, minimum images for forces and unwrapped displacements for the vector readout.
+
+\lead{Pair potential}At $z=r/\sigma<2.5$ take
+\begin{equation}
+ U=4\epsilon(z^{-12}-z^{-6}-2.5^{-12}+2.5^{-6})\,b(z),\qquad
+ (\sigma,\epsilon)_{AA,AB,BB}=((1,1),(.8,1.5),(.88,.5)).
+\end{equation}
+Set $U=0$ beyond that distance. The main dynamics uses $b(z)=1-I_x(7,7)$, with $I$ the regularized incomplete beta function and $x=(z^2-4)/2.25$ clipped to $[0,1]$. Differentiate the whole product. These coordinates need not be equilibrated for this modified force. A second model uses $b=1$ up to the sharp cutoff. For that model the derivative prediction has no uniform guarantee across a cutoff crossing.
+
+\begin{table}[!ht]\centering\small
+\caption{Workload. Numbers count six-assignment groups, excluding duplicate software checks.}
+\begin{tabularx}{\linewidth}{@{}Xlrl@{}}
+\toprule
+Calculation&Draw&Groups&Step\\
+\midrule
+Initial response, two laws and two steps&6&128&$7.5\,10^{-5}$, half\\
+Propagation, smooth&0--5&192&$0.003$\\
+Half step, sharp force, tiny rotations&0&96&$0.0015$, $0.003$, $0.003$\\
+\bottomrule
+\end{tabularx}
+\end{table}
+\lead{Checks}Of 2496 trajectories none failed. Maximum recorded energy drift per particle was $7.92\,10^{-5}$ (limit $0.002$) and center-of-mass displacement below $2.83\,10^{-15}$ (limit $10^{-6}$). At the first main launch for each force, changing the neighbor skin from $0.30$ to $0.22$ preserved all saved positions bit for bit. Sorting force terms by particle, pair type and neighbor avoids spurious dependence on list rebuilds. Neither stability check certifies the accuracy of an individual chaotic trajectory at long lag.
+
+\pstart
+\section{Checking the sign and size of the prediction}
+Direct neighbors initially interact with at least one source, excluding the sources themselves. There are 3280 across the 32 starting structures. Compute $B_i$ from derivatives alone. Independently verify the oriented-area and permutation expressions, then compare the full vector prediction with simulations. Stack all direct neighbors and all starts before computing norms. Define
+\[
+ e=\frac{\norm{A-\widehat A}}{\norm{\widehat A}},\qquad
+ c=\frac{A^\top\widehat A}{\norm{A}\norm{\widehat A}},\qquad
+ \widehat A_i=t^6 f_m g_m B_i,\qquad
+ Q=\frac{(R/g_m^2)_{.003}}{(R/g_m^2)_{.0015}} .
+\]
+Here $R$ uses summed energies. We required $e\le0.25$ and $c\ge0.97$ at $0.003$, and $41.6\le Q\le86.4$ under the smooth law at both steps. The target $64$ follows by doubling $t$ in the energy ratio with no fitted normalization. A zero forecast would fail.
+
+\begin{table}[!ht]\centering\small
+\caption{Checks at $0.003$ with $h=7.5\,10^{-5}$. Cells use $4^3$ initial cubes and a particle-weighted projection inside each occupied cell. Only the first two rows were decision points.}
+\begin{tabular*}{.96\linewidth}{@{\extracolsep{\fill}}llrrrr@{}}
+\toprule
+Force&Output&Step&$e$&$c$&$Q$\\
+\midrule
+Smooth&Sites&$h$&.04080&.99917&53.66\\
+Smooth&Sites&$h/2$&.04184&.99913&45.97\\
+Smooth&Cells&$h$&.04374&.99906&49.92\\
+Smooth&Cells&$h/2$&.04460&.99902&42.74\\
+Sharp&Sites&$h$&.04066&.99917&54.29\\
+Sharp&Sites&$h/2$&.04197&.99912&47.08\\
+Sharp&Cells&$h$&.04392&.99905&50.52\\
+Sharp&Cells&$h/2$&.04464&.99902&42.28\\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+\lead{An important numerical qualification}The coefficient check is stronger than the power check. At $0.003$ the forecast squared norm at step $h$ was $7.1783\,10^{-23}$ and the output gave $7.1954\,10^{-23}$. At $0.0015$ even the smooth law gave relative errors $0.435$ and $0.610$, consistent with severe cancellation. The ratio $Q$ passes the specified, fairly wide interval but is step sensitive. The data alone would be poor evidence for estimating an exponent.
+
+\lead{Where the expansion stops helping}At $0.006$, $0.012$ and $0.024$ smooth-law errors were $0.0784$, $0.1563$ and $0.2980$ at step $h$. At $0.006$ the sharp-law errors were $4.095$ and $2.154$ at the two steps. We keep both unfavorable results. The absolute time over which the Taylor expansion works is short. It predicts neither the size nor the lag of the later loss of additivity.
+
+\pstart
+\section{At a distance, does the signal exceed scrambling?}
+Near and far refer to nearest-source initial separation in $[1.5,4)$ and $[5,\infty)$ respectively. Sizes range from 364 to 403 and from 3299 to 3360. Use equal weights for 192 independent sextets, six per fixed structure. The 12 recorded times were $0.03$, $0.09$, $0.15$, $0.30$, $0.60$, $0.99$, $1.65$, $2.4$, $3.6$, $5.4$, $7.2$, $10.8$. In this section take the mean of individual $R$ values. A projection divides the initial box into $4^3$ cubes from the origin and substitutes the vector mean within the occupied part of each cube. Subtract that projection for the within-cube signal. Compute $R$ separately for the two components.
+
+For the last row below let $h_i$ mean a return to within $0.30$ of the initial position using minimum images. Average $4(\Alt h_i)^2$ over far sites to give $F\in[0,1]$. This measures a difference of conditional group means squared. The same late-time score is positive for many scrambled splits.
+
+\begin{table}[!ht]\centering\small
+\caption{All eight decisions, fixed before the new runs. $R_N,R_F$ denote near and far at $0.99$, and $\Delta$ means within-cube minus projected $R$ there. The middle interval is a descriptive bootstrap. Only $\log_{10} e\ge 2.20412$ (unrounded cutoff $e=160$) clears the test.}
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrlrl@{}}
+\toprule
+Quantity&Target&Mean&Bootstrap 95\%&$\log_{10}e$&Clears\\\midrule
+$R_N$&$<.20$&.02355&[.02160,.02551]&15.25&Yes\\
+$R_F$&$<.20$&.00788&[.00710,.00868]&16.53&Yes\\
+$R_N-R_F$&$>0$&.01567&[.01435,.01697]&.91&No\\
+$R_F(3.6)-R_F$&$>0$&.17648&[.17535,.17757]&12.32&Yes\\
+$R_F(10.8)$&$(.15,.25)$&.19727&[.19642,.19811]&4.82&Yes\\
+$\Delta_N$&$>0$&.00667&[.00572,.00767]&.36&No\\
+$\Delta_F$&$>0$&$-.00027$&[$-.00056$,.00000]&$-.01$&No\\
+$F(10.8)$&$>.05$&.14114&[.14053,.14177]&83.14&Yes\\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+\lead{The test}For a lower claim on the mean at $q$, with independent scores $X_i\in[l,h]$, use
+\[
+ e=\tfrac14\sum_{\lambda\in\{.25,.5,.75,.95\}}\prod_i
+ [1+\lambda(X_i-q)/(q-l)] .
+\]
+For upper claims replace the fraction by $(q-X_i)/(h-q)$. Levels have range $[0,1]$, differences $[-1,1]$. Under the respective null on the average mean, the product of expectations is at most the power of their arithmetic mean, hence at most one. Use the smaller of two one-sided values for equivalence, since at least one null holds outside the open interval. Markov and a union bound give $8/160=.05$. A sensitivity cutoff of $720$ leaves all decisions unchanged. This gives no retrospective registration of earlier tests. Resample six whole sextets within each structure, 10000 times with PCG64 seed $620476$. Those intervals are descriptive and do not override the three unresolved contrasts.
+
+\pstart
+\section{Controls, limits and reproduction}
+\lead{Precision}The bounded comparison for positive differences is conservative. Even a constant contrast needs about $0.03435$ to pass at 192 replications. Under an illustrative independent two-point law of halfwidth $0.05$, a mean contrast of $0.03$ gives only about $0.065$ power, compared with $0.890$ at $0.04$. A failure to certify the ordering does not establish equality.
+
+\lead{Numerical and assignment controls}Repeat the 32 draw-zero sextets at half step and with the sharp force. No registered sign or equivalence status changed. The maximum absolute shift among these eight paired scores was $0.00191$ or less at half step and $0.00044$ or less for the sharp law. The thresholds were $0.03$ and $0.05$ for levels and twice those for differences. Across channels and arms there were no zero denominators. Signed and total energy splits closed within $1.71\,10^{-13}$. In 26 entries a computed squared norm was just outside $[0,V]$ by roundoff. The most negative entry was $-4.64\,10^{-51}$. The worst clipped fraction was $-9.28\,10^{-18}$ or closer to zero.
+
+For a separate control write $w$ for the centered triple in the six-dimensional zero-sum space. Generate six independent unit tangent directions $z$ perpendicular to $w$ by projecting standard normal draws (PCG64 seed $(620475,50,\mathrm{id},0)$). Replace $w$ by $w\cos\theta+\norm w z\sin\theta$ with $\theta=10^{-6}$ and restore the mean. Their exchangeable names imply \emph{exactly} $\E R=1/5$ at every lag. At $0.99$ the 32-control means were $.17687$ near and $.17289$ far. These small-sample fluctuations cannot define a second mechanism.
+
+\lead{All balanced splits at $10.8$}With far binary counts in the $4^3$ cubes, compare squared signed count norms and the smaller of the sums of squares of positive and negative signed counts. The designated split gave $385.66$ and $132.93$ versus $395.10$ and $136.12$ averaged over all ten splits. The designated $F=.14114$ also fell just below the average $.14201$. Although the input contrast survives, the size of the late response supplies no evidence for a special preference for the true grouping. One moment cannot establish exchangeability.
+
+\lead{Files}From the R2 root, run \texttt{code/orbit\_analysis.py -{}-test}, then \code{code/orbit_analysis.py} without flags, then \code{code/orbit_figures.py}. These use the reduced arrays in \code{results/orbits/}. For a new integration first compile \code{code/ka_local.cpp}. Run \code{code/orbit_run.py forecast}, \code{code/orbit_run.py 2} and \code{code/orbit_export.py} in a fresh directory with the pinned positions. The file \code{audit/orbit_outputs.csv} lists every original group, force diagnostic and digest.
+
+\begingroup\small\setlength{\parskip}{0pt}
+\begin{thebibliography}{4}
+\bibitem{bapst} V. Bapst \emph{et al.}, \href{https://doi.org/10.1038/s41567-020-0842-8}{Nat. Phys. \textbf{16}, 448 (2020)}.
+\bibitem{bapsterr} V. Bapst \emph{et al.}, \href{https://doi.org/10.1038/s41567-020-0901-1}{Author correction, Nat. Phys. (2020)}.
+\bibitem{repository} Google DeepMind, \href{https://github.com/google-deepmind/deepmind-research/tree/master/glassy_dynamics}{Glassy dynamics. Source code, data format and public data access}. See the pinned object manifests accompanying this work.
+\bibitem{ka} W. Kob and H. C. Andersen, \href{https://doi.org/10.1103/PhysRevE.51.4626}{Phys. Rev. E \textbf{51}, 4626 (1995)}.
+\end{thebibliography}\endgroup
+\end{document}

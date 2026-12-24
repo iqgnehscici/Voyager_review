@@ -1,0 +1,25 @@
+{
+  "source": "https://doi.org/10.5281/zenodo.14799045",
+  "sha256": "6519f523369cb9a5dcbf18661d2421cbd802db5903a51db7c54c2a17ecc96840",
+  "md5": "994e289fc45967bacfe163b529f990ed",
+  "n": 624999,
+  "empty": 97360,
+  "first": 800,
+  "last": 499999200,
+  "interval": 800,
+  "dt_ps": 1.6,
+  "duplicates": 0,
+  "offset": 0,
+  "counts": [
+    96703,
+    99345,
+    101671,
+    103693,
+    106298,
+    108962,
+    111368,
+    114136,
+    116203
+  ],
+  "footer_agrees": true
+}

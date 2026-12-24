@@ -1,0 +1,135 @@
+\subsection{Calibration from conservation, without known error probability}\label{sec:self}
+The previous calculations presume that the error rate has been calibrated. Suppose instead that
+\begin{equation}
+             0\le e\le E<2/3,\qquad
+        \nu_+=nE,\qquad a_{\min}=(1-3E/2)^2.
+\end{equation}
+We know $E$. The true value $e$ is common to both frames, fixed over the entire experiment and independent of the chosen delay. The shift errors remain independent between sites, images and releases. We require both risks uniformly over the interval and the specified alternatives.
+
+\begin{theorem}[Unknown stationary confusion]\label{th:self}
+On the family in S6, for any sequence of such intervals the minimax costs in S7 have the same orders as if $e$ were known and equal to $E$. In particular the crossover at $E\asymp n^{-4/3}$ for $r=m$ persists with no external calibration of $e$. If the admissible interval includes $2/3$, no rule satisfies the two constraints. The reference rates remain specified.
+\end{theorem}
+
+\block{One detector output measures only the instrument}
+Put $\omega=\exp(2\pi i/3)$. Since $h_{ab}\equiv b-a\bmod3$, conservation gives $S\equiv0\bmod3$. The noisy residue therefore depends only on the sum of the terminal shifts minus the sum of the initial shifts. Each shift has characteristic function $\lambda$ at $\omega$. Orthogonality of the three roots of unity gives
+\begin{equation}
+  m_e=\pr(3\mid\hatS)=\frac{1+2\lambda^{2n}}3 .
+  \label{eq:mres}
+\end{equation}
+This statistic is independent of the underlying motion, even for fixed initial marks and an arbitrary final permutation. It depends on $e$ and need not be independent of the alarm. If $A$ denotes the number of alarms and $K$ the number of zero residues in $R$ independent, equal-delay releases with the same law, then
+\begin{equation}
+ K\sim\operatorname{Bin}(R,m_e),\qquad
+ A\mid K\sim\operatorname{Bin}(K,p_e/m_e).
+ \label{eq:conditional}
+\end{equation}
+Here $p_e$ is the single-release probability of the filtered alarm under the law being tested. In particular the events $\hatS=0$, $\hatS\ne0$ with zero residue, and nonzero residue retain both counts.
+
+\block{An order-preserving transfer for any conservative rearrangement}
+For $\nu_+\le C_*$ and $n$ sufficiently large, transferring a calibrated strategy to the unknown-error interval costs at most a constant multiplier depending on $C_*$. This part does not use the graph or the Poisson model. We need conservative motion, the stated read channel and access to the residue on independent pilot releases. Suppose strategies at all calibrated values have a uniform deterministic budget $T$, errors at most $.10$ and can be chosen measurably. For the applications here the strategies are explicit thresholds.
+
+Set $u(\nu)=1-m_{\nu/n}$. Then $u(0)=0$ and
+\[
+      u'(\nu)=2(1-3\nu/(2n))^{2n-1}
+\]
+is bounded above and below by positive constants on $[0,C_*]$. In $T_0$ independent pilots estimate $u$ by the fraction with nonzero residue, projected onto $[0,u(\nu_+)]$, and invert to get $\widehat\nu$. For $u>0$ use $(\sqrt{\widehat u}-\sqrt u)^2\le(\widehat u-u)^2/u$ and the binomial variance. For $u=0$ the count is identically zero. Since $u\asymp\nu$ the derivative of $\sqrt\nu$ with respect to $\sqrt u$ is bounded. Thus
+\begin{equation}
+        \E(\sqrt{\widehat\nu}-\sqrt\nu)^2\le C/T_0.
+ \label{eq:sqrtpilot}
+\end{equation}
+
+Now fix the pilot output. A release of $n$ sites needs $2n$ iid shifts with probabilities $(1-e,e/2,e/2)$. Their product over $T$ releases has squared Hellinger distance at most $C T(\sqrt{\widehat\nu}-\sqrt\nu)^2$ between the two parameters. This follows by summing squared differences of square roots at one site and multiplying affinities. Draw the shifts in advance. Motion, paints, any private randomization and the strategy calibrated at $\widehat\nu$ act as a common channel on these shifts under a given hypothesis. This remains true for adaptive delays by drawing the independent randomness that will drive each requested experiment. TV of the resulting transcripts, averaged over pilots, is at most $C\sqrt{T/T_0}$ by \eqref{eq:sqrtpilot} and Cauchy--Schwarz.
+
+First amplify the calibrated strategy by a fixed number of independent majority votes to reach errors at most $.02$. With $T$ now denoting the amplified budget, take $T_0$ a sufficiently large fixed multiple of $T$. The TV loss is at most $.08$. For mean budgets take a common upper bound over both hypotheses, all alternatives and the entire parameter interval. Truncating at twenty times this bound adds at most $.05$ to each error by Markov's inequality, after which amplification still works. This argument bounds the total number including pilots. The lower bound at $E$ applies to any uniform rule. In S7 the upper orders at $e\le E$ are bounded by those at $E$ by monotonicity of their displayed expressions. In the filtered-bit regime of S8 only the three outputs in \eqref{eq:conditional} are needed. The proof uses distinct releases for the pilot and the test. Section~S17 shows how the same releases can do both jobs.
+
+\block{Many erroneous sites}
+The residue approaches a uniform variable at large $\nu$. The margins of the same table provide another calibration independent of the motion. Define $a=\lambda^2$ and
+\[
+ U=\sum_{ij}\hatD_{ij}(\omega^j-\omega^i),\qquad
+ \widehat a=1-|U|^2/(2n).
+\]
+Reindex the two sums by occupant. Each particle contributes the difference of its two independently reported marks. Conditional on its true mark this has mean zero, modulus at most two and mean square $2(1-a)$. Across occupants these differences are independent conditional on marks and motion. Expanding the fourth moment as a sum of single terms and pairs, using $1-a\le3e$, gives
+\begin{equation}
+   \E\widehat a=a,\qquad
+   \var(\widehat a)\le C(\nu+\nu^2)/n^2.
+ \label{eq:amargin}
+\end{equation}
+Write $s_0=\E_0S^2$ and $t_0=\E M$ where $M$ is the clean off-diagonal count. Indeed $t_0=2(n-\Tr e^{-xL})/3$ under either mechanism. A nonreturning particle brings an independent mark and the tracer matrix is common. For a true increment $h$ the noisy first and second moments are $ah$ and $ah^2+2(1-a)/3$ by the three possible reports. Independence over sites gives
+\begin{align}
+  f(a)&=a^2s_0+a(1-a)t_0+\tfrac23n(1-a),\\
+  \E_0\hatS^2&=f(a),\qquad
+  \E_f\hatS^2=f(a)+\tfrac23a^2\Delta_f .
+  \label{eq:blindcenter}
+\end{align}
+Here $s_0$ and $t_0$ are computed from the known rates at the chosen delay. Both are $O(n)$, so $|f'|\le Cn$ on $[0,1]$. In $R$ releases use the average of $\widehat a$ clipped to $[0,1]$ to center the average of $\hatS^2$. From \eqref{eq:amargin} and \eqref{eq:noisevar}, with failure probability at most $.1$ the combined estimation error is bounded by
+\[
+       C(1+nx^2+\nu_+)/\sqrt R .
+\]
+The constant can be chosen by Chebyshev and a union bound. The two averages need not be independent.
+
+For $\nu_+\ge1$ use the lag in S8 at $\nu_+$ and test the centered square against half the guaranteed gap $c_1 a_{\min}^2 x$. For an ordinary target use the ordinary lag there. A constant times $a_{\min}^{-4}(1+nx^2+\nu_+)^2/x^2$ preparations suffice. Substitution gives the orders at $E$ in \eqref{eq:noise}, including the approach to the blind point from below. For $\nu_+\le1$ the preceding transfer gives the result. This proves \cref{th:self}.
+
+\block{A matched reference is a different resource}
+If the pair-only process can be prepared physically with the same background and reporting errors, one can subtract the two empirical bit means in the rare-error regime or the two square means otherwise. Their variances add. With the bounds on the exits and rapid bonds, a known lower gap and the same variance bounds as in S8, this costs the same orders counting both arms. Access to such a control requires restoring the swaps while suppressing the turns. Neither argument determines a general unknown $W$ from a single uncontrolled sample. Varying confusion between releases, an unknown color bias, gain fluctuations shared by an image and errors in matching sites can all invalidate the calibration formulas.
+\subsection{One procedure at all nonblind error rates}\label{sec:adapt}
+The result for an interval could force a clean detector to spend the worst budget in the interval. We now allow a random budget with no prescribed ceiling on $e$. Put
+\[
+ G_{\rm O}(t)=n(1+t),\qquad
+ G_{\rm F}(t)=G_{\rm U}(t)=n(1+t)+r+r^2\left(\frac{t^3}{1+t}+\frac{t^2}n\right).
+\]
+When a statement applies to any one of the three tasks write $G$ for the corresponding function.
+
+\begin{theorem}[Adaptation to detector quality]\label{th:adapt}
+For each task on the connected family in S6 there is a single sequential procedure, independent of $e$, which for every stationary symmetric $e\ne2/3$ in $[0,1]$ controls both errors at $.10$ and uses
+\begin{equation}
+             O\big(a^{-4}G(\nu)\big),\qquad
+             a=(1-3e/2)^2,\qquad \nu=ne,
+ \label{eq:adaptive}
+\end{equation}
+preparations in expectation under either hypothesis, uniformly over the allowed faces. These are the optimal orders with $e$ supplied. The procedure is for sufficiently large $n$ and need not terminate at the excluded blind point. It has access to the table margins and uses independent releases throughout.
+\end{theorem}
+
+\begin{proof}
+Two pilots bound the amount of noise from above and the surviving amplitude from below. They have different purposes and use independent releases. Define
+\[
+  Z=|U|^2/2,\qquad v=n(1-a),\qquad
+  \tfrac34\nu\le v=3\nu(1-3e/4)\le3\nu .
+\]
+As in \eqref{eq:amargin}, $\E Z=v$. For every fixed integer $p\ge1$,
+\begin{equation}
+                  \E Z^p\le C_p(v+v^p).
+ \label{eq:Zmoment}
+\end{equation}
+In the expansion of the product of $p$ summands and $p$ conjugates, each index must occur at least twice to have nonzero conditional expectation. Each distinct index therefore costs $O(1-a)$ by boundedness and the second moment. Summing over one through $p$ distinct indices proves the bound.
+
+\block{Upper estimate for the noise}
+Take $B=n$ for a specified ordinary face, $B=\lceil n+r\rceil$ otherwise. In $N_0=\lceil LB\rceil$ releases for a large absolute constant $L$ form the empirical mean $\bar Z$ and set
+\[
+                       u=\min(n,4(\bar Z+1/B)).
+\]
+If $v<1/B$, this covers $\nu$ deterministically. Otherwise Chebyshev gives $\bar Z\ge v/2$ except with probability at most $C/L$, hence $u\ge\nu$ on that event. For $j=1,2,3$,
+\[
+    \E u^j\le C_j(v+1/B)^j .
+\]
+Indeed in $\E\bar Z^j$ a group of terms using $k$ distinct releases has coefficient $O_j(N_0^{k-j})$. For $v\le1$ its product moment is at most $C_jv^k$ by \eqref{eq:Zmoment}, and for $v\ge1$ it is at most $C_jv^j$. Thus
+\begin{equation}
+                         \E G(u)\le C G(\nu).
+\end{equation}
+For the mixed power use $\E[u^3/(1+u)]\le\min(\E u^3,\E u^2)$. For $\nu\le1$ use the cubic and for $\nu\ge1$ the quadratic. The extra terms $n/B$ and, when present, $r^2/B^3+r^2/(nB^2)$ are bounded. This estimate includes overestimates on rare outcomes.
+
+\block{Lower estimate for the surviving amplitude}
+Start afresh and at step $j\ge0$ take $N_j=2^j N_0$ fresh releases to form the average $A_j$ of $1-Z/n$. From \eqref{eq:Zmoment} at $p=4$ and independence, $\E|A_j-a|^4\le C/N_j^2$. Stop at the first $j$ such that
+\[
+               A_j>2N_j^{-1/4},\qquad d=A_j/2 .
+\]
+The probability that any $|A_j-a|$ exceeds $N_j^{-1/4}$ is at most $\sum_j C/N_j$. Thus $0<d\le a$ with high probability whenever stopping occurs. The following bounds are unconditional for $a>0$,
+\begin{equation}
+      \E\sum_{j\ \mathrm{used}} N_j\le C(B+a^{-4}),
+             \qquad \E d^{-4}\le C a^{-4}.
+\end{equation}
+To see this, let $j_*$ be the first index with $N_j\ge(4/a)^4$. For $j\ge j_*$ the fourth moment gives $\Pr(A_j\le a/2)\le C/(N_j^2a^4)$. This bounds both continuation beyond $j$ and a stop at $j$ with $A_j<a/2$, even at $j=j_*$. The samples can be pregenerated regardless of the stopping time. Summing the geometric costs before and after $j_*$ proves the first claim and almost sure termination. An early stop gives $d^{-4}<N_j<(4/a)^4$. A later stop with $A_j\ge a/2$ has $d^{-4}\le(4/a)^4$. The remaining late stops each contribute at most $N_j C/(N_j^2a^4)$ to the expectation. The sum is bounded.
+
+\block{The decision}
+Conditional on these pilots use new releases. If $u\le1$, apply the small-error transfer at ceiling $u/n$ with a deterministic count $O(G(u))$. If $u>1$, use the square rule with the S8 lag evaluated at $u$, replacing $a_{\min}$ by $d$ in the lower gap. The variance and centering arguments only require $\nu\le u$ and $a\ge d$. For $e$ and $4/3-e$ both in the error range, $a$ agrees even though $\lambda$ can have opposite signs. Only $a$ enters the large-error centering and gap. The second rule costs $O(d^{-4}G(u))$, which also covers the first since $d\le1/2$. On simultaneous coverage choose constants so both conditional errors are at most $.05$. The two failure probabilities sum to less than $.05$ by taking $L$ large enough. Irrespective of coverage, independence of the two pilots bounds expected final cost by $C\,\E d^{-4}\,\E G(u)$. Together with pilot costs this gives \eqref{eq:adaptive}. The lower bounds in S7 apply separately at each true $e$ to the same procedure.
+\end{proof}
+
+Nothing here requires a guess of the distance to the blind point. Constants can be large. The fixed finite calculation in S17 uses a simpler, different instrument with three possible outputs per release and an externally specified interval of small errors.

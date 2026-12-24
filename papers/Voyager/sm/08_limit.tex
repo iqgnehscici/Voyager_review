@@ -1,0 +1,74 @@
+\section{Proof of the order law and limiting curves}\label{sec:limit}
+
+\begin{theorem}[Order at fixed information fraction]\label{thm:order}
+In the iterated experiment of \cref{eq:frac}, with $\eta,t>0$ sufficiently small and $\delta=\eta+t$,
+\begin{equation}
+ f_K\asymp \min\{1,(K\delta)^2\}\quad(K\ge4).
+ \label{eq:order}
+\end{equation}
+There is a single number $64/31\le\kappa<2.494$ defined below. We first prove $2\le\kappa\le5/2$ and sharpen both endpoints in \cref{sec:sharp}. Write $F_j(u)=1-e^{-u}\sum_{m=0}^{j-1}u^m/m!$. Along any sequence with $t,\eta\downarrow0$, $K\delta\to x\in[0,\infty]$,
+\begin{equation}
+ f_K\longrightarrow F_2(4x/\kappa),\qquad
+ f_K^{\rm cal}\longrightarrow F_3(4x/\kappa).
+ \label{eq:limit}
+\end{equation}
+For a desired fraction $\theta\in(0,1)$ the least order for unknown rates thus satisfies $\delta K_\theta\to\kappa F_2^{-1}(\theta)/4$. No value of $\kappa$ is fitted.
+\end{theorem}
+
+\subsection{Quadratic regime}
+For a normalized one-insertion state \cref{eq:one}, the cost generating function in either prefix basis equals
+\begin{equation}
+ U(z)P(z)^{L-1}+(L-1)Q(z)^2P(z)^{L-2}. \label{eq:insertgf}
+\end{equation}
+Omit the second term if $L=1$. This formula includes interference between two different insertion positions. At $z=1$, $P=U=1$, $Q=0$. At a fixed $z\in(0,1)$ in the containing basis, $P=1-(1-z)(1-c^2)$ and $|Q|^2=O(t)$ by Cauchy--Schwarz on the costly slot and $Q(1)=0$. Markov's inequality for $z^{\rm cost}$ bounds the low-cost mass by $C(1+Lt)e^{-c_0 Lt}$ for $Lt>C_0 K$ with positive constants. For smaller $Lt$ bound it by one. Multiply by \cref{eq:gamma} and sum. The short lengths contribute at most $C[(1-H)K/t]^2$; the rest contribute at most $C[(1-H)/t]^2$. This proves the upper order, capped by one.
+
+For a lower bound when $K\ge6$, let $m=\lfloor(K-4)/2\rfloor$. In an orthonormal even basis consisting of the constant and a centered direction, keep tensors with at most $m$ nonconstant factors. These and the two endpoints cost at most $2m+4$ readings. With $v_0=1-(ay)^2/H\sim8t$, the mean number of nonconstant slots of $g^{\otimes L}$ is $Lv_0$. For $b_L$ it is $(L-1)v_0+1-v_0$, by \cref{eq:insertgf} with costs zero and one. Choose $1\le L\le c_1 m/t$ with $c_1$ sufficiently small. Then the discarded squared norms are at most $.05$ and $.55$ respectively by Markov's inequality at $m+1$. The untruncated vectors were orthogonal, so removing the remaining projection along the truncated pure vector costs at most $.55\cdot .05/.95$. A positive fraction survives, orthogonal to both nuisances at that length. Summing \cref{eq:gamma} up to $c_1 m/t$ yields the claimed lower order. The floor in $m$ affects a constant only.
+
+For $K=4,5$ retain every $\lceil t_0/t\rceil$th original reading with fixed $t_0>0$ and use $\mathcal R(0)$ there. The new gap $t'$ lies in $[t_0,2t_0]$ for small $t$. Its leading influence is $-d_i B(d_{i+1})d_{i+2}$ in the new increments. The slope per $e^2\rho$ is $12 k(t')^2 t'\exp[-(4+2\eta)t']$, positive and bounded away from zero on this compact set for small $\eta$. The variance per coarse step is finite and positive by endpoint orthogonality. The exact null identity guarantees orthogonality to the limiting fine-grid nuisance directions, including the $y$ score after division by $b$. To see the latter, differentiate the zero mean of the full functional at each interior null before taking $e\to0$. Its influence converges on the fixed finite set of lagged increments, and the scaled score converges in $L^2$. Thus the coarse statistic retains at least constant information per dimensionless time while \cref{eq:scaling} gives full information of order $\delta^{-2}$ after removing $e^4$. This finishes \cref{eq:order}.
+
+\subsection{An intrinsic number from a continuum projection}
+On $[0,R]$ take a rate-two Poisson process with independent equiprobable signed jumps. Let $X$ be the net displacement modulo three and $\Psi=(-1)^{\#\mathrm{jumps}}$. Define $\mathcal V_j(R)$ as the closed span of
+\begin{equation}
+ \exp\left(\frac{2\pi\mathrm i}{3}\int_0^R s(u)\,\dt X(u)\right),
+ \qquad s(u)\in\{0,+1,-1\}
+\end{equation}
+with piecewise constant deterministic frequency having at most $j$ internal changes. The integral is the sum over jumps. Endpoint changes are free here. Introduce an auxiliary nonnegative integer $J_R$ by
+\begin{equation}
+ \Prb(J_R\le j)=\|\Pi_{\mathcal V_j(R)}\Psi\|^2,\qquad
+ \kappa=\lim_{R\to\infty}\E J_R/R .\label{eq:kdef}
+\end{equation}
+Refining time grids recovers every jump almost surely since there are finitely many separated jumps. The union of the word spaces therefore approximates $\Psi$ in $L^2$, so the first expression is a probability distribution. It describes projection mass, not the number of physical changes observed.
+
+\begin{lemma}[Concatenation]\label{lem:concat}
+With independent copies on disjoint intervals, in stochastic order
+\begin{equation}
+ J_R+J_S\ \le_{\rm st}\ J_{R+S}\ \le_{\rm st}\ J_R+J_S+1 .
+ \label{eq:concat}
+\end{equation}
+The same inequalities hold for a mesh and arbitrary normalized product targets across a cut.
+\end{lemma}
+\begin{proof}
+Take the orthogonal innovations $\mathcal V_j\ominus\mathcal V_{j-1}$ with $\mathcal V_{-1}=0$ on each interval. Words on the whole interval with $\le j$ changes are contained in the direct sum of products of innovations whose indices sum to $\le j$. Conversely the direct sum through $j-1$ is contained in the whole-interval space since joining two words costs at most one extra change. These inclusions survive closure. For a product target the squared projection masses on this direct sum convolve. This proves both inequalities, with the indicated directions.
+\end{proof}
+
+\block{Limit from a fine mesh}
+For a mesh of spacing $t$, the net signed increment law is exactly $p$ by the Fourier multipliers $1,e^{-3t},e^{-3t}$. Let $J^{(t)}_n$ be defined as in \cref{eq:kdef} with grid words on $n$ slots and target $g^{\otimes n}$. The normalized $g$ is independent of $\eta$. As $t\to0$, $g(0)=1+O(t^2)$ and $g(\pm1)=-1+O(t)$. For $n=\lfloor R/t\rfloor$ the target converges almost surely to $\Psi$ under the common Poisson construction and in $L^2$. For the latter, equal norms and convergence of the inner product with the bounded $\Psi$ suffice, since unit $L^2$ norms give uniform $L^1$ integrability. Omission of the last fractional slot has vanishing effect.
+
+A finite linear combination of continuum words is approximated by rounding its switch times to the grid. Conversely the grid span is contained in the continuum span on $[0,nt]$. These facts imply convergence of the projection masses at every common continuity point of $R\mapsto\Prb(J_R\le j)$ by squeezing between the rounded lower test and the continuum upper projection at $nt$. Such points have countable complement by \cref{eq:concat}. Taking $t=R/n$ gives convergence for every fixed $R$. In the achievable prefix basis, $J^{(t)}_n$ is dominated in stochastic order by the sum of $n$ independent costs with distribution $(\pi_1,\pi_2,\pi_3)$ on $(0,1,2)$. Thus exponential moments are bounded for $nt$ bounded and converge at each fixed argument. In the containing basis $J^{(t)}_n$ dominates $\Bin(n,1-c^2)-1$ in stochastic order. Consequently
+\begin{equation}
+ 2R-1\le\E J_R\le 5R/2.
+\end{equation}
+Concatenating many intervals of length $R$ and a bounded remainder gives $\E J_R/R\le\liminf_{S\to\infty}\E J_S/S\le\limsup_{S\to\infty}\E J_S/S\le(\E J_R+1)/R$. Letting $R$ grow proves existence and the advertised bracket.
+
+\subsection{Changing one factor and eliminating the nuisance}
+Use interior lengths $L$ with $Lt\to\infty$. Split them into $M=\lfloor L/n\rfloor$ complete blocks with $n=\lfloor R/t\rfloor$ and a remainder. Choose $R$ a large fixed common continuity point. For the pure product, \cref{eq:concat} bounds its order between sums of independent block orders and those sums plus at most $M$. Block exponential moments are uniformly bounded at every fixed argument, and their means converge. The Chernoff bounds for deviations by fixed positive multiples of $M$ therefore decay exponentially in $M$. The remainder has uniformly bounded exponential moments. Taking $R$ large fixes $1/R$ as small as desired. Thus the order divided by $Lt$ concentrates at $\kappa$ for every such joint sequence.
+
+For $b_L$, group the insertion positions by their block. This gives a superposition of at most $M+1$ normalized product targets across blocks, with coefficients $\sqrt{m/L}$ for a block of $m$ slots. Each term changes exactly one block. Drop that block for the lower-tail estimate. For the other tail its order has bounded exponential moments at fixed $R$, directly by \cref{eq:insertgf} in the achievable basis. Indeed $P(e^\theta)=1+O_\theta(t)$, $U(e^\theta)=O_\theta(1)$ and $Q(e^\theta)^2=O_\theta(t)$, so the bound is uniform for $mt\le R$. For either bad projection the squared norm of the superposition is at most $M+1$ times the largest component bound, by Cauchy--Schwarz. Exponential decay survives.
+
+For a given length, admissibility requires at most $K$ interior changes; conversely $K-4$ interior changes and the two direction factors suffice. If $K/(Lt)$ stays below $\kappa$ by a fixed amount, the retained mass of $b_L$ tends to zero. If above by a fixed amount, both $b_L$ and $g^{\otimes L}$ are retained up to $o(1)$. Subtracting the projection onto the retained pure vector costs $o(1)$ by their original orthogonality. This realizes the efficient claim despite both nuisance directions. Under \cref{eq:gamma}, $(1-H)L$ converges to a gamma variable of shape two and unit rate, by a geometric Riemann sum. Its density has no atom at $4x/\kappa$. Restrict first to a compact interval away from zero, infinity and this threshold. The preceding sequential estimates hold uniformly there by contradiction. The remaining mass can be made arbitrarily small. This proves the first limit, including $x=0,\infty$ by monotonicity.
+
+Finally the ratio of the squared parallel and orthogonal components in the calibrated experiment is
+\begin{equation}
+ \frac{J^2(1+H)}{(1-H)(H U-J^2)}\sim\frac1{4\delta}.
+\end{equation}
+The normalized calibrated target therefore approaches the parallel one in norm up to sign. Its length weights are proportional to $L^2H^{L}$, with gamma shape three in the limit, and it has the pure interior. No nuisance subtraction is appropriate. This proves the second limit. Strict increase of $F_j$ on the positive half-line gives the quantile assertion. This gamma law describes a hierarchy of estimating functions, not a probability density for a single trajectory.

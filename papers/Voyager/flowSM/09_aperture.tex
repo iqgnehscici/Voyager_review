@@ -1,0 +1,90 @@
+\section{What spatial binning does to the clock}\label{c:aperture}
+\subsection{Which events survive?}
+At each frame the camera records counts of each color separately in each cell. Call a face crossing if all three sites are in different cells. In the stationary uniform sector the following are the three cases for a fixed connected system with calibrated positive support and $r\downarrow0$, $0<h\le h_0$. Constants in $\asymp$ depend on the system. We include the argument here to specify when the sharper limits below can apply.
+
+Let $Q$ be the reference generator on all possible hidden color words and let $M_y$ multiply by the indicator of an observed table $y$. Write $D_\Delta$ for one half of identity minus the three transpositions plus both cycles on the triple, with the half applied to the entire signed sum. Thus $D_\Delta$ is three times the orthogonal projector onto its alternating representation, and $Q_r=Q+r\sum a_\Delta D_\Delta$. Form the smallest subspace $\mathscr K$ containing constants and invariant under $Q$ and each $M_y$. Call a triangle dark if $D_\Delta\mathscr K=0$. For unknown direction on a simplex of allowed triangles the cost at fixed error is
+\begin{equation}
+ T_\epsilon\asymp
+ \begin{cases}
+ \infty &\text{if any allowed triangle is dark},\\
+ r^{-2}&\text{if none is dark and some use a cell twice or more},\\
+ r^{-1}+h r^{-2}&\text{if all cross}.
+ \end{cases}\label{c:threeprices}
+\end{equation}
+Here infinity denotes exact equality of laws in a least favorable direction. The middle lower bound survives continuous observation. The order notation suppresses dimensional reference constants.
+
+\block{Proof of the classification}
+Write $D=\sum a_\Delta D_\Delta$. If $D$ kills $\mathscr K$, every observation probability, a product of propagation and multiplication operators between constants, is unchanged. Positivity precludes cancellations in this criterion. Conversely, generate $\mathscr K$ by adding one multiplication and then all powers of $Q$ at each stage. Powers can be replaced by grid propagators at positive multiples of any $h$ using real spectral interpolation. Up to the first stage hit by $D$, the two generators agree on the previous space. Take a vector $f$ directly after multiplication at that first stage with $k$ least such that $DQ^k f\ne0$. The sandwich
+\[
+ \langle f,(e^{uQ_r}-e^{uQ})f\rangle
+ =\frac{r u^{2k+1}}{(2k+1)!}\langle Q^k f,D Q^k f\rangle+O(u^{2k+2})
+\]
+is a linear combination of observed probabilities, using the reversed past by stationarity and symmetry. This first nonzero coefficient also detects the derivative in $r$ at zero. A nonzero finite sum of real exponentials, or exponential polynomials for the derivative, cannot vanish on the entire positive grid by the largest-exponent term. Uniformly over the compact simplex with no dark vertices, finitely many word derivatives therefore give a vector of norm bounded below. At small $h$ take a subgrid with spacing converging to a selected positive lag. Cover the remaining compact cadence range by finitely many neighborhoods. Repeated nonoverlapping word indicators have variance of the average $O(1/T)$ by the fixed gap, so a norm test costs $O(1/r^2)$.
+
+A crossing triangle has a positive rate for a three-cell rainbow change, impossible under any single reference swap. All-crossing alternatives add $prh+O(rh^2)$ to the stationary probability of any such change. Subtract its exact stationary reference price. The centered sum has martingale variance $O(T(h+r))$ and predictable variance $O(T(h+r)^2)$, using conditional probabilities $O(h^2+rh)$ and summing covariances with the physical mixing gap. This yields the last upper bound for small $h$. The preceding word test covers the other cadences. Coupling and the site-product lower bound in \cref{ct:any} give the lower bound for small $h$ on this fixed network. For larger $h$, refine each interval to gaps bounded above and below by fixed small constants.
+
+For a repeated-cell triangle choose $i,j$ in the same cell. Enlarge the continuous observation by revealing the whole permutation at unit cuts. An inserted rotation at $s$ can be written as a swap involving the third site at $s$ and an invisible swap $ij$ at any time in the gap around $s$ free of other events touching this triple. The identity of the visible swap depends on the time order, e.g.,
+$(ik)(ij)=(ij)(jk)$. Both the visible history and the net permutation are preserved for every initial word. Choose the invisible time uniformly over the \emph{whole} gap of length $d$. With $v_e\ge w_e/2$ along the segment from zero to $r$, the two-point insertion formula now gives a sum over consecutive eligible swap pairs with weights bounded by $C/(v_e v_f d)$, with $d$ again spanning three spacings after removal. The count of pairs has Poisson-bounded moments and the inverse squared length has finite mean conditional on the count, as in \eqref{c:mecke}. Compensating constants and one-swap insertions have bounded variance. This represents the derivative of every bounded test by a score of bounded second moment, uniformly in the initial word and small rate. The observed path laws are dominated by the reference by repeatedly substituting the two swaps, and the reverse domination holds from the positive residual swap rates. Integrating the square-root scores over the rate and tensorizing conditional affinities gives TV at most $C r\sqrt{1+T}$, padding the last segment. This proves the middle lower bound. Assigning the hidden time to just one side of $s$ needlessly introduces an inverse two-spacing moment. The distinction also explains why a repeated-cell rotation can be detectable with a finite history despite having no instantaneous signature.
+
+\subsection{A local coefficient for false rotations}
+Take cells of sizes $m_A$ with uniform site-pair rate $w_{AB}$ on each present cell connection. Rates within an observed cell can be arbitrary. The reference count process is Markov by counting the number of site pairs of each color. A fully crossing uniform rotation ensemble on each cell face $F=ABC$ preserves this property. A repeated-cell perturbation annihilates all functions of the current counts and is dark in this lumpable case. Let $n_{Aa}$ be the number of particles of color $a$ in $A$, and $M_F=m_A m_B m_C$. Consider the observable change
+\[
+ A:a\to c,\qquad B:b\to a,\qquad C:c\to b,\qquad a,b,c\text{ distinct}.
+\]
+For gross rate $r a_F$ distributed uniformly over the $M_F$ triples, the elementary change rate is
+$r a_F\,d/(2M_F)$, $d=n_{Aa}n_{Bb}n_{Cc}$. The leading two-swap probability is
+\begin{align}
+ \frac{h^2 d}{2M_F}b_F(x),\quad
+ b_F(x)=M_F\big[&
+ w_{AB}w_{BC}(1+2n_{Bc})+w_{BC}w_{CA}(1+2n_{Ca})\nonumber\\
+ &+w_{CA}w_{AB}(1+2n_{Ab})\big].
+ \label{c:bobs}
+\end{align}
+Here $x$ includes the start, orientation and departing colors. For the pivot $B$, $BC$ followed by $AB$ makes $n_{Bc}+1$ possible relay particles of color $c$. In the opposite order there are $n_{Bc}$. The other pivots are cyclic permutations. A swap with a fourth cell cannot realize these margins in two steps. This derivation uses the lack of particle identities within one cell.
+
+Let $\nu_F$ put weight equal to the equilibrium mass of the start times $d/(2pM_F)$ on each admissible marked change, summing both orientations. This is a probability measure, since a uniformly chosen triple is rainbow with probability $p$. At high background the coefficient in the full likelihood variance per $T r^2/h$ equals $p\sum_F a_F^2\E_{\nu_F}(1/b_F)$. Therefore the least favorable face proportions and effective coefficient are
+\begin{equation}
+ H_F=(\E_{\nu_F} b_F^{-1})^{-1},\qquad
+ B_{\rm cell}=\sum_F H_F,\qquad a_F=H_F/B_{\rm cell}.
+ \label{c:price}
+\end{equation}
+The high-background cost in \cref{ct:fixedmovie} uses $B_{\rm cell}$ in place of $B_*$. Indeed division of the square of the leading signal probability by the reference probability in \eqref{c:bobs} gives the stated coefficient. Cauchy's inequality gives the minimizer. Weight every flag by $H_F/b_F(x)$ and center by the exact conditional reference mean. Its average response is independent of the allocation because $\E_{\nu_F} H_F/b_F=1$, and its null variance has coefficient $pB_{\rm cell}$. The likelihood proof of \cref{ct:fixedmovie} carries over on this finite lumped space since every new one-step change is representable by at most two swaps. This argument assumes the stated family of uniform lifts on faces. It applies to the full support of the prescribed nuisance simplex. Equal weighting substitutes an arithmetic for a harmonic average.
+
+\subsection{Three reservoirs at multiple resolutions}\label{c:threebins}
+There are $m$ sites in each reservoir, all inter-reservoir pairs at rate $w/m$, with no internal moves. Each recorded cell contains $k$ sites within one reservoir, $k\mid m$. Use $q\ge3$ balanced colors with $n=3m/q$ an integer. At site resolution $B_*=3mw^2$. Under a chosen stationary rainbow triple, let $S$ count the relay color in the three affected cells, excluding the three departing particles. The three target relay colors are different. Set
+\[
+ \pi_s=\Prb(S=s\mid\text{rainbow}),\quad Z_s=1+2s/3,\quad
+ J=(m/k)^3,\qquad b_F=(B_*/J) Z_s.
+\]
+After exposing the triple there are $n-1$ remaining particles of each of its three colors and $3m-3$ free positions. Thus $\E S=(k-1)(n-1)/(m-1)$ for $m>1$ and $S=0$ for $m=1$. At high background the multiplicative price is
+\begin{equation}
+ \frac{B_{\rm cell}}{B_*}=\frac1{\sum_s\pi_s/Z_s}.
+ \label{c:harmonic}
+\end{equation}
+It is exactly one for individual identities. At $k=m\to\infty$ with $n$ fixed, sampling those $3(n-1)$ marked particles gives $S\Rightarrow\Bin(3(n-1),1/3)$. With fixed $q$ and $k\to\infty$, hypergeometric concentration gives price $\sim 2k/q$. In detail each color count is a hypergeometric variable on its own set of $k-1$ positions. The union bound on their exponential tails implies $Z/\E Z\to1$ in $L^1$ and $(\E Z)\E(1/Z)\to1$, using $Z\ge1$ off the typical set.
+
+\begin{proposition}[Marked rare-event experiment]\label{ct:marked}
+Keep $m,k,q$ fixed and let $prT\to c>0$, $B_* h/r\to\xi<\infty$. Allow any microscopic allocation of $r$ on crossing triples. The whole-record minimax limit is the risk for the product over $s$ of independent Poisson counts with means
+\[
+ \mu_{0s}=c\,\xi Z_s\pi_s,\qquad
+ \mu_{1s}=c\,(1+\xi Z_s)\pi_s .
+\]
+\end{proposition}
+\begin{proof}
+Under every direction the conditional probability of a direct flag with mark $s$ is $rh$ times the allocation-weighted indicator sum plus $O(rh^2)$ for the increment over the reference. Its stationary average to leading order is $prh\pi_s$ by uniformity of microscopic positions. Use the microscopic filtration for the compensators even if the projected alternative is non-Markov. The reference mean follows by \eqref{c:bobs}. The Poisson argument in \cref{ct:fixedmovie} proves the upper bound. The uniform direction on all $m^3$ triples makes the observed chain Markov under both laws. The same log likelihood calculation gives
+$\sum_s K_s\log(1+1/(\xi Z_s))-c$ at $\xi>0$, where $K_s$ counts flags of mark $s$. At $\xi=0$ use the null event of no flags. This gives the matching lower bound. The high-background proof also works for arbitrary microscopic directions with these symmetric reservoirs, using conditional centering by the lumpable reference. Each hidden triple has the same stationary mark law.
+\end{proof}
+
+\subsection{Forgetting three kinds of resolution on the same movie}
+Take a finite sequence of nested grids with fixed integer multiples of the finest spacing, nested cells within each reservoir and successive balanced mergers of colors. Let $p_i$ be the rainbow probability, $Z_i$ the relay factor at stage $i$, $h_i$ its gap, and $K_i$ its total flags. In the finite-background limit of \cref{ct:marked}, for $j>i$ and $p_i>0$,
+\begin{equation}
+ K_j\mid K_i\ \sim\
+ \Bin(K_i,p_j/p_i)+\Pois\!\left(p_j T B_*
+ [h_j\E Z_j-h_i\E Z_i]\right).
+ \label{c:immigration}
+\end{equation}
+The terms on the right are independent, with limiting parameters understood. Once $p_j=0$ the count stays zero. This formula applies to flags of the coupled observations. It does not propagate the full likelihood of arbitrary movies.
+
+To prove it, divide time at the coarsest grid and mark each surviving interval by its microscopic start, jump types and locations in the fine subframes. The probability of any relevant pattern beyond one rotation or two swaps costs $O(T(h_{\max}^2+rh_{\max}))=o(1)$. The finitely many rare marked counts have independent Poisson limits as above. A visible flag remains a flag under within-reservoir cell merging and time aggregation unless its three departing colors cease to be distinct. A missed two-swap pattern can first become visible by putting both jumps in one interval, by merging their two relay sites into a cell, or by identifying two relay colors. Once visible and later lost it cannot reappear. A single rotation cannot first appear after coarsening. Under balanced nested color branches, the ordered distinct colors conditional on past survival are uniform by relabeling, so the thinning probability is $p_j/p_i$. The new entrants are independent of earlier flags by disjoint Poisson marking. Their mean follows by subtracting the surviving mean from the new mean. Equivalently retain all margins as marks, push the old visible events forward, and add the difference of the reference intensities. These successive maps compose by telescoping. Pure thinning in general misses the second term in \eqref{c:immigration}.
+
+This gives an explicit space--time tradeoff at fixed $q$ in the large-cell limit. Keep $(B_*h/r)\E Z$ fixed to retain the same unmarked limiting risk. The marked intensities differ from the uninformative marking of these unmarked counts in total mass norm by at most $c\xi \E|Z-\E Z|$ under each hypothesis. This tends to zero. A coarser cell with twice as many sites then requires about half the inter-frame time to preserve the crossover. It cannot recover a face absorbed into fewer than three cells by this formula.

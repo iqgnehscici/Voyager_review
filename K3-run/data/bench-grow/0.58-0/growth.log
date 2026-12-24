@@ -1,0 +1,22 @@
+Seed: 2343426049
+number of lists: 5000
+Event tree initialized: 2 events
+Volume: 1317.821384
+Cells: 6, 6, 6
+average v2: 3.000000 (0.000000, -0.000000, 0.000000)
+Done adding collisions: 2002 events
+Started thermostat: 2003 events
+Starting
+Simtime: 0.000000, Collisions: 0, Press: 0.000000 (0.000000), T: 1.000000, Listsizes: (0.000000, 0.000000)
+Simtime: 1.000000, Collisions: 3143, Press: 2.939384 (1.936792), T: 1.016933, Listsizes: (14.945946, 0.000000)
+Simtime: 2.000000, Collisions: 7256, Press: 3.164152 (2.084893), T: 1.037254, Listsizes: (17.337000, 0.000000)
+Simtime: 3.000000, Collisions: 12503, Press: 3.413373 (2.249108), T: 0.996978, Listsizes: (18.814000, 0.000000)
+Simtime: 4.000000, Collisions: 19168, Press: 3.693844 (2.433913), T: 1.022826, Listsizes: (21.304000, 0.000000)
+Simtime: 5.000000, Collisions: 28363, Press: 4.096746 (2.699390), T: 1.026563, Listsizes: (24.892000, 0.000000)
+Simtime: 6.000000, Collisions: 40903, Press: 4.622988 (3.046137), T: 1.003887, Listsizes: (30.161000, 0.000000)
+Simtime: 7.000000, Collisions: 58355, Press: 5.319037 (3.504770), T: 1.039087, Listsizes: (37.474000, 0.000000)
+Simtime: 8.000000, Collisions: 84615, Press: 6.381104 (4.204577), T: 1.052459, Listsizes: (50.686000, 0.000000)
+Simtime: 9.000000, Collisions: 127411, Press: 8.108981 (5.343095), T: 1.155135, Listsizes: (75.614000, 0.000000)
+Simtime: 10.000000, Collisions: 223384, Press: 12.307791 (8.109735), T: 1.449959, Listsizes: (151.783000, 0.000000)
+Time is up!
+Average kinetic energy: 2.174938

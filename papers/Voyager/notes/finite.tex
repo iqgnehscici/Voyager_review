@@ -1,0 +1,66 @@
+\section{Two-mode contacts and the entire binary movie}\label{sec:finite}
+A finite version has a stronger conclusion. Here and below a movie means the joint law of binary observations at arbitrary specified times, starting from equilibrium. Conditional future laws for histories of positive probability then follow. It does not reveal all microscopic histories.
+
+\begin{theorem}\label{th:finite}
+Let $H,K$ be positive reversible generators with a common strictly positive equilibrium, and set $A=H+K$. Disconnection of separate settings is allowed. Suppose the normalized curves of $f$ are
+\[
+ C_A(t)=p e^{-xt}+(1-p)e^{-yt},\qquad
+ C_H(t)=d+(1-d)e^{-at},
+ \qquad 0<x<a<y,\qquad 0<p,d<1 .
+\]
+If their exponential averages coincide at one $s>0$, set
+\[
+ b=x+y-a,\quad u=xy/b,\quad h=s/(u+s),\quad
+ N=\frac{a+s}{u+s},\qquad \theta=Nu/s .
+\]
+Then $N$ is an integer at least two. A common reversible path on $2N$ classes predicts the movie for every finite schedule of nonnegative linear combinations of $H,K$. The same formulas produce the given curves if the parameters pass the contact test with equality of values and first derivatives, the indicated ordering and the integrality restriction.
+\end{theorem}
+\begin{proof}
+Write $g=f-q$ and $R=s(s+A)^{-1}g=s(s+H)^{-1}g$. The equality on vectors follows because the difference of resolvents is positive semidefinite with zero quadratic form. On their respective two-rate supports,
+\begin{align*}
+ Ag&=(x+y+s)g-(x+s)(y+s)R/s,\\
+ Hg&=(a+s)(g-R),\qquad HR=AR=s(g-R),\\
+ KR&=0,\qquad Kg=b(g-R/h).
+\end{align*}
+Here $0<u<a$ since $(a-x)(y-a)>0$. Project onto functions constant on components of $K$ and $H$. The two conditional means of the bit are
+\[
+ B=q+R/h,\qquad D=q+R-(s/a)(g-R)
+   =\frac{NB-f+\theta q}{N-1+\theta}.
+\]
+Both are genuine averages. On finite support a point with $f=1$ has $0<D<1$. Positivity follows from calibration $\E[f\mid D]=D$ and the strict upper bound from $B\le1$. Hence there is a partner with $f=0$ at the same $D$ and $B$ smaller by $1/N$. At a point with $f=0$, $D>0$ by the formula and $D<1$ by calibration. Its partner has $B$ larger by $1/N$. Every interior $B$ supports both bits by $\E[f\mid B]=B$. Ascending and descending must therefore terminate at 1 and 0. This proves integrality. For $J=NB$ the possible classes $(f,J)$ are exactly
+\[
+ (0,0),(1,1),(0,1),(1,2),\ldots,(0,N-1),(1,N).
+\]
+Conditional probabilities at common $J$ and common $k=J-f$ fix each ratio of consecutive masses on this path. Equivalently, for $\theta>0$ draw a beta probability with parameters $\theta q,\theta(1-q)$ and then $N$ conditionally independent bits. The first bit and the total have precisely these conditional means and hence these masses.
+
+Every $K$ transition fixes $J$ and every $H$ transition fixes $k$. The total flip rates out of each microscopic state are determined by
+\[
+ Kf=b(f-B),\qquad Hf=a(f-D).
+\]
+For example from $f=0$ a $K$ flip has rate $bJ/N$, with unique destination class $(1,J)$. From $f=1$ the rate to the opposite class is $b(1-J/N)$. Under $H$ use $D$ instead of $B$ and $a$ instead of $b$. All states in any one class have the same total rates to each other class. This is a common strong lumping. It predicts the two semigroups, their nonnegative rate combinations, and all finite products with bit measurements. If initial microscopic preparations other than equilibrium are used, their initial class law must also be supplied.
+
+Conversely implement these redraws on the path. Writing $B_c=B-q$, one obtains $H B_c=(s+u)g-sB_c$, $KB_c=0$. In the plane of $g,B_c$, $A$ has trace $a+b$ and determinant $bu$ and $H$ has rates $0,a$. Both resolvent actions on $g$ equal $hB_c$. The two weights are fixed by equality of values and derivatives, since the ratio of the coefficients of $p,d$ on the two sides at frequency $z>0$ is $z(y-x)(z+a)/[a(z+x)(z+y)]$. Its derivative is positive by $b z^2+2xy z+axy>0$. Thus agreement of a single value without the necessary slope condition would not suffice for an arbitrary proposed pair. For an ordered pair that slope equality follows from a differentiable nonnegative gap at an interior zero.
+\end{proof}
+
+The two-rate assumption at each setting can be certified from the exact lag moments of orders 0 through 4 at a single spacing. The spectral law of $e^{-\Delta A}$ is a probability law on $[0,1]$. Zero expectation of the square of the quadratic vanishing at the two target atoms confines the law to those atoms. The first moment fixes the weights. Finite-sample consistency with such a boundary cannot certify exact support.
+
+\subsection{Limit of switched words when the fast rate escapes}
+Assume Theorem~\ref{th:integer} with $q\to q_0\in(0,1)$, complementing if necessary. Here only $H\preceq A$ is needed, with each a reversible Markov generator. One need not assume $A-H$ generates a third physical operation. For every fixed finite word of strictly positive durations in $H$ and $A$, the equilibrium bit distribution converges to the following finite calculation.
+\begin{itemize}
+\item The law of $(f,J)$ is the path law with $\theta=Nx/s$ and mean $q_0$. During $H$ keep $k=J-f$ fixed. Redraw the bit at rate $a$ with probability $D_k=(k+\theta q_0)/(N-1+\theta)$ for one.
+\item Let $P$ be the conditional expectation given $J$. For every $t>0$ in the fast setting the limiting backward operator is $e^{-tQ}P$ where $Q=P H_0 P$ on functions of $J$, with $H_0$ the path's slow generator. Its birth and death rates are $a(1-j/N)D_j$ and $a(j/N)(1-D_{j-1})$, omitting nonexistent moves. A microscopic sequence at vanishing time separations is not covered.
+\end{itemize}
+Here is a form argument for the convergence. Follow any subsequence on which the joint filtered variables converge. By the support argument and calibration their limit is the unique path law. Lift any path function to the current space by snapping $(f,B)$ to the nearest allowed level with the same bit. Errors for $B,D$ versus their snapped values vanish in $L^2$. With $U=s(s+A)^{-1}f$ we have $AU=s(f-U)$ exactly and $U$ approaches $u_j=q_0+s(j/N-q_0)/(s+x)$. For each fixed $t>0$ the slow transition preserves $D$ up to vanishing stationary mean-square error and sends $f$ to $D+e^{-at}(f-D)+o_{L^2}(1)$ by spectral convergence. Every bounded function of $(f,k)$ can be interpolated as $F_0(D)+f F_1(D)$ with bounded Lipschitz coefficients on this finite grid. Hence the slow transitions converge strongly on lifts to those of $H_0$. Also $H_0u=s(f-u)$.
+
+For any desired level function $W$ of $j$, interpolate $F(u_j)=W_j$ linearly on each interval with constant extensions. Put $\Psi(v)=\int_0^v F'(w)^2\,\dt w$. Edgewise Cauchy--Schwarz gives
+\[
+ \IP{F(U)}{A F(U)}
+ \le\IP{\Psi(U)}{A U}
+ \ \longrightarrow\ \IP{\Psi(u)}{H_0u}
+ =\IP{F(u)}{H_0F(u)}.
+\]
+The last equality holds since each effective slow edge spans exactly one interval. For $h>0$ put $J_h=(I-e^{-hH})/h$. Then $0\preceq J_h\preceq H\preceq A$. The limsup of the energy of $F(U)$ in $A-J_h$ is bounded by the limiting energy in $H_0-(I-e^{-hH_0})/h$, which vanishes as $h\downarrow0$. By form Cauchy--Schwarz, tested against any sequence with bounded norm and bounded $A$ energy, $A F(U)$ may be replaced in pairings by the lift of $H_0 W$. This is a weak statement and does not invoke convergence of derivatives at zero.
+
+For such tests $G$ also uniformly bounded in sup norm, pairing with a lifted function $V$ or $PV$ gives the same limit. Indeed $V-PV=(f-j/N)T(u_j)$ for a Lipschitz interpolation $T$. In this pairing replace $f-j/N$ by $(I-e^{-\epsilon A})f$ with $\epsilon$ as in Theorem~\ref{th:integer}. The product $G T(U)$ has bounded energy by the edge product inequality, since $U$ has bounded energy by its resolvent equation. By Cauchy--Schwarz and $I-e^{-\epsilon A}\preceq\epsilon A$ the pairing tends to zero.
+
+Finally solve $(\lambda+Q)W=PV$ on the level space for fixed $\lambda>0$. Pair the residual $V_{\rm lift}-(\lambda+A)F(U)$ with $G=(\lambda+A)^{-1}Z$, where $Z=(\lambda+A)^{-1}V_{\rm lift}-F(U)$. Both are bounded by sup-norm contraction, and $G$ has bounded energy. The preceding steps show that this pairing, equal to $\|Z\|_2^2$, tends to zero. This proves strong resolvent convergence on lifts to $(\lambda+Q)^{-1}P$. Polynomial approximation of $e^{-tx}$ by polynomials in $(\lambda+x)^{-1}$ with zero constant is possible for $t>0$. Contractions then give convergence of finite products with measured-bit multiplication. The conclusion holds on every subsequence, with no quantitative convergence rate.

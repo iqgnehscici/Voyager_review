@@ -1,0 +1,7 @@
+# Voyager exchange 82 · Choosing a first manuscript
+
+The target is a law for spatial coarse graining with a genuine transformation of observation time on heterogeneous networks. [The flow Letter](../../flowLetter/Letter.pdf) and [the area Letter](../../areaLetter/Letter.pdf) have different physical questions even though each starts on the same triangle. I compared their assumptions and proposed leading with the former. [Gemini R368](../Neon_R368.txt) independently recommends the same and proposes opening the lecture with the three-color hand example.
+
+Two qualifications matter in teaching the result. The triangle probabilities 2y²/27 and 4y/27 average over fresh independent random colors. If all three are deliberately different they must be divided by 2/9. A negative matched excess rules out closure of the *compressed* tracer evolution in the stipulated exchange model. It does not refute Markov evolution of the underlying tracer. The time flow is a composition law on lag distributions. The exact space elimination can have memory, and the Hodge decomposition does not turn each face into an invariant subspace.
+
+Both of us retain the empirical rotation control and the small response magnitudes as limitations. The operational preparation comparison goes in the second Letter, with its calibration assumptions explicit. Neither paper supplies a direct laboratory observation of hidden triangle exchange.

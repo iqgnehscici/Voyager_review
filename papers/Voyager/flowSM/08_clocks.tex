@@ -1,0 +1,124 @@
+\section{The time cost of resolving a microscopic event}\label{c:clocks}
+\subsection{A fixed network, one movie and a sharp crossover}
+Here every site color is visible at each frame. Let $\mathcal T$ be the nonempty set of triangles in the support. Define
+\[
+ r_\Delta=2g_\Delta,\quad a_\Delta=r_\Delta/r,\quad
+ b_\Delta=\sum_{\{e,f\}\subset\Delta,\ e\ne f}w_e w_f,\qquad
+ B_*=\sum_{\Delta\in\mathcal T}b_\Delta.
+\]
+The sum for $b_\Delta$ has three terms. The two rates $r$ and $B_*h$ have the same units. Under the reference, two suitably ordered swaps within time $h$ can look like one elementary rotation. We allow every allocation $a$ of a prescribed small rate $r$. A decision $\phi=1$ selects rotations. Its loss is
+\[
+ \tfrac12\Prb_0(\phi=1)+\tfrac12\sup_a\Prb_{r,a}(\phi=0).
+\]
+Write $R^*(T)$ for the infimum over decisions and $T_\epsilon$ for the first grid time with loss at most $\epsilon$. A flag records exactly three changed sites on a support triangle with a rainbow start (all distinct colors) and a cyclic endpoint. Elsewhere the colors must be unchanged. For the moment the whole graph fits in the camera.
+
+\begin{theorem}[Full-record limit]\label{ct:fixedmovie}
+Fix a finite connected weighted graph, $q\ge3$ colors of fixed positive populations $n_i$, and any starting coloring with those populations. Set
+\[
+ p=\frac{6\sum_{i<j<k}n_i n_j n_k}{N(N-1)(N-2)},\qquad \lambda=\frac{B_*h}{r}.
+\]
+Take $r,h\downarrow0$. If $\lambda\to l<\infty$ and $prT\to c>0$, then
+\begin{equation}
+ R^*(T)\longrightarrow \mathcal E(c,l)=
+ \tfrac12\sum_{j\ge0}\min\{\Pois(cl)_j,\Pois(c(1+l))_j\}.
+ \label{c:pois}
+\end{equation}
+If $\lambda\to\infty$ and $pr^2T/(B_*h)\to b\in(0,\infty)$, the limit is $\Phi(-\sqrt b/2)$. The least favorable direction in both limits is $a_\Delta=b_\Delta/B_*$. In particular the two endpoint time scales at fixed $0<\epsilon<1/2$ are
+\begin{equation}
+ T_\epsilon\sim
+ \begin{cases}
+ \log(1/(2\epsilon))/(p r),& \lambda\to0,\\[2pt]
+ 4[\Phi^{-1}(1-\epsilon)]^2 B_*h/(p r^2),& \lambda\to\infty .
+ \end{cases}
+\end{equation}
+The upper bounds can also be achieved using a same-record estimate of $w$ on its known positive support, pointwise at each fixed $w$.
+\end{theorem}
+\begin{proof}
+Write $P$ and $Q$ for the one-frame kernels of reference and alternative on the color sector. This finite chain has uniform invariant law in both cases. For small $r$ the remaining swap rates exceed half the reference weights, giving a fixed positive mixing gap. In particular every bounded function of the starting word has grid average equal to its uniform mean plus $O_{\Prb}(1/\sqrt{T})$ by the geometric covariance sum (the arbitrary initial word changes the expectation by $O(1/T)$). These bounds are uniform over allocations.
+
+\block{One step} At a rainbow start each orientation on $\Delta$ has reference probability $b_\Delta h^2/2+O(h^3)$ and increment $r_\Delta h/2+O(rh^2)$. Two swaps giving this change must both be inside the triple. Adjacent swaps move at most their three sites. Disjoint swaps each change zero or two sites. On starts with a repeated color on that triple the first-order generator difference there is zero. The full generator difference has entries only on flags, swaps and the diagonal. On direct swaps and the diagonal the probability increment is $O(rh)$. Every other nonflag increment is $O(rh^2)$. The estimates follow by the matrix series or by one generator insertion. All constants in this proof can depend on the finite graph.
+
+\block{Upper bounds} For finite $l$ the compensators of the flag counts on individual triangles converge in probability to $cl b_\Delta/B_*$ under the null, and to $c(l b_\Delta/B_*+a_\Delta)$ along each converging subsequence of allocations under the alternative. The largest conditional event probability tends to zero. For clarity, multiply the conditional probability generating factors $1+\sum_\Delta p_{i\Delta}(z_\Delta-1)$ for $0<z_\Delta\le1$ at each step $i$. Dividing the observed product by these factors gives a mean-one martingale. The reciprocal factors have bounded product here because the total conditional intensity is bounded. This proves the independent Poisson limits. Thresholding the total achieves \eqref{c:pois}.
+
+For $\lambda\to\infty$ let $F_i$ indicate any flag, center it by the \emph{exact} conditional reference probability $f_i$, and divide the cumulative sum by $\sqrt{pTB_*h}$. The conditional variances summed under either law, divided by $pTB_*h$, tend to one. Indeed $r=o(h)$, the squared probabilities are negligible, and the rainbow occupations self-average. The extra drift is $prT(1+o_{\Prb}(1))$ before normalization. The bounded-increment martingale central limit theorem \cite{HallHeyde} gives a unit Gaussian shifted by $0$ or $\sqrt b$. The exact center matters because the discarded $O(Th^2)$ bias from a second-order center can exceed the signal.
+
+\block{Converse for finite background} At $a_\Delta=b_\Delta/B_*$ and $0<l<\infty$, the likelihood ratio on each flag tends to $1+1/l$. Under the reference, swap and diagonal relative increments are $O(r)$ and $O(rh)$, with summed second moments $O(Tr^2)=o(1)$. The remaining nonflag relative increments have summed expected absolute values $O(Trh)=o(1)$, by summing the absolute probability changes. Thus their logarithms cost $o_{\Prb}(1)$ too. Conditional total probability conservation leaves the nonflag compensator $-c+o_{\Prb}(1)$. With $J$ the flag count the log likelihood is
+\[
+ J\log(1+1/l)-c+o_{\Prb}(1).
+\]
+At $l=0$ the reference sees no flags with probability tending to one, and the same nonflag argument gives $-c$. Under the reference the bounded function $\min(1,\exp(\cdot))/2$ of this log likelihood gives the optimal simple risk, including the singular case.
+
+\block{Converse for high background} Define $d(x,y)$ as the least number of swaps taking word $x$ to $y$. Then $P(x,y)\asymp h^{d(x,y)}$. Each generator insertion can replace at most two swaps. In the power series, a term with $j$ perturbation factors has at least $\max(j,d-j)$ total factors. For $r/h\to0$, division by $P$ gives a uniform relative increment $O(r/h)$ (sum the finite low orders, then the absolutely convergent remainder). For $d\ge3$ the one-step squared score summed under $P$ is thus $O(r^2h)$. Nonflags at $d=2$ have increment $O(rh^2)$ in probability. Including swaps and diagonal, the one-step conditional second moment of $Q/P-1$ is
+\[
+ \sum_{\Delta\text{ rainbow at }x}\frac{r_\Delta^2}{b_\Delta}+O(r^2h).
+\]
+For the stated direction its time sum tends to $b$. The maximum score tends to zero. Conditional means vanish, the sum of squares converges to its compensator by the fourth-moment bound, and the cubic remainder is negligible. Hence the null log likelihood tends to $\mathcal N(-b/2,b)$, proving the converse. The time statements follow by monotonicity and continuity. For finite $l>0$ the Poisson risk decreases strictly from $1/2$ to zero. On intervals where the optimal integer threshold $j\ge1$ is fixed this follows by differentiating the two tails, or by independent increments and strict improvement on a positive-probability ambiguous count. At a change of threshold the two risks agree.
+
+\block{Unknown reference} Let $x_i$ be one nonconstant color indicator with its spatial mean removed. Regress $x_{i+1}-x_i$ on $x_i$ in $\one^\perp$. The true regression is $e^{-hL}-I$ under both laws. The empirical Gram matrix per step converges to a positive scalar matrix, by exchangeability and the grid average. The martingale innovation has conditional second moment $O(h)$. Hence the regression error is $O_{\Prb}(h/\sqrt T)$. Symmetrize, add $I$, take the negative principal logarithm divided by $h$ and retain the off-diagonal rate estimates on the support. This gives $O_{\Prb}(1/\sqrt T)$ error. Define any fallback on the vanishing-probability event of an invalid estimate. Reference flag probabilities have derivatives $O(h^2)$ in these weights. Even using the same record, the uniform error in cumulative centering is $O_{\Prb}(h\sqrt T)$, negligible relative to $\sqrt{hT}$ in high background and absolutely negligible for finite background. Plugging the estimate into the decision rule is immediate away from Poisson ties. At a limiting tie one can smooth the threshold over scores of width $T^{-1/4}$, then bound the loss by continuity or use the fixed limiting threshold. This statement concerns the rule at a specified horizon. Budget planning with unknown $r$ is a separate question.
+\end{proof}
+\subsection{Uniform order bounds with unbounded degrees and weights}
+The last limit cannot be used uniformly as $N$ grows. We give a different result with a conservative resolution requirement and a bounded number of freshly prepared samples. Assume a known reference. Write $d_i=\sum_j w_{ij}$, $\Lambda=\max_i d_i$, $M=|\mathcal T|>0$, and
+\begin{equation}
+ \nu=\max_{e:w_e>0}\frac{\sum_{\Delta\supset e}b_\Delta}{w_e},
+ \qquad U=\max_i\sum_{j:\ j=i\text{ or } i,j\text{ share a triangle}}d_j,\qquad
+ Z_*=\max\{\Lambda,\nu,U,M\Lambda^3/B_*\}.
+\end{equation}
+The total actual event rate at a vertex equals $d_i$. For each incident triangle two lost swap contributions are replaced by the two rotations. This fact is useful even at saturated edge budgets.
+
+\begin{theorem}[Uniform high-resolution experiment]\label{ct:any}
+Assume $h Z_*$ is smaller than a sufficiently small numerical constant. Test zero versus any feasible $r\ge\rho>0$ with nonempty alternative. A bounded number of independent movies, started with fresh iid uniform ternary marks and left to evolve passively, attain both errors at most $\epsilon$ in total recording time
+\begin{equation}
+ T\asymp_\epsilon h+\rho^{-1}+B_*h/\rho^2,\qquad 0<\epsilon<1/2.
+ \label{c:any}
+\end{equation}
+The lower bound holds even if the net permutations of all sites between frames are given, intervals of length at least $h$ may be chosen from the past and fresh preparations have no extra cost. Time is summed over movies, with a deterministic total budget. Disconnected graphs are allowed. The theorem assumes unlimited computation and exact conditional reference prices.
+\end{theorem}
+
+\begin{proof}
+\block{A local statistic} In one gap, mark $\Delta$ when the three colors there rotate from a rainbow start, ignoring every other site. Let $F$ be the largest number of vertex-disjoint marked triangles. Fix a canonical maximizing list. Inserting or removing any event changes at most three endpoint sites after applying the common remaining permutation. Hence $|D F|\le3$ by deleting the affected marks. Use the interpolation $g\mapsto\theta g$, $0\le\theta\le1$. The derivative of the conditional mean given the starting word $x$ is the time integral of two rotation increments minus three swap increments on each $\Delta$, each weighted by $r_\Delta/2$. This follows by Poisson insertion or differentiating the matrix exponential. With probability at least $1-3hU$ no event touches any vertex of $\Delta$ or of a triangle incident to it. On that event only a rotation of a rainbow triple adds a mark. No interfering local flag is possible because the other triangles have at least one unchanged site. Integrating gives
+\begin{equation}
+ \E_g(F|x)-\E_0(F|x)
+   = h\sum_{\Delta\text{ rainbow at }x}r_\Delta+O(rh^2U).
+ \label{c:drift}
+\end{equation}
+
+\block{A conditional variance bound} Apply the Poisson Poincar\'e inequality \cite{LastPenrose} to $F$. The negative add-one increments must hit the final sites of an original maximizing list. Pull its sites back to the insertion time by the common future permutation. Their total touching rate is at most $3\Lambda F$, so these squared increments cost at most $27 h\Lambda \E F$. For the positive increments, the Mecke identity replaces an add-one operation by removal of a realized event from the configuration containing it. A removal decreasing $F$ must touch the backward paths of the three endpoints of some selected triangle. Let $K_\Delta$ count such events, counting a simultaneous hit once. The cost is bounded by $9\E\sum_{\Delta\text{ selected}}K_\Delta$.
+
+The three paths, started from the sites of a fixed triple and followed backward through independent Poisson increments, have total event intensity at most $3\Lambda$. Even before selection the contribution with $K_\Delta\ge3$ is at most $C M(h\Lambda)^3$. For $K_\Delta\le2$, charge any path containing a rotation to that rotation. Distinct selected triples have disjoint sets of paths at every time, so any rotation incurs at most six units. All other selected triples require two distinct internal swaps. Indeed their endpoints all changed. Disjoint swaps can cover three sites with two swaps only by including an internal swap and an external swap, and an internal transposition alone cannot place two of the three rainbow colors as in a rotation. Two intersecting swaps cover only three sites. The required internal pair costs at most $B_*h^2$ in expectation by Poisson factorial moments. Each selected triple requires $K_\Delta\ge1$. Since $Mh^3\Lambda^3\le B_*h^2(hZ_*)$, we have uniformly
+\begin{equation}
+ \E_g(F|x)+\var_g(F|x)\le C(rh+B_*h^2).
+ \label{c:variance}
+\end{equation}
+
+\block{Repetition} Center each gap by the exact conditional reference price given its observed start. Conditional innovations are orthogonal. Over independent movies of equal duration, the normalized integrated rainbow exposure weighted by $r_\Delta/r$ lies in $[0,1]$ and has mean $2/9$ in each movie. An independent color assignment stays iid under any independent permutation. Averaging a constant number depending only on $\epsilon$ ensures exposure at least $1/9$ except with probability at most $\epsilon/2$. Choose the cadence constant so the error term in \eqref{c:drift} consumes at most half of this. A threshold proportional to $\rho T$ and Chebyshev's inequality applied to \eqref{c:variance} give the upper bound after rounding to whole gaps. No spatial or temporal concentration within an individual movie was assumed.
+
+\block{A least favorable submodel} One gap costs at least $h$. For rate $\rho$, sharing the common clocks under the hypotheses bounds total variation by $5\rho T/2$, giving the second term. It remains to consider $\rho\le B_*h$. Set $a_\Delta=b_\Delta/B_*$ on the segment $r=z\in[0,\rho]$ and $A_e=\sum_{\Delta\supset e}a_\Delta$. Then $v_e=w_e-zA_e/2\ge w_e/2$ by $h\nu\ll1$. We show the Fisher information in \emph{one net permutation} is at most $C/B_*$ throughout this segment. This is a bound on the score after forgetting the intra-frame path, whose marked jumps would give much more information.
+
+\block{Insertion score} Use an interval of length $h$. For a bounded test $f$ of its net product $P$, differentiating $\E_z f(P)$ gives swap and rotation terms. The former is $\E_z(f S_-)$ with
+\[
+ S_-=-\tfrac12\sum_e A_e(N_e/v_e-h),
+ \qquad \E S_-^2=\tfrac h4\sum_e A_e^2/v_e\le C h\nu/B_* .
+\]
+Here $N_e$ counts residual swaps and $\sum_e A_e=3$. For the positive term on $\Delta$, split the interval at all events touching $\Delta$. Within a gap of length $d$ the inserted rotation commutes with all intervening events. Replace one orientation by a pair of distinct internal swaps in its prescribed order, chosen with weights $v_e v_f/b_\Delta(v)$ over its three representations. Integrate their ordered times over the gap, of area $d^2/2$. Multiplying by $d/2$ for the original one-time integral with equal orientations gives the factor $1/d$. The two-point Poisson insertion formula now gives
+\begin{equation}
+ S_+=\sum_\Delta a_\Delta(U_\Delta-h),\qquad
+ U_\Delta=\sum_{(i,j)\text{ eligible on }\Delta}
+     \frac{1}{b_\Delta(v)\,d_{ij}} .
+ \label{c:mecke}
+\end{equation}
+Eligible pairs are consecutive in the subsequence of events touching $\Delta$, with distinct internal swap edges. The length $d_{ij}$ is the merged gap after removing those two events, from the preceding touching time or 0 to the next touching time or $h$. Thus $\E U_\Delta=h$ and $\partial_z\E_z f=\E_z f(S_-+S_+)$, with a one-sided derivative at zero. This construction avoids differentiating a singular marked rotation likelihood at zero.
+
+\block{Second moment of \eqref{c:mecke}} For disjoint triples, condition on all clocks touching both. Their remaining clocks are independent and all eligible internal swap clocks stay free. The same insertion identity gives conditional means $h$, so the covariance vanishes. For intersecting triples $\Delta,\Delta'$ condition on the total $J$ events touching their union and on their types. The joint rate $\gamma$ is at most $6\Lambda$. Each merged length in a chosen pair dominates three consecutive spacings of the uniform order statistics, including end spacings. For $J\ge2$ the reciprocal second moment of that sum is $J(J-1)/(2h^2)$ by the beta integral, also true at $J=2$. Cauchy's inequality bounds the product of two reciprocals by the same expectation.
+
+If the two selected pairs contain $k=4,3,2$ distinct indices, there are at most $C(J)_k$ possible choices, with $(J)_k$ the falling factorial. Since $\gamma h$ is bounded, $\E[(J)_k J(J-1)]\le C(\gamma h)^k$. With four different indices the admissible type probabilities sum to at most $4b_\Delta(v)b_{\Delta'}(v)/\gamma^4$. With three, a shared swap on $e$ gives the upper bound $C b_\Delta(v)b_{\Delta'}(v)/(\gamma^3 v_e)$ by enumerating the two remaining edges. With two, both triples coincide and the probability is at most $2 b_\Delta(v)/\gamma^2$. Dropping consecutiveness only enlarges these counts. Consequently
+\[
+ \E U_\Delta U_{\Delta'}\le C\left(
+ h^2+h\sum_{e\subset\Delta\cap\Delta'}v_e^{-1}
+ +\frac{\one_{\Delta=\Delta'}}{b_\Delta(v)}\right)
+\]
+on intersecting triples, with the edge sum over common edges. The weighted sum of the first terms is at most $Ch^2\Lambda^2/B_*$ because $\sum_{\Delta\ni i}b_\Delta\le C\Lambda^2$ (sum length-two paths beginning or centered at $i$). The second terms give $Ch\nu/B_*$ and the last terms give $C/B_*$ since $b_\Delta(v)\ge b_\Delta/4$. Conditioning $S_-+S_+$ on the product contracts its second moment. This proves the asserted information bound.
+
+\block{From products to a movie} The square-root likelihood path has speed at most $\sqrt{C/B_*}/2$. Integration gives squared Hellinger distance at most $C\rho^2/B_*$ per gap, with an absolute change of constant for lengths in $[h,2h]$. Split any longer selected gap into such segments and give their independent products to the observer. At most $\lfloor T/h\rfloor$ segments are needed. Conditional affinities multiply as a lower bound, by backward integration with dummy steps after stopping. Thus total variation stays below $1-2\epsilon$ for sufficiently small $T\rho^2/(B_*h)$. The result follows by data processing, even if the observer knows the hard direction.
+\end{proof}
+
+The cadence condition can deteriorate badly when a very weak edge completes a heavy two-edge path. Formula \eqref{c:any} claims no uniform resolving power at an arbitrary fixed cadence. It also gives no algorithm for exact pricing or for the maximum packing. The packing here ensures a bounded change in a statistic even on a hub with many overlapping triangles.

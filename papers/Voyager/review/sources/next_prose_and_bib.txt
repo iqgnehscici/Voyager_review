@@ -1,0 +1,12 @@
+@misc{BernEmp,author={A. Maurer and M. Pontil},title={Empirical {Bernstein} Bounds and Sample Variance Penalization},eprint={0907.3740},archivePrefix={arXiv},year={2009},note={Theorem 4}}
+
+@article{TothRoof,author={G. T{\'o}th and D. Petz},title={Extremal properties of the variance and the quantum {Fisher} information},journal={Phys. Rev. A},year={2013},volume={87},pages={032324},doi={10.1103/PhysRevA.87.032324}}
+
+@misc{YuRoof,author={S. Yu},title={Quantum {Fisher} Information as the Convex Roof of Variance},year={2013},eprint={1302.5311},archivePrefix={arXiv},primaryClass={quant-ph}}
+
+
+flowSM/closure.tex L100  TothRoof YuRoof
+This is one quarter of the symmetric-logarithmic-derivative Fisher information for a unitary orbit. The following ensemble construction uses the variance identity proposed in \cite{TothRoof} and proved in \cite{YuRoof}. We only use the matrix identity for real matrices.
+
+flowSM/ports.tex L67  BernEmp
+The finite design in \ttt{protocol/PORTS_TRIAL.md} followed the exploratory search. Only the simulated sampling checks were prospective. Use two independent arms of $n_s$ releases each. Pair by release index, reusing each endpoint for both directions. For each direction let $U=(x^\top P_t y-y^\top P_t x)^2\in[0,4]$ and let $D_i$ be the alternative minus reference difference. Its range has width eight. With unbiased empirical variance $V$, the one-sided empirical Bernstein radius \cite{BernEmp} is

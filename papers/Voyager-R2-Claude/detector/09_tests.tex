@@ -1,0 +1,199 @@
+
+\pstart
+\section{Coefficient tests, including the misses}
+These numerical tests concern the ideal probability model. The protocols and their digests are in \code{protocol/}. All rows, including controls and failed tests, are in \code{results/tuned/}. Dates refer to internal checks. The computations share analytical ingredients with the predictions.
+
+\lead{T26. Three predictions}
+Use $n=54m^2+am+b$ with $(a,b)=(3,0),(0,0),(3,3),(3,-3)$, $m=1,2,4,\ldots,256$ and $\rho=1,1/2$. Expand each tile in the four free counts using falling factorials. Multiply polynomials after dividing coefficients by the multi-index factorial. Integrate \eqref{alloc} by Newton differences. Through degree five there are $\binom94=126$ coefficients per polynomial including the constant. All signed sums are in $\mathbb Q(\sqrt3)$. A missing factorial in an early version failed a stationarity check. The correction and timing are in \code{checks/T26_log.md}.
+
+The fourth projection and flat controls passed all 16 endpoint checks at $m=256$ within 0.066\% relative error. At the same endpoint the predictions for $n^3\dif P_A[J_1,J_2]$ gave the following result. Each row needs both nonzero coefficients within 2\% and any zero within 0.005.
+\begin{center}
+\small
+\begin{tabular}{@{}lllr@{}}
+\toprule
+Hypothesis & First coefficient & Second coefficient & Passed\\
+\midrule
+H1, initial calculation & $40\sqrt2\,\rho^2/9$ & $0$ & 0/8\\
+H2, first correction & $60A\rho$ & $60A\rho$ & 0/8\\
+H3, cancellation & $40A\rho$ & $0$ & 5/8\\
+\bottomrule
+\end{tabular}
+\end{center}
+All three were recorded before the computed moments. H1 missed the reference cubic and used three times the Stirling coefficient. H2 missed a cancellation under old-row rotations. H3 ignored an additional finite projection of $D_0$ onto the measured fifth moments. In particular $\sqrt n\,\E_\pi[D_0 J_1]\to20\sqrt3$ and the $J_2$ projection has the opposite sign. These follow from the Hermite contraction in D7. Both $(0,0)$ rows and $(3,3)$ at $\rho=1$ missed the H3 tolerance. The fourth shares for $(3,0)$ were $0.59872,0.27187$ at $\rho=1,1/2$, agreeing only with H3 within 0.005. Removing the \emph{exact} fourth projection afterwards gave 8/8 at each of $m=256,320,512$. This diagnosis leaves the original 5/8 on record.
+
+\lead{T29. Exact sampled laws}
+Enumerate the 165, 495 and 1287 nine-category counts of sizes three, four and five. The three-mark laws agree exactly. For $m=1,2,4,16,64,256$, the tuned and $n=54m^2$ sequences and $\rho=1/n,1/2,1$, evaluate signed probabilities before taking square roots at high precision. The 12 distances and six ratios at $m=256$ all met the 2\% target. Maximum relative error was 0.152\%. At $\rho=1/n$ the ratios were $986489.32$ and $5.74463$. Even the improved tuned $H^2$ was only $1.985\times10^{-88}$.
+
+\pstart
+\section{Two sensitivity checks using complete terminal tables}
+\begin{figure}[h]
+\centering
+\includegraphics[width=\linewidth]{../figures/fifth.pdf}
+\caption{Sampling a fifth mark and identifying its contribution. Left, the relative advantage is sensitive to the sequence of integer sizes. Right, the raw fifth moment off tune mixes with the fourth eigenfunction. The dashed curve is the residual prediction. The symbols are calculated, and the segments only connect tested sizes.}\label{fig5}
+\end{figure}
+\lead{T27a. The half split}
+Use $s=1$ and $c=2r$, $r=0,1$ in \eqref{split}. The first cell is kept. Of the other two, $n/2+r$ sites in each stay and $n/2-r$ cross. The data here are \emph{both} full tables. Sum the two multivariate hypergeometric laws that give the new second row conditional on the old table. The first row is unchanged and the third is determined by margins. The calibrated alternatives have $g/w=1/2,1$, which means $\rho=(\sqrt3-1)/2,1$ respectively. Use each multiple of six through 60. At $n=6$ absolute probability error against direct integer routing was below $6\times10^{-16}$ in summed mass. The area contrast is $4\rho r/n$.
+\begin{center}
+\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+$n=60$ & $r=0$ relative error & $r=1$ relative error & $H^2(1)/H^2(0)$\\
+\midrule
+Half substitution & 16.97\% & 0.85\% & 68.34\\
+Pure turns & 8.27\% & 0.89\% & 10.87\\
+\bottomrule
+\end{tabular}
+\end{center}
+Three of four asymptotic values in \eqref{split} passed the 15\% criterion. The equal split at half substitution missed. Both improvements exceeded the specified factor of five.
+
+For $n=6,12,24$ and $L=16,64,256,1024$, draw 4096 likelihood trials per arm, independently for each setting and arm, with base seed 271464. Of 24 paired comparisons the changed detector had lower observed error 23 times and tied once at zero. For example, pure turns at $n=12,L=256$ gave $0.23486$ and $0.01978$ (pointwise 95\% Hoeffding half-width $0.01501$). The entries in \code{launches.csv} include false alarms, power and the first-order limit. No multiplicity guarantee is attached to this descriptive grid.
+
+
+\pstart
+\section{Reallocation near a vanishing fourth mode}
+\begin{figure}[h]
+\centering
+\includegraphics[width=\linewidth]{../figures/moving.pdf}
+\caption{Two assignments and their effect. The left matrices count overlap sites, not observed colors. The right panel uses the complete T27b set with $m=1$, even when outside the rounding rule. The numerator is the sampled distance at B, the denominator the full distance at A. The rates in D3 refer to the large-size family with varying $m$.}
+\end{figure}
+
+\lead{T27b. A versus flat}
+For $m=1$ at $n=6,12,18,24,36,45,51,54,57,60$ compare the full readouts for $M_A$ and $J/3$ under pure turns. The Fourier algorithm sums the signed difference as well as the reference. At $n=57$ the A value is $H^2\approx3.77359\times10^{-13}$ and TV is $4.03720\times10^{-7}$. Flat divided by A gives $4927.83$ in $H^2$ and $80.95$ in TV, above 100 and 10 respectively. The observed $8n^6 H^2=0.10354$ meets the 20\% window only around H3 ($0.10995$, versus $1.05350$ for H1 and $0.19816$ for H2). The fourth response changes sign from negative to positive between 54 and 57.
+
+The central estimate retains atoms with \emph{either} mass over $10^{-18}$, clipping negative numerical remainders to zero. A development version using both masses lost genuine signal at the support boundary. It was corrected after four sizes and before seeing the main size. Both runs are archived. Compare cutoffs $10^{-16},10^{-18},0$ and add half the absolute signed mass discarded at the central cutoff. The combined relative diagnostic in A at 57 is $0.432\%$, below 5\%. It does not bound roundoff. D12 addresses this distinction.
+
+\lead{T33. B versus A}
+Sum over all subsets of each independent tile, multiply the resulting generating polynomials through degree five and route by \eqref{alloc}. Signed numerators are integer pairs in $\mathbb Z[\sqrt3]$. Check normalization, thinning, \eqref{pair} and exact zero for A at two and three. For $m=1,4,16,64,256$ take exact tune and both near-midpoint sequences from D4. At 256, all 24 tests of \eqref{ib} at $k=2,3,4,5$ and $\rho=1/2,1$ pass within $0.411\%$ against $1\%$. All four midpoint \emph{projections} of A agree within $0.187\%$ against $2\%$. We did not sum the full A law for millions of sites.
+
+\pstart
+\section{Two finite checks that require inequalities}
+\lead{A reversal of distance at 123 sites per cell}
+For $P,Q$ on full A use $F=D_0-c$ with $c$ the midpoint of the two expectations. Cauchy--Schwarz applied to $(\sqrt P-\sqrt Q)(\sqrt P+\sqrt Q)$ gives
+\[
+ 8H_A^2\ \ge\ \frac{2|\E_P F-\E_Q F|^2}{\E_P F^2+\E_Q F^2}.
+\]
+Compute the needed moments through degree eight in the four free counts by exact Newton integration, and divide the lower bound by an \emph{upper} bound for $8H_B^2$ from the small-sample law. Bound $\sqrt3$ with integer square roots, enclose both masses at $10^{142}$ scale and bound each square root of their product in the same way. Shown below are rounded ratios of bounds, at pure turns.
+\begin{center}
+\begin{tabular}{@{}rrrrrr@{}}
+\toprule $n$ & $m$ & $k=2$ & $k=3$ & $k=4$ & $k=5$\\
+\midrule
+57&1&0.00108&0.00036&0.00018&0.00011\\
+84&1&1.944&0.648&0.324&0.194\\
+111&1&7.425&2.475&1.238&0.743\\
+123&1&10.968&3.656&1.828&\textbf{1.097}\\
+129&2&5.491&1.830&0.915&0.549\\
+\bottomrule
+\end{tabular}
+\end{center}
+Only values above one prove an ordering. At 123 the full law gives a larger squared distance than even five at B. This finite reversal does not establish a comparison of optimal error at every horizon.
+
+\lead{Testing actual decision error at 57 sites per cell}
+This case was selected after early floating census outputs, before the B sample computation. At $k=2$, $H_B^2\approx2.33260\times10^{-10}$. The uncorrected floating A estimate gives a lower error bound of $0.45664$ at $L=10^{10}$ by \eqref{aff}. Perturbing both floating arms by a hypothetical $10^{-11}$ each in $L^1$ gives $0.18221$ by the Hellinger triangle inequality. Neither comparison is a rigorous estimate of numerical accuracy. We therefore recalculated the full law with integers.
+
+\lead{T34. An outward calculation}
+The two input laws are sums of $n$ independent triples. Round each tile mass down to a multiple of $2^{-54}$ by integer square root, and convolve on the four free counts, rounding down at $2^{-70}$ after every step. Averaging over row and column permutations is exact for the true terminal law by D6. Group unordered row triples, summing over all six permutations of columns with multiplicity. Divide by six and round down to multiples of $1/M$, $M=2^{60}$. The resulting submass is dominated entrywise after symmetrization. Its deficit, charged \emph{once} by positivity, is $92621/M$ for swaps and $3918/M$ for turns.
+
+\pstart
+\subsection{Error in the conditional transform}
+Use the grid of side $l=n+1=58$ on four free counts. For each old row and each frequency, compute the conditional characteristic function of \eqref{alloc} by drawing without replacement. Fill the last destination first, which contributes phase one. For the next destination, at $u$ slots with remaining colors $i,j,u-i-j$, the update is a convex combination with weights $i/u,j/u,1-(i+j)/u$, multiplying each predecessor by the appropriate phase. Continue to the first destination. The two old-row types have destination counts $(23,17,17)$ and $(17,20,20)$.
+
+For the roots use $16\arctan(1/5)-4\arctan(1/239)$ for $\pi$ and 44 alternating terms with the first omitted bound. Round the reduced argument at 128 bits. Taylor expansion through degree 75 has error at most $4^{76}/76!$. Rounding the components at 120 bits gives total component errors below $2^{-119}$. Rounding the phase times each weight to the $1/M$ lattice therefore costs less than $0.501/M$ per component, hence $1/M$ in complex modulus.
+
+For a row the accumulated error is at most $8u/M$ by induction. The old errors average with nonnegative coefficients, the three weight errors cost at most $3(1+8n/M)/M$ and rounding after the sum costs less than $1/M$. The exact factors have modulus at most one. Each triple product with two intermediate roundings costs less than $1400/M$. Sum the three possible choices of the distinguished row using the \emph{integer} group weights, with no rounding per group. After division by $3M$ and the centering phase the error is less than $1600/M$. Copy the centered values by conjugation, exchange of the two equal output rows and permutations of columns. The zero margins turn a frequency $t$ into $t_{ij}-t_{i3}-t_{3j}+t_{33}$ after relabeling. The retained submass has these exact symmetries. At zero frequency use its exact mass.
+
+\lead{Inversion and risk}
+Use four separate normalized transforms, multiplying by roots on the $1/M$ lattice and dividing only after a whole sum. Every approximate input has modulus at most $1+1700/M$. The 58-term signed sums are below $60M^2<2^{127}$ in modulus. The positive tile sums are at most $2^{124}$. All other products fit the same signed 128-bit type. Each inverse axis adds less than $4/M$ per component in complex norm including truncation. A normalized inverse axis has Euclidean norm $l^{-1/2}$ by Parseval. On the $S=1464616$ feasible tables, taking real parts and clamping at zero, the resulting $L^1$ error, in addition to the input deficit, is at most
+\[
+ \frac{\sqrt S}{M}\left(1600+4l^2\sum_{j=0}^3 l^{-j/2}\right).
+\]
+We count $S$ either by enumeration or by the coefficient of $u^n$ in $(1+u+u^2)/(1-u)^5$.
+
+
+\pstart
+\subsection{An outward risk separation using all 1,464,616 tables}
+For the nonnegative, possibly unnormalized numerical masses define
+$\widehat H^2=\frac12\sum_y(\sqrt{\widehat p_y}-\sqrt{\widehat q_y})^2$. Compute an upper bound using integer square roots of the numerators times $2^{140}$, adding one unit to the absolute difference before squaring. For total absolute errors $\delta_P,\delta_Q$ in the two laws, the triangle inequality gives
+\begin{equation}
+ H\le\widehat H+\sqrt{\delta_P/2}+\sqrt{\delta_Q/2}.
+\end{equation}
+At $n=57$ the bounds on the two errors are $1.802\times10^{-11}$ and $1.794\times10^{-11}$. The computed upper bound on $\widehat H^2$ is $3.779\times10^{-13}$. For B at two marks use the direct integer subset law with outward square roots. Substitution in \eqref{aff} uses directed repeated squaring on an $80$-decimal-place grid. All threshold decisions compare integers.
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Pure turns vs swaps & One-release distance & $L=10^{10}$ error\\
+\midrule
+A, entire readout & $H^2<4.371\times10^{-11}$ & $P_e^*>0.1183$\\
+B, two paired marks & $H^2>2.332\times10^{-10}$ & $P_e^*<0.0486$\\
+\bottomrule
+\end{tabular}
+\end{center}
+No decoder of the full A tables meets the ten percent target. An optimal decoder of B does. The separation is deliberately conservative. At $n=6$, comparing the two numerical arms with independent direct counting in $\mathbb Q(\sqrt3)$ gave absolute mass errors summing to less than $9.62\times10^{-16}$ and $5.23\times10^{-16}$. Those small errors were not substituted into the large-size budget.
+
+\lead{Scope of the certificate}
+The computational witness uses a deterministic algorithm and analytic worst-case error propagation. It is not a proof-assistant verification. The program does not depend on vendor transcendental libraries for the threshold decisions. It does depend on exact signed 128-bit arithmetic under the stated bounds, the group identities, the terminal-only model and its independent releases. The additional two B sites refer to \emph{membership of the detectors}, not two preselected carriers. The two sampled carriers are uniformly drawn after the change of readout. The large release budget motivates a separate finite test with different geometry.
+
+
+\pstart
+\section{Finite budgets on just 18 sites}
+\lead{T35. A follow-up question}
+Return to the control in D10 with one unchanged cell. There are six sites per cell. A split $3+3$ or $4+2$ of the remaining cells is fixed before the experiment. For $n=6$ these are exactly $M_A,M_B$ of D2 with $m=1$. We knew the full-readout simulations in D10. We asked whether a reallocation can justify sacrificing a substantial part of the reading even at this small size. The observable now consists of $k$ sampled mark pairs. The sampling is repeated independently in each release.
+
+\lead{One-release probability vectors}
+Convolve the six tile distributions and \eqref{alloc} in $\mathbb Z[\sqrt3]$ with a common denominator. Thin a $j$-mark table $u$ by subtracting a unit from category $i$ with probability $u_i/j$. This gives all 18 sample sizes. At each size check normalization, identical one-mark laws and the first three identical laws at equal split. For $L=1$, comparing the signs of pairs in the radical field permits direct summation of $\min(P,Q)/2$. For the other horizons the following argument bounds the optimal error, without sampling a likelihood tail.
+
+\lead{Two bounds in opposite directions}
+Round both masses of every atom down on a lattice of unit $1/M$ with $M=2^{60}$. This decreases the optimal error by at most $L/2$ times the total deficit across both arms, by telescoping products. Disjoint-support atoms cannot contribute to any product with positive overlap and are discarded after this adjustment. For the remaining pairs $(x,y)$ use likelihood bins $[r_j,r_{j+1})$ containing $y/x$.
+\begin{enumerate}
+\item \textbf{Upper bound.} Hide all information inside each bin, then keep only the sum of bin indices over $L$ repetitions. The resulting risk is at least the true risk of the rounded pair. Repeated squaring computes its two sum histograms. A downward rounding after each square loses mass. With previous mass $a$ and current rounded mass $b$, add $a^2-b$ to twice the previous loss. This bounds the cumulative deficit since all masses are at most one. Add half the two deficits to the rounded overlap error.
+\item \textbf{Lower bound.} Split every pair into points on the two endpoint rays by linear interpolation, conserving both masses. Disclosing the endpoint can only lower the risk. Within a given endpoint the original name carries no information since the conditional law there is the same under either arm. Sum over names first, then round the first-arm masses down. Use \emph{only} these first-arm weights in a convolution and multiply the result by a lower envelope for the product likelihood. Merely merging indices in this experiment could give an upper bound in the wrong direction.
+\end{enumerate}
+
+\pstart
+\subsection{Controlling sums of likelihood indices}
+Set $g_0=1+1/R$. Starting at one, generate the endpoint ratios by multiplying by $g_0$ or $1/g_0$ and rounding down to $160$ fractional bits. For every endpoint used by one draw,
+$(1-2^{-40})g_0^j\le r_j\le g_0^j$.
+Indeed the construction checks fewer than $2^{24}$ steps in either direction with integer numerator at least $2^{70}$ at each step. With summed index $s$,
+\[
+ \min\left(1,\prod_{\ell=1}^L r_{j_\ell}\right)
+ \ge (1-L2^{-40})\min(1,g_0^s).
+\]
+For negative $s$ use the continued downward recurrence as a minorant, even if it rounds to zero. All histogram products are nonnegative and any intermediate unscaled coefficient is at most $2^{120}$. All bounds are compared as rational numbers. Start with $R=32$, refine intervals wider than 0.0005 or crossing 0.1 at $R=128$ and then $512$. Intersect valid enclosures. Since a larger sample can generate a smaller one, the optimal error cannot increase with $k$. Intersect also with the resulting one-sided bounds. We verified this procedure against 60 independently enumerated small products.
+
+
+The full equal-split reference was always carried to $R=512$. A shifted interval meeting the reference was also refined to that cap. Thresholds use non-overlapping enclosures, never comparisons of midpoints. All 360 rows and 16 comparisons with the independent finite-decision simulations are in \code{finite_intervals.csv} and \code{finite_decisions.json}. No previous interval was disjoint from its exact-product counterpart. The maximum certified width on the full grid was $0.002742$ (rounded up). Every requested sample-size decision resolved.
+
+\lead{Two orders of comparison}
+For pure turns the full $3+3$ table and nine marks of $4+2$ have $H^2=0.008933$ and $0.006788$, respectively. Yet with one launch the latter attains the smaller error, 0.46006 instead of 0.47421. This rules out Blackwell dominance in either direction even before taking products. Under a stochastic coarsening, both total variation and Hellinger distance can only decrease. The observed orders of these two distances differ. This conclusion concerns the two selected binary experiments. In any one fixed geometry a larger sample still dominates a smaller one.
+
+\begin{center}
+\includegraphics[width=\linewidth]{../figures/eighteen.pdf}
+\captionof{figure}{The first 18-site comparison was fixed at 64 releases of pure turns. The second used 1,024 releases with half of the swap rate replaced. Points are interval midpoints, vertical bars give the enclosures. Dashes show the original census. Dots mark error 0.1. The lower error wins.}
+\end{center}
+\pstart
+\subsection{What the nine-mark comparison settles}
+\begin{center}\small
+\begin{tabular}{@{}rrccrr@{}}
+\toprule
+$g/w$ & $L$ & Full $3+3$ & Nine of $4+2$ & Beat full & Below .1\\
+\midrule
+1 & 1    &  .47421 & .46006 & 7 & ---\\
+1 & 16   & [.33576,.33577] & [.32206,.32242] & 9 & ---\\
+1 & 64   & [.16480,.16481] & [.17592,.17596] & 10 & 12\\
+1 & 256  & [.01560,.01561] & [.03081,.03110] & 11 & 7\\
+1 & 1024 & $<.000003$ & [.000091,.000095] & 11 & 4\\
+\midrule
+.5 & 1    & .49515 & .48546 & 4 & ---\\
+.5 & 16   & [.47248,.47250] & [.43481,.43489] & 5 & ---\\
+.5 & 64   & [.44254,.44257] & [.37074,.37088] & 5 & ---\\
+.5 & 256  & [.38518,.38523] & [.25443,.25468] & 5 & 17\\
+.5 & 1024 & [.27923,.27931] & [.09315,.09340] & 5 & 9\\
+\bottomrule
+\end{tabular}
+\captionof{table}{Numbers without brackets in the two error columns are rounded. The last two columns give the least number read by $4+2$ to beat the full $3+3$ table or to cross error 0.1. Dashes denote failure even with all 18. Here $g/w=.5$ gives $\rho=(\sqrt3-1)/2$.}
+\end{center}
+\lead{A finite reversal}
+At pure substitution the nine-mark experiment beats the original census at 16 repetitions and loses at 64. Thus even the sign of a real budget comparison can change as the observations accumulate. In the partial case this sample size wins at all five budgets, but the error goal is met only at 1,024. At 256 it would take 17 marks. These conclusions are for known mechanisms and independent releases. They do not address a sample whose identity is retained across all launches, uncertain color registration, or a control that varies its rates.
+
+\lead{Why more data can still help}
+In this construction A irreversibly adds two contributions with cancelling orientations. B preserves a small excess of one orientation. Observing fewer carriers is a cost paid to change the region boundaries. It never helps by itself. Given the full table at B, any of these sampled observations can be generated with a random draw. The next question is the price of that draw as all three cells grow.
+

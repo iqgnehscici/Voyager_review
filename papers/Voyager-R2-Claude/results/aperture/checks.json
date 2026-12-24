@@ -1,0 +1,90 @@
+{
+  "checked": 128,
+  "signs": 64916,
+  "mask_problems": [
+    {
+      "sizes": [
+        2,
+        2
+      ],
+      "masks": 3,
+      "target": "1/32"
+    },
+    {
+      "sizes": [
+        2,
+        1,
+        1,
+        1
+      ],
+      "masks": 25,
+      "target": "12/125"
+    },
+    {
+      "sizes": [
+        3,
+        3
+      ],
+      "masks": 48,
+      "target": "1/108"
+    },
+    {
+      "sizes": [
+        4,
+        3
+      ],
+      "masks": 128,
+      "target": "2/343"
+    },
+    {
+      "sizes": [
+        5,
+        1,
+        1
+      ],
+      "masks": 174,
+      "target": "2/343"
+    },
+    {
+      "sizes": [
+        4,
+        2,
+        2
+      ],
+      "masks": 358,
+      "target": "3/256"
+    },
+    {
+      "sizes": [
+        2,
+        2,
+        2,
+        2
+      ],
+      "masks": 391,
+      "target": "7/256"
+    },
+    {
+      "sizes": [
+        7,
+        1,
+        1
+      ],
+      "masks": 940,
+      "target": "2/27"
+    },
+    {
+      "sizes": [
+        3,
+        2,
+        2,
+        1
+      ],
+      "masks": 452,
+      "target": "27/256"
+    }
+  ],
+  "num_masks": 2519,
+  "adaptive_checks": 144,
+  "gap": "2401/32768"
+}

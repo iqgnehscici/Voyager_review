@@ -1,0 +1,36 @@
+\pstart
+\section{Small exposures and a lower bound on statistical distance}\label{sec:sparse}
+
+\subsection{Integer increments and connected components}
+Write $f_\pm$ for the two $3\times3$ cycle matrices minus $I$ and $p_i$ for the swap matrix that fixes $i$, minus $I$. Every integer table with zero margins is an integer linear combination of these five increments. One proof is to treat the off-diagonal entries as an integer circulation, add sufficiently many two-cycles to remove negative entries, and remove directed cycles one by one. Each diagonal is fixed by conservation. Comparing each of the six off-diagonal cells shows the only relation is
+\[
+ p_0+p_1+p_2=f_++f_- .
+\]
+Use basis $(f_+,f_-,p_0,p_1)$. Write $F=(F_+,F_-)$ for the first coordinates of $K-nI$. They are integer coordinates, not necessarily nonnegative event counts. The remaining two are $r=(K_{00}-K_{22},K_{11}-K_{22})$, so $R=r_0v_0+r_1v_1$. Motions in the first two coordinates will be called clean. They add the same amount to each diagonal. The other coordinates measure defects in this equality.
+
+With $*$ denoting convolution of signed measures on $\Z^4$ and total mass norm $\|\mu\|_1=\sum_y|\mu(y)|$, the table law for small $x$ has an absolutely convergent logarithm
+\begin{equation}\label{eq:log}
+ P_u=\exp_*\left(\sum_{j\ge1} x^j\nu_{j,u}\right),\qquad
+ \sum_{h=0}^2\|\partial_u^h \nu_{j,u}\|_1\le n C^j,\qquad
+ \supp\nu_{j,u}\subset\{\|y\|_1\le Cj\}.
+\end{equation}
+Here $P_u$ has been recentered by $nI$. The statement does not presume that $\nu_{j,u}$ are positive. We give details for uniformity of the convergence radius.
+
+Expand in lists of $j$ labeled attempts, multiply their rates, symmetrize over their chronological order, and divide by $j!$. The Poisson idle factor contributes just $-2nx\delta_0$ to the logarithm. Given a list, draw an edge in the interaction graph $G$ for any two attempts sharing a site. Repetitions of a face are adjacent. The normalized increment law on any sublist factors as a convolution over the connected components of that sublist. This follows because disjoint supports commute, contribute additively and retain independent uniform internal orders.
+
+The logarithm replaces a list moment by its joint cumulant, i.e., the sum over partitions $\pi$ of the convolution of block moments with coefficient $(-1)^{|\pi|-1}(|\pi|-1)!$. Group terms by the refinement $\eta$ into connected components within each block of $\pi$. Allowed mergers of the parts of $\eta$ are partitions into independent sets of $G/\eta$. The new coefficient is the coefficient of $z$ in the chromatic polynomial of that quotient, by counting proper colorings with falling factorials. It vanishes if the quotient is disconnected. Its absolute value is at most the spanning-tree count by edge deletion and contraction, starting with a single vertex. Each quotient tree lifts to a tree of $G$ by fixing one internal tree per block and one lift per selected quotient edge. Marking which edges are internal recovers the partition. Thus the cumulant norm is at most $2^{j-1}$ times the number of spanning trees of $G$.
+
+For each of the $j^{j-2}$ labeled trees at $j\ge2$ choose a root attempt in $12n$ ways, and then each child in at most 26 ways, including both senses. The $j!$ denominator absorbs the tree growth up to a constant to the power $j$. Two derivatives in $u$ cost at most an additional polynomial in $j$ by differentiating individual factors. A word of length $j$ moves at most $3j$ labels. These observations prove \eqref{eq:log} by absolutely convergent coefficient summation, first as a formal logarithm then by exponentiating the series. They also apply to ordinary cumulants of bounded fixed degree by multiplying by polynomials in the displacement.
+
+\subsection{Cancellations in the first two coefficients}
+The leading coefficient is $n(\delta_{f_+}+\delta_{f_-}-2\delta_0)$, independent of $u$. The signed measure $\partial_u\nu_{j,u}$ annihilates every polynomial of total degree at most two. Mass conservation gives the constant. The first two derivatives of the ordinary log characteristic function are the two cumulants already proved identical at every exposure. Expanding in $x$ gives the remaining cancellations term by term.
+
+At order two an additional identity holds. Projecting $\partial_u\nu_{2,u}$ to $r$ gives the \emph{zero measure}. Indeed the shared colors are uniform by translations. Conditional on either kind of overlap the directions $+v_i$ and $-v_i$ each have probability $1/6$. The total overlap mass $2a$ does not change. The remaining terms are at zero and the derivative has total mass zero. In $x^2\nu_{2,u}$ the projected intensity per sign and color is $2a/3$.
+
+\subsection{A statistic for the lower bound}
+Take $Y=(D-\E D)(A-\E A)$, with the same centering in both models. The signed change of its mean is given in \eqref{eq:small}. Any joint cumulant of fixed order at least two involving one linear $R$-coordinate is $O(a)$ by \eqref{eq:log}, because the first coefficient has none. All the others are $O(m)$. Every $R_i$ has mean zero by color symmetry. Expand the moment of two centered $D$ and four $R$ factors. No singleton survives. There can be at most one block containing only $D$ factors. If the four $R$ factors occur in three blocks then each block costs $O(a)$ and $a^3\le ma^2$. Terms containing a separate $\E A$ obey the same estimate. Hence
+\[
+ \E Y^2\le C(1+m)(a+a^2).
+\]
+Since $|\Delta \E Y|\le 2H(P_0,P_u)(\E_0Y^2+\E_uY^2)^{1/2}$ by Cauchy's inequality applied to square roots, $u=1$ gives the lower bound in \eqref{eq:clock}. A similar observable would not be sufficient for an upper bound on \emph{all} statistical decisions.
+

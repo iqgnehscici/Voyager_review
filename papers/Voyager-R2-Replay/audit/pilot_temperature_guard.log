@@ -1,0 +1,30 @@
+pilot 16
+Traceback (most recent call last):
+  File "/LOCAL_USER/Documents/Voyager/Voyager-R2/code/public_ranks.py", line 105, in <module>
+    if __name__=='__main__':run(sys.argv[1])
+                            ^^^^^^^^^^^^^^^^
+  File "/LOCAL_USER/Documents/Voyager/Voyager-R2/code/public_ranks.py", line 89, in run
+    for i,r in enumerate(pool.map(lambda args:one(*args),jobs),1):
+  File "/LOCAL_USER/miniconda3/envs/research/lib/python3.11/concurrent/futures/_base.py", line 619, in result_iterator
+    yield _result_or_cancel(fs.pop())
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/LOCAL_USER/miniconda3/envs/research/lib/python3.11/concurrent/futures/_base.py", line 317, in _result_or_cancel
+    return fut.result(timeout)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/LOCAL_USER/miniconda3/envs/research/lib/python3.11/concurrent/futures/_base.py", line 456, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/LOCAL_USER/miniconda3/envs/research/lib/python3.11/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+  File "/LOCAL_USER/miniconda3/envs/research/lib/python3.11/concurrent/futures/thread.py", line 58, in run
+    result = self.fn(*self.args, **self.kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/LOCAL_USER/Documents/Voyager/Voyager-R2/code/public_ranks.py", line 89, in <lambda>
+    for i,r in enumerate(pool.map(lambda args:one(*args),jobs),1):
+                                              ^^^^^^^^^^
+  File "/LOCAL_USER/Documents/Voyager/Voyager-R2/code/public_ranks.py", line 53, in one
+    check(abs(float(a['metadata']['temperature'])-float('0.'+t))<1.e-6)
+  File "/LOCAL_USER/Documents/Voyager/Voyager-R2/code/glass_io.py", line 14, in check
+    if not condition: raise ValueError("Unexpected schema in numeric input")
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: Unexpected schema in numeric input

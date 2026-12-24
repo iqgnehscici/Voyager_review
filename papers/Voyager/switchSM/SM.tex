@@ -1,0 +1,38 @@
+\documentclass[11pt,a4paper]{article}
+\newcommand{\secmark}{S}
+\newcommand{\headkind}{Supplemental Material}
+\newcommand{\runningtitle}{Where and when to measure particle exchange}
+\input{../shared/layout}
+\newcommand{\mask}{\mathcal B}
+\newcommand{\kl}{\operatorname{KL}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\gen}{\mathcal Q}
+\newcommand{\HH}{\mathsf H}
+\newcommand{\St}{\mathcal S}
+\newcommand{\Uu}{\mathcal U}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\sinc}{\operatorname{sinc}}
+\newcommand{\argmax}{\operatorname*{arg\,max}}
+\begin{document}
+\cover{Supplemental Material}{Where and When to Move a Single Detector\\to Resolve Collective Exchange}{Derivations, short-time protocols and finite error bounds}
+A detector can change the region it reads but sees only one region at any instant. We ask which sets of regions allow it to detect a weak collective component in particle exchange. The unknown swap network is part of the inference problem. Independent of how the sensors are scheduled, the total number of changes, the frame spacing and a response delay limit the attainable error.
+
+\medskip
+\noindent\textbf{Reading guide.} Theorem~\ref{thm:bank} states the main duration result. Sections \ref{sec:signature} and \ref{sec:words} explain why it involves an address for each site. Sections \ref{sec:price}--\ref{sec:feedback} prove both sides. Section \ref{sec:construct} gives less expensive constructions in special regimes. The finite strict comparison in \cref{sec:trimer,sec:relay} concerns a particular triangle of known rates. The other finite tests compare individual policies. The entire supplement uses a classical stochastic exchange model. No measured particle data enter its claims.
+\tableofcontents
+\newpage
+\input{01_setup}
+\input{02_signature}
+\input{03_words}
+\input{04_price}
+\input{04_local}
+\input{05_program}
+\input{06_feedback}
+\input{07_construct}
+\input{08_trimer}
+\input{09_relay}
+\input{10_tests}
+\input{11_limits}
+\bibliographystyle{apsrev4-2}
+\bibliography{../shared/references}
+\end{document}

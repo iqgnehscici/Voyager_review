@@ -1,0 +1,103 @@
+\subsection{A finite example with identical two-particle laws}
+For the numerical illustration choose the \emph{uniform} level law, $w_j=1/M$, $M=r+1$, equal cells of $n$ homes and no neutral sites. The sine argument works without the weight polynomial. The two versions have a different dependence on $r$. For either, $x_0$ contributes only for a common level and opposite signs. Thus
+\[
+ \E\dist^2(x_0,\sg)=\tfrac12 n^2 d_H^2\sum_j w_j^2(b_{j+1}-b_j)^2.
+\]
+At uniform weights the sum equals $\sin^2(\pi/(2M))/(32M)$ for $M\ge2$. This scales as $M^{-3}$, so the uniform example alone cannot prove the square-root boundary. The central mass of Eq.~\eqref{eq:weight} gives the larger order $M^{-2}$.
+
+For the uniform case the first unmatched moment is simple. When $n\ge M$, the probability difference O minus X that $M$ given A labels are all home after Stage I is
+\[
+ (2M)^{-1}\sum_{j=0}^{M-1}(-1)^j(b_j^M-b_{j+1}^M)
+ =(-1)^M2^{1-4M}.
+\]
+The sum reduces to the cosine coefficient of order $M$ on $j\pi/M$ with half weight at the endpoints. Only the highest cosine power contributes. We checked all 1,139 monomials through order $M-1$ for $2\le M\le18$ and that first discrepancy by reduction modulo the cyclotomic polynomial of order $2M$. With the concentrated weights we checked 968 identities for $1\le r\le16$, 80 additional cancellations and a higher nonzero moment at each $r$. In a separate size check we enumerated 451,453 integer shapes for $4\le k\le44$ with at least two cells. The polynomial stress test gave maximum error divided by its analytical bound 0.376 over 53,760 vectors. These finite checks do not prove convergence in a liquid.
+
+For Fig.~\ref{fig:ladder-vertical}, $M=3$ with endpoints $(10,11,13,14)/16$ and Stage I alone. At each level the generating function for the total is the product of two binomial generating functions with parameters $b_j,b_{j+1}$. Conditional on both launches' levels and signs, the two cell differences $x_1,x_2$ are independent differences of binomials. Hence
+\begin{align}
+ \E[D\mid\text{states}]&=\sum_{a=1}^n(2a-1)
+ \left[\Prob(x_1\ge a)\Prob(x_2\le-a)+\Prob(x_1\le-a)\Prob(x_2\ge a)\right],
+\end{align}
+with conditional probabilities. This is a tail sum of a nonnegative integer square. We used binomial convolution with a six-home integer check. At $n=2048$, $\Var(R)/(2n)=24.1796875$, $s_0=1536$ and $\E D=211.022$ versus $4820.350$, giving $\delta=0.137384$ versus $3.138249$. An identical global histogram and identical laws of one- and two-particle trajectories therefore permit distinct lower bounds on the residual covariance. The small $\delta$ by itself cannot prove order. In O the construction supplies order.
+
+\begin{figure}[!ht]
+\includegraphics[width=\linewidth]{../figures/ladder.pdf}
+\caption{\label{fig:ladder-vertical}Information lost when regional names are removed. Draw one of the three rows uniformly. Arrow tails and heads specify the return probabilities of the first and second halves. A double arrow chooses either direction with equal probability. The global distributions coincide. Panels (b,c) use the vertical stage alone, with identical laws of every one- and two-tag trajectory. The connected construction and its growing-order version are proved above.}
+\end{figure}
+
+\begin{figure}[!ht]
+\includegraphics[width=\linewidth]{../figures/envelope.pdf}
+\caption{\label{fig:envelope}How the distribution over levels changes the examples. (a) Weights for $r=8$ compared with uniform mass on the same grid. (b) The dimensionless $r^2\sum_jw_j^2(b_{j+1}-b_j)^2$ for the two respective choices of $M$. (c) Analytical bounds on $\sqrt{\delta}$ for $n=2^{31}$ per half and $d_H=2/3$, using Eq.~\eqref{eq:noise} and the refined cap below. The shaded band is for X and the dashed line bounds O from above. Bounds below 0.8 fall outside the panel. Sizes illustrate an asymptotic argument. These are evaluations of formulas with no simulation or laboratory data.}
+\end{figure}
+
+\lead{A connected finite check}Keep uniform $M=3$ and use both stages at $n=8192$, $t=0.1$. Write $h_i=A_i F_i$, where the independent rung survivors $A_i$ are independent of the horizontal fixed-point field $F$. With $Z^H$ the horizontal permutation, reciprocity gives
+\[
+ |\Cov(F_i,F_j)|\le\sqrt{\Var Z^H_{ij}\Var Z^H_{ji}},\qquad
+ \sum_{j\ne i}|\Cov(F_i,F_j)|\le 1-d_H
+\]
+by Cauchy--Schwarz and the row and column sums. Thus the variance of a cell with probability $p$ is at most $nv(p)$ where
+\[
+ v(p)=d_Hp(1-d_Hp)+p^2(1-d_H).
+\]
+The same absolute row argument on the correlation gives the O cap $1+(7/8)(1-d_H)/[d_H(1-7d_H/8)]$. In X, keep only equal levels with opposite signs. By the reverse triangle inequality conditional on each such pair, with $\bar p=3d_H/4$,
+\[
+ \delta_{\mathrm X}\ge
+ \frac{\sum_{j=0}^{M-1}
+ \big(\sqrt n\,d_H(b_{j+1}-b_j)-\sqrt{2(v(b_j)+v(b_{j+1}))}\big)_+^2}
+ {2M^2\cdot4\bar p(1-\bar p)}.
+\]
+The return probability lies between $0.82693$ and $0.82694$. Sum through 14 jumps, with no wrap possible in those terms, and use a geometric majorant for the Poisson tail and the alternating series bounds for $e^{-0.2}$. Outward rounding the remaining square roots to multiples of $10^{-9}$ gives a feasible cap below $1.663$ for O and a necessary cap above $5.441$ for X. These are certified inequalities. They need not equal optimal caps.
+
+\pstart
+\section{Synchronizing observations and counting releases}\label{sec:sync}
+\subsection{A population statistic that uses the same launch}
+Let the ordered model have correlation cap $\kappa$, and let
+\[
+ A_*=\inf_f\E\norm{Y-f(R)}^2,\qquad R=\sum_bY_b .
+\]
+The functions $f_b$ are nondecreasing, sum to their input and take values in $[0,n_b]$. For each such $f$, the difference $f(R)-f(R')$ is ordered, so $\E D_\Pi\le 2A_*$. In an ordered representation, two conditional mean vectors with equal total coincide. Thus the vector is a function $f$ of its latent total $\tau$. This function is 1-Lipschitz from absolute distance to $\ell^1$, since every coordinate difference has the same sign. Extend by closure and linear interpolation, including endpoints $0$ and $(n_b)_b$. The two terms in
+\[
+ \E\norm{Y-f(R)}^2
+ \le 2\E\norm{Y-f(\tau)}^2+2\E|\tau-R|^2
+\]
+are bounded by $2\kappa I$ each using Eq.~\eqref{eq:cap} for the partition and the total. Hence
+\begin{equation}
+ \E D_\Pi\le2A_*\le 8\kappa I.
+\end{equation}
+Expanding the objective requires $\E\norm{Y}^2$ (one- and two-particle statistics), the total histogram, and $\E[Y_b\ind_{\{R=j\}}]$. The last term can be accessed by one random marked identity synchronized to the total, sampling the different initial cells with known weights. This channel, together with separate pair statistics, suffices to rule out the divergent ambiguity. A finite noisy data set can still be inadequate. This is different from knowing the total and separately tracking the selected particles.
+
+\subsection{Composite release cost for uniform levels}\label{sec:collisions}
+This subsection concerns the uniform levels and equal cells only. It addresses how many independent preparations distinguish a specified X from a class of ordered descriptions. The construction uses a coincidence argument familiar from sparse testing \cite{paninski}. A release is a new draw of the launch conditions. A longer record on one launch does not buy another release.
+
+Include every fixed table $f:\{0,\ldots,M-1\}\to\{-1,1\}$ as an ordered null $O_f$ with $\sigma=f(j)$. Assume each launch draws its own level independently. Take size and miss tolerances $\alpha,\beta$ with $\alpha+\beta<1$. Draw independent fair signs \emph{once} for the entire null table. Until a repeated level, this prior mixture and X admit identical full-path draws. Hence for $N$ launches their total variation is at most $\binom N2/M$. A level-$\alpha$ test valid for every table has power at most $\alpha+\binom N2/M$ under X. This requires $N=\Omega(\sqrt M)$ even with the complete paths, absent access to the table or the ability to set the level. For a known alternating table, even a single observed level and orientation would instead give total variation $1/2$.
+
+For an upper bound, test all ordered laws with cap $\kappa\ge16/(5d_H)$ against this X. Call a level central if $\pi/4\le\theta_j\le3\pi/4$ so at least $M/3$ levels qualify. A pair with the same central level and opposite signs has mean difference of distance at least $gn$ from order, $g=d_H/(4\sqrt2 M)$. Reject if any pair has $D\ge (gn/2)^2$. Under order, $\E D\le\kappa n$, so size is bounded by $4\binom N2\kappa/(g^2n)$. Under X the number $U$ of favorable pairs has
+\[
+ \E U\ge\binom N2/(6M),\quad
+ \Var U\le \E U+6\binom N3/(4M^2).
+\]
+Disjoint pairs are independent and two pairs with a shared index both qualify with probability at most $1/(4M^2)$. Thus $\Prob(U=0)=O(M/N^2+1/N)$. Select the first favorable pair using only latent states for this proof. Each cell of size $n$ has conditional variance at most $n$ by the swap allowance and $R+2c\le k$ restricted to that cell. The two launches together have total noise power at most $4n$. The selected pair misses with probability at most $16/(g^2n)$ by Markov. Therefore $N$ of order $\sqrt M$ suffices for $n\ge C_{\alpha,\beta,t}\kappa M^3$ with sufficiently large constants. This is a sufficient site budget against this particular alternative. It is separate from the liquid test, which uses products on disjoint pairs.
+
+\subsection{Sparse tags read alongside the total}
+At the end of Stage I observe $R$ and the self indicators of $s$ prespecified homes in each half, $1\le s\le n$. Retain uniform levels and known endpoints, and compare just the unknown fixed table family with X. For fixed tolerances as above and $n\ge C M^2\log(2M)$,
+\begin{equation}
+ N_*\asymp\sqrt{M}\max\{1,M^2/s\}.
+ \label{eq:sparse}
+\end{equation}
+The rate is for this uniform experiment alone. The weights in Theorem~\ref{thm:threshold} would change the level collision frequencies.
+
+\lead{Necessity}Reveal the level. Once the observed indicators are subtracted, the leftover total is independent of them conditional on level and sign and its law is sign-invariant. Let $P_\pm$ denote the laws of the $2s$ indicators at a given level, $P=(P_++P_-)/2$, and $\xi=(P_+-P_-)/(P_++P_-)$ on the support. Then $dP_\sigma/dP=1+\sigma\xi$, $\E_P\xi=0$ and
+\[
+ \nu_j=\E_P\xi^2\le\min(1,Cs/M^2).
+\]
+Indeed $(a-b)^2/[2(a+b)]\le(\sqrt a-\sqrt b)^2$. Square-root affinity multiplies over independent draws and all success probabilities stay in $[5/8,7/8]$ with gap $O(1/M)$. For the null prior used above, two independent random tables $f,f'$ give
+\begin{align}
+ 1+\chi^2(\text{mixture}\Vert \mathrm X^{\otimes N})
+ &=\E_{f,f'}\left(1+\frac1M\sum_j f_j f'_j\nu_j\right)^N\notag\\
+ &\le\prod_j\cosh(N\nu_j/M)
+ \le \exp[N^2\max_j\nu_j^2/(2M)] .
+\end{align}
+Total variation is bounded by half the square root of this divergence, proving necessity.
+
+\lead{Sufficiency}Classify central levels by the nearest midpoint to $R/(2n)$ and mark noncentral ones inactive. Consecutive midpoints adjoining the central half are separated by at least $c/M$. Hoeffding and a union bound give at most $2N\exp(-cn/M^2)$ chance of any error relevant to classification. Compare the statistic below with the version using the true levels. No independence between $R$ and the tags is needed for this comparison.
+
+For an active launch let $B$ be the second observed half mean minus the first, divided by $b_{j+1}-b_j$. Conditional on the level its mean is $f_j$ under the fixed table and 0 under X. Its second moment is bounded by $C V_0$ with $V_0=1+M^2/s$. Sum $B_iB_l$ over pairs at equal central level. Its expectation under each fixed table is $\binom N2|\mathrm{central}|/M^2$ and under X is zero. Repeated terms contribute $O(N^2 V_0^2/M)$ to the variance. Pairs with one common launch require a triple collision and two separate first moments bounded by one, contributing $O(N^3 V_0/M^2)$. The remaining terms are independent. Thresholding at half the null mean and using Chebyshev gives both error targets for $N=C'\sqrt M V_0$ rounded up. A sufficient constant in the condition on $n$ makes the classification error small even for $s=1$. The calculation is analytical. No sparse molecular imaging device is assumed.

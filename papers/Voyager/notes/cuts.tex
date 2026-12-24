@@ -1,0 +1,43 @@
+\section{Bounds on a whole sequence of coarse views}
+Now take any finite-dimensional ordered pair $0\preceq H\preceq A$. This includes a conductance reduction, and separately the pair of comparison operators for the collective particle mechanism. Let $P_0=I\succeq P_1\succeq\cdots\succeq P_m=0$ be nested orthogonal projections. Set $D_i=P_{i-1}-P_i$. Empty spaces can be dropped. For $S=e^{-tA/3}$ put
+\[
+ x_i=\tr D_i(e^{-tH}-e^{-tA}),\qquad
+ c_{ij}=\|D_i S D_j\|_F^2\quad(i\ne j).
+\]
+Here a negative $x_i$ means the measured excess rises after losing band $i$. A comparison unit counts one direction of variance. No denominator proportional to the number of pairs is hidden in $x_i$.
+\begin{proposition}
+Every set $J$ of bands obeys
+\begin{equation}\label{eq:cut}
+ -\sum_{i\in J}x_i\ \le\ 2\sum_{i\in J,\ j\notin J} c_{ij}.
+\end{equation}
+In particular the sum of all upward steps is bounded by twice the largest cut, hence by $2\sum_{i<j} c_{ij}$. These constraints are equivalent to the existence of $p_i\ge0$ and antisymmetric $j_{ik}$ with $|j_{ik}|\le 2c_{ik}$ and $x_i=p_i+\sum_k j_{ik}$.
+\end{proposition}
+\begin{proof}
+The fixed-lag bound of the spatial supplement, S23, holds for any orthogonal projection $D$:
+\[
+ \tr D(e^{-tA}-e^{-tH})\le2\|(I-D)SD\|_F^2.
+\]
+For clarity, diagonalize the compression of $S$ to $D$. In each unit eigenvector let $\xi$ have the scalar spectral law of $tA$ and choose $e^{-a/3}=\E e^{-\xi/3}$. The comparison function $r_a(x)=e^{-a}[-1-a+(a+2)^2/(x+2)]$ is operator decreasing. The two scalar inequalities $0\le e^{-x}-r_a(x)\le2(e^{-x/3}-e^{-a/3})^2$ for $a,x\ge0$ are proved by positive-series estimates in S23. Apply inverse order to $r_a$, then sum twice the spectral variances. This yields the displayed bound. Take $D=\sum_{i\in J}D_i$ and use orthogonality at both ends to obtain \eqref{eq:cut}. The upper bound on the total upward steps takes $J$ to be all negative bands.
+
+For the equivalence put a source of capacity $[x_i]_+$ at each node and sink demand $[-x_i]_+$, and connect each pair in both directions at capacity $2c_{ij}$. The cut inequalities are exactly those ensuring saturation of all demands by the max-flow min-cut theorem. Cancel opposing flows. Unused positive supply gives $p_i$. Conversely sum the representation over $J$. No uniqueness of currents or physical motion between scales is implied.
+\end{proof}
+
+Aggregating bands sums capacities across boundaries, cancels internal currents and sums the $p_i$. Thus the feasibility condition survives further coarse graining. If $D_1=I-P_1$ is hidden, all other $c_{ij}$ use only $P_1SP_1$, and
+\[
+ c_{i1}=\tr D_i[P_1 S^2P_1-(P_1SP_1)^2]
+\]
+uses one more frame. Test just the visible subsets, equivalent to an unrestricted supply at the hidden band. This condition concerns consistency with the bound. By itself it does not construct a microscopic network. For the exterior-square application the two compressions are obtained from one-particle transitions at $t/3$ and $2t/3$. A loss at one scale can require compensating responses at several other scales.
+
+\block{Best linear coefficient with an earlier frame}
+For $0<q<1/2$ the exact rank-one coefficient, over the whole ordered matrix class, in the bound
+$D(1)\le C_q\var_\mu(e^{-q x})$ is
+\[
+ C_q=\sup_{x,a>0,\ x\ne a}
+ \frac{g_a(x)}{(e^{-qx}-e^{-qa})^2}.
+\]
+Match $e^{-qa}=\int e^{-qx}\dt\mu$ in \eqref{eq:chord} for the upper bound, allowing the endpoint $x=0$ by continuity. Finiteness follows from the general linear bound in S23 (or the elementary majorant there). For sharpness use $\mu=(1-\delta)\delta_a+\delta\delta_x$, writing $\delta_y$ for point mass. Its optimizing parameter tends to $a$ by the unique root in Theorem~\ref{th:chord}. Since $g\ge0$, \eqref{eq:chord} is at least $\delta(g_a(x)+o(1))$. Divide by the exact two-atom variance $\delta(1-\delta)(e^{-qx}-e^{-qa})^2$. The path realization transfers this sharpness to unrestricted reversible real profiles. For the ordered class the same constant works for all ranks after summing in a compression eigenbasis. Restricted hard features or elementary turns need not achieve it.
+
+\block{What the numerical checks did and did not show}
+The primary design in \ttt{protocol/PATH.md} used cycle backbones with four contiguous modules, extra-edge probabilities .6 within and .06 across, independent log-uniform weights from $.01$ to 100 and independent uniform fractional reductions. Both operators used the original mean exit as their unit. The script \ttt{band_checks.py} used 64 graphs per size $8,16,32$, three times $.1,1,10$ and two dyadic orders. Across 1,152 cases, 20,352 nonempty sets had nonnegative cut slack within $10^{-9}$. The maximum hidden-capacity and aggregation errors were below $2.6\,10^{-14}$ and $1.8\,10^{-15}$, respectively. There was \emph{no} individual negative band exceeding $10^{-10}$ in magnitude. The additional 24 designed four-site double-precision checks also produced no resolved reversal. Tiny signs near $10^{-31}$ are uninformative. Zero routing error on such tests barely probes demand saturation.
+
+The three-site test of Sec.~\ref{sec:hard} was added afterwards. It was motivated by these failures and by an exploratory inspection for $1\le M\le 2$. We fixed the subsequent table in \ttt{protocol/HARD_STAR.md} before its numerical evaluation. In \ttt{hard_star.csv}, $M=2,10,100$ give positive crossing times $1.520692,1.008504,.931955$. For $M=100$ the drop at $t=1.5$ is $.01499172$, the total trace change in the opposite direction is $.12824241$ and the relevant cut capacity is $.08314146$. Center, reflected and uniform comparisons at four delays each gave 36 checks. The maximum error between a dense exponential and a high-precision two-rate expression was $8.5\,10^{-15}$. All cuts had positive slack. The interventions with reflected and uniformly rescaled rates had no reversal. See also \ttt{band_incompatible.csv} for the four-site incompatible profile test in Sec.~N2.

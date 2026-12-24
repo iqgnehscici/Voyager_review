@@ -1,0 +1,43 @@
+\clearpage
+\section{Can the difficult signals be realized at useful strength?}\label{sec:weak}
+The bounds in \cref{sec:commonhost} allow very weak responses. We separately measured the cost of realizing a precursor of the construction. This is a deterministic stress test of conditioning and shared-graph calibration. It was specified in \texttt{SCALES.md} before the arbitrary-center proof. We give the exact differences so that a small value in a numerical table is not read as evidence of a tight asymptote for the final family.
+
+\block{Protocol}
+Use $r$ equally spaced poles $a_j$ from 2 to 3 inclusive. For the phase of \cref{sec:pulse}, keep every $z\in[1,2]$ satisfying $\theta(z)=(k+1/2)\pi$. In a single octave take
+\[
+ G(x)=\frac{\cos\theta(x)}{x-z}.
+\]
+The numerator vanishes at $z$. Evaluate the quotient by subtracting the phases analytically, using the arctangent subtraction identity and the cardinal sine. Use private leaves and the normalized signed residues of this $G$ in \cref{sec:commonhost}. Omit $J$ and add internal bond weight 1 to $I$ in the single-band version, so $P_I$ starts at $s+4$. In four octaves use scales $1,2,4,8$, add $J$ with $D=256$ and multiply $G$ by $x/(x+4)$. The logged control uses $x/[(x+2)(x+3)]$ and one center $z=1$ per scale. These choices differ from the additional pole at 5 and the freely chosen centers of \cref{eq:poles}.
+
+At $s_i=d_i z_i$ let $M_i$ be the value of \cref{eq:rankone} at $g_{\max}=1/(4N)$, and set $\eps_c=\min_i M_i/2$. With $w_i=\eps_c/M_i$ and $r_i=\langle u_i,R_A(s_i)u_i\rangle$, the choice
+\[
+ g_i=\frac{w_i g_{\max}}{1-6g_{\max}r_i(1-w_i)}
+\]
+makes all center heights equal to $\eps_c$. Compute ratios after canceling the square of the residue norm analytically and store heights on the log scale. Probe 241 geometric rates from $10^{-2}$ to $10^2$ and the exact design centers. The last column of \cref{tab:scales} is the largest sum of the normalized nonnegative responses over this scan. It is a lower bound on a continuous supremum. The larger cosine meshes are reported separately in \texttt{scale\_audit.csv}.
+
+\begin{table}[ht]
+\centering
+\caption{Engineered signals on a common tracer network within each row. The count is the number of alternatives. Center levels rapidly become impractical.}\label{tab:scales}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Profile & $r$ & $N$ & Count & $\log_{10}\eps_c$ & Max.\ sum\\\midrule
+Single & 4 & 12 & 1 & $-17.20$ & 1.154\\
+Single & 16 & 36 & 1 & $-59.55$ & 1.015\\
+Single & 32 & 200 & 3 & $-118.15$ & 1.011\\
+Single & 128 & 3614 & 14 & $-456.06$ & 1.003\\
+Four octaves & 6 & 68 & 4 & $-35.34$ & 1.454\\
+Four octaves & 32 & 820 & 12 & $-128.83$ & 1.086\\
+Four octaves & 64 & 3700 & 28 & $-242.33$ & 1.357\\
+Logged control & 2 & 28 & 4 & $-19.71$ & 4.214\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\block{Interpretation}
+All 17 configurations, including single-band $r=6,8,10,24,48,64,96$ and four-band $r=10,16$, are retained. For $r\le16$ the one-band design has a single center. It cannot demonstrate a search penalty. Even the strongest entry in the first row is only about $1.27\,10^{-17}$ before the factor two reduction. These graphs show that shape and detectability are separate requirements. They give no practical sample-size recommendation for a material.
+
+\block{Numerical audit}
+The first wide-band residue calculation failed its precision check. In evaluating a residue at a negative pole the numerator must retain its sign, the additional factor $-a_j/(4-a_j)$, and the separate residue at $-4$. The real product formula in \texttt{highscale.py} also avoids a nonfinite interval computation and the initial singular solve. The final residue sums at $.125,.75,1.5,5$ agree with the direct quotient at relative error below $10^{-45}$ in multiprecision. These small algebraic errors do not justify resolving a change by subtracting two ordinary floating-point probabilities.
+The binary64 audit \texttt{scale\_condition.csv} has maximum absolute error below $2.45\,10^{-12}$ for the probability check, yet a relative signal error exceeding $10^{26}$. For $r\le10$ we therefore recomputed the input-to-output solve at 135 decimal digits in ball arithmetic, including center isolation and off-center $s=.75$. For $N\le64$ we also formed the full ordered-pair generator of each mechanism and solved for every destination, separately from \cref{eq:rankone}. Across these checks the maximum relative discrepancies were $4.21\,10^{-15}$ for the transfer and $4.31\,10^{-18}$ for the signal. The latter comparison uses a well-conditioned diagonal from the numerical resolvent. The high-precision calculation checks the modeled coefficients. Rounding physical couplings could destroy the cancellation.
+
+The file \texttt{scale\_logged.csv} retains the failed double-precision subtraction as a diagnostic only. Use \texttt{logged\_precision.csv} for deterministic ages. Independently diagonalizing the active odd--even and odd--odd wedge sectors ($3\cdot14+\binom{14}{2}=133$ dimensions) at 58 digits, with 221 times per alternative, gave maximum relative error $2.25\,10^{-15}$ on reintegrating the spectral representation at its center. The largest sampled ratio of absolute fixed-age signal to $\eps_c\min((dt)^2,1/(dt))$ was 20.93 rounded up. The transient can be substantially larger than its mean. The numerical scan is not a proof of a uniform envelope.

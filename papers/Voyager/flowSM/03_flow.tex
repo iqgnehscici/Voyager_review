@@ -1,0 +1,71 @@
+\section{Three different operations on resolution}\label{c:flow}
+\subsection{Merging cells on an individual movie}
+Put $w(P)_{ij}=P_{ij}-P_{ji}$ in oriented pair coordinates. It has zero divergence, i.e.\ zero row sums in skew matrix form. It is a flow on the complete graph of possible \emph{endpoint} pairs. Two sites need not share a jump edge to be linked by a displacement over a lag. The incidence decomposition separates potential differences $\one\wedge x$ from $\wedge^2\one^\perp$. Given any specified set of filled triangles, the latter space splits further into the span of their boundaries and its orthogonal complement, the harmonic part on that complex \cite{Jiang}. Only the boundaries of feasible triples occur in $C$. But $A$ can transport amplitude out of that span. There is no claim of protected topological memory. For instance changing one rate in an otherwise unchanged complex may restore a previously invisible signal.
+
+Using the normalized exterior product $J_B=\wedge^2 B$ gives $\mathcal C_B=\|J_B^\top w(P)\|^2$. If $B_c=B_f U$ is a nested coarsening, the entries of $U$ are $\sqrt{|B_a|/|B_C|}$ for fine cells $a$ contained in coarse cell $C$ and zero otherwise. Hence $U^\top U=I$. For the orthogonal complement $U_\perp$ and $A_f=F_f-F_f^\top$,
+\begin{equation}
+ \mathcal C_f-\mathcal C_c
+ =\|U_\perp^\top A_f U\|_F^2+\tfrac12\|U_\perp^\top A_f U_\perp\|_F^2\ge0 .
+\end{equation}
+Likewise $\mathcal S_K-\mathcal C_B=\|KP(I-K)\|_F^2$. A pathwise statement orders each model separately. It does not order their difference.
+
+\subsection{Merging the color palette}
+For any table $D$ with coincident row and column totals, set $U(D)=\|D-D^\top\|_F^2/2$. Choose a random map from its $q$ labels into $l\ge3$ new labels, independently of $D$, exchangeable in the old labels. Denote the one-hot matrix by $Z$ and by $p$ the probability that three specified old labels separate. Then
+\begin{equation}
+ \E[U(Z^\top D Z)\mid D]=p\,U(D).
+ \label{c:mart}
+\end{equation}
+To check this, expand the new skew table in wedges of the one-hot vectors. The cross products on disjoint edges average to zero by exchangeability. On a single edge the expected squared norm is the probability $p_2$ of different marks. On two edges from a common tail the mean inner product is $p_2-p$. The zero row sums reduce the incident edge products exactly as in \cref{c:paint}. The remaining coefficient is $p$. In particular an independent uniform map has $p=p_l$. A uniform balanced merger when $l\mid q$ has
+\[
+ p=\frac{(q-q/l)(q-2q/l)}{(q-1)(q-2)}=p_l/p_q .
+\]
+Thus $U(D_q)/p_q$ is a martingale under successive independent balanced \emph{mergers} with the history of old tables and maps available. For bounded stopping in this direction the expectation is preserved, while the variance cannot fall. Reversing the operation need not yield a martingale. On a moving triangle all three colors may emerge from an apparently reciprocal coarse record under a refinement. Stopping at first nonzero imbalance certifies a long cycle for a fine permutation but biases an estimate of its size.
+
+For unequal spatial cells, $F_B$ fixes the vector of square roots of the cell sizes on both sides. It need not have equal row and column sums separately by cell. To estimate $\mathcal C_B$ by painting cells, compress $F_B$ with independent uniform one-hot colors $Z$ after centering their rows, $Z_0=Z-\one\one^\top/l$. Orthogonality of wedges on distinct edges then gives $\E U(Z_0^\top F_B Z_0)=p_l\mathcal C_B$. Computing this quantity from color-only counts requires the appropriate origin normalization. In particular, one common color on cells of different sizes does not itself transmit their separate weights. For equal sizes $m$ centering does not change the skew term and the unscaled table requires division by $m^2p_l$.
+
+\subsection{Eliminating fine dynamics}
+Draw an independent lag of density $s e^{-su}$ on $u>0$. The response is the expectation of the difference of the two variances at each lag. Pooling random lags before taking the variances would add a between-lag term, which cancels here because the two mean curves agree. Write
+\begin{equation}
+ R_F(s)=(sI+F)^{-1},\quad W_s=s(R_H(s)-R_A(s)),\quad
+ \Delta_B(s)=\tr(\Pi_B W_s)/N .
+\end{equation}
+Since $0\preceq H\preceq A$ we have $0\preceq W_s\preceq I$. For a chain of nested cells the loss in the excess is
+\begin{equation}
+ N(\Delta_f-\Delta_c)=\tr[(\Pi_f-\Pi_c)W_s]
+ =\|(\Pi_f-\Pi_c)W_s^{1/2}\|_F^2.
+ \label{c:loss}
+\end{equation}
+Losses add exactly over successive scales. The constant leg $\one\wedge x$ is common, hence at most two cells give zero. On a fixed partition $\Delta_B=0$ precisely when $C^{1/2}R_A(s)J_B=0$. Indeed
+\[
+ R_H-R_A=R_A C R_A+R_A C R_H C R_A ,
+\]
+a sum of positive operators. These equalities concern the normalized response. The same rule need not hold for counting every return with unit weight on nonuniform cells.
+
+As in projection methods \cite{Mori}, the appropriate dynamical description of a retained subspace generally includes a memory kernel. Let $J=J_B$ and let $Q$ complete it to an orthogonal matrix. For either positive generator $F$,
+\begin{align}
+ {\cal F}_J(s)&=(J^\top R_F(s)J)^{-1}-sI\nonumber\\
+ &=J^\top FJ-J^\top FQ(sI+Q^\top FQ)^{-1}Q^\top FJ .
+ \label{c:schur}
+\end{align}
+This is Schur elimination, related to Kron reduction \cite{Kron}. To see the temporal meaning, evolve $\dot x=-Fx$ with $Q^\top x(0)=0$. The retained state $z=J^\top x$ obeys
+\[
+ \dot z(u)=-J^\top FJ z(u)
+  +\int_0^u J^\top FQ e^{-(u-v)Q^\top FQ} Q^\top FJ z(v)\,\dt v .
+\]
+The transform of this memory term is the subtracted term in \cref{c:schur}. Its derivative implies
+$\partial_s{\cal F}_J=J^\top FQ(sI+Q^\top FQ)^{-2}Q^\top FJ\succeq0$. A constant generator at every frequency exists precisely when $Q^\top FJ=0$. Even then it need not be a microscopic permutation generator.
+
+For a second isometry $Z$ within the retained coordinates, $(\mathcal F_J)_Z(s)=\mathcal F_{JZ}(s)$, by substitution into the inverse in \cref{c:schur}. Also $G_\tau=(I+\tau F)^{-1}$ obeys $G_{b\tau}=G_\tau[bI+(1-b)G_\tau]^{-1}$ for $b>0$. Time dilations compose by multiplication on the full system. The exact coarse map acts on the entire response function of frequency. Simply applying the latter scalar rational map to one compressed matrix at one frequency can fail. For $F=\diag(1,3)$ and $J=(1,1)^\top/\sqrt2$, $\tau=1$ gives $3/8$. At $b=2$ the exact compression is $5/21$ while mapping $3/8$ gives $3/13$. This two-mode example illustrates the algebra and makes no claim of a microscopic two-site realization.
+
+These maps give an exact composition law for elimination and a nonnegative loss at exponential lags. They specify a renormalization of a response with hidden dynamical variables. A Wilson fixed point, spatial self-similarity, a flow on just a list of edge weights, and a single dynamic exponent have not been inferred.
+
+\subsection{The excess of a general skew current can change sign}
+Let $W=\Delta\E[\wedge^2 P]$ for an arbitrary common lag law and define $D_{ij,kl}=\Delta\E[w(P)_{ij}w(P)_{kl}]$. With oriented subscripts, cancellation on symmetric pairs gives $\Delta\E[P_{ij}P_{kl}]=W_{ik,jl}/2$. The lag distribution is reversible. Expansion gives
+\begin{equation}
+ D_{ij,kl}=W_{ik,jl}-W_{il,jk},\qquad \Omega_{ijkl}=D_{ij,kl}-W_{ij,kl}.
+\end{equation}
+The last array is alternating in all four indices by pair symmetry and antisymmetry within a pair. It kills a decomposable probe $z=x\wedge y$ in the quadratic form, since two vectors then occur twice. It lies in $\wedge^4\one^\perp$ and vanishes for $N\le4$. For a general skew probe $D$ need not be positive even if $W\succeq0$. Take edge weights $(3,2,5,6,5,6,1,1,2,5)$ in lexicographic order on five sites, $g_{012}=1$, $s=1$. For the vector
+\[
+ (2729,3470,-3904,-2295,715,4881,-2866,-965,5149,12)
+\]
+the exact Rayleigh quotients for $D,W$ have common denominator $12205016887712484034100$ and numerators $-907402898568811511$ and $42682320409$. The calculation in \ttt{flux.py} uses both permutation laws and rational resolvents. This is why the positivity statement is given for spatial apertures and for specified decomposable currents.

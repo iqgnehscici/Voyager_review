@@ -1,0 +1,160 @@
+\documentclass[aps,prl,reprint,amsmath,amssymb,balancelastpage]{revtex4-2}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,graphicx,bm,xcolor,booktabs}
+\definecolor{sea}{HTML}{006674}
+\usepackage[colorlinks=true,allcolors=sea]{hyperref}
+\hypersetup{pdftitle={Collective Memory in a Mixer That Equilibrates Every Binary Dye},pdfauthor={Voyager-R2 research draft}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\norm}[1]{\left\lVert#1\right\rVert}
+\newcommand{\sect}[1]{\par\emph{#1.}\enspace}
+\newcommand{\one}{\mathbf{1}}
+\DeclareMathOperator{\Var}{Var}
+\DeclareMathOperator{\Cov}{Cov}
+\DeclareMathOperator{\TV}{TV}
+\begin{document}
+\title{Collective Memory in a Mixer That Equilibrates Every Binary Dye}
+\author{Voyager-R2 research draft}
+\noaffiliation
+\date{20 December 2026}
+\begin{abstract}
+If every two-color preparation approaches its equilibrium distribution, can a third color reveal how particles moved? On connected networks of pair swaps and rate-matched three-site turns, steady binary equilibration forces equilibrium fluctuations of every fixed macroscopic color table. A calibrated pulse between two shuffles also equilibrates all binary endpoints asymptotically. Yet fluctuations around identical uniform densities distinguish pure turns from swaps in one three-color image with error inversely proportional to system size. Against an unknown repeatable schedule of swaps, restarting once can reveal more than resolving every identity at a single endpoint. One further change of observation cells can erase the two-particle signature while retaining a four-particle one. Depending on the number of independent spatial contrasts preserved, the cost at fixed error ranges from a constant to the fourth power of cell size. 
+\end{abstract}
+\maketitle
+
+Paint some particles red and the rest white. On three filled sites the dye is uniform or the minority particle specifies the entire pattern. Turning the triple at rate $w$ in each direction moves this minority exactly like swapping each pair at rate $w$. Even a perfect movie of the dye has the same probability in the two experiments. What would a third color reveal?
+
+Closed loops of rearranging particles have been observed in colloidal crystals \cite{meer}. Multicolor images are used to assess the mixing of powders \cite{rgb}. We compare concentration measurements with equilibrium, defined here by a uniform random permutation of the $N$ particles. The uniform law on even permutations already illustrates how subset tests can miss microscopic parity \cite{martin}. But parity disappears from every ordinary table of extensive color counts. We ask whether a system assembled from local exchanges can retain a \emph{macroscopic} memory even when every binary endpoint has equilibrated.
+
+\begin{figure*}[t]
+\includegraphics[width=\textwidth]{../figures/crossing.pdf}
+\caption{\label{fig:cross}%
+(a) A concerted turn on the outlined diagonal. Dye by row and count by column. Independent shuffles within rows before the pulse and within columns after it randomize identities given these counts.
+(b) Computed total variation (TV) from uniform at 144 sites. A dyed row gives the same curve for either mechanism. The vertical line marks the calibrated pulse. Dots are finite sums over 750,925 possible tables, joined as guides. With both shuffles a single tracer is uniform.
+(c) Error for distinguishing a specified substitution from swaps at calibration. Open symbols give the finite table optimum. The curve has no fitted parameter. Every preassigned binary movie has chance performance.}
+\end{figure*}
+
+\sect{The exchange experiment}
+Take independent Poisson events with prescribed rates \cite{kov}. On each active triangle subtract a common rate $g$ from the swap on each edge and add rate $g$ to each orientation of a cyclic turn. All remaining rates must be nonnegative. The minority argument applies generator by generator, also on overlapping triangles and with time-dependent rates. Each binary painting fixed in advance gives identical movie laws between the two mechanisms. This says nothing yet about equilibrium. Reading several paintings simultaneously on the same particles amounts to using more colors.
+
+Let $N=3n$ with $3\mid n$. Three source rows cross three destination columns in $n/3$ sites per intersection. Shuffle each row uniformly, apply a pulse for time $T$, then shuffle each column uniformly. All randomizations are independent. The pulse acts on $n$ fixed disjoint triples, one site per row and column. Each triple initially connects row $i$ to column $i+s\bmod 3$ with $n/3$ copies of each offset $s=0,1,2$. The swap rate per edge is $w-g$ and the turn rate per direction is $g$. We compare $g=0$ with $0<g\le w$.
+
+Every tracer finishes uniformly at any $T$. The first shuffle feeds the three offsets equally, and the last hides the final row. The table $K_{ji}$ counting particles from row $i$ in column $j$ has a stronger property. Conditional on $K$, all compatible identity permutations are equiprobable because the two shuffles randomize the source and destination within cells \cite{cosets,simper}. These shuffles are limits of ordinary exchange inside cells. At nine sites omitting both leaves the calibrated swap permutation at distance 0.9994 from uniform, with the same table law. With both shuffles, the distance to equilibrium for the whole permutation is exactly the distance for $K$. Under equilibrium the probability of $K$ is $(n!)^6/[(3n)!\prod_{ji} K_{ji}!]$.
+
+\sect{The missing variable is area}
+Use the same oriented orthonormal coordinates $H$ on the plane $W=\one^\perp\subset\mathbb R^3$ for both colors and detector cells. Let
+\begin{equation}
+ Z=\sqrt{3/n}\, H K H^\top,\quad
+ q=e^{-3wT},\qquad A=\tfrac32(1-q^2).
+ \label{eq:Z}
+\end{equation}
+The two color contrasts in $Z$ serve as the sides of a parallelogram. Its signed area $\det Z$ compares two ways to fluctuate. The space of real $2\times 2$ matrices splits orthogonally into scaled rotations and scaled reflections. The projected cyclic shifts span the first plane and projected transpositions span the second. For any matrix $X$ their squared Frobenius lengths obey
+\begin{equation}
+ \norm{X_+}^2-\norm{X_-}^2=2\det X .
+ \label{eq:area}
+\end{equation}
+A single dye contrast has rank one and samples these planes equally.
+
+Each triple contributes one permutation matrix to $K$. In $W$ its mean attenuates by $q$ and its mean permutation sign is $e^{-6(w-g)T}$ since only swaps change parity. Averaging the three offsets cancels the means and makes each plane isotropic. The four variances of $Z$, in two pairs, are exactly
+\begin{equation}
+ A(1\pm\rho),\qquad
+ \rho=\frac{e^{-6(w-g)T}-q^2}{1-q^2}\quad(T>0).
+ \label{eq:width}
+\end{equation}
+The total variance is unchanged by the substitution. The fraction of it in the rotation plane varies from $1/2$ to one.
+
+At $q_*=1/\sqrt3$ the swap pulse has unit variance per component, matching the large-$N$ limit of the equilibrium value $N/(N-1)$. A local central limit expansion on the four free integer counts and Stirling expansion of the equilibrium mass give
+\begin{equation}
+ d_{\rm TV}(\text{swaps},\text{uniform})=O(n^{-1/2}).
+ \label{eq:uniform}
+\end{equation}
+Here $d_{\rm TV}$ is half the sum of absolute probability differences. With both shuffles, projection gives this bound for \emph{every} binary endpoint in either program. Matching variances alone would be insufficient. The six possible tile outcomes in the reference generate every elementary integer rectangle, leaving no missing sublattice. Both shorter and longer pulses give the wrong width even for a dyed row. This comparison varies the middle stage of separate preparations, each ending with its own shuffle [Fig.~\ref{fig:cross}(b)].
+
+Pure turns make $K$ circulant, so shifting the two indices together leaves it unchanged. At equilibrium this event has probability $O(1/n)$. Thus the three-color endpoint in this program has TV tending to \emph{one} from equilibrium. For the equal-prior decision between pure turns and swaps, choose turns on every circulant table. This rule is optimal even with all particle identities. In the swap arm the three types of reflections must occur equally often to give a circulant table. In fact the three reflected permutations project to three vectors at $120^\circ$ that add to zero with equal multiplicities only. Replacing each reflected tile by an independent uniform cyclic shift gives the pure-turn law. On a tie, equal multiplicities of the three replacements reproduce the same increment with exactly the same probability. Additional replacements can only increase the mass there. Each reflection type has probability $p=(1-q^2)/6$. The tie gives the exact error \cite{sm}
+\begin{equation}
+ P_e=\frac12\sum_{3j\le n}
+ \frac{n!\,p^{3j}(1-3p)^{n-3j}}{(j!)^3(n-3j)!}
+ \ \underset{q=q_*}{\sim}\ \frac{3\sqrt3}{4\pi n}.
+ \label{eq:tie}
+\end{equation}
+At $n=48$ the two distances from equilibrium are 0.0300 and 0.9830, while one entire dyed row gives 0.00850 in either arm. The mechanisms differ by zero TV in that row, yet their three-color error is 0.00861. Half substitution gives 0.401. At $n=192$, simulated 80\% independent retention gave error $0.221\pm0.002$ (one SE) for a Gaussian rule on pure arms. More generally the limiting error for $0<\rho<1$ is $[1-\rho(1+\rho)(1-\rho^2)^{(1-\rho)/\rho}/2]/2$, from the likelihood ratio of the two Gaussian planes \cite{sm}.
+
+\begin{figure*}[t]
+\includegraphics[width=\textwidth]{../figures/measuring.pdf}
+\caption{\label{fig:measure}%
+(a) Rejection of repeatable swaps at nominal 5\%, with 128 releases in each of 4096 experiments per setting. Symbols give two tests at $n=192$ and noise SD 0.15 per component. Bars show individual 95\% Wilson intervals. The two shaded controls use swaps only. D redraws the pulse duration with a single offset. C puts unit noise in the rotation plane only.
+(b) Change in signed area divided by two versus the prediction for eight overlaps, including noncommuting products, at $n=162$. Bars give simultaneous 99\% normal intervals, 32\,768 releases per arm. Some points overlap.
+(c) Equal-probability sampling of distinct carriers at $n=45$. Open symbols below the dashed line are exact zeros. Reading in rows after column mixing first gives nonzero TV at four marks. Both views use terminal records alone.}
+\end{figure*}
+
+\sect{Why steady mixing is different}
+Hold all rates constant on any connected network of matched exchanges. If the worst binary endpoint TV from equilibrium vanishes as $N\to\infty$, then every fixed table of macroscopic color counts has equilibrium fluctuations. The numbers of colors and regions are fixed and the proportions have positive limits. After subtracting uniform means and dividing by $\sqrt N$, convergence is weak. It holds in TV after adding independent noise with any fixed density on that scale. The microscopic permutation can still retain parity.
+
+Beyond standard comparisons of exclusion and interchange mixing \cite{oliveira,connor,hermon}, we need to control an orientation missing from binary exclusion. For a centered two-particle observable, the symmetric part is controlled by unsigned pairs and singletons. The skew part $x$ is a divergence-free flow on the complete set of ordered site pairs. The Hodge map \cite{hodge}
+\begin{equation}
+ (Jx)_{ijk}=(x_{ij}+x_{jk}+x_{ki})/\sqrt N
+ \label{eq:J}
+\end{equation}
+preserves its norm using one orientation per simplex. These triangles are analytical coordinates. They add no transport paths.
+
+An almost conserved $x$ would have almost constant magnitude on pairs and $Jx$ almost constant magnitude on triples. Indeed, taking magnitudes bounds the unsigned Dirichlet energy from above by the signed one, and both unsigned gaps equal the one-particle gap $\lambda$ by the interchange theorem \cite{aldous}. Three edge signs around a triangle add to $\pm1$ or $\pm3$, preventing simultaneous flatness for $N\ge4$. A quantitative comparison gives a decay rate of at least $c\lambda$ with $c=(1-2/\sqrt5)/2$ \cite{sm}. An isolated three-site turn conserves orientation.
+
+A mode bound alone can lose a power of $N$ for counts. For a delocalized unit contrast $u$ and site permutation $P_t$, the covariance of $P_tu$ has operator norm $O(1/N)$, by the quadratic variation of a backward prediction martingale. Splitting the program in half gives two independent transported contrasts. Contracting their covariances suppresses the dimension factor. In particular for another such $x$ and $F=\sqrt N x^\top P_tu$ the variance differs from equilibrium by at most $C e^{-c\lambda t}$. A martingale central limit estimate, uniform even over time-dependent schedules of bounded-size events, then gives Gaussian fluctuations with the actual covariance \cite{sm}. Binary mixing controls the mean and implies $\lambda t\to\infty$. For an interval $I$ let $r(I)$ be the larger of the centered operator norms for the transfer of two or three \emph{indistinguishable} marks. Set
+\begin{equation}
+ \mathcal D=\sup_{\text{time partitions}}\sum_I(1-r(I)^2)/2.
+ \label{eq:D}
+\end{equation}
+The covariance bound holds with $\lambda t$ replaced by $\mathcal D$ even for driven local permutations \cite{sm}. Steady matched exchange gives $\mathcal D=\lambda t$. For our crossing, every subinterval inside one stage has a conserved nonconstant subset observable. Only intervals straddling a switch contribute, so $\mathcal D\le1$ despite perfect tracer mixing. This diagnostic is sufficient and can be conservative.
+
+\sect{When the reference is unknown}
+Suppose an ordinary mixer can run any unknown deterministic calendar of independent Poisson swaps, without a time budget. One endpoint, even with all identities resolved, has no asymptotic power beyond size against the pure pulse with its shuffles. A prior over such calendars can approximate any permutation law uniform conditional on its table whose entries all exceed a fixed positive fraction of $n$ with probability tending to one. For each target, decompose the required flow into color cycles and exchange designated particles against fresh donors. Repeated contacts can undo earlier swaps. Nonetheless each pivot's failure probability obeys a binomial tail recursion. A surplus of order $\sqrt n\log n$ donors per cycle step suffices asymptotically. A conservative donor reserve failed on all 96 random bulk targets tested through $n=900$. Mixing within the source and destination cells removes evidence of which particles were used. For the table alone, no outer shuffles are needed \cite{sm}.
+
+Restart the same program once with independent event noise. For $X=(Z_1-Z_2)/\sqrt2$, put $U=\norm{X_+}^2,V=\norm{X_-}^2$. A swap changes the identity by rank one. Thus the increment of an oriented area contains only terms linear in the two vector increments. Its mean evolves exactly like the area of the two means, for any pairwise calendar. Differencing the releases removes the latter term, so
+\begin{equation}
+ \E U=\E V\quad\text{for every prescribed swap program.}
+ \label{eq:equal}
+\end{equation}
+Pure turns have $V=0$ and nondegenerate $U$ at any fixed $T>0$. Uniform normal approximation bounds the probability of very small $V$ in a swap program unless $U$ too is small. Suitable shrinking cuts $U>a_N,V<b_N$ therefore separate with both errors tending to zero. This conclusion concerns the specified pure pulse.
+
+For example, fixed illustrative cuts $U\ge.25$, $V\le.0005$ at $n=768$ gave 93.3\% detection of pure turns and 0.055\% alarms for the matched reference at $q_*$. The shrinking proof cuts gave up to 22.3\% false alarms at tested sizes. With more releases a conservative product test using exclusion count moments \cite{bbl,sm} guarantees finite size. With 128 noisy releases it detected 4096/4096 at $g/w=.95$ and 0/4096 at $.5$. Across 60 admissible null settings it never rejected. A Studentized determinant was more sensitive [Fig.~\ref{fig:measure}(a)]. At calibration, sampling $k\ge2$ distinct carriers per release, its limiting optimal level-$a$ power for $L\to\infty$ is
+\begin{equation}
+ \Phi(\sqrt2 u-z_{1-a}),\qquad
+ \frac{\rho\sqrt{Lk(k-1)}}{N-1}\to u ,
+ \label{eq:weak}
+\end{equation}
+for noiseless readout as $N\to\infty$. Here $\Phi$ and $z$ are the standard normal distribution function and quantiles. At finite size its null rejection reached 6.25\% at nominal 5\%. At $g/w=.25$ it detected 79.0\% at $n=192$ with the stated noise. The same statistic rejected every trial in two swap-only controls violating schedule repeatability or equality of projected noise powers. A changing mean with a preferred orientation contributes area to the differences just as a fluctuation would.
+
+\sect{Which spatial contrasts survive}
+After column mixing, let each new cell $j$ take a fraction $M_{ji}$ of old cell $i$. Signed area transmits with $\det(M|_W)$, allowing even a sign reversal [Fig.~\ref{fig:measure}(b)]. Returning to the original rows gives $M_{ji}=1/3$. In the limit, uniform sampling within each old cell supplies exactly the missing equilibrium noise. With $M_c=M|_W$ the resulting change of observation at calibration is
+\begin{equation}
+ Z'= M_c Z+(I-M_cM_c^\top)^{1/2}G,\quad
+ \rho'=\rho\det M_c,
+\end{equation}
+where $G$ has four independent standard normal entries, independent of $Z$. The finite kernel composes by sampling without replacement. For the original rows $M_c=0$, and the area vanishes in expectation. For one fixed rational $M$ at compatible sizes, $\operatorname{rank} M_c$ determines two costs. At ranks $2,1,0$ the first informative samples contain $2,4,4$ distinct particles. With full terminal tables the corresponding numbers of independent releases to reach a fixed error below chance scale as $1,n^2,n^4$ for a specified calibrated pair at fixed $\rho>0$ \cite{sm}. In particular keeping one cell intact and splitting the rest equally still costs order $n^2$ despite completely losing the area contrast.
+
+For the uniform overlap the remnant is an eigenmode with eigenvalue $\ell_n=2/[9(n-1)^2]$ per such crossing. Its large-system shape is $2-\norm{Z}^2+(\det Z)^2$. Indeed, conditioning on the previous table leaves three independent draws without replacement. Their fourth cumulants depend separately on the three old rows, which agree in law between arms. The squared conditional covariance retains their joint variation. The eigenvalue is exact. Its dominance is an asymptotic statement, with a competing mode twice as large in magnitude at $n=3$. For fixed $\rho>0$ at calibration, after $h\ge1$ orthogonal crossings with fresh cell mixing and only the last read retained, the equal-prior optimum satisfies
+\begin{equation}
+ L\,\ell_n^{2h}\frac{(k)_4}{(N)_4}\to s
+ \quad\Longrightarrow\quad P_e\to\Phi(-\sqrt3\,\rho^2\sqrt{s}/2).
+ \label{eq:four}
+\end{equation}
+Here $(k)_4$ counts ordered distinct quadruples. Each sampled particle retains the pairing of its input and output cell. Anonymous marks of a single color are blind even with all positions recorded. At $n=45$ the full-table TV divided by $\ell_n^h$ was 0.46116 and 0.46092 for one and two crossings, against 0.46107 for pure turns. For four sampled particles the unscaled TV after one crossing is only $1.76\times10^{-8}$ [Fig.~\ref{fig:measure}(c)].
+
+A single image can reveal collective exchange where reading the same number of cells in another location is impractical. These are model results. A material test would require independent calibration of exchange and readout.
+
+\begin{thebibliography}{30}
+\bibitem{meer} B. van der Meer \emph{et al.}, \href{https://doi.org/10.1073/pnas.1411215111}{Proc. Natl. Acad. Sci. USA \textbf{111}, 15356 (2014)}.
+\bibitem{rgb} A. A\"{\i}t Aissa, C. Duchesne, and D. Rodrigue, \href{https://doi.org/10.1016/j.ces.2010.03.007}{Chem. Eng. Sci. \textbf{65}, 3729 (2010)}.
+\bibitem{martin} W. J. Martin and B. E. Sagan, \href{https://doi.org/10.1112/S0024610705022441}{J. London Math. Soc. \textbf{73}, 1 (2006)}.
+\bibitem{kov} Y. Kovchegov, \href{https://doi.org/10.1016/j.spa.2005.03.003}{Stochastic Process. Appl. \textbf{115}, 1233 (2005)}.
+\bibitem{cosets} P. Diaconis, A. Ram, and M. Simper, \href{https://doi.org/10.1017/fms.2022.106}{Forum Math. Sigma \textbf{11}, e2 (2023)}.
+\bibitem{simper} M. Simper, \href{https://arxiv.org/abs/2208.10700}{arXiv:2208.10700}.
+\bibitem{sm} See Supplemental Material for proofs, finite decision rules, complete numerical comparisons, corrections and limitations. This draft awaits independent human review.
+\bibitem{oliveira} R. I. Oliveira, \href{https://doi.org/10.1214/11-AOP714}{Ann. Probab. \textbf{41}, 871 (2013)}.
+\bibitem{connor} S. B. Connor and R. Pymar, \href{https://arxiv.org/abs/1606.02703}{arXiv:1606.02703}.
+\bibitem{hermon} J. Hermon and R. Pymar, \href{https://arxiv.org/abs/2105.13486}{arXiv:2105.13486}.
+\bibitem{hodge} X. Jiang, L.-H. Lim, Y. Yao, and Y. Ye, \href{https://doi.org/10.1007/s10107-010-0419-x}{Math. Program. \textbf{127}, 203 (2011)}.
+\bibitem{aldous} P. Caputo, T. M. Liggett, and T. Richthammer, \href{https://doi.org/10.1090/S0894-0347-10-00659-4}{J. Am. Math. Soc. \textbf{23}, 831 (2010)}.
+\bibitem{bbl} J. Borcea, P. Br\"and\'en, and T. M. Liggett, \href{https://arxiv.org/abs/0707.2340}{J. Am. Math. Soc. \textbf{22}, 521 (2009)}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,98 @@
+[
+  {
+    "file": "Voyager-R2-Four-Letters.pdf",
+    "bytes": 1412690,
+    "sha256": "7e3b23842936b8ce1cf823f4fe08f316ed3ecc6871cb28f24187c3bdd7f47db1",
+    "pages": 16,
+    "pypdf": "6.21.4",
+    "links": 169,
+    "destinations_match": true,
+    "page_text_and_raster_90_dpi_match": true,
+    "sources": [
+      {
+        "path": "mixing/Mixing.pdf",
+        "first": 1,
+        "last": 4,
+        "sha256": "f51a839ada5a58e4ffcdfb1acce84659fcf144a7718d305e4f85e6ad1fff5830"
+      },
+      {
+        "path": "ranking/Rank.pdf",
+        "first": 5,
+        "last": 8,
+        "sha256": "358a9844edc514922b65f7e8f782bdf2e3966b27bf812e775b1d9c3a23e6e20c"
+      },
+      {
+        "path": "palette/Palette.pdf",
+        "first": 9,
+        "last": 12,
+        "sha256": "c34a4c6d111bf32cf29f23ebea1caca14a24c0873ac64a46e0615c6862f9a73c"
+      },
+      {
+        "path": "paper/Letter.pdf",
+        "first": 13,
+        "last": 16,
+        "sha256": "6e1e873971884e19a52358000e1ac7051d406f956d8d611a6ad71109a33c4d79"
+      }
+    ]
+  },
+  {
+    "file": "Voyager-R2-Letters-and-SM.pdf",
+    "bytes": 4493292,
+    "sha256": "a410bd4eeb29df741a19ef43c04c043858a87ed8ed7e4da3b5e02cc85cfb4b1b",
+    "pages": 192,
+    "pypdf": "6.21.4",
+    "links": 809,
+    "destinations_match": true,
+    "page_text_and_raster_90_dpi_match": true,
+    "sources": [
+      {
+        "path": "mixing/Mixing.pdf",
+        "first": 1,
+        "last": 4,
+        "sha256": "f51a839ada5a58e4ffcdfb1acce84659fcf144a7718d305e4f85e6ad1fff5830"
+      },
+      {
+        "path": "ranking/Rank.pdf",
+        "first": 5,
+        "last": 8,
+        "sha256": "358a9844edc514922b65f7e8f782bdf2e3966b27bf812e775b1d9c3a23e6e20c"
+      },
+      {
+        "path": "palette/Palette.pdf",
+        "first": 9,
+        "last": 12,
+        "sha256": "c34a4c6d111bf32cf29f23ebea1caca14a24c0873ac64a46e0615c6862f9a73c"
+      },
+      {
+        "path": "paper/Letter.pdf",
+        "first": 13,
+        "last": 16,
+        "sha256": "6e1e873971884e19a52358000e1ac7051d406f956d8d611a6ad71109a33c4d79"
+      },
+      {
+        "path": "mixsm/MixingSM.pdf",
+        "first": 17,
+        "last": 61,
+        "sha256": "1ad76362d4ebeee0ab3d6283fcbeee60a7d3e26c6103a2d188c7d587e44e0f1c"
+      },
+      {
+        "path": "ranksm/RankSM.pdf",
+        "first": 62,
+        "last": 117,
+        "sha256": "38ef2299deae823f3fa8c7a5575b1b130bd277e1cc3c1eea55ef3943e590d3c3"
+      },
+      {
+        "path": "palsm/PaletteSM.pdf",
+        "first": 118,
+        "last": 153,
+        "sha256": "e5a8d30976793acc920b0da4f0016323fd9fb565034bb295aead4357943cf983"
+      },
+      {
+        "path": "sm/SM.pdf",
+        "first": 154,
+        "last": 192,
+        "sha256": "23513f43a78c53f5ef5273e73082ab2d3bd94eba2bf0f80f98295cb74c850fef"
+      }
+    ]
+  }
+]

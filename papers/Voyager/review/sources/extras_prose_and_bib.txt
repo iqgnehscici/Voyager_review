@@ -1,0 +1,136 @@
+@article{Berg,author={J. Bergenthum and L. R{\"u}schendorf},title={Comparison of semimartingales and {L\'evy} processes},journal={Ann. Probab.},volume={35},pages={228--254},year={2007},doi={10.1214/009117906000000386}}
+
+@article{Blackwell,author={D. Blackwell},title={Equivalent comparisons of experiments},journal={Ann. Math. Stat.},volume={24},pages={265--272},year={1953},doi={10.1214/aoms/1177729032}}
+
+@article{Castro,author={R. M. Castro},title={Adaptive sensing performance lower bounds for sparse signal detection and support estimation},journal={Bernoulli},volume={20},pages={2217--2246},year={2014},doi={10.3150/13-BEJ555}}
+
+@incollection{Curr,author={N. P. Jewell and M. {van der Laan}},title={Current status data: Review, recent developments and open problems},booktitle={Advances in Survival Analysis},series={Handbook of Statistics},volume={23},pages={625--642},year={2003},publisher={Elsevier},doi={10.1016/S0169-7161(03)23035-2}}
+
+@article{Eichinger,author={B. Eichinger and M. Luki{\'c} and G. Young},title={Asymptotics of {Chebyshev} Rational Functions with Respect to Subsets of the Real Line},journal={Constr. Approx.},volume={59},pages={541--581},year={2024},doi={10.1007/s00365-023-09670-0}}
+
+@article{Erhard,author={T. Erhardsson},title={Compound {Poisson} approximation for counts of rare patterns in {Markov} chains and extreme sojourns in birth-death chains},journal={Ann. Appl. Probab.},volume={10},pages={573--591},year={2000},doi={10.1214/aoap/1019487356}}
+
+@article{Fast,author={F. Hansen},title={The fast track to {L\"owner's} theorem},journal={Linear Algebra Appl.},volume={438},pages={4557--4571},year={2013},doi={10.1016/j.laa.2013.01.022}}
+
+@article{Filter,author={F. {Le Gland} and L. Mevel},title={Exponential forgetting and geometric ergodicity in hidden {Markov} models},journal={Math. Control Signals Syst.},volume={13},pages={63--93},year={2000},doi={10.1007/PL00009861}}
+
+@article{GW,author={G. H. Golub and J. H. Welsch},title={Calculation of Gauss quadrature rules},journal={Math. Comp.},volume={23},pages={221--230},year={1969},doi={10.1090/S0025-5718-69-99647-1}}
+
+@article{Geom,author={J. Blanchet and P. W. Glynn},title={Uniform renewal theory with applications to expansions of random geometric sums},journal={Adv. Appl. Probab.},volume={39},pages={1070--1097},year={2007},doi={10.1239/aap/1198177240}}
+
+@article{Giles,author={M. B. Giles},title={Multilevel Monte Carlo methods},journal={Acta Numer.},volume={24},pages={259--328},year={2015},doi={10.1017/S096249291500001X}}
+
+@article{Heyde,author={C. C. Heyde},title={On a Property of the Lognormal Distribution},journal={J. R. Stat. Soc. B},volume={25},pages={392--393},year={1963},doi={10.1111/j.2517-6161.1963.tb00521.x}}
+
+@book{Infinite,author={A. Janssen and H. Milbrodt and H. Strasser},title={Infinitely Divisible Statistical Experiments},series={Lecture Notes in Statistics},volume={27},publisher={Springer},year={1985},doi={10.1007/978-1-4615-7261-9}}
+
+@article{Jensen,author={F. Hansen and G. K. Pedersen},title={Jensen's operator inequality},journal={Bull. London Math. Soc.},volume={35},pages={553--564},year={2003},doi={10.1112/S0024609303002200}}
+
+@misc{Lag,author={{NIST Digital Library of Mathematical Functions}},title={Classical Orthogonal Polynomials, Eq. 18.14.8},url={https://dlmf.nist.gov/18.14.E8}}
+
+@book{LeCam,author={L. {Le Cam} and G. L. Yang},title={Asymptotics in Statistics: Some Basic Concepts},edition={2nd},publisher={Springer},year={2000},doi={10.1007/978-1-4612-1166-2}}
+
+@article{Lesk,author={L. Leskel{\"a}},title={Information divergences and likelihood ratios of {Poisson} processes and point patterns},journal={IEEE Trans. Inf. Theory},volume={70},pages={9084--9101},year={2024},doi={10.1109/TIT.2024.3472448}}
+
+@article{Median,author={E. Even-Dar and S. Mannor and Y. Mansour},title={Action elimination and stopping conditions for the multi-armed bandit and reinforcement learning problems},journal={J. Mach. Learn. Res.},volume={7},pages={1079--1105},year={2006},url={https://jmlr.org/beta/papers/v7/evendar06a.html}}
+
+@article{Mu,author={X. Mu and L. Pomatto and P. Strack and O. Tamuz},title={From {Blackwell} dominance in large samples to {R\'enyi} divergences and back again},journal={Econometrica},volume={89},pages={475--506},year={2021},doi={10.3982/ECTA17548}}
+
+@misc{OH,author={O. Hein{\"a}vaara},title={Local characterizations for the matrix monotonicity and convexity of fixed order},year={2017},eprint={1608.07516},archivePrefix={arXiv},url={https://arxiv.org/abs/1608.07516}}
+
+@inproceedings{OneBit,author={R. {Ben Basat} and M. Mitzenmacher and S. Vargaftik},title={How to send a real number using a single bit (and some shared randomness)},booktitle={48th International Colloquium on Automata, Languages, and Programming (ICALP 2021)},series={LIPIcs},volume={198},pages={25:1--25:20},year={2021},publisher={Schloss Dagstuhl},doi={10.4230/LIPIcs.ICALP.2021.25}}
+
+@article{RandomTimes,author={F. Barsotti and A. Philippe and P. Rochet},title={Hypothesis testing for {Markovian} models with random time observations},journal={J. Stat. Plann. Inference},volume={173},pages={87--98},year={2016},doi={10.1016/j.jspi.2015.12.009}}
+
+@article{Reset,author={M. R. Evans and S. N. Majumdar and G. Schehr},title={Stochastic resetting and applications},journal={J. Phys. A},volume={53},pages={193001},year={2020},doi={10.1088/1751-8121/ab7cfe}}
+
+@article{Serial,author={A. {Johnson-Buck} and W. M. Shih},title={Single-Molecule Clocks Controlled by Serial Chemical Reactions},journal={Nano Lett.},volume={17},pages={7940--7944},year={2017},doi={10.1021/acs.nanolett.7b04336}}
+
+@misc{Thin,author={R. Gorenflo and F. Mainardi},title={The {Mittag-Leffler} function in the thinning theory for renewal processes},year={2018},eprint={1808.06563},archivePrefix={arXiv},url={https://arxiv.org/abs/1808.06563}}
+
+@book{Torgersen,author={E. Torgersen},title={Comparison of Statistical Experiments},publisher={Cambridge University Press},year={1991},doi={10.1017/CBO9780511666353}}
+
+
+flowLetter/Letter.tex L102  Fast
+The converse must realize a matrix-order obstruction with actual spatial bins. Write $f(x)=\E e^{-xT}$. Differentiating Eq.~\eqref{eq:path} at $g=0$ and expanding $a_A$ in decaying exponentials tests the negative divided difference kernel $-f[x_i,x_j]$. By L\"owner's criterion and the integral representation of operator monotone functions \cite{Fast}, positivity on arbitrary lists is equivalent here to (iii).
+
+flowLetter/Letter.tex L112  Geom Thin
+Keep each new frame independently with probability $p$. To compare measurements at the same mean delay, program independent primitive gaps $pT_i$ with $\E T_i=1$. The retained gap is $T_p=p\sum_{i=1}^{G_p}T_i$ with $G_p$ geometric on the positive integers. Random thinning and its exponential limit are classical \cite{Geom,Thin}. With $b=f/(1-f)$, the transform obeys
+
+flowSM/04_shutters.tex L79  Fast
+The vectors cover every direction because no $a_i$ vanishes. This holds in every finite dimension. L\"owner's criterion applied to $-f$ gives (iv) \cite{Fast}.
+
+flowSM/decimate.tex L15  Geom Thin
+Summing the geometric series gives \eqref{eq:geo}. The variable $b$ linearizes the map, since $b_p(x)=p\,b(px)$ for $x>0$. This proves $\mathcal T_q\mathcal T_p=\mathcal T_{pq}$. Since $x b(x)\to1$ as $x\downarrow0$, all such laws flow to $f_*(x)=(1+x)^{-1}$ as $p\downarrow0$. This is the unique fixed point at mean one even for invariance under one fixed $p\in(0,1)$. Rarefaction, this exponential limit, and expansions of geometric sums have a classical literature \cite{Geom,Thin}. We investigate their consequences for a \emph{projected difference} of fluctuation responses; the distributional limit alone gives no sign estimate.
+
+flowSM/decimate.tex L88  Jensen
+The first allows a discarded amplitude to return. The second projects after each primitive interval. On particle space, projecting a cell to its internal uniform measure is one physical example of extra resetting. On exterior coordinates we mean a linear projection. The difference is positive semidefinite for each $F$, an instance of the operator Jensen inequality \cite{Jensen}. For $p<1$ use $\Phi_p(M)=p[(I-(1-p)M)^{-1}-I]/(1-p)$ and take the block inverse. Equality requires $(I-JJ^\top)MJ=0$. Since $f$ is strictly decreasing, this is equivalent to invariance under $F$.
+
+flowSM/higher.tex L16  GW
+The quadrature is valid even if the next Hankel matrix is indefinite. Give polynomials of degree below $l$ inner product $\langle x^i,x^j\rangle=c_{i+j}$ and define the self-adjoint $J$ by $\langle x^i,J x^j\rangle=c_{i+j+1}$. The vectors $1,J1,\ldots,J^{l-1}1$ are the monomials. The cyclic vector $1$ gives $l$ distinct real eigenvalues and positive spectral weights reproducing the moments through $2l-1$. This is the usual quadrature construction \cite{GW}. The next discrepancy is the Schur complement
+
+flowSM/higher.tex L36  Fast OH
+there, an absolutely convergent limit of positive kernels. The same holds for $f=b/(1+b)$ by multiplying on both sides by $(1+b)^{-1}$. This extends to all positive arguments by the disk proof in \cref{th:regular}, now including the zeroth Taylor row. This contradicts the assumed law. Relations between local derivative matrices and matrix monotonicity are classical \cite{OH,Fast}. We next show how the failure order transfers to integer spatial measurements.
+
+flowSM/higher.tex L113  Lag
+where $L_r$ is the ordinary Laguerre polynomial. The inequality $e^{-x/2}|L_r(x)|\le1$ for $x\ge0$ \cite{Lag} proves positivity. Integration of the finite binomial expansion gives Laplace perturbation $\eta x^r/(x+2)^{r+1}$. The mass and mean are unchanged and the first nonzero $c_m=(-1)^{m+1}\eta/2^{r+1}$. The algorithm stops at $l=0$, including $m=0$ because then $c_0<0$.
+
+flowSM/higher.tex L120  Heyde
+This adapts the classical moment ambiguity of the lognormal law \cite{Heyde}. For $t\ge2$, integrate over $t/2\le\Theta\le t$. Since $r_0$ decreases there, $h_0(t)\ge e^{-2}(\log 2) r_0(t)$. For $0<t\le2$, the event $1\le\Theta\le2$ has probability greater than $1/4$. Thus $h_0$ is at least $e^{-1}/8$ for $t\le1$ and at least $e^{-2}/8$ for $1\le t\le2$. Compare with $r_0(t)/32$ using $\sup r_0=e^{1/2}/\sqrt{2\pi}$ and $\sup_{t\ge1}r_0=1/\sqrt{2\pi}$. The perturbation has zero integer moments, including order zero, because
+
+timeLetter/Letter.tex L26  Reset
+Consider a system prepared afresh for each snapshot and captured at an independent exponential age. The same age distribution occurs under Poisson resetting \cite{Reset}, though samples from one reset trajectory need not be independent. At a prescribed capture rate, averaging a bounded observable to accuracy $\eps$ costs $O(\eps^{-2})$ preparations. Searching a band of rates for a weak signal can be more expensive. We ask how much of this search cost can be removed by recording a single additional bit.
+
+timeLetter/Letter.tex L47  Curr OneBit Serial
+A blind instrument retains only $F$. A full log also retains $T$. Between these limits, one can compare $T$ to a known programmed threshold $U$ \cite{Curr,OneBit}, or start a stochastic timer with the sample. Serial molecular reactions provide one physical motivation \cite{Serial}. We specify the channel, including the freedom to set its rate for each release. No chemical implementation is assumed.
+
+timeSM/01_model.tex L9  Reset
+This identity also describes stationary ages under independent Poisson resets \cite{Reset}. Independent replicas are essential here. Samples from a single reset trajectory need not be independent.
+
+timeSM/01_model.tex L36  Curr OneBit RandomTimes Serial
+The random-age problem differs from learning a Markov transition matrix from a subsampled path \cite{RandomTimes}. A supplied comparator is related to current-status censoring \cite{Curr} and to one-bit communication with shared randomness \cite{OneBit}. Serial molecular clocks have experimental antecedents \cite{Serial}. Equation \eqref{eq:timer} is an ideal independent timing channel. None of these analogies identifies a particular material with this statistical experiment.
+
+timeSM/02_common.tex L21  Median
+For $M_0$ bounded-variance arms, known arm-specific offsets are free. To obtain a value within $t$ of the largest mean with failure at most $.05$, retain the better half in each round \cite{Median}. Use estimates of accuracy $t_j=c t(3/4)^j$ on survivors in round $j\ge0$, with individual failure probability $\alpha_j=c'2^{-j}$. If the current best is estimated well and fewer than half the arms are badly estimated, one survivor is within $2t_j$ of the current best. Indeed if the best is excluded, some well-estimated survivor ranks at least as high. Markov's inequality for the number of failures and a separate bound for the best give probability of loss at most $3\alpha_j$. Sum the tolerances and probabilities, and confirm the last candidate with fresh data. The number of queries is
+
+timeSM/03_one.tex L10  Giles
+Use the nested cosine grids in \cref{eq:cos}, ending with $M=2^J\asymp m$. At level zero use both endpoints. At level $j=1,\ldots,J$, connect every new odd point to its immediate left neighbor, already present at the preceding level. Each node value is the sum of a base value and at most one edge contrast per level. At level $j$ there are at most $C2^j$ estimates with variance per query at most $C\sigma_j^2=C(2^{-j}+v)$. The node spacing need not be uniform. This is a multilevel allocation problem \cite{Giles} with an additional search over positions. Put $C_j=2^j\sigma_j^2=1+2^jv$.
+
+timeSM/05_lower.tex L14  Castro
+A decision with the stated errors has reverse relative entropy bounded below by a positive constant between null and each alternative, by processing to the answer. On one trial $\KL(p_0\Vert p_i)\le C'\sum_c v_i(c)^2$ by expansion of the log on this compact interval. Conditional on the past and all design randomization, the same estimate applies. Sum the chain rule up to stopping and then over $i$. Equivalently truncate at a deterministic horizon, apply the finite chain rule and use monotonicity of relative entropy and almost sure termination. This gives the adaptive lower bound, a resource allocation argument related to adaptive sensing \cite{Castro}.
+
+timeSM/15_menu.tex L29  Eichinger
+We supply the short rational alternation argument. For the general theory of rational extremal problems see \cite{Eichinger}. If $u$ is a node the radius vanishes. Otherwise set $D=\{u,r_1,\ldots,r_k\}$ and
+
+tagLetter/Letter.tex L43  LeCam Torgersen
+The exposures $a,b$ are finite. A setup price $\theta\alpha^{q-Q}$ and budget $t/\alpha^Q$ give $\theta a+b\le t$. Shorter movies can be extended to the required length with vanishing scaled cost. This rescaling concerns the observation experiment. Each factor gives independent Poisson counts. Their means are $a$ times each prepared rate at weight $q$ and $b$ times each stationary rate at weight $Q$. Equal coordinates can be dropped. Convergence is in both directions. Either record can be simulated from the other by a randomized rule independent of the hypothesis, with total variation error tending to zero \cite{LeCam,Torgersen}.
+
+tagLetter/Letter.tex L45  Erhard Filter Infinite
+Why do the many blanks add no missing channel? At age $j$ the expected conditional relative entropy of the next response is at most $C(\alpha^Q+\rho^j\alpha^q)$ for some $\rho<1$. The filters forget remote observations geometrically \cite{Filter} and the expansions of the two forecasts cancel through the lower orders. This makes it possible to impute logarithmic gaps between blocks of squared logarithmic length using a common reference conditional law. The separated blocks mix. At the two retained weights one can replace rare occurrences by Poisson counts \cite{Erhard,Infinite,LastPenrose}. The reverse construction randomly allocates equivalent time placements and reconstructs the uninformative remainder. The summed squared Hellinger errors tend to zero \cite{OrderSup}.
+
+tagLetter/Letter.tex L55  Blackwell
+\sect{Buying a preparation}Write $A\succeq B$ if $A$ can simulate $B$ exactly, equivalently if it is at least as useful for every prior and loss \cite{Blackwell}. For a Poisson channel $A$ with intensities $\mu_j,\nu_j$ under the two mechanisms, let $I_A$ be the closed interval spanned by unity and the ratios $\nu_j/\mu_j$. Assume positive rates, bounded ratios and reciprocals, summable absolute changes and only finitely many ratios outside any neighborhood of one. These conditions follow here by mixing across a pattern's longest gap. Define
+
+tagLetter/Letter.tex L63  Lesk Mu
+omitting $0/0$. A missing upper endpoint violates data processing for sufficiently high moments of the likelihood \cite{Mu,Lesk}. Reverse the hypotheses for a missing lower end. For sufficiency split marks of each sign and add common Poisson arrivals to dilute their ratios. Convex separation gives precisely the stated inequalities for this allocation. Infinitesimal exposure makes each inequality necessary.
+
+tagSM/01_problem.tex L19  Blackwell LeCam Torgersen
+Two experiments are within $\eps$ in Le Cam distance if each admits a randomized simulation of the other with supremum total variation error at most $\eps$ (or arbitrarily close) over the two hypotheses \cite{LeCam,Torgersen}. Randomization may use all parameters apart from the unknown index. The optimal risks of any loss in $[0,1]$ then differ by at most $\eps$. Write $A\succeq B$ for exact simulation of $B$ from $A$. We use the standard Blackwell comparison \cite{Blackwell}. All sufficient comparisons below have explicit simulation kernels. Every negative comparison admits a witness using a bounded binary loss.
+
+tagSM/01_problem.tex L52  Erhard Infinite
+Pattern-count Poisson approximations and infinitely divisible experiments have long histories \cite{Erhard,Infinite,LastPenrose}. Here a majority of observed hits can be irrelevant for telling the laws apart. A limit theorem for one chosen set of pattern counts alone would leave open whether the uncompressed record contains extra information. We construct the reverse approximation as well.
+
+tagSM/02_memory.tex L2  Filter
+This section gives an estimate uniform in film length. Geometric loss of filter memory is classical \cite{Filter}. We give details since a probability of order $\alpha^k$ is dangerous in a denominator. Symbols in this proof are unscaled unless a tilde is shown. Constants may depend on the two chains, the code and $M$.
+
+tagSM/04_price.tex L17  Berg
+This is a formulation of binary comparison by convex tests adapted to an infinite list of rare-event intensities. Convex comparisons of jump processes are classical \cite{Berg}. We give the construction to specify exactly what is required for the comparison of whole records.
+
+tagSM/04_price.tex L25  Lesk
+The random sum is absolutely integrable. The product formula follows by finite truncation and Poisson coupling of the tails, or directly from a point-process likelihood \cite{Lesk}. For $x>0$,
+
+tagSM/04_price.tex L59  Mu
+All terms are nonnegative. For $z\ge2$ the sum is bounded by $\frac12 t z(z-1)(\sup I_A)^{z-2}\sum_j u_j (v_j/u_j-1)^2$. A single larger ratio in $B$ eventually violates the required comparison for any fixed positive exposures. When the lower end fails interchange the two hypotheses. This moment argument is related to the role of R\'enyi divergences in repeated testing \cite{Mu}. Here the comparison uses a finite multiple of the limiting rare-pattern rates and permits countably many distinct jumps. The obstruction applies even at one prescribed exposure. Failure of a finite convex moment comparison implies failure of some bounded binary decision comparison by the hinge representation in Sec.~\ref{s:priors}.
+
+tagSM/05_prior.tex L25  Lesk
+The negative log affinity of $a\exr\otimes b\exs$ is $aC_{\exr}+bC_{\exs}$ by Poisson multiplication \cite{Lesk}. It is one particular measure of performance. The ratio $C_{\exr}/C_{\exs}$ need not equal a conversion boundary.

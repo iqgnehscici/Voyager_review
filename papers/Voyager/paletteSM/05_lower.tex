@@ -1,0 +1,63 @@
+\section{A sharp obstruction for unknown networks}\label{p:KL}
+\subsection{The restriction on the two-step paths}
+Set
+\begin{equation}
+ H_i=\sum_{j\ne k} W_{ij}W_{ik},\quad H=\sum_i H_i,\quad
+ A_M=\frac1{6M}\sum_i H_i\min\{1,d_i/M\}.
+ \label{eq:H}
+\end{equation}
+The sum in $H_i$ is over ordered pairs. It counts the intensity per unit squared delay of two swaps sharing the central vertex and having different partners. Both $H$ and $A_M$ are evaluated on the common tracer. The observer knows only $M$, a bound $H\le6M$, a supplied envelope $A_M\le a_M$ with $2/M\le a_M\to0$, the time unit and the alternatives $G=0,1$. Sites of unbounded rate are allowed. In particular a system of fast isolated pairs can consume none of the budget. An array of graphs with $H\le6M$ and maximum exit $o(M)$ has $A_M=o(1)$.
+
+\begin{theorem}[Unknown rates]\label{th:unknown}
+For independent uniform RGB and the protocol of Sec.~\ref{p:contract}, the minimax expected number of preparations is
+\begin{equation}
+ (C_*+o(1))M,\qquad C_*=\frac{27}{4}I_{.1}=11.865\ldots.
+ \label{eq:optcost}
+\end{equation}
+The same holds if every reference graph must be connected. Achieving this coefficient requires the worst-case expected sum of delays to diverge. Any prescribed diverging allowance suffices, even if imposed as a deterministic upper bound for large $M$. The observer can attain the coefficient using only $\one\{J\ne0\}$ on each trial.
+\end{theorem}
+We prove the obstruction here and give the matching construction in Sec.~\ref{p:pilot}. The minimax problem is over the whole class. It makes no assertion that every given reference is equally difficult.
+
+\subsection{Granting the observer a finer histogram}
+Take $M$ disjoint unit triangles. Compare the reference with a single unit change. There is an informative refinement of the detector. Reveal an unordered list of individual tables, with the ordered launch colors within each triangle attached to its table. Knowing the label of the changed triangle among the $M$ list entries would be a different experiment and is excluded. Randomly shuffling the list gives an equivalent ordered representation. By symmetry a fixed changed triangle gives the same conditional output law at any placement, even when the observer chooses each delay from the full past record. In particular we do not redraw the physical defect between releases.
+
+Let $P_x,Q_x$ be the single-triangle reference and diversion laws in this refinement. Put $\xi=\dt Q_x/\dt P_x-1$. The difference vanishes off rainbow launch patterns. Given a rainbow and $a=e^{-3x}$ the table in Sec.~\ref{p:pool} gives
+\[
+ \E_{P_x}[\xi^2\mid \text{rainbow}]
+ = \frac{(1+2a)^2/9}{(1+4a+a^2)/6}
+    + \frac{2(1-a)^2/9}{(1-a)^2/6} - 1
+ =1+\frac{2a^2}{1+4a+a^2}\le\frac43 .
+\]
+Thus $\xi\ge-1$, $\E\xi=0$ and $\E\xi^2\le8/27$. The list likelihood ratio is $1+Z$ with $Z=M^{-1}\sum_{i=1}^M\xi_i$ for iid summands under the reference. It is a function of the histogram. Its relative entropy, in the direction alternative to reference, is $\E g(Z)$ where
+\[
+ g(z)=(1+z)\log(1+z)-z,\quad g(-1)=1 .
+\]
+For $z\ge0$, $g(z)\le z^2/2$. For $-1\le z<0$ expand the logarithm to bound the excess by $|z|^3\sum_{j\ge3}1/[j(j-1)]=|z|^3/2$. We only need the third moment of the \emph{negative} part. Indeed $\E e^{-\theta \xi}\le 1+(\E\xi^2)(e^\theta-1-\theta)$ by Taylor's integral remainder and $-\xi\le1$. For $0\le\theta<3$, bounding the series by $\theta^2/[2(1-\theta/3)]$ and using an exponential tail bound yields
+\[
+ \Prb(Z\le-t)\le \exp[-Mt^2/(16/27+2t/3)] .
+\]
+Integration to $t=1$ gives $\E[(-Z)_+^3]=O(M^{-3/2})$. The full-table relative entropy at any delay is consequently bounded by
+\begin{equation}
+ d_M(x)\le \frac4{27M}+O(M^{-3/2})\qquad(0<x<\infty).
+ \label{eq:d}
+\end{equation}
+Uniformity as $x\downarrow0$ is essential. At small $x$ a positive summand from a rainbow turn can be arbitrarily large.
+
+\subsection{Why bounded total delay costs extra}
+Fix $B>0$ and $Mx\le B$. In the reference, one rainbow group can give a net rotation while every other group has no jumps. The probability of this event is
+\[
+ M\,\frac{2}{27}(1-e^{-3x})^2e^{-3x(M-1)}\ge c_B Mx^2 .
+\]
+The other groups contribute nonnegative summands, even if they are rainbows. On the event,
+$Z\ge (2/(1-a)-1)/M\ge c/(Mx)$ for large $M$.
+The identity $g(z)/z^2=\int_0^1(1-t)/(1+tz)\,\dt t$ shows strict decrease for $z>0$. Thus on this event the quadratic bound on $g$ wastes at least a positive multiple, depending on $B$, of $1/(Mx)^2$. This proves a uniform improvement of \eqref{eq:d} by $\delta_B/M$ for $Mx\le B$, with $\delta_B>0$.
+
+Under the alternative let $R_>$ count the trials with $Mx>B$. With $\E_1\sum x_j\le U$ fixed, $\E_1R_>\le MU/B$. The entropy argument in Sec.~\ref{p:contract} now gives
+\[
+ I_{.1}\le (4/27+O(M^{-1/2}))\frac{\E_1 R}{M}
+ -\delta_B\,\frac{\E_1(R-R_>)}M .
+\]
+Dropping the second term gives the lower bound in \eqref{eq:optcost}. Choosing $B$ large enough that $U/B<C_*/2$ gives a strict leading excess under the fixed budget. The same argument on subsequences rules out bounded waiting on any infinite subsequence of asymptotically optimal procedures.
+
+\subsection{Connected witnesses}
+Use $M-1$ unit triangles, three idle sites, and a common bath as in Sec.~\ref{p:host} with $c=1/(10M)$. Before adding the bath $H=6(M-1)$, and its increase is at most $12c(M-1)+3Mc^2$ by expansion. Hence $H\le6M-4.7$ for large $M$ and $A_M\le H(2+c)/(6M^2)\le2/M$. The independent padding and subsequent bath are a common postprocessing of the histogram. Equation~\eqref{eq:d} and the strict-loss proof apply with $M-1$ groups. Neither the leading coefficient nor the divergence requirement changes.

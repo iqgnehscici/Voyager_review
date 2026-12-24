@@ -1,0 +1,105 @@
+\section{The cost of a small decision error at fixed exposure}\label{s:rare}
+\subsection{When a faulty tag is adequate}
+Use the limiting experiment throughout this section. The comparison $A=\exs$ to $B=\exr$ puts a scaled duration $ct$ of a long film against a scaled number $t$ of preparations. The smallest price rate for tolerance $d$ per unit is the supremum in \eqref{eq:price} with the numerator replaced by
+$\spos{\Psi_B^\sigma(x)-(2+\sigma x)d}$. For the complete reset, $w=1/32,g=1,r=1/8$ and exponential gaps, the numerical comparison from \eqref{eq:uniform} is
+\begin{center}
+\begin{tabular}{lrrrrr}
+\toprule
+ Code & $E(12)$ & $E(20)$ & $E_{\min}$ & Price at $d=.001$ & Exact price\\\midrule
+Pool & .258123 & .252795 & .249457 & $\infty$ & $\infty$\\
+Perfect & 0 & 0 & 0 & 11.9769 & 12\\
+Miss & .113805 & .026705 & 0 & 23.8502 & 24\\
+Flip & .005732 & .000293 & .000293 & 12.3452 & $\infty$\\
+Leak & .005432 & .000142 & .000142 & 12.1350 & $\infty$\\
+Erasure & .087414 & .018147 & 0 & 23.7796 & 24\\
+\bottomrule
+\end{tabular}
+\end{center}
+An independent random flag duplicates the pool and reversing the bit duplicates the perfect flag. In particular a 1\% symmetric flip has $E(20)<0.000292588$. At the prepared exposure $u=363.9253/20$ the largest possible excess risk for the long design is below $0.005325$ for \emph{every} prior and bounded loss. Both designs have the faulty bit. Thus, despite an infinite exact price, the long design is within 0.54 percentage points on a unit loss scale. This is an upper bound. The lower limit in \eqref{eq:cliff} rules out a uniform slope tolerance of $10^{-4}$ for that same camera. These additional comparisons follow the inspection of the equal-prior results in S13 and S14.
+
+\block{Certified hinge calculation}
+The script \ttt{tag_defect.py} rebuilds the one-step reference matrix by interval inversion at 192 bits. It uses $s_0=1/15,s_1=97/111$, central gaps through 270 and end spacings through 16. Symmetric stationary coordinates can be combined by adding their rates. With $u$ the baseline and $d=v-u\ge0$, round $u$ upward and $d$ downward to multiples of $2^{-96}$. The two resulting hinges are lower approximations. For each source the exact total excess is known from $D_{\exr}=[s_1/(1-s_1)-s_0/(1-s_0)]h/6$ and $D_{\exs}=ph D_{\exr}$. The error on $0\le x\le16$ is bounded by the exact total minus the sum of rounded excesses, plus 16 times the summed interval widths for rounded baselines. These bounds are below $1.4\times10^{-15}$ and $2.8\times10^{-16}$ respectively. No mark has slope above 16 by the diagonal lower bounds in Sec.~\ref{s:tag}. Unlisted stationary marks have slopes at most $8\max(s_1^{271},2r^{17})$.
+
+A sweep uses cumulative integer sums in decreasing exact rational order of the rounded slopes $d/u$, including zero and an upper bound on $x_A$. Between knots every ratio of the relevant affine bounds has derivative of constant sign wherever the denominator is positive. The same applies up to the zero of a clipped numerator. Thus the sweep encloses the global extrema. Tests with positive numerator and vanishing denominator use \eqref{eq:cliff} with separate upper and lower bounds for the maximum slope. All finite price enclosures at positive tolerances have width below $10^{-8}$. The tables \ttt{tag_defect.csv} and \ttt{tag_price.csv} include all planned rates and tolerances. Bounds printed in the text are rounded with the indicated inequality. The table above rounds to nearest.
+
+\subsection{An asymptotic law when the target is held fixed}
+Absorb the fixed positive target exposure in $B$. Assume $A$ informative and $I_B\not\subseteq I_A$. There is no finite $s$ such that $sA\succeq B$. We derive the cost for a small absolute risk tolerance. Take either orientation of the hypotheses, interchanging them \emph{in both channels} for the second orientation. For that orientation define
+\[
+ a_*=\max(0,\max_j\log(v_{Aj}/u_{Aj})),\qquad
+ b_*=\max(0,\max_j\log(v_{Bj}/u_{Bj})).
+\]
+A maximum over a list approaching zero from below means a supremum. For the rest of this subsection abbreviate these numbers to $a,b$. They are log jumps, unrelated to the two resource exposures of the main text. When $a>0$, write $\lambda_A$ for the sum of the \emph{law-1 intensities} on the maximizing coordinates, and similarly for $B$. Define
+\[
+ \delta_+(s)=\sup_{x\ge0}\frac{(G_B(1,x)-G_A(s,x))_+}{1+\ee^x},\qquad
+ G_H(s,x)=\E_0(\Lambda_{sH}-\ee^x)_+ .
+\]
+The larger of the two oriented values gives $\delta(sA,B)$ since the two orientations cover all priors.
+
+\begin{theorem}[Reset cost at high accuracy]\label{th:rare}
+For $0\le a<b$ let $\gamma=b/(b-a)$ and
+\[
+ K=\begin{cases}
+ (\ee a\lambda_A)^{b/(b-a)}(\ee b\lambda_B)^{-a/(b-a)}, & a>0,\\
+ -D_A,&a=0.
+ \end{cases}
+\]
+Then
+\begin{equation}
+ -\log\delta_+(s)\ \sim\ \frac{K}{b-a}\,s^\gamma\log s .
+ \label{eq:taildecision}
+\end{equation}
+For $a\ge b$ the oriented deficit vanishes for all sufficiently large $s$. Consequently the least exposure giving absolute error $\eps$ is asymptotic to the largest of
+\begin{equation}
+ \left(\frac{b}{K}\frac{\log(1/\eps)}{\log\log(1/\eps)}\right)^{1-a/b}
+ \label{eq:tailcost}
+\end{equation}
+over deficient orientations. This successive limit takes weak detection first, then high accuracy.
+\end{theorem}
+\begin{proof}
+Under law 1 write $X=\log\Lambda_{sA}$. The call equals $\E_1(1-\exp(x-X))_+$. If $a>0$, uniformly along $s\ge1,\ x/s\to\infty$,
+\begin{equation}
+ \log G_A(s,x)=-\frac{x}{a}
+     \left(\log\frac{x}{a s\lambda_A}-1\right)+o(x).
+ \label{eq:ld}
+\end{equation}
+For the upper bound use the exponential moment of $X$ under 1. Its logarithm divided by $s$ is
+$-zD_A+\sum_j v_{Aj}(\exp(z\log(v_{Aj}/u_{Aj}))-1)$.
+As $z\to\infty$ this is $\lambda_A\exp(az)(1+o(1))$. Dominated convergence after division by $\exp(az)$ applies since $\sum_j v_{Aj}|\log(v_{Aj}/u_{Aj})|<\infty$ and $a>0$. For a positive jump $y\le a$, convexity gives $\exp(zy)-1\le(y/a)(\exp(za)-1)$, and for negative $y$ use $z|y|$. Take $z=a^{-1}\log(x/(a s\lambda_A))$ in the upper bound for $\Prb_1(X>x)$.
+For the lower bound the contribution of all terms other than the maximal Poisson count is at least $-Cs$ with probability at least $1/2$ by the same absolute summability. Independently require exactly $\lceil(x+Cs+1)/a\rceil$ maximal arrivals. The call integrand on this event is at least $1-\ee^{-1}$. Stirling's bounds give \eqref{eq:ld}, since $s\log(x/s)=o(x)$. The same expansion holds for $B$ at exposure one when $b>0$.
+
+For small fixed $c_0>0$ and $0\le x\le c_0s$ the source call tends uniformly to one by the law of large numbers and the strictly positive mean log likelihood under law 1. The target call is bounded above by $G_B(1,0)<1$. For $x/s$ bounded away from zero and infinity and $a>0$, the preceding single-count lower bound is at least $\exp(-O(s))$, whereas the target call is at most $\exp(-\Omega(s\log s))$ for $b>0$. For $b=0$ it vanishes beyond a fixed log threshold. If $x/s\to\infty$ and $a,b>0$,
+\begin{equation}
+ \frac1x\log\frac{G_B(1,x)}{G_A(s,x)}
+ =\left(\frac1a-\frac1b\right)\log x
+ -\frac{\log s}{a}
+ +\frac{\log(\ee b\lambda_B)}b-\frac{\log(\ee a\lambda_A)}a+o(1).
+\end{equation}
+This excludes a positive gap eventually if $a\ge b$. For $0<a<b$, for any fixed $0<z<K$, positive gaps are excluded below $(K-z)s^\gamma$ for large $s$, by the three cases for $x/s$. At $(K+z)s^\gamma$ the input call is exponentially smaller than the target call.
+
+If $a=0<b$, the input log likelihood is at most $-sD_A=Ks$, with $K>0$. Below $(K-z)s$ require no negative jumps on a fixed finite list covering all but expected absolute size $zs/4$ of the negative terms. By Markov's inequality the remaining terms independently have magnitude at most $zs/2$ with probability at least $1/2$. Hence the source call there is at least $\exp(-O_z(s))$ for large $s$. Together with the small-$x$ argument this again excludes a gap below $(K-z)s$, and at $(K+z)s$ the source call is zero.
+
+Finally use the decreasing target call at the lower threshold for an upper bound and the gap at the upper threshold for a lower bound. The factors $1+\ee^x$ contribute only $O(x)$ to the logarithm. Equation~\eqref{eq:ld} for the target and $z\downarrow0$ give \eqref{eq:taildecision}. Thinning shows monotonicity in $s$. Inverting the asymptotic using $\log s\sim\gamma^{-1}\log\log(1/\eps)$ proves \eqref{eq:tailcost}.
+\end{proof}
+
+\block{Independent numerical example}
+Consider a single Poisson count with means $(s,2s)$ versus a target with means $(1,4)$. Then $a=\log2,b=2\log2$, $\gamma=2$, $K=\ee(\log2)/2$. The predicted limit of $-\log\delta/(s^2\log s)$ is $\ee/2\simeq1.35914$. The exact interval computation in \ttt{tag_tail.py} gives
+\begin{center}
+\small
+\begin{tabular}{lrrrrrrrrrr}
+\toprule
+$s$&2&4&8&16&32&64&128&256&512&1024\\\midrule
+Ratio&.746&.134&.132&.426&.711&.910&1.037&1.118&1.168&1.201\\
+\bottomrule
+\end{tabular}
+\end{center}
+Convergence of this ratio is slow even in a one-mark problem. At $s=1024$ the log odds of a maximizing prior are about $971543$ and the log deficit is about $-8732271$. The example is a stress test of a decision order, not a realistic prior recommendation.
+
+For reproducibility, between consecutive source likelihood knots $c_n=\exp(-s)2^n$ the source call is linear in $c$ and the target call is convex. A convex function divided by a positive affine function is bounded above by the larger endpoint ratio on that interval. The two outer ends at zero and infinity have zero normalized gap. For $c\le\exp(-3)$ the target put vanishes. At $c_n$ the source call is the difference of upper Poisson tail probabilities at $n+1$ with means $2s,s$, the latter weighted by $c_n$. The corresponding target tails start at the first integer strictly above $\log(c_n\ee^3)/\log4$. Interval subdivision skips a range when the target call at its left end minus the source call at its right cannot improve the current bound after normalization. Beyond $4s^2$ the decreasing normalized target call alone bounds all remaining gaps. Each such exclusion is checked. Tails use 192-bit balls, a finite complement below the mean, or a forward series with a geometric bound on the remainder above it. A special-function attempt lost relative accuracy for small tails and was replaced before the reported run.
+
+For the four-particle example the two positive maximum log jumps for the pool are approximately $0.075432$ (long) and $0.191617$ (fresh), giving power $0.60634$ in \eqref{eq:tailcost}. With 1\% symmetric bit flips the analogous jumps are $0.622844$ and $0.626395$, giving power $0.00567$. Exact conversion is impossible in both cases. It would be inappropriate to use these asymptotic powers for a finite-design forecast without a finite error analysis.
+\begin{figure}[htbp]
+\centering
+\figfile{tag_tail}
+\caption{Two questions about precision. (a) The price is the least scaled duration of a long movie per scaled preparation that meets a uniform risk slope at all exposures. The shaded obstruction applies to the 1\% flip alone among the three shown. Points are enclosed by the interval sweep, lines only connect them. (b) For a different test between two simple Poisson laws, a fixed target permits every positive absolute error. Its limiting constant can be a poor estimate at finite size.}
+\label{fig:tail}
+\end{figure}

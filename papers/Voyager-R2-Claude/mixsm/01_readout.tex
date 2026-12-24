@@ -1,0 +1,70 @@
+\pstart
+\section{The experiment and the claims}\label{sec:experiment}
+
+\subsection{State, observation and equilibrium}
+A site hosts exactly one particle. An event is a permutation of sites. Let $P$ be the accumulated permutation matrix, with $P_{yx}=1$ if the particle from $x$ finishes at $y$. A program specifies rates $r_g(t)\ge0$ for independent Poisson events $g$, deterministic before the experiment. Integrals of total rates are finite for each finite system. The limits in which a group shuffles uniformly are stated explicitly. A count table is
+\begin{equation}
+ K_{ai}=\sum_{x\in A_i,\ y\in B_a}P_{yx}.
+\end{equation}
+The $A_i$ partition the initial labels, the $B_a$ the final sites. The margins are fixed. The color is passive. There are no vacancies, reactions or feedback. These are permutation processes in the sense of Ref.~\cite{kov}. Equilibrium for comparison is the uniform law on $S_N$. An allowed process need not converge to that law on the microscopic state space.
+
+\begin{center}
+\begin{tabularx}{\linewidth}{@{}lX@{}}
+\toprule
+Symbol & Meaning\\\midrule
+$N,n$ & Number of sites. In the crossing experiment $N=3n$, $3\mid n$.\\
+$w,g,T$ & Original per-bond swap rate, replacement per bond and per orientation, pulse duration. A permutation denoted by $g$ in generator sums is distinguished by context.\\
+$q,A,\rho$ & Tracer attenuation, fluctuation width, and normalized rotation excess. Calibration gives $A=1$.\\
+$H,W,Z$ & Orthonormal contrasts, centered three-cell plane and scaled table on this plane.\\
+$U,V$ & Squared lengths of two orthogonal parts of a difference of two readings, divided by two.\\
+$M,M_c$ & Matrix of new-by-old cell fractions and its restriction $HMH^\top$.\\
+$k,L,h$ & Distinct carriers sampled per release, independent releases, additional crossing stages.\\
+$\pi,\pp$ & Uniform-permutation table law and one orthogonal crossing kernel.\\
+$\Delta$ & Difference in the order substituted minus swap-only, at equal $w,T$.\\
+$\ell_n,D,D_0$ & Fourth-order multiplier, limiting polynomial and exact centered eigenfunction.\\
+$\mathcal D,r(I)$ & Accumulated unsigned contraction and largest centered subset norm on an interval.\\
+$\|\cdot\|,\|\cdot\|_{\op}$ & Euclidean or Frobenius norm and induced operator norm.\\
+$(m)_d$ & $m(m-1)\cdots(m-d+1)$, zero for integers $d>m\ge0$.\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+A binary movie of a chosen set $S$ is the path $P_t S$. A complete endpoint gives $P_T$. A sample of $k$ carriers chooses an ordered uniform sample of distinct initial sites independently of the program, and records their initial and final cells in pairs. Keeping the site identities as well will be specified separately. A fresh sample and independent event noise are used at each restart. Keeping only the initial set of marked particles and the final set, with the pairing removed, constitutes a binary experiment. No amount of independent repetition of such an experiment distinguishes the matched mechanisms.
+
+The local scalar bound $B$ in S4--S6, the auxiliary generating function $B(t)$ in S9, the matrix $B=M_c$ in S10--S11 and the sampling ratio $B_k$ in S13 have separate domains.
+
+\subsection{Three different comparisons}
+For two laws $\mu,\nu$, $\dTV=\sup_E|\mu(E)-\nu(E)|=\frac12\int|d\mu-d\nu|$. The minimum error with equal priors is $(1-\dTV)/2$ by choosing the more probable density pointwise. For composite alternatives we specify the size $\sup_{\nu\in\mathcal N}\E_\nu\varphi$ of a randomized test $0\le\varphi\le1$ over the whole null class $\mathcal N$. There are three independent questions.
+\begin{enumerate}[label=\arabic*.]
+\item Do the two mechanisms agree for every single binary movie? They agree exactly at every time, regardless of mixing.
+\item Does the binary endpoint approach the corresponding equilibrium law, uniformly in the starting painting? At the calibrated crossing it does. This is a comparison with equilibrium, independent of the first question.
+\item Can a simultaneous multicolor observation distinguish the two programs or certify that ordinary exchange is insufficient? Knowing the particular swap reference or allowing every deterministic swap schedule gives different answers.
+\end{enumerate}
+A complete binary movie includes jumps in the dye field. It excludes events that leave the dye unchanged, engineering logs of the actuators and the identities of same-color particles. An experiment measuring the number of all elementary events would distinguish rates directly. Several encodings recorded simultaneously on a single realization do not satisfy the one-painting restriction.
+
+\subsection{What the calculations establish}
+\begin{center}
+\begin{tabularx}{\linewidth}{@{}lXX@{}}
+\toprule
+Section & Result & Boundary\\\midrule
+S2--S3 & Exact finite risk and driven separation & Full permutation requires randomization inside both sets of cells.\\
+S4--S6 & Uniform Gaussian limit and autonomous closure & Macroscopic, delocalized test functions. Weak convergence before smoothing.\\
+S7 & One endpoint obstruction and two-release separation & Arbitrary deterministic pair programs against a particular pure pulse.\\
+S8--S9 & Finite protection and optimal local power & Equal noise traces for the finite rule. Noiseless calibrated target for sharp power.\\
+S10--S13 & Change of measurement, fourth-order mode and restricted observation & Final record only. Exact orthogonal allocation and fresh shuffles for the depth law.\\
+S14--S16 & Numerics, limits and related results & No measured realization. Numerical audits do not establish priority.\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\callout{\textbf{Distinguish counting from repetition.} Two colors refer to a single binary assignment, two marks to distinct sampled carriers, and two releases to independent executions of the whole process. In particular two sampled carriers can carry three-color information when each of their source and destination cells is retained.}
+
+\subsection{A finite check by hand}
+On one triple starting with one red particle, each of the other sites becomes red at rate $w$ regardless of $g$. In contrast, color all three separately. At rate $3(w-g)$ the parity flips. At $g=w$ parity stays even. The simple parity argument by itself need not give a visible effect at large size. Indeed, let a permutation be uniform on the alternating group. For any two-color experiment on $N\ge3$ sites, at least one color class includes a pair of sites. Precompose with their transposition to pair every even completion of an endpoint with an odd completion. The same argument applies to every color table with a repeated input color. This example separates global parity from an extensive observation. Setwise and ordered notions of transitivity have a long history \cite{martin}.
+
+For the nine-site diagram in Fig.~1 of the Letter take rows labeled $0,1,2$, columns labeled $0,1,2$ and move $(i,i)$ to $(i+1,i+1)$ modulo three. Before the move the table is all ones. After the move it is
+\[
+ \begin{pmatrix}0&1&2\\2&0&1\\1&2&0\end{pmatrix}.
+\]
+This is a teaching configuration, drawn without any initial shuffle and before final column mixing. Shuffling the particles within their preparation rows before this event or within columns afterwards leaves both displayed counts unchanged. Each row of the displayed matrix is a cyclic shift of the preceding one. This is the observable constraint used below.
+

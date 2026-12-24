@@ -1,0 +1,60 @@
+\section{A restricted problem in statistical mechanics}\label{sec:exchange}
+The preceding lower bounds allow unknown signed preparations. We now fix the preparation, allow every entry of a coarse transport table to be read, and retain a common tracer generator across a family of competing alternatives. We give the reduction, its scope and the changes required in the proofs. Readers interested in the timing experiment alone may proceed to the numerical sections.
+
+\subsection{Exchange and observation}
+Place one particle at each of $N$ sites. Under the reference, transpose $i,j$ at rate $w_{ij}=w_{ji}\ge0$ independently on a connected support. The positive tracer Laplacian is $L=\sum_{i<j}w_{ij}(e_i-e_j)(e_i-e_j)^\top$. In the alternative subtract $g_\triangle\ge0$ on each edge of each triangle and add rotation at rate $g_\triangle$ in each sense. The residual edge rates must be nonnegative. All clocks are independent Poisson processes and independent of particle marks. Tagging a single particle gives the same walk under both hypotheses. Indeed the two rotations of any triple move the tag to its two neighbors at exactly the subtracted rates. The same argument applies to the minority color on a two-colored triple. Hence the two mechanisms give identical binary movies, even without sampling in time. General exchange processes and the related algebraic identity for spin exchange have precedents \cite{Kovchegov,Bieri}.
+
+Use a fixed fine spatial partition $\mathcal P$. Each occupant initially carries the name of its cell. The measured table comprises the origin and destination cells of all occupants with individual identities removed. If $P(t)$ sends initial coordinate vectors to their final positions and $S$ has normalized cell indicators as columns, this is equivalent to $S^\top P(t) S$ since counts are divided by the known square roots of the two cell sizes. A specified coarser partition $\mathcal Q$ is obtained by unions. Write $V=\one^\perp$, $V_{\mathcal P}$ for the span of the centered cell indicators and $\Pi$ for the orthogonal projection onto
+\[
+ (\wedge^2 V_{\mathcal P})\ominus(\wedge^2 V_{\mathcal Q}),
+ \qquad R=\rank\Pi>0.
+\]
+A basis can be obtained from an orthonormal basis of $V_{\mathcal Q}$ completed inside $V_{\mathcal P}$ by taking wedges involving at least one new vector. All $R$ such basis wedges $z=x\wedge y$ are unit and decomposable. The norm on pairs takes $e_i\wedge e_j$, $i<j$, orthonormal.
+
+Let $A_2$ be the positive operator on $\wedge^2 V$ given by $A_2(x\wedge y)=Lx\wedge y+x\wedge Ly$. With
+$u_{ijk}=(e_i\wedge e_j+e_j\wedge e_k+e_k\wedge e_i)/\sqrt3$,
+the positive alternating generator of the alternative is
+\begin{equation}
+ H_2=A_2-6\sum_\triangle g_\triangle u_\triangle u_\triangle^\top .
+ \label{eq:swap}
+\end{equation}
+For a swap $I-aa^\top$ the two-leg quadratic term vanishes because the altered factors are parallel. This gives $A_2$. On a triangle the local space decomposes into the sum-zero plane plus a fixed complement. Both mechanisms agree on single vectors, while on the exterior square of the plane the three swaps act by $-1$ and the two rotations by $+1$. This gives the subtraction in \cref{eq:swap}. The operator is positive semidefinite because its semigroup is an expectation of orthogonal actions of a symmetric permutation law.
+
+The feature
+\[
+ F=R^{-1}\tr(\Pi\,\wedge^2 P(T))
+   =R^{-1}\sum_{z=x\wedge y}\det V_z(T),\quad
+ V_z=\begin{pmatrix}x^\top P x&x^\top P y\\y^\top P x&y^\top P y\end{pmatrix}
+\]
+is a bounded function of the table. Thus
+\begin{equation}
+ Y(s)=\frac{s}R\tr\left(\Pi[(s+H_2)^{-1}-(s+A_2)^{-1}]\right)\ge0.
+ \label{eq:table}
+\end{equation}
+The sign follows by inversion of positive definite matrices. The $A_2$ prediction is an average of determinants at fixed ages, not the determinant of a matrix averaged over the random age.
+
+\block{A fluctuation with a physical interpretation}
+Let $K_{\mathcal P}(t)=\tr(S^\top P(t)S)$, the sum of fractions returning to each origin cell at a given age. We specify the mean-subtracted change in its equal-time variance. For any matrix $M$,
+$(\tr M)^2=\tr(M\otimes M)=\tr(\mathrm{Sym}^2 M)+\tr(\wedge^2 M)$ by the orthogonal splitting into symmetric and alternating tensors. The symmetric contributions agree. On distinct sites a symmetric pair follows the two-mark unordered subset process, fixed by the binary movie. On coincident sites it follows the tracer. This remains true after applying the same cell projection in the two legs. The means agree and wedges containing the constant mode contribute identical tracer terms. It follows that the variance excess on $\mathcal P$ minus its counterpart on $\mathcal Q$, integrated over the exponential age, equals $R Y(s)$. The same formula holds for unconditional random-age variances because the conditional means match at every age. A coarse-graining cost can thus be probed by measuring transport counts after independent releases.
+
+\begin{theorem}[Transport tables]\label{thm:matched}
+Use \cref{eq:hyp} with \cref{eq:table} over all such finite exchange networks, partitions and specified merges, with $2\le B\le\eps^{-1/10}$. The orders in \cref{thm:general} hold for observing the entire table on every release. The lower bounds hold even when $L$ is supplied, and all alternatives of each lower-bound family have the same supplied $L$. The upper bounds hold also when $L$ is unknown, given the freedom to query rates outside the target band. For the waiting objective a single lowest octave suffices for necessity and the corresponding upper bounds allow all finite $B$. Computational work, number of stored table entries and cost of physically producing the preparation are not counted.
+\end{theorem}
+This theorem is a statement about a class of networks. At fixed small $N$, prior spectral knowledge, known active faces or substantial signal separation may allow much cheaper decisions. For a supplied $L$, \cref{eq:table} gives the reference, so all general upper bounds apply immediately.
+
+\subsection{Two displaced tracers can carry the full difference}
+We give a reduction also used in the finite examples. Use three cells $A,B',C'$ with sizes $n_A,n_B,n_C$ and merge two of them, so $R=1$. Pick one marked particle uniformly in $B'$ and one uniformly in $C'$ independently, record their ordered destination cells and conceal the particular launch sites. Denote the fixed-time excess of the two-leg factor by $Y_t=z^\top(e^{-tH_2}-e^{-tA_2})z$ for either unit orientation of the centered cell plane.
+\begin{lemma}[Six changing entries]\label[lemma]{lem:six}
+The $3\times3$ probability difference between mechanisms for these two markers at any age is
+\begin{equation}
+ \frac{n_A}{2N}Y_t
+ \begin{pmatrix}0&1&-1\\-1&0&1\\1&-1&0\end{pmatrix}.
+\end{equation}
+The same formula holds after averaging over an independent age, or restricting both laws to a timing event and using the corresponding unnormalized expectation. If $B',C'$ are singletons, all entries of the original transport table are determined by these destinations.
+\end{lemma}
+\begin{proof}
+The unordered pair law is fixed by the binary law and the one-particle marginals agree. The difference is skew and has zero row and column sums, leaving one scalar. Evaluate the $B'C'$ entry minus the $C'B'$ entry by wedging the two normalized indicators $b,c$. The difference is
+$\langle b\wedge c,(e^{-tH_2}-e^{-tA_2})(b\wedge c)\rangle$
+with a zero extension along the constant leg. Projection to the centered plane has squared norm $1-(n_B+n_C)/N$. The normalization cancels because the two origin and two tested destination cells have the same product of sizes. This proves the factor two and the sign. When the last two cells are singletons their destinations fix the remaining entries by the known margins.
+\end{proof}
+For two nonsingleton launch cells the two-marker reduction refers only to this deliberately restricted instrument.

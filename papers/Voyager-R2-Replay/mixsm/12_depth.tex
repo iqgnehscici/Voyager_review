@@ -1,0 +1,134 @@
+\pstart
+\section{A repeated uniform crossing and the full likelihood}\label{sec:depth}
+We now fix $M=J_3/3$ at every new step and write $\pp=\pp_M$. This is an orthogonal crossing of cell contrasts. Labels of the old cells are randomized inside them before readout in the next partition. The detector can, for example, alternate rows and columns. Only the last table is retained. In this section $h$ counts additional stages after the pulse in column coordinates. It can depend on $n$.
+
+\subsection{Stationarity, normalization and a shorter moment proof}
+Choose two independent uniformly balanced assignments of sites to three cells, then condition their overlap to be exactly flat. This event has probability $\pi(K_0)$ where $K_0=nJ_3/3$ is the central table. Their tables against the fixed original colors have a symmetric joint law. The first marginal is still $\pi$ since the event probability is constant given the first assignment. The second table given the first has law $\pp$. This proves stationarity and detailed balance, and gives the useful bound
+\begin{equation}
+ \pi(x)\pp(x,y)=\pi(y)\pp(y,x),\qquad
+ \pp(x,y)\le\pi(y)/\pi(K_0),\qquad \pi(K_0)^{-1}=O(n^2).
+ \label{eq:reversible}
+\end{equation}
+Here and below we index a table either by its integer counts or by its centered coordinate $x=Z$. In this crossing $\E[Z'\mid K]=0$, and \eqref{eq:covM} reduces to
+\begin{equation}
+ \Cov(Z'\mid K)=I_2\otimes \frac{n}{n-1}\left(I_2-\frac{G}{3n}\right),
+ \qquad G=Z^\top Z.
+ \label{eq:flatcov}
+\end{equation}
+The Gaussian contribution to the squared determinant is twice the determinant of the second factor. Conditional fourth cumulants add from the three old cells, each depending on just its own row. Consequently, for an invisible signed input only $2\det G/[9(n-1)^2]$ survives. This recovers \eqref{eq:ell} by a direct moment calculation. The remaining question is whether a different statistic could reveal a much larger signal.
+
+\subsection{An exact eigenfunction}
+Let $Y=K-K_0$ in the original nine coordinates, $S_j=\sum_{ia}Y_{ia}^j$, and define
+\begin{equation}
+ D_0(K)=\det G-\frac{9}{n^2}S_3-\frac{9(2n-1)}{2n(3n-2)}S_2+\frac{6n}{3n-2}.
+ \label{eq:exactD}
+\end{equation}
+Under $\pi$, $D_0-D$ is $O(n^{-1/2})$ in any fixed $L^p$. In fact $\tr G=3 S_2/n$ and the standardized coordinates have uniform moments. The difference is a sum of single-row functions and a constant, so every invisible input integrates it to zero.
+
+\begin{prop}[Finite eigenmode]\label{prop:eigen}
+The signed law $\pi D_0$ is binary invisible. In $L^2(\pi)$, $D_0$ is the orthogonal projection of $D$ on the subspace of invisible densities and $\pp D_0=\ell_n D_0$.
+\end{prop}
+\begin{proof}
+First condition on the first centered row $x$, writing $r^2=\|x\|^2$ and $s=\sum_i x_i^3$. Under $\pi$ the remaining rows are $-x/2\pm\xi$, with $\xi$ a centered multivariate hypergeometric fluctuation from the remaining counts $m_i=2n/3-x_i$. Its covariance is $(2n\diag m-mm^\top)/[4(2n-1)]$. Expanding the two rows gives
+\begin{align*}
+ \E[S_2\mid x]&=\frac{(3n-2)r^2+4n^2/3}{2n-1},&
+ \E[S_3\mid x]&=\frac{3ns+nr^2}{2(2n-1)},\\
+ \E[\det G\mid x]&=\frac{27}{n^2}\E[r^2\|\xi\|^2-(x^\top\xi)^2\mid x]
+ =\frac{9r^2+27s/(2n)}{2n-1}.
+\end{align*}
+For the middle expression in the second line use Cauchy--Binet on the three pairs of rows and the factor $3/n$ per Gram entry. These formulas give $\E[D_0\mid x]=0$. The same holds for every column by transposition.
+
+Fix a set $T$ of $t$ output sites. For uniform $P$ set
+$F(S)=\E[D_0(K(P))\ind_{\{PS=T\}}]$ over $t$-sets $S$ of input sites. For $t=0$ the claim follows from the mean. By induction the sum of $F(S)$ over one-site extensions of any $(t-1)$-set $S'$ is zero, since it is $\E[D_0\ind_{\{PS'\subset T\}}]$. The value of $F$ depends only on the unordered occupancies of $S$ among the three input cells. This follows from the symmetry of $D_0$ in columns. For a set inside one cell it is zero by single-column conditioning. At size two the extension of $(1)$ then kills $(1,1)$. At size three extensions of $(2)$ and $(1,1)$ successively kill $(2,1),(1,1,1)$. At size four the extensions of $(3),(1,1,1),(2,1)$ kill $(3,1),(2,1,1),(2,2)$ in that order. The pure occupancy $(4)$ is already zero when feasible and absent for $n=3$.
+
+For $t>4$, $F(S)$ is a polynomial of degree at most four in the membership indicators of $S$. Indeed any monomial in $D_0$ prescribes up to four compatible site images. Conditional on $P S=T$, it is possible precisely when each prescribed source belongs to $S$ exactly if its image belongs to $T$. For $r$ distinct prescriptions of which $a$ images lie in the fixed $T$, the probability under this compatibility condition is $1/[(t)_a(N-t)_{r-a}]$, independent of $S$. By the extension identities, $F$ is orthogonal under the uniform law on $t$-sets to every membership monomial of degree below $t$. Thus it is zero. This proves invisibility for all binary paintings.
+
+Let $\mathcal I$ be the subspace of invisible table densities. By S10 and reversibility it is invariant under $\pp$. We have $D-D_0\perp\mathcal I$. For $f\in\mathcal I$, detailed balance and the signed identity give
+$\langle f,\pp D_0\rangle_\pi=\ell_n\langle f,D_0\rangle_\pi$.
+Since $\pp D_0\in\mathcal I$ the eigenvalue claim follows. Equation~\eqref{eq:dstart} guarantees $D_0$ is nonzero.
+\end{proof}
+
+A finite eigenvalue alone need not dominate. At $n=3$ the computed spectrum on $\mathcal I$ includes a competitor near $-1/9$, versus $\ell_3=1/18$. The next steps establish dominance at large $n$ without fitting spectral ratios.
+
+\subsection{The fourth tensor after signed integration}
+For every invisible signed measure $\mu$ and $z=Z$ set $G=z^\top z$. The centered rows of $H^\top z$ sum to zero. For any $b\in\R^2$ their projections satisfy
+$\sum_j(u_j^\top z b)^4=(b^\top G b)^2/2$. Integrate against $\mu$ using row equality. Comparing coefficients gives
+\begin{equation}
+ \begin{split}
+ \mu[G_{11}^2]=\mu[G_{22}^2]=\mu[G_{11}G_{12}]=\mu[G_{22}G_{12}]&=0,\\
+ \mu[G_{11}G_{22}]&=2d_4(\mu)/3,\qquad
+ \mu[G_{12}^2]=-d_4(\mu)/3 .
+ \end{split}
+ \label{eq:gram}
+\end{equation}
+These identities do not require rotational symmetry of individual input laws. They use the signed measure, and must be applied before reducing the leading term to one scalar.
+
+Let $\phi$ still be the standard four-dimensional Gaussian density. The polynomial $D$ is orthogonal to all polynomials below degree four. In coordinates $z=(a,b;c,d)$ it is $(a^2-1)(d^2-1)+(b^2-1)(c^2-1)-2abcd$. Thus $\E_\phi D^2=4+4+4=12$. Also
+\begin{equation}
+ \E_\phi |D|=4\sqrt{\pi/2}/e.
+ \label{eq:Dabs}
+\end{equation}
+Indeed $X=\|Z_+\|^2/2$ and $Y=\|Z_-\|^2/2$ are independent exponentials of mean one. Their absolute difference $d_*$ and twice the minimum $r_*$ are again independent unit exponentials by direct change of variables. Now $D=(d_*-1)^2+1-2r_*$. Twice its mean negative part is $4\int_0^\infty\exp[-d-((d-1)^2+1)/2]\,dd$, giving \eqref{eq:Dabs}. This also supplies the normalization in S11.
+
+\subsection{Conditional lattice expansion with a uniform error}
+For small fixed $\epsilon>0$ use the norm $\|\mu\|_W=\sum_x e^{\epsilon\|x\|^2}|\mu(x)|$. It is a weighted absolute mass, with no factor $1/2$. We claim for all invisible signed inputs,
+\begin{align}
+ \left\|\frac{\mu\pp}{\ell_n}-d_4(\mu)\nu_n\right\|_W
+ &\le C n^{-1/2}\|\mu\|_W,\quad
+ \nu_n(y)=v_n\phi(y)D(y)/12 .
+ \label{eq:rankapprox}
+\end{align}
+On any prescribed output window $\|y\|\le C_0\sqrt{\log n}$ the pointwise error in \eqref{eq:rankapprox} is at most
+\begin{equation}
+ C n^{-1/2}\|\mu\|_W\, v_n\phi(y)(1+\|y\|^p)
+ \label{eq:rankpoint}
+\end{equation}
+for some fixed $p$. Both bounds allow constants depending on the window and $\epsilon$ but independent of $\mu$.
+
+Here are details of the expansion and cancellation. Conditional on the old table, independently generate colors in each old cell using probabilities $p_{ja}=K_{ja}/n$. Condition on the six free old color totals being their means. Each of the nine old-by-new intersections has $n/3$ sites. The joint sums of the six free old counts and four free new counts have full difference lattice. For an old cell, change a last color to either free color in the omitted destination. This generates a unit old count. Subtract that difference from the corresponding change at a free destination to generate a unit new count. Group one site of each intersection in independent identical packages. If $\|x\|\le C_1\sqrt{\log n}$, the probabilities lie in a compact interior for large $n$. The conditioning probability is central and Lemma~\ref{lem:tilt} applies uniformly. Crucially the new mean is $K_0$ independently of $x$.
+
+To exhibit the leading density, the categorical covariance in an old cell before conditioning, in input contrast coordinates, is $H(\diag p_j-p_jp_j^\top)H^\top$. The output interaction contrasts are orthogonal to old totals since each destination appears equally often in the cell. The averaged leading conditional covariance is therefore
+\[
+ I_2\otimes\sum_j H(\diag p_j-p_j p_j^\top)H^\top
+ = I_2\otimes(I_2-G/(3n)).
+\]
+The factor $n/(n-1)$ in the exact covariance \eqref{eq:flatcov} enters in higher terms of the local expansion. Relative to the Gaussian with this leading covariance, the conditional probabilities have the expansion through order $n^{-2}$ from Lemma~\ref{lem:tilt}, with coefficient polynomials in $y$ smooth in the $p_j$. Symmetrize the coefficients over old-cell permutations, valid by equal intersection counts. Expand $p_j-\one/3$ linearly in $x/\sqrt n$ and Taylor expand all smooth factors. Each term of order $n^{-j/2}$ is a polynomial of degree at most $j$ in $x$. Any nonleading local correction already contains at least one factor $n^{-1/2}$, leaving degree at most three in $x$ through order $n^{-2}$. All such terms vanish under signed integration by S10.
+
+For the leading Gaussian ratio put $H_y=y^\top y$, $\eta=1/(3n)$. Its expansion through second order in $\eta$ is
+\begin{align}
+ 1+\eta\tr[(I_2-H_y/2)G]
+ +\frac{\eta^2}{2}\left\{
+   \big(\tr[(I_2-H_y/2)G]\big)^2+\tr[(I_2-H_y)G^2]\right\}.
+ \label{eq:ratio}
+\end{align}
+This follows by expanding $-\log\det(I-\eta G)$ and $(I-\eta G)^{-1}$. It is important to retain both fourth-order terms. For example, setting $C=I_2-H_y/2$, Eq.~\eqref{eq:gram} gives
+\[
+ \mu[(\tr CG)^2]=\tfrac43 d_4(\mu)\det C,\qquad
+ \mu[G^2]=-d_4(\mu)I_2/3.
+\]
+Since $4\det C-\tr(I_2-H_y)=2-\tr H_y+\det H_y$, the integrated bracket is $d_4(\mu)D(y)/3$. Hence the surviving term in the density ratio is $d_4(\mu)D(y)/(54n^2)$, which equals $\ell_n d_4(\mu)D(y)/12$ up to $O(n^{-3}|d_4(\mu)D(y)|)$. The remainder through scale $n^{-5/2}$ is bounded by that scale times a fixed polynomial in $\|x\|,\|y\|$ on the two windows, by Taylor's theorem in Lemma~\ref{lem:tilt}. Expanding the smooth functions along centered $p_j$ uses no derivative of an integer margin.
+
+All cancellations are over the full signed measure. To justify them first integrate the polynomial over all $x$, then bound its discarded input tail by $\|\mu\|_W$ times an arbitrarily small inverse power, choosing $C_1$ sufficiently large. On the output window the actual contribution of the input tail has this property even after dividing by $v_n\phi(y)$. Indeed \eqref{eq:reversible} bounds the kernel by $O(n^2)\pi(y)$, and the ratio of $\pi(y)$ to the leading Gaussian mass is bounded on that window by Stirling's formula. Inside, polynomial factors in $x$ are absorbed by the exponential weight. This gives \eqref{eq:rankpoint}. For the output tail, the conditional new counts are finite-population samples with constant mean $K_0$ for \emph{every} input table. Bounded sampling martingales, including boundary cases, give $\sup_x\pp(x,\|y\|>r)\le C e^{-c r^2}$. Choose $\epsilon<c/2$ also below $1/4$. The weighted tail outside a sufficiently large $C_0\sqrt{\log n}$ remains smaller than $n^{-5/2}$ prior to division by $\ell_n$. Summation of the bound inside uses a convergent Gaussian polynomial Riemann sum. This proves \eqref{eq:rankapprox}.
+
+\subsection{Any number of complete crossings}
+For the calibrated pulse let $r_0$ be the swap-only law, $r_h=r_0\pp^h$ and $\mu_h=\Delta\pp^h/\ell_n^h$. At $h=0$ the weighted norm of $\Delta$ is bounded uniformly by bounded-triple concentration with small enough $\epsilon$. The functional $d_4(\mu_h)=d_4(\Delta)$ is conserved exactly. Since $\|\nu_n\|_W$ is bounded, \eqref{eq:rankapprox} gives
+\begin{equation}
+ \|\mu_{h+1}\|_W\le C|d_4(\Delta)|+C n^{-1/2}\|\mu_h\|_W .
+\end{equation}
+For all sufficiently large $n$ this gives a bound uniform in every $h\ge0$, and \eqref{eq:rankpoint} applies uniformly at every $h\ge1$. On the kernel $d_4=0$ inside $\mathcal I$ the unscaled operator on signed mass has norm $O(n^{-5/2})$ in the weighted norm. Every eigenvalue on that invariant subspace satisfies the same bound by applying the inequality to an eigenvector. By reversibility the operator in $L^2(\pi)$ is self-adjoint. Together with \eqref{eq:exactD} this shows that the leading eigenvalue on $\mathcal I$ is simple at all sufficiently large $n$. The conclusion concerns the invisible subspace, not the full mixing kernel.
+
+To control likelihood ratios at arbitrary depths we need the reference uniformly. By S3, $r_0(x)/\pi(x)=1+o(1)$ uniformly on fixed moderate windows at calibration. By \eqref{eq:reversible},
+\[
+ \frac{r_1(y)}{\pi(y)}=\sum_x\pp(y,x)\frac{r_0(x)}{\pi(x)}.
+\]
+The contribution of the tail to the difference from one is at most $\pi(K_0)^{-1}$ times the sum of $r_0$ and $\pi$ tail probabilities. Increase the window constant to make this vanish uniformly in $y$. Repeated averaging preserves this bound for every $h\ge1$. Moreover $|\mu_h(y)|/\pi(y)\le Cn^4$ by applying \eqref{eq:reversible} to the very last transition and using the uniform norm bound. Thus outside any sufficiently large moderate window the contribution to any prescribed finite moment of $\mu_h/\pi$ tends to zero. Equations~\eqref{eq:rankpoint}, \eqref{eq:dstart} and \eqref{eq:stirling} now imply
+\begin{equation}
+ \frac{r_h}{\pi}=1+o(1)\ \text{uniformly},\qquad
+ g_h=\frac{\Delta\pp^h}{\ell_n^h\pi}
+ =\frac{\rho^2}{2}D_0+o_{L^p(\pi)}(1)
+ \quad(1\le p<\infty,\ h\ge1).
+ \label{eq:score}
+\end{equation}
+
+For fixed $\rho>0$ the one-release TV divided by $\ell_n^h$ therefore tends to $\rho^2\sqrt{\pi/2}/e$ by \eqref{eq:Dabs}. For $L\ell_n^{2h}\to t<\infty$, the product information in \eqref{eq:lan} is $3\rho^4 t$. Indeed the relative perturbation is $\ell_n^h\,g_h/(r_h/\pi)$, with bounded moments after removing $\ell_n^h$. Taking square roots and truncating at any fixed small relative perturbation leaves a squared error $o(\ell_n^{2h})$. The same moment control gives Lindeberg. The optimum error tends to $\Phi(-\sqrt3\,\rho^2\sqrt t/2)$, uniformly in the sense of every integer sequence $h=h_n\ge1$. At diverging product scale it tends to zero by tensorizing Hellinger affinity. This proves the full-readout part of the rank-zero claim in S11. The next section quantifies what is lost by seeing only a small random sample.
+

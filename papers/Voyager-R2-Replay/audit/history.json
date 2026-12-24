@@ -1,0 +1,39 @@
+{
+  "t36": {
+    "before": "d7afdbacb2e2919e0d5d912740b707fe393b1c0aed4ef776037a1af7e3f614d0",
+    "after": "0cae68abbd1daae6bf87cae3147455e5d6cd2a6af0a24881a754d04038269fb6",
+    "sole_string_change": [
+      "split.json",
+      "split_decision.json"
+    ],
+    "original_summary_retained": true
+  },
+  "early_cells": {
+    "input_rows": 11260,
+    "zero_noise": 255,
+    "max_absolute_residue": 6.821210263296962e-13,
+    "summary_rows": 5655,
+    "changed_summaries": 37,
+    "changed_fields": [
+      "autocorr",
+      "hi1",
+      "hi2",
+      "hi4",
+      "lo1",
+      "lo2",
+      "lo4",
+      "mean"
+    ],
+    "changed_measures": [
+      "Bw",
+      "discordance_floor",
+      "gapw"
+    ],
+    "warnings_seen": [
+      "invalid value encountered in sqrt"
+    ],
+    "terminal_rows_changed": 0,
+    "initial": "0acf50e3fbde4233f25d996c3758802c2c92ec43652921d44a4f889d37fc334b",
+    "current": "8d0bfea6f19551d33c680084c33039f4cf7a1880a9a6e89a165d550790df4b2d"
+  }
+}

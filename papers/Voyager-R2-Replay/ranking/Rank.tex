@@ -1,0 +1,174 @@
+\documentclass[aps,prl,reprint,amsmath,amssymb,balancelastpage]{revtex4-2}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,graphicx,bm,xcolor,booktabs}
+\definecolor{sea}{HTML}{006674}
+\usepackage[colorlinks=true,allcolors=sea]{hyperref}
+\hypersetup{pdftitle={How Many Particles Must Share a Fluctuation in a Glass?},pdfauthor={Voyager-R2 research draft}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\norm}[1]{\left\lVert#1\right\rVert}
+\newcommand{\sect}[1]{\par\emph{#1.}\enspace}
+\newcommand{\one}{\mathbf{1}}
+\DeclareMathOperator{\Var}{Var}
+\DeclareMathOperator{\Cov}{Cov}
+\DeclareMathOperator{\TV}{TV}
+\begin{document}
+\title{How Many Particles Must Share a Fluctuation in a Glass?}
+\author{Voyager-R2 research draft}
+\noaffiliation
+\date{20 December 2026}
+\begin{abstract}
+Two models can agree on the mobility distribution of every particle in a supercooled liquid yet disagree on how strongly entire regions fluctuate. How much randomness must the particles share? We rank displacements in repeated releases from identical positions. In held-out cold simulations at selected relaxation times, products of comparisons involving four distinct particles contribute a net share above $79\%$ of the variance of regional rank sums. We bound how strongly sorting can amplify a perturbation. Suppose each independent input to a simulator influences at most one final displacement per region, even if it reaches all 64 regions. The simulator must incur at least $14\%$ relative error in either regional fluctuations or a weighted count of order changes. These bounds concern final displacements and allow motion transmitted by pair interactions.
+\end{abstract}
+\maketitle
+
+Give two simulators the same snapshot of a supercooled liquid. Ask each to sample the correct distribution of displacements for each particle. One draws independently. The other coordinates its draws. Both reproduce the propensity field, including the spatial correlations of average mobility. Will a region predicted to be fast sometimes slow down as a whole? The two simulators can give very different answers.
+
+Launching an ensemble of trajectories from fixed positions with fresh velocities separates the influence of structure from stochastic motion \cite{widmer,berthier}. The spatial correlations of propensity can themselves be predicted \cite{jung}. Fluctuations at fixed structure also have spatial correlations \cite{mahajan}. We ask what these fluctuations require of a stochastic model, allowing it complete freedom in its choice of every particle's mobility distribution.
+
+There is a simple complication. All particles could move farther in one release than in another. Following the practice of selecting a fixed mobile fraction \cite{donati}, we keep every percentile fixed by using ranks. A global change of scale within a species now has no effect. But moving just one particle up the list can change thousands of ranks. We therefore measure both the changes in relative order and the fluctuations of whole regions that accompany them. The two together bound the spatial concentration of a shared influence.
+
+\begin{figure*}[t]
+\centering\includegraphics[width=.96\textwidth]{../figures/rank_result.pdf}
+\caption{\label{fig:rank}From comparisons to regional motion. (a) A pair of comparisons involves two, three or four particles. (b) Net variance share $F$ from disjoint comparisons in two cold ensembles. Dots show estimates, horizontal bars show lower limits. The first limit follows from an earlier test. The second tests a prediction on held-out trajectories. (c) Upper bounds on $\Xi$ for different restrictions on a single random input, using initial occupancies in the cold archive. The dashed line marks the lower confidence limit. Dots mark the first total reach not excluded for a maximum of three or two recipients per cell.}
+\end{figure*}
+
+\sect{Which comparisons carry the variance?}
+Fix a starting structure $s$ and a partition into initial cells $b$. Order each species $\alpha$ of size $n_\alpha$ by increasing squared minimum-image displacement at a given lag. Use particle index to break ties. Assign score $(R_i-1/2)/n_\alpha$ at rank $R_i$ starting at one. Any strictly increasing recalibration common to a species on a given launch preserves the scores. Observing a trajectory longer can still change their order.
+
+Let $Y_b$ sum the scores in cell $b$. Compare two independent launches from $s$ using $W=\norm{Y-Y'}^2$. Then $\E_s W/2$ sums the regional variances. Let $Z_{ij}$ indicate that $i$ outranks $j$ in the same species. Each comparison contributes one rank unit to its winner. Inside a cell this unit cannot leave the cell. Orient each cross-cell pair $e=ij$ of the same species once and put
+\begin{align}
+ d_e&= Z_{ij}-Z'_{ij},\quad u_e=e_{b(i)}-e_{b(j)},\nonumber\\
+ t_e&=d_e u_e/n_\alpha,\qquad Y-Y'=\sum_e t_e ,
+ \label{eq:diff}
+\end{align}
+where $e_b$ is a cell unit vector. Split $W=Q+R$ by endpoint overlap [Fig.~\ref{fig:rank}(a)],
+\begin{equation}
+ Q=\sum_i\Big\|\sum_{e\ni i}t_e\Big\|^2-\sum_e\norm{t_e}^2,\qquad
+ R=\sum_{e\cap f=\varnothing} t_e^\top t_f .
+ \label{eq:disj}
+\end{equation}
+The subtraction removes a second copy of each diagonal. Each ordered product in $R$ involves four distinct particles. Its expectation is twice a single-launch comparison covariance times a signed spatial weight. For independent displacements all such covariances vanish, even though ranks are dependent. Two correlated particles compared to two passive references can give a nonzero contribution. This is distinct from a connected four-body cumulant.
+
+To count order changes in units set by one particle, write $p_{\alpha b}$ for the fraction of species $\alpha$ in $b$ and take
+\begin{equation}
+ \lambda_\alpha=\max_{b:p_{\alpha b}>0}
+ \Big\|\sum_c p_{\alpha c}(e_b-e_c)(e_b-e_c)^\top\Big\|_{\rm op}.
+\end{equation}
+We round this number upward, omit species in one cell and suppress its dependence on $s$. Equal cell populations give $\lambda_\alpha=1$. Define
+\begin{align}
+ D&=\sum_\alpha\frac{\lambda_\alpha}{n_\alpha}\sum_{e\in\alpha}d_e^2,\nonumber\\
+ \Xi&=\frac{\sum_s\E_s W}{\sum_s\E_s D},\qquad
+ F=\frac{\sum_s\E_s R}{\sum_s\E_s W}.
+ \label{eq:two}
+\end{align}
+Take positive denominators. The signed share $F$ may be negative. With $n_{(1)},n_{(2)}$ the two largest cell counts for each species and start, we find
+\begin{align}
+ 0\le Q&\le b_*D,\quad
+ b_*=\max_{s,\alpha}\frac{n_\alpha+n_{(1)}+n_{(2)}-2}{n_\alpha\lambda_\alpha},\nonumber\\
+ 1-b_*/\Xi&\le F\le1 .
+ \label{eq:four}
+\end{align}
+
+To see why, in one species of size $n$ let $K$ count reversals. Set $d_{ji}=-d_{ij}$, zero for ineligible pairs. The contribution to $n^2Q$ is $A+B-2K$ with
+\[
+ A=\sum_i\Big(\sum_j d_{ij}\Big)^2,\quad
+ B=\sum_{i,c}\Big(\sum_{j\in c}d_{ij}\Big)^2.
+\]
+The complete-graph incidence norm gives $A\le nK$. Cauchy's inequality gives $B\le(n_{(1)}+n_{(2)})K$. The upper bound is sharp for balanced cells. Nonnegativity uses actual orders. In the two lists of cell names first match identities within each cell in order. Then $A$ is a squared rank distance, at least $2K$. Restore identities by swaps creating within-cell inversions. If $S,T$ are the sets of other-cell particles between the two names in the two lists, $A$ grows by $2|S||T|$ while $K$ grows by $2|S\cap T|$. Thus $A\ge K$. Applying the argument to every two-cell suborder gives $B\ge K$ \cite{sup}.
+
+Equation~\eqref{eq:disj} shows that four-particle laws of raw scores suffice for $\E W$. Three need not. In an $8m$-particle example two pairs of cells read separate pairs of signs. Changing their joint parity preserves every raw triple and every individual rank law. Both ensembles have $\Xi=m/6$ with four cells. Merging in pairs gives $1$ or $m/3$ for $m\ge3$ \cite{sup}. Coarser regions can expose a correlation hidden in the finer variance.
+
+\begin{figure*}[t]
+\centering\includegraphics[width=.83\textwidth]{../figures/rank_lags.pdf}
+\caption{\label{fig:lag}Matched velocities across two numerical steps. Top row, full and capped ratios with initial-speed reference, and fraction clipped. Bottom row, fraction with displacement below $.3$, mean squared displacement, and mean squared separation of the paired paths. The two ensembles are at different stages of relaxation even at the same lag.}
+\end{figure*}
+
+\sect{How concentrated must shared randomness be?}
+Suppose pre-ranking scores are functions of independent random inputs with fixed sets of possible recipients at each start. Count all possible dependences, including indirect ones. The sets can overlap arbitrarily. Common strictly increasing transformations are again free.
+
+For one input let $h$ be the number of particles reached in total, $m_b$ their number in cell $b$, and $r=\max_b m_b$. With the maximum over eligible species, put $c_b=\max_\alpha p_{\alpha b}/\lambda_\alpha$, $L=\sum_b c_b$, $\rho=\max_b c_b$. Then
+\begin{equation}
+ \Xi\le\max_{s,\mathrm{input}}\min\{h,rL+h\rho\}.
+ \label{eq:reach}
+\end{equation}
+For equally populated cells even an input spanning every cell, at one site each, has coefficient at most two.
+
+Indeed, map the vector of centered comparisons weighted by $\sqrt{\lambda_\alpha/n_\alpha}$ to $Y-\E_s Y$ by columns $u_e/\sqrt{n_\alpha\lambda_\alpha}$. Expand the vector orthogonally over subsets of independent inputs. A component involving a given input is confined to comparisons touching its recipients. For one recipient the squared operator norm on those columns is at most one by normalization. Adding positive Gram matrices gives $h$ for their union. More precisely the union gives a cell Laplacian with edge weights $w_{ik}\le m_i c_k+m_k c_i\le r c_k+\rho m_k$. Subtract its top eigenvector equations at a maximum and a minimum. The eigenvalue is at most $\sum_k(r c_k+\rho m_k)$. Orthogonality adds the variances, proving Eq.~\eqref{eq:reach}.
+
+Let $\mathcal G$ reveal jointly all inputs reaching two or more particles in some one cell. Bound the remaining coefficient uniformly over starts and almost every revelation by $a_1$ using Eq.~\eqref{eq:reach} with $r=1$. For $n_{\alpha b}$ particles of species $\alpha$ in $b$, $M=\max_{s,b}\sum_\alpha n_{\alpha b}/\lambda_\alpha$ bounds the squared norm of the full map. Apply $a_1$ to conditional fluctuations and $M$ to the conditional means. If $M>a_1$ and $\Xi>0$, variance decomposition gives \cite{sup}
+\begin{equation}
+ \frac{\sum_s\mathrm{tr}\Cov_s(\E_s[Y\mid\mathcal G])}
+ {\sum_s\mathrm{tr}\Cov_s Y}\ge
+ \frac{(1-a_1/\Xi)_+}{1-a_1/M}.
+ \label{eq:explained}
+\end{equation}
+
+\sect{Two simulation codes}
+We used 64 equal initial cubes in 4096-particle periodic Kob--Andersen mixtures \cite{ka,bapst,bapsterr,repository}. The tests condition on the chosen structures. For each null we multiply nonnegative test factors over disjoint launch pairs, average over alternative matchings within each start and multiply across starts before mixing over fixed bets. Independence and the arithmetic--geometric mean bound the expectation by one under the pooled null \cite{sup,vovk}. The six, four and eight decisions below have respective evidence thresholds $120,80,160$ for separate $5\%$ error budgets.
+
+First we integrated 24 launches per start, on 16 public structures at each of two temperatures. At $.4685$ and lag $73.2$ we obtained $\widehat\Xi=4.031$ with $\Xi>3.748$. Capping $W$ at 24576 for the lower test is conservative. The warm lag was only $1.65$. The later decomposition yielded $\widehat F=.846$ and $F>.722$ from Eq.~\eqref{eq:four}. For these new runs we also allow each particle access to its own initial velocity on the specified fixed-energy, zero-momentum sphere, independently of the auxiliary inputs. The velocity correlation spectrum \cite{cgl} contributes a separate cold ceiling below $1.082$, combined by maximum \cite{sup}. We do not assume this velocity law for the archive.
+
+
+
+We next predicted $F>2/3$ at $.44$ in published LAMMPS trajectories \cite{bapst,repository}. We used 40 held-out structures at each of $.44$ and $.56$, 30 launches per structure. The archive selected its last saved delay at each start using the trajectories themselves. We allocated error to every tuple of candidate delays with product weights fixed using separate development records. The bounds hold simultaneously across the grid and apply at the realized tuple. They require independent releases at each fixed tuple on a complete candidate grid and cannot cover undisclosed outcome filtering.
+
+We tested $F>2/3$, $\Xi>2$ cold and $F>1/2$, $\Xi>1.10$ warm. The tests replace $W$ by $\min(W,8192)$ in lower evidence for $\Xi$ and in $(1-F_0)W-Q$ for threshold $F_0$. All four passed. At $.44$ the estimated $F=.902$ gave $F>.7905$ [Fig.~\ref{fig:rank}(b)]. Separately $\widehat\Xi=6.196$ gave $\Xi>3.6987$. At $.56$ the estimates $.647$ and $1.808$ gave lower limits $.541$ and $1.524$, respectively. Uniform weights gave $F>.732$, $\Xi>3.057$ in the cold state and lost both warm decisions. These delays do not give a common-time comparison.
+
+\sect{Consequences for simulators}
+Here Eq.~\eqref{eq:reach} constrains an independent-input description of the archive, whatever velocity law generated the target. Its geometry gives $a_1\le2.789872$ on the cold archive. At some start at least one input must reach four particles in a cube, three in one and at least 17 total, or two in one and at least 58 total [Fig.~\ref{fig:rank}(c)]. With $M\le73.795225$, Eq.~\eqref{eq:explained} requires the jointly revealed inputs to explain at least $25.53\%$ of pooled regional variance. A different simulator restricted to one recipient per cube per input must miss at least one total defining $\Xi$ by more than $14\%$. Matching both to relative error $\epsilon$ requires
+\[
+ 2.790\ge3.6987(1-\epsilon)/(1+\epsilon).
+\]
+Both follow from $\Xi$ alone. Our own cold runs, even allowing the specified private velocity responses, instead give totals 4, 19 and 62 and bounds $28.57\%$ and $15.97\%$ \cite{sup}.
+
+\sect{Matching time and halving the step}
+On a panel of 16 paired paths per state, all four cold step shifts exceeded a warning level of $.15$ in magnitude. We drew 384 fresh velocities on the original 32 structures at $.4685$ and $.56$, integrating each at steps $.003$ and $.0015$ through 13 common lags [Fig.~\ref{fig:lag}]. This test replaces $W$ by $\min(W,8192)$. At time $.03$ the cold capped ratio was below $1.189$. At $73.2$ it was $3.986$ and $4.029$, with lower limits $3.462$ and $3.491$. The warm estimates $1.154$ and $1.178$ had upper limits $1.679$ and $1.700$. Minimizing a product of independent cold and warm test statistics over their common null boundary certified capped gaps above $2.24$ and $2.25$, respectively. All eight directions passed. No observed pair hit the cap. Only cold lower limits automatically transfer to full ratios.
+
+At the finer step the warm state had higher order cost ($\widehat D=1009$ versus $885$) yet fluctuated less ($\widehat W=1188$ versus $3564$). The late cold change in the ratio was $+.043$ with paired jackknife error $.088$, despite a mean squared path separation of $.337$. No inherited shift crossed $.15$ on this panel. These tests neither establish convergence nor explain the earlier warnings. The late overlaps near $.50$ and $.0045$ caution against inferring an intrinsic temperature effect.
+
+\begin{table}[t]
+\caption{\label{tab:ident}Identification from regional rank sums. Each of 32 structures at each temperature contributes 30 queries against the same 30 candidates. Translations move only the B map. The speed control ranks initial squared speeds.}
+\begin{ruledtabular}
+\begin{tabular}{lrr}
+Correct among 960 queries & $.44$ & $.56$\\
+\hline
+Eight cubes &546&256\\
+64 cubes, primary &960&874\\
+64 cubes, shift one cell in $x$ &326&59\\
+64 cubes, shift half a box in $x,y,z$ &20&35\\
+64 cubes, initial speed &24&39\\
+Uniform choice, expectation &32&32\\
+\end{tabular}
+\end{ruledtabular}
+\end{table}
+
+\sect{Can one species identify a trajectory?}
+Information between particle displacements at fixed structure has been studied directly \cite{du2015}. Can a whole map identify its partner? Reassign launches of species B relative to A within a structure and delay. This preserves every empirical single-species law and the pair-averaged $D$. For $\ell$ releases, center each species' maps cell by cell across launches and let $S_{ij}$ be the inner product of A map $i$ and B map $j$. The signed loss in pair-averaged $W$ under uniform reassignment is $4\operatorname{tr}S/(\ell-1)$ in expectation. 
+
+On 32 further structures per state the pooled losses were $28.69\%$ cold ($.44$) and $20.85\%$ warm ($.56$) at the archived relaxation delays. Keeping the key hidden, the largest score among 30 B candidates per A map found the true launch in $960/960$ and $874/960$ queries. Translating B half a box on each axis gave $20$ and $35$ successes (Table~\ref{tab:ident}). 
+
+The independent units are 32 panels per state. Assume iid launches on complete grids, a single delay chosen within each panel and no further filtering. Under independent species movies, the number $C$ of correct matches at a fixed time satisfies $\E a^C\le e^{a-1}$ for $a\ge1$, by counting distinct column assignments. Taking the best of $g$ candidate times costs a factor $g$. For mean retrieval probability $p$, the relative entropy inequality then bounds the mean information $I$ in bits,
+\[
+ \ell I\log 2\ \ge\ \ell p\log a-a+1-\log g .
+\]
+For each panel we use one bounded fraction correct. Inverting a relative entropy tail bound for these fractions gives joint $95\%$ lower limits in this study of $2.74$ and $1.94$ bits of mutual information per launch between the two \emph{whole} regional movies, averaged over these starts \cite{sup}. Even local pairs can give asymptotically perfect identification while $\Xi$ tends to zero. It is the ratio of regional fluctuations to order changes that constrains the spatial reach.
+
+\sect{Implications}A simulator can now be asked for two quantities on repeated runs from the same positions. The number of changes in relative order can be large even when their regional effects cancel. What the observations constrain is how densely a random influence must appear by the time we look. Local pair forces can transmit it to many particles. Neither the participating particles nor a microscopic mechanism can be identified from the bound alone.
+
+\begin{thebibliography}{13}
+\bibitem{widmer} A. Widmer-Cooper, P. Harrowell and H. Fynewever, \href{https://doi.org/10.1103/PhysRevLett.93.135701}{Phys. Rev. Lett. \textbf{93}, 135701 (2004)}.
+\bibitem{berthier} L. Berthier and R. L. Jack, \href{https://doi.org/10.1103/PhysRevE.76.041509}{Phys. Rev. E \textbf{76}, 041509 (2007)}.
+\bibitem{jung} G. Jung, G. Biroli and L. Berthier, \href{https://doi.org/10.1103/PhysRevLett.130.238202}{Phys. Rev. Lett. \textbf{130}, 238202 (2023)}.
+\bibitem{mahajan} S. Mahajan, P. Harrowell and M. Pica Ciamarra, \href{https://arxiv.org/abs/2610.38375}{arXiv:2610.38375 (2026)}, preprint.
+\bibitem{donati} C. Donati, S. C. Glotzer, P. H. Poole, W. Kob and S. J. Plimpton, \href{https://doi.org/10.1103/PhysRevE.60.3107}{Phys. Rev. E \textbf{60}, 3107 (1999)}.
+\bibitem{bapst} V. Bapst \emph{et al.}, \href{https://doi.org/10.1038/s41567-020-0842-8}{Nat. Phys. \textbf{16}, 448 (2020)}.
+\bibitem{bapsterr} V. Bapst \emph{et al.}, \href{https://doi.org/10.1038/s41567-020-0901-1}{Author correction, Nat. Phys. (2020)}.
+\bibitem{repository} Google DeepMind, \href{https://github.com/google-deepmind/deepmind-research/tree/master/glassy_dynamics}{Glassy dynamics. Source code, data format and public data access}. See the pinned object manifests accompanying this work.
+\bibitem{ka} W. Kob and H. C. Andersen, \href{https://doi.org/10.1103/PhysRevE.51.4626}{Phys. Rev. E \textbf{51}, 4626 (1995)}.
+\bibitem{cgl} E. A. Carlen, J. S. Geronimo and M. Loss, \href{https://arxiv.org/abs/0705.3729}{Determination of the spectral gap in the Kac model for physical momentum and energy conserving collisions, arXiv:0705.3729v3}. See Secs.~5, 7 and 8.
+\bibitem{vovk} V. Vovk and R. Wang, \href{https://doi.org/10.1214/20-AOS2020}{Ann. Stat. \textbf{49}, 1736 (2021)}.
+\bibitem{du2015} A. J. Dunleavy, K. Wiesner, R. Yamamoto and C. P. Royall, \href{https://doi.org/10.1038/ncomms7089}{Nat. Commun. \textbf{6}, 6089 (2015)}.
+\bibitem{sup} Supplemental Material provides proofs, launch conditions, simulations, delay corrections, step comparisons, cross-species identification, information bounds and limits for observing a subset of the particles.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,83 @@
+\pstart
+\section{When a new exposure is chosen at each launch}
+\lead{Adversarial but common clock}
+Use the same offsets, independent tile updates, shuffles and readout in every launch. All tiles share one $q$ and one $\rho$ per launch. Allow them to vary predictably, even using the past record, with fresh randomization afterwards. Put $\delta=(1-q^2)\rho$. In this asymptotic result take $q$ in a fixed closed subinterval of $(0,1)$ containing $1/\sqrt3$. Under the null $\rho=0$ each time. Under the alternative require $L^{-1}\sum_{i=1}^L\rho_i\ge u>0$ almost surely. The observer knows $u$ and the interval but never the sequence of clocks.
+
+\begin{thm}[Cost without a reference run]
+On $6\mid n$, at fixed worst-case size and miss targets strictly positive with sum less than one, the minimax launch costs obey
+\[
+ L_A\asymp\frac{n^2}{u^4+u^2/n},\qquad
+ L_{B,k}\asymp\frac{n^4}{k^2u^2},\quad 2\le k\le3n .
+\]
+The constants can depend on the clock interval and error targets. The theorem does not claim calibrated leading constants or immunity to spatial clock disorder.
+\end{thm}
+\begin{proof}
+Holding $q=1/\sqrt3$ and $\rho=u$ gives both lower bounds from D14 and the product-affinity inequality. For A take the sum of $-d^2$ and $J_1-5\sqrt3\,d^2/(3\sqrt n)$ evaluated at $Z'$. By \eqref{sqhalf} and \eqref{xhalf}, the latter term alone has mean increment
+\[
+ \frac{45\sqrt3}{2n^{3/2}}q^2\delta\,
+ \frac{(n-2)-q(n-3)}{n-1}.
+\]
+The sum has conditional mean increment at least $c(\rho^2/n+\rho/n^{3/2})$. To measure this without knowing $q$ we must remove a baseline. Use the \emph{same} record, specifically $X=(K'_{11}-n/3)/\sqrt n$. This first-row count has a common binary law in the two mechanisms.
+
+\lead{Exact baseline removal}
+The swap expectation of a degree-$j$ table polynomial, $j\le5$, is a polynomial of degree at most $j$ in $q$. Conditional hypergeometric averages preserve the degree bound. A tile hit by one mark contributes at most one power and a tile hit repeatedly at most two. The coefficient of $q$ is zero because the differentiated one-tile law at zero averages to zero over the three offsets, with all other tiles identically uniform. The coefficient of $q^j$ in $\E X^j$ is
+\[
+ j!n^{-j/2}[x^j](1-x^2/3+2x^3/27)^{n/3}.
+\]
+The Bernoulli means of the three types are $(1+2q)/3,(1-q)/3,(1-q)/3$. The top power needs $j$ distinct differentiated tiles.
+
+\pstart
+For degrees $0,2,3,4,5$ this triangular map has nonzero diagonal. Its even diagonal entries are of order one, its odd ones of order $n^{-1/2}$. All coefficients of the odd moments are $O(n^{-1/2})$. For an even moment the leading Gaussian expectation uses the variance, a function of $q^2$, so its odd coefficients are also $O(n^{-1/2})$. These assertions apply to the desired score as well. Indeed the old centered pulse sum has cumulants of order $j\ge3$ bounded by $O(n^{1-j/2})$, and pair covariance polynomial in $q^2$ after offset averaging. The same leading Gaussian contractions hold after splitting the last two cells. Insert the allocation factorial moments in D14, or use the conditional variance of the split, whose deviation from its limiting value is $O(n^{-1/2})$ in every fixed moment norm. Its centered odd moments vanish by reflection at the half split. The fourth moment is the sum of the three pair contractions up to $O(n^{-1/2})$ by the fourth factorial-moment formula. Evaluate at five distinct positive $q$ and interpolate on $1,q^2,q^3,q^4,q^5$ for the coefficient bounds. These functions form a nonsingular system there by the rule of signs. Multiplying each odd coefficient equation by $\sqrt n$ gives a triangular system with bounded entries and diagonal bounded away from zero. Thus a bounded-coefficient polynomial in $X$ removes the entire conditional null mean without changing either increment. Uniform moment bounds from independent bounded sums and sampling concentration give bounded score variance.
+
+For B, let $S$ sum products of cyclic signs over unordered pairs of sampled marks. A sign is zero for equal categories and $\pm1$ for distinct categories in the two orientations. Use one sign from each category (input color and output cell). Then
+\[
+ S=3\det(HK_kH^\top),\qquad
+ \E(S/k\mid\text{past})=\frac{6(k-1)\delta}{3n(3n-1)}.
+\]
+Indeed the full sum is $n\,d(Z')$. Its expectation is $6\delta$ by the determinant transfer of the split, with gain $2/n$, and each pair survives with probability $B_2$. Center $K_k$ by its constant table before compression. Conditional sampling fluctuations have bounded fourth moments on the $\sqrt k$ scale, and the scaled full-table term has coefficient $\sqrt{k/(3n)}$ up to a constant. Thus $S/k$ has bounded conditional variance. The mean is at least $c k\rho/n^2$ under substitution. In either detector, sum the scores and cut halfway to the guaranteed total drift. Conditional centering gives a martingale of variance $O(L)$. Jensen on the pathwise average, followed by Chebyshev, proves the upper bounds.
+\end{proof}
+\lead{Boundary}
+The crossover in order is $k\asymp\sqrt{n+n^2u^2}$. D14 supplies a leading constant only in the calibrated problem. In the exact finite calculation that follows, every release must meet a contrast floor.
+
+\pstart
+\subsection{T37. Nine marks with no calibrated rate}
+Use $n=6$, $k=9$, the $4+2$ allocation and the unnormalized $S$. The null permits $0\le q\le1$. Require $15/64\le\delta\le1-q^2$ on the alternative, which implies $q\le7/8$. This interval includes the D13 alternative $q=1/\sqrt3$, $g/w=1/2$. The per-launch increment is at least $45/136$ against zero. We chose the decision threshold $\lceil45L/272\rceil$ for $\sum S$ before computing its risk. Its worst-case mean error is the average of independently maximized false alarm and miss probabilities.
+
+\lead{A continuous clock in a finite recursion}
+We have $|S|\le27$ by counting unlike-color pairs. Under the null use $q=x$, under substitution set
+\[
+ q=7x/8,\qquad \delta=15/64+[(7/8)^2-q^2]y,\qquad 0\le x,y\le1.
+\]
+The six atom masses in D14 have nonnegative Bernstein coefficients of degree $(2,1)$ summing to one at each control point. This follows by writing the coefficients of $q$ as $(0,7/16,7/8)$ and those of $q^2$ as $(0,0,49/64)$, then using $y=0,1$. The null uses $q$ coefficients $(0,1/2,1)$. Products over the six tiles give degree $(12,6)$, with control distributions computed by multiplying each coefficient by its binomial factor before convolution and dividing out the final factors. Apply exact routing and sample the nine marks without replacement. Thus the increment law is in the convex hull of at most 13 or 91 distributions. We verify the mean, total masses, a small rational recursion and the calibrated direct law. Duplicate removal leaves 12 and 78 upper controls.
+
+At zero steps put $V_0(t)=\ind_{t\le0}$. At each step put
+\[
+ V_{j+1}(t)=\max_\nu\sum_s\nu(s)V_j(t-s).
+\]
+Use $S$ and the chosen threshold for false alarms, $-S$ and one minus the threshold for misses. A decision can depend on all past scores. The recursion remains an upper bound if it sees the entire past because the remaining score threshold is sufficient for the allowed control set. Lower bounds use the feasible grid $q\in\{0,1/4,1/2,1/\sqrt3,3/4,7/8\}$ plus 1 for the null and the two endpoints of the allowed $\delta$ range under substitution. Closure limits are allowed. Every grid policy is approached by valid clocks.
+
+\pstart
+All probabilities and convolutions are rounded outward on the $2^{-31}$ grid. The sum before rescaling is at most $2^{31}(2^{31}+55)<2^{64}$. Retain $|t|\le1400$. Below range substitute one for the upper recursion and the left retained value for the lower. Above range substitute the last right value for the upper and zero for the lower. Monotonicity of the true value function justifies both. The predeclared condition for further subdivision was not met.
+\begin{center}
+\small
+\begin{tabular}{rrrr}
+\toprule
+Launches & A, calibrated optimum & B, calibrated upper & B, uncalibrated rule\\
+\midrule
+1 & .49515 & .48547 & [.49930,.49931]\\
+16 & [.47248,.47250]& .43489& [.50254,.50256]\\
+64 & [.44254,.44257]& .37088& [.45099,.45101]\\
+256& [.38518,.38523]& .25468& [.33889,.33891]\\
+1,024& [.27923,.27931]& .09340& [.15917,.15918]\\
+\bottomrule
+\end{tabular}
+\end{center}
+Intervals round outward. The single A value is rounded to nearest. The specified B rule loses to calibrated A at the first three budgets, including an average worst error exceeding $1/2$ at 16. A constant coin would do better there. At 1,024 its false alarm probability is at most $.16320$ and its miss probability is at most $.15516$. Both are lower than the optimal average risk of the fully calibrated A census, even on the shared alternative. The upper bound does not identify the best adaptive-clock procedure.
+
+\begin{center}
+\includegraphics[width=.97\linewidth]{../figures/splitclock.pdf}
+\captionof{figure}{(a) A crossing in the single-launch Hellinger distance for different cell sizes. (b) A finite decision at a fixed size. The green curve allows a different clock at every release, including a constant policy. All other curves use known rates. The lines just join the tested budgets.}
+\end{center}
+\lead{Replication record}
+The clock recursion uses \code{clock_bound.py} and \code{clock_dp.cpp}. The files \code{clock_cost.csv} and \code{clock_cost.json} in the tuned directory record grid bounds and the joint decision. Direct replay of the 9-mark score and its conditional expectation uses all $\binom{18}9$ samples at a fixed terminal table through multivariate hypergeometric weights.
+\callout{\textbf{Scope.} The clock may change between launches. A common clock within a launch is essential here. Unequal timing across the spatial offsets changes the null expectations. The separate return experiment treats spatial disorder and uses different controls.}

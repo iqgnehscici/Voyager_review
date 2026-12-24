@@ -1,0 +1,55 @@
+\section{Independent triangles and the loss of site addresses}\label{p:pool}
+\subsection{One group}
+Consider a triangle with all three pair rates one, or both turn rates one. In each case the unit measures refer to the rates of the individual moves. For $a=e^{-3x}$ the probabilities of each group element at delay $x$ are
+\begin{center}
+\begin{tabular}{lccc}
+\toprule
+Process & Identity & Each transposition & Each turn\\\midrule
+Swaps & $(1+4a+a^2)/6$ & $(1-a^2)/6$ & $(1-a)^2/6$\\
+Turns & $(1+2a)/3$ & $0$ & $(1-a)/3$\\
+\bottomrule
+\end{tabular}
+\end{center}
+For example, the swap law has expected parity $a^2$, since the number of odd moves is Poisson of mean $3x$. The expected number of fixed sites is $1+2a$ for both laws by the tracer rates. Together with total probability one and conjugacy symmetry, these equations give the table. Subtraction gives
+\begin{equation}
+ Q-P=h(A+B+C-D-E-F'),\qquad h=(1-a^2)/6,
+ \label{eq:laws}
+\end{equation}
+for ordered distinct colors on a triangle, with $P$ the swap table law, $Q$ the turn law, $A,B$ the two turn atoms, $C$ identity and $D,E,F'$ the three swap atoms. For independent uniform three-color painting the right hand side is multiplied by $2/9$. When repeated colors occur the two conditional laws agree. Relabeling a rainbow conjugates the permutation and leaves each of the class probabilities unchanged.
+
+\subsection{An all-decoder estimate}
+Use convolution, denoted $*$, for addition of tables. Write $P^j$ for convolution powers in this subsection only. Suppose $m$ reference groups are pooled and one is changed. Set $y=\min(x,1)$. We claim
+\begin{equation}
+ \chi^2(P^{m-1}*Q,P^m)\le C\min\left(\frac1m,\frac1{m^2 y^2}\right).
+ \label{eq:cubic}
+\end{equation}
+The first estimate holds because the density change conditional on the total is the conditional expectation of the average of $m$ independent centered scores $\xi=(Q-P)/P$. Their second moments are bounded uniformly in $x$. Indeed $h\asymp y$, the two turn atoms have mass of order $y^2$, the identity of order one, and the three transpositions of order $y$. The constants in this argument and the next may depend on the fixed painting convention.
+
+For the second estimate let $U_X=X-P$ for each of the six atoms. The cubic identity $A*B*C=D*E*F'$ holds since the two sums of three permutation matrices give the matrix of ones. This particular relation in the three-by-three Birkhoff model is used within the theory of integer relations among permutation matrices \cite{Birk}. Expanding after centering gives
+\begin{align}
+ (A+B+C-D-E-F')*P^2
+  &=-P*(U_A*U_B+U_A*U_C+U_B*U_C \nonumber\\
+  &\hspace{28mm}-U_D*U_E-U_D*U_{F'}-U_E*U_{F'}) \nonumber\\
+  &\quad - U_A*U_B*U_C+U_D*U_E*U_{F'} .
+ \label{eq:center}
+\end{align}
+After convolution with $P^{m-3}$, each signed term has density relative to $P^m$ given by conditioning on the sum a symmetrized product of $j=2$ or $3$ centered factors $U_X/P$ on distinct observations. Average uniformly over all $\binom mj$ subsets and their orderings. Different subsets give orthogonal products since an unpaired factor has zero mean. Jensen's inequality for the orderings and for conditioning bounds the squared norm of each density by
+\[
+ \binom mj^{-1}\prod_X\left(P(X)^{-1}-1\right)\le C_j m^{-j}y^{-4}.
+\]
+Here $P(X)$ means the mass of that atom. Even the product of three terms uses at worst two turns and an identity or three swaps. Multiply by the squared coefficient in \eqref{eq:laws}, sum the fixed number of terms by the triangle inequality, and use the first bound for $m=1,2$. This proves \eqref{eq:cubic}. The argument also works for independent uniform paint drawn from a fixed alphabet of size at least three. Average \eqref{eq:center} over unordered triples of colors, always centering at the same unconditional $P$.
+
+\begin{theorem}[Two timing scales]\label{th:prices}
+For $M$ identical triangles and $1\le k\le M$ unit substitutions at fixed delay $x>0$, the minimum number of independent trials has order
+\begin{equation}
+ R_k(x)\asymp \max\left\{1,\frac1{ky},\frac{M}{k^2},\frac{M^2y^2}{k^2}\right\},\quad y=\min(x,1).
+ \label{eq:prices}
+\end{equation}
+Both independent uniform RGB and a separate rainbow per triangle satisfy the estimate. With adaptive delays, the minimum worst-case expected count has order $\max(1,M/k^2)$, achievable with expected sum of delays of order $1/k$, also minimal.
+\end{theorem}
+\begin{proof}
+The difference of the probabilities of a three-cycle on one triangle is $2h$. Its null probability is $(1-a)^2/3$. The observed group skew is zero unless there is a net turn and a rainbow. In that case it is a fair sign. Its square has mean of order $y^2$ under the null with increment of order $y$. For the pooled skew $J$ the increment in $\E J^2$ is of order $ky$ and $\E J^4\le C(q+q^2)$ with $q=My^2+ky$, by independence of groups and zero means. As in \eqref{eq:upper}, threshold the empirical second moment.
+
+For $k\le M/2$ change one group at a time. Each comparison leaves at least $M/2$ reference groups, and adding the already changed ones contracts distance. Using \eqref{eq:cubic} and the Hellinger triangle inequality, the squared distance is at most $C k^2\min(1/M,1/(M^2 y^2))$. For $k>M/2$ the same estimate up to constants follows from $\HH^2\le1$. Also, coupling the changed internal clocks bounds total variation by $5kx$ since only three swap and two rotation clocks per substitution can differ. The bounds in Sec.~\ref{p:contract} give \eqref{eq:prices} even with a random number of trials at that delay. For varying $x$ we retain the information bounds $C k^2/M$ and $5kx$ on each trial. A count of order one is required even when $k^2>M$ because an algorithm that almost never samples cannot separate the two laws. Substituting $x=\min(k/M,1/k)$ attains both lower orders.
+\end{proof}
+The two changes for $k=1$ occur near $1/M$ and $1/\sqrt M$. For the shortest delays it is costly to see even one active turn. At intermediate delays the increasing signal and rising accidental background balance. At longer delays a single changed contribution is diluted in a fluctuating spatial sum.

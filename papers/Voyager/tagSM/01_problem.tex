@@ -1,0 +1,52 @@
+\section{A repeatable experiment on a moving sample}\label{s:setup}
+\subsection{Observation space and risks}
+Pick one of two laws, indexed by $i=0,1$, once for the entire study. Each new film starts from a specified distribution $\nu_i$. By default the preparation is the same under both laws. A transition $P_i$ precedes the first exposure and every subsequent exposure in that film. These finite hidden chains have strictly positive transition probabilities. The stationary row is $\pi_i$. The notation permits different hidden spaces. A known continuous-time positive generator $A_i$ gives $P_i=\E\exp(-D A_i)$ for independent gaps $D>0$. The convention is that the Markov generator is $-A_i$. The detector sees the frame index. Gap lengths are not logged. A stationary chain is a tool for calculating the contribution of late frames. The observer does not receive stationary samples for free.
+
+At a hidden state $x$, some subset $H_i(x)$ of $M$ addresses is home. Conditional on the path, at each exposure each home address independently reports with probability $\alpha$, with no spurious reports. Each chain has a state with all $M$ home. A fixed common stochastic code maps a set $V$ of reported addresses to a mark $y$. It keeps the number $k(y)=|V|$, including a unique blank for the empty set. Write $a_y(V)$ for the coding probabilities and drop unused symbols. Conditional on $x$ the mark probability is
+\begin{align}
+ E_{i,y}(x)&=\alpha^{k(y)} B_{i,y}(x)(1-\alpha)^{|H_i(x)|-k(y)},\\
+ B_{i,y}(x)&=\sum_{V\subseteq H_i(x),\ |V|=k(y)}a_y(V).
+ \label{eq:emit}
+\end{align}
+Take the product as zero whenever $B_{i,y}=0$. For a bare count, $B_{i,k}=\binom{|H_i|}{k}$. We use a finite alphabet and a fixed $(P_i,\nu_i,a_y)$ throughout each limit.
+
+For two probability laws $P,Q$ let $\TV(P,Q)=\frac12\|P-Q\|_1$ and
+$\HH^2(P,Q)=1-\int\sqrt{\dt P\,\dt Q}$. For prior probability $p_1$ of law 1 the minimum testing error is
+\begin{equation}
+ e(p_1)=\int\min\{(1-p_1)\dt P_0,p_1\dt P_1\}.
+ \label{eq:error}
+\end{equation}
+Two experiments are within $\eps$ in Le Cam distance if each admits a randomized simulation of the other with supremum total variation error at most $\eps$ (or arbitrarily close) over the two hypotheses \cite{LeCam,Torgersen}. Randomization may use all parameters apart from the unknown index. The optimal risks of any loss in $[0,1]$ then differ by at most $\eps$. Write $A\succeq B$ for exact simulation of $B$ from $A$. We use the standard Blackwell comparison \cite{Blackwell}. All sufficient comparisons below have explicit simulation kernels. Every negative comparison admits a witness using a bounded binary loss.
+
+\subsection{Degree of a pattern}
+A pattern $m$ lists nonempty marks at times $t_1<\dots<t_l$. Its weight is $|m|=\sum_j k(y_j)$. Its leading coefficient under a starting row $\nu$ is
+\begin{equation}
+ U_i(m\mid\nu)=\E_{i,\nu}\prod_j B_{i,y_j}(X_{t_j}).
+ \label{eq:U}
+\end{equation}
+In a prepared pattern $t_1\ge1$ and every absolute position matters. In a stationary pattern use $t_1=0$ and count only relative positions. Let $q$ and $Q$ be the first weights of unequal coefficients for prepared and stationary patterns, respectively. These are total hit counts across the pattern. Two simultaneous hits and two hits on successive frames both have weight two. For a detector that stores some of the addresses, there is a small technical qualification.
+
+\begin{definition}[Cancellation through weight $J-1$]\label[definition]{def:cancel}
+For each list of different times, all joint coefficients of products of the expansions $E_{i,y}$ in powers of $\alpha$ of total power below $J$ agree, coefficient by coefficient even if each frame has its own formal variable. This includes reported blanks. The same property must hold for the stated initial condition. For a bare count it follows from equality of \eqref{eq:U} at every lower weight.
+\end{definition}
+For the last assertion expand $(1+\alpha(z-1))^{|H_i|}$ and collect coefficients of $z$. In the coded case equality of all lower-weight \emph{site} products suffices, by expanding the factors for missing reports. We check this stronger property directly in Sec.~\ref{s:exchange}. This qualification prevents information at higher order of a lower-count symbol from slipping into a likelihood calculation. When all lower-degree site products agree the first visible total weight still has to be checked for the actual code.
+
+\begin{theorem}[Sparse records]\label{th:limit}
+Suppose $1\le q<Q<\infty$ with the cancellations in Definition~\ref{def:cancel} at $q$ for preparation and $Q$ at stationarity. As $\alpha\downarrow0$ consider $r$ independent prepared films with deterministic lengths $m_j$, with
+\begin{equation}
+ \min_j m_j\ge C\log^2(1/\alpha),\qquad
+ r\alpha^q\longrightarrow a,\qquad \alpha^Q\sum_j m_j\longrightarrow b.
+ \label{eq:ab}
+\end{equation}
+Here $C>0$ is fixed and $a,b$ are finite. The entire experiment converges in Le Cam distance to the independent product $a\exr\otimes b\exs$. Under law $i$ these are independent Poisson counts with means
+\begin{equation}
+ a\,u_i(m)=a\,U_i(m\mid\nu_i),\quad |m|=q,\qquad
+ b\,v_i(m)=b\,U_i(m\mid\pi_i),\quad |m|=Q,
+ \label{eq:marks}
+\end{equation}
+on the prepared and relative stationary lists, respectively. Equal-mean coordinates can be omitted.
+\end{theorem}
+The finite-record costs of a preparation and a frame on these scales are $\alpha^q$ and $\alpha^Q$ units of their corresponding experiments. A scaled preparation price $\theta$ means a laboratory charge \emph{in frame units} of $\theta\alpha^{q-Q}$. The scaled total cost is $\theta a+b$. The units include all used frames. Time elapsed between exposures is interchangeable with frame cost only under an appropriate timing model. Mechanisms which heat or disturb the sample upon measurement fall outside the assumptions.
+
+\block{Why a limit of experiments}
+Pattern-count Poisson approximations and infinitely divisible experiments have long histories \cite{Erhard,Infinite,LastPenrose}. Here a majority of observed hits can be irrelevant for telling the laws apart. A limit theorem for one chosen set of pattern counts alone would leave open whether the uncompressed record contains extra information. We construct the reverse approximation as well.

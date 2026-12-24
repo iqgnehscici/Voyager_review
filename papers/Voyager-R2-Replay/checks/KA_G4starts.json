@@ -1,0 +1,162 @@
+[
+ {
+  "T": "050",
+  "id": 13,
+  "group": 4,
+  "name": "public_dataset/temperature_050/train/aggregated_data_13.pickle",
+  "generation": "1574199438918323",
+  "size": "32576231",
+  "md5Hash": "92QQlhefwkYsIfOoV76GEQ==",
+  "crc32c": "sYpiQw=="
+ },
+ {
+  "T": "050",
+  "id": 38,
+  "group": 4,
+  "name": "public_dataset/temperature_050/train/aggregated_data_38.pickle",
+  "generation": "1574203651800383",
+  "size": "32576231",
+  "md5Hash": "UNRZtUHbnik+svnaxkefIg==",
+  "crc32c": "GPA1sw=="
+ },
+ {
+  "T": "050",
+  "id": 63,
+  "group": 4,
+  "name": "public_dataset/temperature_050/train/aggregated_data_63.pickle",
+  "generation": "1574204440764666",
+  "size": "32576231",
+  "md5Hash": "7EhVnDNFODPJQIjZFUc/jA==",
+  "crc32c": "gIrBag=="
+ },
+ {
+  "T": "050",
+  "id": 88,
+  "group": 4,
+  "name": "public_dataset/temperature_050/train/aggregated_data_88.pickle",
+  "generation": "1574204846743876",
+  "size": "32576231",
+  "md5Hash": "NiiAt4VNqGA6hADaGI5Erw==",
+  "crc32c": "ky45ig=="
+ },
+ {
+  "T": "050",
+  "id": 113,
+  "group": 4,
+  "name": "public_dataset/temperature_050/train/aggregated_data_113.pickle",
+  "generation": "1574199143852922",
+  "size": "32576231",
+  "md5Hash": "LALfqTIA+1F/y4s+1SX2pg==",
+  "crc32c": "rZV/yQ=="
+ },
+ {
+  "T": "050",
+  "id": 138,
+  "group": 4,
+  "name": "public_dataset/temperature_050/train/aggregated_data_138.pickle",
+  "generation": "1574199571307475",
+  "size": "32576231",
+  "md5Hash": "1LvWRHZ0fSoNMhiuQbCNjw==",
+  "crc32c": "5KTfLA=="
+ },
+ {
+  "T": "050",
+  "id": 163,
+  "group": 4,
+  "name": "public_dataset/temperature_050/train/aggregated_data_163.pickle",
+  "generation": "1574200010071137",
+  "size": "32576231",
+  "md5Hash": "Txb7ZTZBf8mJuNHQdh6DfA==",
+  "crc32c": "Gq3i6Q=="
+ },
+ {
+  "T": "050",
+  "id": 188,
+  "group": 4,
+  "name": "public_dataset/temperature_050/train/aggregated_data_188.pickle",
+  "generation": "1574200413220328",
+  "size": "32576231",
+  "md5Hash": "MAMeCkV+T0T/pr23psvUHg==",
+  "crc32c": "6bT6Bg=="
+ },
+ {
+  "T": "050",
+  "id": 213,
+  "group": 4,
+  "name": "public_dataset/temperature_050/train/aggregated_data_213.pickle",
+  "generation": "1574200862083061",
+  "size": "32576231",
+  "md5Hash": "IRwP4P2cGG5c+5+Z20qyPA==",
+  "crc32c": "dhusVQ=="
+ },
+ {
+  "T": "050",
+  "id": 238,
+  "group": 4,
+  "name": "public_dataset/temperature_050/train/aggregated_data_238.pickle",
+  "generation": "1574201278999049",
+  "size": "32576231",
+  "md5Hash": "zmT9MqFrkB5yowAGp9K9WQ==",
+  "crc32c": "m23fJA=="
+ },
+ {
+  "T": "050",
+  "id": 263,
+  "group": 4,
+  "name": "public_dataset/temperature_050/train/aggregated_data_263.pickle",
+  "generation": "1574201706236320",
+  "size": "32576231",
+  "md5Hash": "liZpBRRjjes9dm85eqn8Ew==",
+  "crc32c": "zuZ7uQ=="
+ },
+ {
+  "T": "050",
+  "id": 288,
+  "group": 4,
+  "name": "public_dataset/temperature_050/train/aggregated_data_288.pickle",
+  "generation": "1574202108670018",
+  "size": "32576231",
+  "md5Hash": "q9IiZdZvlSRpltGJ/X50kg==",
+  "crc32c": "K60YJw=="
+ },
+ {
+  "T": "050",
+  "id": 313,
+  "group": 4,
+  "name": "public_dataset/temperature_050/train/aggregated_data_313.pickle",
+  "generation": "1574202545208694",
+  "size": "32576231",
+  "md5Hash": "907ZSRYvu+VuyRzH04gz1A==",
+  "crc32c": "wBPPog=="
+ },
+ {
+  "T": "050",
+  "id": 338,
+  "group": 4,
+  "name": "public_dataset/temperature_050/train/aggregated_data_338.pickle",
+  "generation": "1574202956299515",
+  "size": "32576231",
+  "md5Hash": "7C3nyPfRRjdjM9JMT9Plyw==",
+  "crc32c": "NdCbpA=="
+ },
+ {
+  "T": "050",
+  "id": 363,
+  "group": 4,
+  "name": "public_dataset/temperature_050/train/aggregated_data_363.pickle",
+  "generation": "1574203381368310",
+  "size": "32576231",
+  "md5Hash": "A3fpiyIDmiB4g7Ds9oiSig==",
+  "crc32c": "jJ4dmQ=="
+ },
+ {
+  "T": "050",
+  "id": 388,
+  "group": 4,
+  "name": "public_dataset/temperature_050/train/aggregated_data_388.pickle",
+  "generation": "1574203805453473",
+  "size": "32576231",
+  "md5Hash": "iyqsZxQfpGnzE6+QUugnUg==",
+  "crc32c": "ht6Qig=="
+ }
+]

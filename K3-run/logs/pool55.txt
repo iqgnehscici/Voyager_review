@@ -1,0 +1,4 @@
+2026-12-23T21:13:23+00:00 0.55 test 80 structures, pilot or pre-outcome checks
+{'T': np.float64(1.000098), 'P_early': np.float64(18.191483), 'P_late': np.float64(18.19069), 'Q_early': np.float64(0.068142), 'Q_late': np.float64(0.068129), 'FA_early': np.float64(0.017353), 'FA_late': np.float64(0.017227), 'Sn': np.float64(0.046248), 'Sc': np.float64(1.013109), 'q6': np.float64(0.399766), 'xtal': np.float64(0.000412), 'coverage': np.float64(0.941188), 'a1': np.float64(2.406709), 'a1_group': np.float64(2.097672)}
+maxima {'max_err': np.float64(0.0), 'max_xtal': np.float64(0.0045), 'cluster': np.int64(8), 'condition_max': np.float64(1904.3539077012)} cost 215.6622791399699
+HS55 test [('T', 0.00012, -0.00021, 0.00045), ('P', -0.00079, -0.00632, 0.00473), ('Q', -1e-05, -0.00073, 0.00071), ('FA', -0.00013, -0.00092, 0.00067)]

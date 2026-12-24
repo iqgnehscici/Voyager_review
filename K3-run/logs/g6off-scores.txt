@@ -1,0 +1,8 @@
+G6off 04685 8 8.39
+G6off 04685 16 12.07
+G6off 04685 starts 16 raw/cage/group Xi [('raw', 4.0452), ('cage', 4.0982), ('group', 1.0856), ('private_raw', 0.6168), ('private_cage', 0.6873), ('private_group', 0.5757), ('unpaired_cage', 2.9728), ('paired_raw', 4.3582), ('paired_cage', 4.3351), ('half_raw', 4.2013), ('half_cage', 4.1625)]
+MD/private [('raw', 6.558, 6.432), ('cage', 5.963, 5.845), ('group', 1.886, 1.83)]
+G6off 056 8 7.34
+G6off 056 16 15.05
+G6off 056 starts 16 raw/cage/group Xi [('raw', 1.8476), ('cage', 1.6389), ('group', 0.7681), ('private_raw', 0.6491), ('private_cage', 0.6965), ('private_group', 0.6302), ('unpaired_cage', 1.347), ('paired_raw', 1.8706), ('paired_cage', 1.5956), ('half_raw', 1.8715), ('half_cage', 1.5962)]
+MD/private [('raw', 2.847, 2.789), ('cage', 2.353, 2.293), ('group', 1.219, 1.189)]

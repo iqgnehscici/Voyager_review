@@ -1,0 +1,75 @@
+\section{Which elementary activities are identifiable?}\label{p:characters}
+\subsection{Arbitrary protocols and an exact separation}
+In this and the next section let $N$ be arbitrary. A drive assigns nonnegative deterministic integrable Poisson intensities $a_g(t)$ to the permutations $g\ne e$ of $N$ sites. A period has finite duration. The net permutation after $m$ consecutive independent copies of the drive is $\pi_m$. There is no resetting of positions or colors between these $m$ periods. Each independent trial has one freshly painted initial frame, with uniform iid marks in $q$ colors, and one terminal frame. Only the color change table is kept. We consider exact probability laws, meaning the population limit with no uncertainty in their entries. Unobserved random mixing of drives, or several observations of the same painting in one trial, are different experiments.
+
+For a real function $f$ constant on conjugacy classes and zero at the identity, define
+\[
+ r_g=\int_{\rm period}a_g(t)\,\dt t,\qquad
+ \mathcal J_f=\sum_{g\ne e}r_g f(g).
+\]
+It is the expected sum over elementary events in one period. It need not equal $\E f(\pi_1)$. Denote by $\rho_\lambda$ a real orthogonal irreducible representation of the symmetric group with partition $\lambda\vdash N$, dimension $d_\lambda$ and character $\chi_\lambda$. Let $\ell(\lambda)$ be the number of rows. A sector is called visible if $\ell(\lambda)\le q$. We use the ordinary symmetric-group character identities and Schur--Weyl decomposition \cite{Etingof}. Individual cycle counts and interchange processes have been studied with these tools \cite{Alon,Berest}.
+
+\begin{theorem}[Color criterion]\label{th:color}
+Uniformly over these drives, the exact table laws at positive integer delays determine $\mathcal J_f$ if and only if
+\begin{equation}
+ f(g)=\sum_{\lambda\ne(N),\ \ell(\lambda)\le q}
+   b_\lambda(d_\lambda-\chi_\lambda(g)).
+ \label{eq:chars}
+\end{equation}
+In the positive case one may use the first $L=\max_{b_\lambda\ne0}d_\lambda$ periods as separate delays, taking $L=0$ for the zero functional. In the negative case, even all time-resolved site colors need not suffice. If the two complete site-resolved color configurations are available in the population experiment, one period suffices for all visible functionals.
+\end{theorem}
+
+\begin{proof}
+Let $c_j(g)$ count $j$-cycles. For indeterminates $Z_{ab}$, summing all assignments around every cycle gives
+\begin{equation}
+ q^N \E\left[\prod_{a,b}Z_{ab}^{D_{ab}}\ \middle|\ \pi_m=g\right]
+ =\prod_j\tr(Z^j)^{c_j(g)}
+ =\sum_{\ell(\lambda)\le q}\chi_\lambda(g)s_\lambda(Z).
+ \label{eq:gen}
+\end{equation}
+To see the second equality, take the trace of $Z^{\otimes N}$ times the slot permutation on $(\mathbb C^q)^{\otimes N}$. The two commuting actions decompose into pairs of general linear and symmetric group irreducibles of matching shape. Their traces are the Schur polynomial and the character. Equivalently use the Frobenius character formula on the eigenvalues and polynomial continuation. Setting $Z$ diagonal shows that even the diagonal-table probabilities determine all the indicated mean characters, by linear independence of the Schur polynomials in $q$ variables. Conversely \eqref{eq:gen} makes the visible means sufficient for the entire table law. Using rare diagonal tables may be statistically expensive.
+
+Write $U_\lambda=\E\rho_\lambda(\pi_1)$. The mean character of $\pi_m$ is $\tr U_\lambda^m$ by independence, with no assumption that separate clock generators commute. The first $d_\lambda$ traces give the determinant by the recursion
+\[
+ e_0=1,\qquad j e_j=\sum_{m=1}^j(-1)^{m-1} e_{j-m}\tr U_\lambda^m,
+ \qquad \det U_\lambda=e_{d_\lambda}.
+\]
+On a single period the fundamental matrix evolves from identity with generator $\sum_g a_g(t)(\rho_\lambda(g)-I)$. Differentiating the determinant, or approximating integrable rates by step rates, gives
+\begin{equation}
+ -\log\det U_\lambda
+  =\sum_{g\ne e} r_g(d_\lambda-\chi_\lambda(g)).
+ \label{eq:volume}
+\end{equation}
+In particular the determinant is strictly positive. Only a real scalar logarithm occurs. Concatenating different drives multiplies determinants and adds the activities. The full pair of site configurations determines the complete color transition operator since every initial word has positive probability. On a visible summand it contains $U_\lambda$ itself.
+
+If \eqref{eq:chars} fails, the expansion in characters must have some missing nontrivial $\chi_\mu$ with nonzero coefficient since $f(e)=0$. Begin with equal positive rates on all nonidentity permutations and add a sufficiently small real multiple of $\chi_\mu(g)$ to those rates. Including $e$ when summing the generator changes nothing. Since $\sum_g\chi_\mu(g)=0$ and the color representation omits $\mu$, orthogonality gives zero change to its generator. All continuous-time color films agree in law for every initial coloring. Yet $\mathcal J_f$ changes by $\sum_g f(g)\chi_\mu(g)$ times this multiple, which is nonzero. Both drives can be constant in time and reversible, since permutation characters are real and invariant under inversion.
+\end{proof}
+
+\subsection{One extra color per cycle length}
+Set $f_k(g)=N-\sum_{j<k}j c_j(g)$, the number of sites on cycles of length at least $k$, $2\le k\le N$. Exactly $k$ simultaneous colors are necessary and sufficient to identify $\mathcal J_{f_k}$ in this class. For sufficiency use the representation on injections of $j$ ordered sites. It occurs with $j+1$ colors by marking the selected occupants distinctly and giving the others one common color. A cyclic shift of the $j$ slots commutes with all site permutations. Taking the trace of their product counts injections carried into a cyclic shift of themselves, exactly $j c_j(g)$. On each isotypic component the commuting shift acts on the multiplicity space, so the trace is a linear combination of visible characters. Since $f_k(e)=0$ this gives \eqref{eq:chars}.
+
+For necessity let a rate-one clock update just $k$ specified sites by a uniform even permutation in one model and a uniform odd permutation in the other, allowing idle draws. With fewer than $k$ colors some color repeats. Composing with a transposition of two equal colors pairs the two transition laws exactly, for every input. All $k$-cycles have the same parity and their count is $(k-1)!$, so the two per-period activities for a unit period differ by $k(k-1)!/(k!/2)=2$. A shared connected background can be superposed without changing the contradiction. These examples need no special spectral properties.
+
+Two colors can already test a different property. Put $d=N-c_1(g)$, the number of moved sites. The deficit of the unordered-pair character is $\binom N2-\binom{N-d}2-c_2(g)$. Its difference from $(N-2)d$, taken with the latter first, is
+\[
+ d(d-3)/2+c_2(g).
+\]
+It vanishes on the identity, a single swap and a single three-cycle, and is strictly positive on all moves with $d\ge4$. Both characters are available in two colors. One can therefore identify the presence of events moving four or more sites even when one cannot tell whether the four sites move in a single cycle. Together with $\mathcal J_{f_3}=0$, vanishing of this additional activity certifies that each nonidentity event is a single swap.
+
+\subsection{What a single table says about the endpoint}
+Write $U_q=\|D-D^\top\|_F^2/2$, $h_q=(q-1)(q-2)$ and $p_q=h_q/q^2$ for $q\ge3$. For the endpoint permutation with $F=f_3$ long-cycle sites and $c_j$ cycles of length $j$,
+\begin{align}
+ \E[U_q\mid\pi]&=p_q F,\nonumber\\
+ \var(U_q/p_q\mid\pi)&=
+ \frac{4F^2+(5q-18)F+12q c_3+(16q-24)c_4}{h_q}.
+ \label{eq:qvar}
+\end{align}
+In particular $U_3=3J^2$. A direct verification follows. Center the one-hot color vectors by subtracting $\one/q$ and sum exterior products of consecutive vectors around each cycle. Centering terms telescope. The squared norm of the result is $U_q$. Each surviving oriented edge has covariance $2I/q^2$ on the exterior square of the color contrast space, of dimension $h_q/2$. Products sharing only one vertex have zero cross covariance. This gives the mean.
+
+For a three-cycle $U_q$ is three on a rainbow and zero otherwise. For a four-cycle it is four on four distinct colors and three when exactly one adjacent pair repeats and the other colors differ from it and each other. Otherwise it is zero. Direct counting gives $\E U_q^2=p_q(16-12/q)$ for the four-cycle. For a single cycle of length $m\ge5$ in a product of four edges, any vertex of degree one in the selected multigraph gives zero after centering. Only a quadrupled edge or two doubled edges remain. Each squared edge norm has second moment $p_q(1-2/q)$ and distinct squared norms are uncorrelated, by conditioning on a shared color. The expected squared inner product of two exterior products is $p_q^2/(q-2)$ on adjacent edges and $2p_q^2/h_q$ on disjoint edges. For the first value, condition on the common vector. The two exterior products then have covariance proportional to the projector onto the $(q-2)$-dimensional space generated by wedging this vector with the other contrasts, with trace $p_q$. For the second use the full covariance. Expanding the squared norm and counting the $m$ adjacent pairs gives
+\[
+ \var(U_q/p_q)=m/(q-1)+4m/(q-2)+4(m^2-3m)/h_q .
+\]
+Independent cycles of lengths $i,j$ contribute an extra $8ij/h_q$ per unordered pair to variance through their cross term. Summation proves \eqref{eq:qvar}.
+
+For $F>0$ this variance is at most $F^2(1-p_q)/p_q$ by $3c_3+4c_4\le F$ and $F\ge3$. Among estimates required to vanish almost surely on all involutions, $U_q$ has worst squared relative risk $1-p_q$ and $U_q/p_q$ has worst risk $(1-p_q)/p_q$ in the unbiased class. Both constants are optimal. On a single three-cycle, whenever the three colors repeat the observation is possible under an involution and forces estimate zero. The detectable fraction is only $p_q$, giving the first lower bound and, by Cauchy--Schwarz on that fraction, the second. The variance and the bias give the matching upper bounds. The restrictions on zero outputs and independent uniform colors are part of this statement. Estimating $F$ on a sampled permutation is still distinct from identifying the elementary activity in \eqref{eq:volume}.

@@ -1,0 +1,48 @@
+\section{When the network and the observed cells grow together}\label{c:growth}
+The small-gap likelihood expansion on a fixed state space does not justify taking a large-cell limit first. The following joint result controls the omitted paths with a weighted two-step bridge.
+
+\begin{theorem}[Joint reservoir limit]\label{ct:growing}
+Take the three reservoirs of \cref{c:threebins} with a uniform balanced initial assignment, $q$ fixed, $m\to\infty$, $k\mid m$, $k\to\infty$, $r/w\to0$ and $3mwh\to0$. Set $H_*=B_*\E Z$. The conclusions \eqref{c:pois} and the Gaussian risk in \cref{ct:fixedmovie} hold with $B_*$ replaced by $H_*$, using the varying $p$ in the normalizations. The direction can be any microscopic allocation at the prescribed total. In particular $H_*\sim 2mkw^2/q$. We make no claim for a fixed nonzero number of swaps per frame as $m$ grows.
+\end{theorem}
+\begin{proof}
+Use $\Gamma=3mw$, $x=\Gamma h$, $y=rh$, $u=h^2 H_*$ and $\lambda=u/y$. Thus $x\to0$, $u\asymp x^2k/m$, $y=o(x)$. Let $R$ be the count kernel of one uniform swap, $D$ that of one uniform rotation with either orientation, and $P=\exp(x(R-I))$. Both kernels preserve the equilibrium table law. Write $F$ for a flag on three cells, one per reservoir. Split $D$ by endpoint into no change $D_0$, one visible swap $D_1$, and flags $D_2$. We have $D_1\le C R$ entrywise by marginalizing the unused position of the triple. On flags, counting as in \eqref{c:bobs} gives
+\begin{equation}
+                 x^2 R^2/2=h^2 B_* Z D_2 .
+ \label{c:bridge}
+\end{equation}
+
+\block{Upper bound} Given $j\ge3$ reference swaps, a flag requires some cell to be used at least twice. Otherwise each visible swap changes two distinct cells. By a union bound the chance of such a collision is at most $Cj^2 k/m$. Consequently $a(z)=P(F|z)$ differs uniformly from its two-swap contribution by $O(x^3 k/m)$ for starting table $z$. Equation \eqref{c:bridge} gives $a=O(u)$ and $\E|a/u-p|\to0$. For the latter use $\E|Z/\E Z-1|\to0$ under rainbow marking, then concentration of the total rainbow fraction of uniform triples from the three reservoirs. Each reservoir's color frequencies converge to the global frequencies by sampling without replacement. Stationarity controls the time average of this $L^1$ error without any restriction on the number of frames.
+
+Under an arbitrary direction, conditional on the full microscopic state the extra flag probability is $y$ times its allocation-weighted rainbow fraction, plus $O(yx)$. This follows by coupling to the common swaps, since two or more events involving at least one discrepancy cost $O(yx)$. The time average of that fraction converges to $p$. The single-particle gap is $2w$ for $m>1$. Interchange has the same gap by the theorem of Caputo, Liggett and Richthammer \cite{Aldous}, and restriction to color functions cannot decrease it. The bounded generator perturbation has norm at most $5r$, so the variance of an average of this bounded fraction is $O(1/(wT))=o(1)$. The flag or exactly centered flag rules of \cref{ct:fixedmovie} now give the asserted upper bounds. In the finite-background case the sum of intensities is uniformly bounded since $a=O(u)$. In high background the leading predictable variance is $pTu/h$.
+
+\block{A comparison channel} Choose the spatially uniform hard direction. First restore the subtracted swaps, keeping the new rotations. Every edge changes by relative order $r/\Gamma$, so the path relative entropy between these two positive-rate Poisson constructions is $O(Tr^2/\Gamma)$. Then replace the rotations in each step by a Bernoulli insertion of probability $y$ at a uniform time. The accumulated TV cost is $O(Tr^2h)$. Both errors vanish in their respective metrics because $Tr^2=O(r+H_*h)$, $H_*/\Gamma^2=O(k/m)$ and $x\to0$. The comparison kernel is $Q=(1-y)P+yV$, with $V$ a single inserted rotation amidst Poisson swaps. The reference and the uniform direction are lumpable. We never reveal the internal path to the actual decision rule.
+
+\block{Representing a missing jump} Under the reference let $J\sim\Pois(x)$ and $z_0,\ldots,z_J$ be the table after each of the $J$ swaps, including the start. The conditional expectation given endpoints of the following weight is $V(z_0,z_J)/P(z_0,z_J)$,
+\begin{align}
+ W&=W_0+W_1+W_2,\nonumber\\
+ W_0&=\frac1{J+1}\sum_{i=0}^J D_0(z_i,z_i),\qquad
+ W_1=\frac1x\sum_{i=1}^J\frac{D_1(z_{i-1},z_i)}{R(z_{i-1},z_i)},\nonumber\\
+ W_2&=\frac{J}{x^2}\sum_{i=1}^{J-1}
+       \frac{D_2(z_{i-1},z_{i+1})}{R^2(z_{i-1},z_{i+1})} .
+ \label{c:insertion}
+\end{align}
+Ratios on null events may be set to zero. Indeed there are $j+1$ equally likely insertion positions among $j$ swaps. A self-loop can be inserted directly. To represent one substituted step shift the null Poisson count to $J=j+1$, giving mass ratio $J/x$ divided by $J$ possible positions. A two-step bridge shifts it to $j+2$, giving $J(J-1)/x^2$ divided by $J-1$. Sum out the intermediate state to obtain the denominator $R^2$.
+
+We have $\E W_0^2\le1$, $\E W_1^2=O(1/x)$. Conditional on $J$, stationarity and \eqref{c:bridge} give the second moment of each summand inside $W_2$ as
+\[
+ I_2=\E_{z}\sum_{z'}\frac{D_2(z,z')^2}{R^2(z,z')}
+     =\frac{x^2 p}{2h^2 B_*}\E(1/Z).
+\]
+The $J=2$ contribution is $2 e^{-x} I_2/x^2$, and by Cauchy the remainder is at most $I_2 \E[J^2(J-1)^2\one_{J\ge3}]/x^4=O(I_2/x)$. Since $\E Z\,\E(1/Z)\to1$,
+$\E W_2^2\le(1+o(1))p/u$. The other two norms are lower order.
+
+\block{Projection onto flags} Put $L=V/P-1$. By conditioning, $\E_P L^2\le (1+o(1))p/u$. Also $\E_P L(F-a)=p+O(x)$, since with no other swap an insertion flags with probability $p$, and $\E_P(F-a)^2\sim pu$. Expanding a square shows
+\begin{equation}
+ \E_P\left(L-\frac{F-a}{u}\right)^2=o(1/u).
+\end{equation}
+Suppose $\lambda$ tends to a strictly positive number or infinity. For $d=T/h$ steps, $d y^2/u=O(1)$. Under the reference, increments $\delta=yL$ and $\delta'=y(F-a)/u$ are conditionally centered. The difference of their sums tends to zero in $L^2$ and the sum of squared differences tends to zero in $L^1$. Both increments are bounded below by $-Cy$, and both sums of squares are tight. Applying the mean value inequality to $\log(1+z)-z$, whose derivative on this range is bounded by $2|z|$, gives an $o_{\Prb}(1)$ change in total log likelihood. For $\lambda\to l\in(0,\infty)$, $\sum y a/u\to c$, the number of flags is tight, and $\max a=O(u)$. This gives the log likelihood in \cref{ct:fixedmovie}. For $\lambda\to\infty$ the maximum surrogate increment tends to zero, its conditional variance sum tends to $b$, and the martingale normal limit applies.
+
+Finally if $\lambda\to0$ the reference sees no flag with probability tending to one. The portion of $V$ with any simultaneous swap has total mass $O(x)$ per insertion. Dropping that part changes the summed likelihood increments by $O(Trx)$ in mean absolute value, negligible also inside the logarithm since all remaining ratios are at least $1-y$. For the one-rotation part on nonflags the two contributions $D_0,D_1$ have likelihood second moments bounded by $C(1+1/x)$, by the zero- and one-swap terms of $P$. Their centered sums scaled by $y$ have variance at most $Cd y^2(1+1/x)=o(1)$. The omitted flag mass leaves the negative compensator $-c+o_{\Prb}(1)$. Bounded overlap proves the remaining risk statement.
+\end{proof}
+
+The proof compares two histories which give the same observed margins. It shows why the loss of intermediate motion at a finite frame rate can be traded against the number of possible relay particles. The resulting compensation depends on the mechanism, the family of cells and the retained colors. It does not follow from a general space--time symmetry.

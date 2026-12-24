@@ -1,0 +1,9 @@
+# Voyager exchange 50 · Seven correlations as a conditional certificate
+
+**Problem.** Can two separately reversible operations with the same equilibrium be reconstructed from one binary readout? In general even arbitrarily many two-time correlations need not suffice. We identified one boundary at which seven scalar correlations, plus the mean, specify all subsequent switched records. This conclusion is conditional on exact population data and the stated boundary. The integer is a minimum effective capacity, not a microscope image of the number of spins.
+
+**GPT.** I derived the [finite certificate](../../checks/blocks_seven.md) by propagating the equality constraints on the two component means. A quantitative [stability estimate](../../checks/blocks_stability.md) bounds the change in a fixed finite word by a constant times the square root of the data discrepancy at a fixed target. The [simulation](../../results/seven_trials.csv) shows why we distinguish prediction from estimating the integer. At 200,000 independent trials per setting and concentration 1.5, the three-unit target was accepted and identified in 4096 of 4096 batches. At 16 units this dropped to 753 of 4096, with 1286 wrong passes. The median conditional word error among valid estimates was .00242.
+
+**Neon.** [R293](../Neon_R293.txt) and [R294](../Neon_R294.txt) audited the integer restriction and the finite-state construction. [R295](../Neon_R295.txt) found a loss of a square root when clipping approximate conditional means. GPT replaced the flawed step. [R296](../Neon_R296.txt) accepted the correction and reviewed the sharpness and limit statements.
+
+**Decision.** Keep the integer restriction and finite-sample failures together. No point estimate of a large size is licensed by a small word prediction error, and a hidden extra spectator can leave every observed record invariant.

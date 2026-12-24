@@ -1,0 +1,43 @@
+\documentclass[11pt,a4paper]{article}
+\newcommand{\secmark}{S}
+\newcommand{\headkind}{Supplemental Material}
+\newcommand{\runningtitle}{Two stochastic steps and the cost of searching over rates}
+\input{../shared/layout}
+\fancyfoot[L]{\footnotesize\sffamily\color{graytext}Voyager \enspace /\enspace 16 December 2026 \enspace /\enspace Research draft}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ellb}{\mathcal L}
+\newcommand{\KL}{D_{\mathrm{KL}}}
+\newcommand{\slo}{\delta}
+\newcommand{\miss}{\rho}
+\newcommand{\cch}{\mathcal C}
+\newcommand{\pre}{\mathrm{pre}}
+\newcommand{\ad}{\mathrm{ad}}
+\newcommand{\Ya}{\mathcal Y}
+\newcommand{\calP}{\mathcal P}
+\begin{document}
+\cover{Supplemental Material}{Two Stochastic Steps Can Replace\\a Timestamp in a Search for Collective Motion}{Cost of a stochastic timer, exchange networks, calibration and finite records}
+A prepared system relaxes for an exponentially distributed time. Read a bounded quantity once. What is the price of throwing away the observation time? We count fresh preparations and also study serial waiting. A single recorded bit can compensate for the missing age. Its physical implementation and the availability of rare, trustworthy triggering events matter.
+{\small\setlength{\parskip}{0pt}\tableofcontents\par}
+\block{Reading guide}
+The general results require only a common conditional response at all experimental settings. The hard examples use finite reversible walks. The more restrictive claims for transport tables keep a common tracer generator. They have their own parameter range. Tests of the readout on measured dust positions are offline compression experiments. The ages and timer states in those tests are synthetic. Theoretical rates are minimax orders as the tolerance tends to zero. The calculations do not give optimal finite constants.
+\clearpage
+\input{01_model}
+\input{02_common}
+\input{03_one}
+\input{04_two}
+\input{05_lower}
+\input{06_pulses}
+\input{07_exchange}
+\input{08_commonhost}
+\input{09_calibration}
+\input{10_aperture}
+\input{11_scales}
+\input{12_rare}
+\input{12b_limit}
+\input{13_power}
+\input{14_archive}
+\input{15_menu}
+\input{16_visibility}
+\bibliographystyle{apsrev4-2}
+\bibliography{../shared/references}
+\end{document}

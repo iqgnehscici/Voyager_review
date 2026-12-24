@@ -1,0 +1,66 @@
+\pstart
+\section{Uniform fluctuations without a graph dimension}\label{sec:CLT}
+
+Here we use a broader class than the matched exchange model. Each event permutes at most $a$ sites, with $a$ independent of $N$. Rates can be directed, time dependent, heterogeneous or disconnected. They cannot be selected from the realized path. For each $N$ assume finite total integrated intensity on the observation interval. All bounds below have constants independent of that intensity and the length of the interval. Independent uniform shuffles within cells can be included by taking limits of pair programs for each $N$.
+
+Write $P_s$ for the permutation up to time $s$, and $P_{v:s}$ for independent increments, so $P_v=P_{v:s}P_s$. Use $S_{v:s}=\E P_{v:s}$. All random matrices act from the left. Let $r_g(s)$ denote the intensity of permutation $g$. In this section $\sum_g'$ includes the factor $r_g(s)$. Work initially with bounded piecewise continuous intensities. Approximation in integrated rate couples the calendars with mismatch at most the total integrated difference. This extends the finite-$N$ estimates and the identities holding almost everywhere.
+
+\begin{thm}[Uniform fluctuation estimate]\label{thm:CLT}
+For a fixed number of terms $l$ take deterministic contrasts $u_i,x_i$ of norm at most one with sup norm at most $B/\sqrt N$. Put $F=\sqrt N\sum_{i\le l} x_i^\top P_t u_i$. Then
+\begin{equation}
+ \left|\E e^{iz(F-\E F)}-\exp[-z^2\Var(F)/2]\right|
+ \le C(a,B,l)(1+|z|^4)N^{-1/6}, \qquad z\in\R.
+ \label{eq:cf}
+\end{equation}
+All centered moments of any fixed order are uniformly bounded. No positive lower bound on $\Var F$ is needed. The conclusion for finitely many coordinates follows by taking linear combinations with bounded coefficients.
+\end{thm}
+
+\subsection{Backward linear transport}
+For $Y_s=P_su$ and a terminal vector $d$, the conditional prediction of $d^\top P_tu$ is $d_s^\top Y_s$, where $d_s=S_{t:s}^\top d$. The backward equation gives $\dot d_s=-\sum_g'(g^\top-I)d_s$. Orthogonality of every event implies
+\begin{equation}
+ \frac{d}{ds}\|d_s\|^2=\sum_g'\|(g^\top-I)d_s\|^2 .
+ \label{eq:energy1}
+\end{equation}
+The martingale jump at $g$ is $\langle (g^\top-I)d_s,Y_s\rangle$. Its square is bounded by $aB^2\|(g^\top-I)d_s\|^2/N$ since its first argument has support at most $a$. Integrating the predictable variance proves
+\begin{equation}
+ \|\Cov(P_tu)\|_{\op}\le a B^2/N .
+ \label{eq:linear}
+\end{equation}
+The same bound holds for cross covariance by Cauchy--Schwarz, and for the reversed inverse program. The latter consists of inverse permutations applied with the rates in reverse order. It requires no stationarity or microscopic reversibility. For $F$ in the theorem, the deterministic bracket bound is at most $l^2aB^2$ and jump size at most $2la B^2/\sqrt N$. The exponential martingale bound follows by compensating $e^{\theta z}-1-\theta z$ at each jump $z$ and using $e^{\theta z}-1-\theta z\le\theta^2 z^2 e^{|\theta z|}/2$. This gives uniform moments. It also gives subgaussian tails for $F-\E F$ up to any fixed multiple of $\sqrt N$ by taking $\theta$ proportional to the deviation with small enough coefficient. Larger deviations are impossible for a sufficiently large multiple.
+
+\subsection{Backward quadratic transport}
+Let $V_s=P_sv$ for a second delocalized vector, and let $B_0$ be any deterministic matrix of operator norm at most one. We need
+\begin{equation}
+ \Var(Y_t^\top B_0 V_t)\le (12aB^2+9a^2B^4)/N.
+ \label{eq:quad}
+\end{equation}
+Define $M_s=\E[P_{t:s}^\top B_0 P_{t:s}]$, $D_g=g^\top M_s g-M_s$. The conditional prediction is $Y_s^\top M_s V_s$. Its jump is $Y_s^\top D_g V_s$. The operator norm of $M_s$ is at most one and $\dot M_s=-\sum_g'D_g$. Let $Q_g$ project onto the moved sites. Then $D_g=Q_gD_g+D_gQ_g-Q_gD_gQ_g$. The squared jump is at most
+\[
+ \frac{3aB^2}{N}(\|D_g V_s\|^2+\|D_g^\top Y_s\|^2)
+ +\frac{3a^2B^4}{N^2}\|D_g\|^2.
+\]
+For $z_s=\E V_s$, Eq.~\eqref{eq:linear} gives $\E\|D_gV_s\|^2\le\|D_g z_s\|^2+(aB^2/N)\|D_g\|^2$. The transposed term has the same bound with $\E Y_s$. Two identities remove time and the number of events:
+\begin{align}
+ \frac{d}{ds}\|M_s\|^2&=\sum_g'\|D_g\|^2, \label{eq:energy2}\\
+ \frac{d}{ds}\|M_s z_s\|^2
+ &=\sum_g'\big(\|D_g z_s\|^2-\|M_s(g-I)z_s\|^2\big).
+ \label{eq:energy3}
+\end{align}
+The first uses preservation of Frobenius norm under conjugation. For the second, $\dot z_s=\sum_g'(g-I)z_s$ and the product derivative is $\sum_g'(I-g^\top)M_sg z_s$. Expanding both squares gives Eq.~\eqref{eq:energy3}. The integral of the right side of Eq.~\eqref{eq:energy2} is at most $N$. Also $-\frac{d}{ds}\|z_s\|^2=\sum_g'\|(g-I)z_s\|^2$, so the integrated sum of $\|D_g z_s\|^2$ is at most two. This works for $M_s^\top$ as well. Applying the martingale isometry to the jump bound proves Eq.~\eqref{eq:quad}. The proof does not use signs of coordinate correlations. For example, even a uniform-rate cyclic move on four sites painted alternately can produce positive correlations between opposite sites.
+
+\subsection{Slicing by predictable energy}
+Write $x_{i,s}=S_{t:s}^\top x_i$ and set $E(s)=\sum_i\|x_{i,s}\|^2$. Deterministic bistochastic transport preserves the sup norm bounds. The predictable variance of the prediction martingale for $F$ on $[s,v]$ is at most $laB^2[E(v)-E(s)]$. If $E$ never increases then $F$ is deterministic. Otherwise partition into $m=\ceil{N^{1/3}}$ consecutive intervals with equal increases of $E$. Each martingale increment $H_j$ has conditional variance bounded by $C/m$ and jumps of the underlying martingale bounded by $b=C/\sqrt N$.
+
+For one interval the left conditional variance is
+\begin{equation}
+ V_j=\sum_{i,k}(P_su_i)^\top B_{ik}(P_su_k),\qquad
+ B_{ik}=N\Cov(P_{v:s}^\top x_{i,v},P_{v:s}^\top x_{k,v}).
+\end{equation}
+By the reverse estimate $\|B_{ik}\|_{\op}\le aB^2$, so Eq.~\eqref{eq:quad} gives $\sum_j\E|V_j-\E V_j|\le C m/\sqrt N$. Moreover $\E H_j^4\le C(m^{-2}+b^2/m)$. Indeed, start the interval martingale $H$ at zero and compensate its fourth power. The linear term has zero mean. At a jump $z$ the remaining terms are $6H_-^2z^2+4H_- z^3+z^4$, at most $(8H_-^2+3b^2)z^2$. Integrate against the deterministic bracket-density bound and use $\sup_s\E H_s^2\le C/m$. Thus $\sum_j\E|H_j|^3\le C(m^{-1/2}+b)$ by Cauchy--Schwarz.
+
+Replace increments starting at the end by independent normals of variances $\E V_j$. At each step condition at the start of the interval. Apply the quadratic Taylor polynomial of $e^{izx}$ with remainder at most $|zx|^3/6$ to both the martingale increment and the independent normal increment itself. The latter has third absolute moment $O((\E V_j)^{3/2})$. Summing bounds the error by
+\[
+ C z^2 m/\sqrt N+C|z|^3(m^{-1/2}+b).
+\]
+Equivalently, expanding the normal characteristic function as a function of its variance instead adds at most $z^4\sum_j(\E V_j)^2/8=O(z^4/m)$, also sufficient. The unconditional variances sum to $\Var F$. This proves Theorem~\ref{thm:CLT}. In particular a sequence with a converging covariance has a multivariate Gaussian limit for centered fluctuations, including all singular covariance limits. This theorem uses no Gaussian approximation in the definition of the process. It concerns global delocalized tests. An individual tagged site or a shrinking macroscopic fraction need not satisfy its hypotheses.
+

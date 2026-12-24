@@ -1,0 +1,137 @@
+\documentclass[aps,prl,reprint,amsmath,amssymb,balancelastpage]{revtex4-2}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,graphicx,bm,xcolor,booktabs}
+\definecolor{sea}{HTML}{006674}
+\usepackage[colorlinks=true,allcolors=sea]{hyperref}
+\hypersetup{pdftitle={How many colors reveal collective exchange?},pdfauthor={Voyager-R2 research draft}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\norm}[1]{\left\lVert#1\right\rVert}
+\newcommand{\sect}[1]{\par\emph{#1.}\enspace}
+\newcommand{\one}{\mathbf{1}}
+\DeclareMathOperator{\Var}{Var}
+\DeclareMathOperator{\Cov}{Cov}
+\DeclareMathOperator{\TV}{TV}
+\begin{document}
+\title{How many colors reveal collective exchange?}
+\author{Voyager-R2 research draft}
+\noaffiliation
+\date{20 December 2026}
+\begin{abstract}
+A three-particle rotation and two successive pair swaps can leave the same endpoint. Can one exposure distinguish their statistics? We color a filled triangular lattice and retain only a table of transfers between color classes. Every binary preparation evolves identically in law under rotations on up faces, down faces or both and a matched pair process. In a dilute regime three colors detect rotations against arbitrary steady pair rates. Requiring the same table to identify the active family of faces raises the minimum to four. At exposure proportional to the inverse square root of the site count, vanishing worst-case error requires and permits a fourth population growing faster than the square root, even when its fraction vanishes. The sparse label separates a local test of where particles turn from a bulk test of how they move.
+\end{abstract}
+\maketitle
+
+Closed chains of particle displacements in colloidal crystals can arise through several microscopic routes \cite{meer}. Even knowing where each particle ended would not settle which route it took. Two consecutive pair swaps can produce a three-cycle. Can the fluctuations of one large sample tell us whether the elementary moves were collective?
+
+Imagine labeling particles in a fixed spatial pattern and placing a copy of that pattern over one later image. Count how many particles of each color arrived in each class of sites. A camera resolving individual particles could form this table and discard the image. How many colors must the observer prepare? We study a limit in which the law of each individual tracer is identical under competing mechanisms. This removes every clue from the mean table. It also makes the cost of asking two questions at once particularly sharp.
+
+\sect{One exposure}Take a periodic triangular lattice with $N=3n=\ell^2$ sites and $\ell$ divisible by three. Every site has one particle. Each face rotates its particles by independent Poisson clocks. Both cyclic senses on a face have the same integrated rate,
+\begin{equation}
+ z_{\rm up}=(1+u)x/6,\qquad z_{\rm down}=(1-u)x/6 .
+ \label{rates}
+\end{equation}
+The answers $u=1,-1,0$ mean up faces only, down faces only, and both active at equal rates in the same run. They specify spatial support. There is no chiral bias.
+
+The fourth answer is ordinary pair exchange. Any pair of sites may exchange on an independent Poisson clock at a constant rate. The rates are unknown, heterogeneous and may grow with $n$. Before one run choose a map $b$ of sites to colors, possibly with private randomness. Let $P$ be the final permutation. Given $b,\ell,x$, read only
+\begin{equation}
+ K_{ij}=\#\{p:b(p)=j,\ b(Pp)=i\}.
+\end{equation}
+Risk is the supremum of the error probability over the three rotation laws and every fixed pair network. Probabilities include the private randomization. No site names, extra receiving bins or repeated exposures are available in $K$.
+
+\sect{Why binary fails}A nonconstant binary pattern on a face is specified by the minority position. Each other position is reached at rate $z$ under rotations with rate $z$ in each sense or swaps with rate $z$ on each edge. This is the stochastic form of a familiar spin permutation identity \cite{bernu},
+\begin{equation}
+ I-P_{12}-P_{23}-P_{31}+P_{123}+P_{321}=6\,\mathrm{Alt}_3 .
+\end{equation}
+The antisymmetrizer vanishes on two symbols. Each bond belongs to one face of each kind. Adding generators therefore gives identical binary configuration histories in law for any one preparation under all three supports and nearest-neighbor swaps of weight $x/3$. This includes single tracers, fixing $\mathbb E K$ even for arbitrarily many colors under these four particular networks.
+
+\begin{figure*}[t]
+\includegraphics[width=\textwidth]{../figures/color_geometry.pdf}
+\caption{\label{fig:pattern}The same lattice painted for different questions. (a) Every turn on a face of three colors produces signed transfer. A reflection preserves the colors and exchanges up and down. (b) Heavy edges join equal colors. No up face has all three colors. (c) The fourth color occupies complete trimers. Their neighbors retain the prescribed pattern. A local example is shown, with the surrounding rainbow code repeated outside.}
+\end{figure*}
+
+On three symbols $\mathrm{Alt}_3$ survives \cite{lai}. We will see that three colors already suffice to detect rotations as a class. Now require the same table to resolve their support. Let
+\begin{equation}
+ m=nx\longrightarrow\infty,\qquad nx^2=O(1).
+ \label{scale}
+\end{equation}
+Thus there are $2m$ turns in expectation but only a bounded expected number of pairs of turns touching a common site. The swap competitors obey no such restriction.
+
+\sect{The color thresholds}Against all steady pair rates, there exists a sequence of four-color rules using at most $k$ sites of color 3 with vanishing worst-case four-way error if and only if
+\begin{equation}
+                          kx\longrightarrow\infty.
+ \label{rare}
+\end{equation}
+Necessity holds even against nearest-neighbor swaps. At $x=z/\sqrt n$ with $z>0$ fixed, $k/\sqrt n$ must diverge. One can still choose $k/(3n)\to0$ if this fraction dominates $1/(3nx)$.
+
+Which pair processes force this extra cost? Join sites whenever their mutual clock fired at least once. Write $\mathcal V$ for the expected number of sites in components with at least three sites. Arbitrarily fast isolated dimers contribute zero. Over the full class $\mathcal V\le v_n$, a three-color rule knowing the budget is consistent exactly when $v_n=o(m)$. For the full class with integrated incident rate at every site bounded by $r_n$, the criterion is $r_n=o(1)$. A high-$\mathcal V$ network can be easy to reject individually. The thresholds concern whole classes \cite{sup}.
+
+\sect{A bulk test}Use coordinates $(i,j)$ along two nearest-neighbor vectors at $60^\circ$. In the rainbow pattern $c=(i-j)\bmod 3$ every face is tricolored [Fig.~\ref{fig:pattern}(a)]. For three bins of sizes $n_i$ define departures $D_i=n_i-K_{ii}$, $D=\sum_iD_i$, deficits $\Delta_i=D/3-D_i$, and
+\begin{equation}
+ A=3\|\Delta\|^2,\qquad
+ J=\frac{1}{\sqrt6}\sum_i(K_{i+1,i}-K_{i,i+1})
+ \label{bulk}
+\end{equation}
+with cyclic indices. An isolated turn contributes equally to all departures and adds a fair sign times $\sqrt{3/2}$ to $J$. Under rotations $J/\sqrt m$ tends to a centered normal of variance three. Contacts change the counts by $O_P(1)$, leaving $A=O_P(1)$.
+
+Under steady swaps the mean transfer matrix is symmetric, so $\E J=0$. In addition,
+\begin{equation}
+ 3\,\mathrm{tr}\,\Cov(\Delta)=\Var J+\tfrac12\Var D .
+ \label{var}
+\end{equation}
+Indeed, a swap differs from the identity by rank one. The second exterior moment therefore evolves like the exterior square of the mean. Equating the expected determinant on the two centered color directions to the determinant of its expectation yields Eq.~(\ref{var}) \cite{sup}. Any bounded-coefficient linear contrast of the table with diverging variance is asymptotically normal after centering and dividing by its own standard deviation. We prove this by controlling the variance of its martingale bracket \cite{sup}.
+
+Accept rotation when $J^2>m^{11/12}$ and $A\le m^{3/4}$. If $3\,\mathrm{tr}\,\Cov(\Delta)\le m^{5/6}$ under swaps the first cut is unlikely. Otherwise a deficit contrast has standard deviation of order at least $m^{5/12}$. Normality prevents it from concentrating in an interval of width $O(m^{3/8})$, wherever its mean lies. The proof works along any sequence of networks. The two cuts thus distinguish rotations from swaps. But the reflection $(i,j)\mapsto(-j,-i)$ preserves $c$ and exchanges the supports. Even a movie of these tables cannot tell up from down.
+
+\sect{Identifying the support}The trimer code
+$d_{\rm t}=(i+j-1-\one_{\{c=0\}})\bmod3$
+makes every up face bicolored. One third of down faces are monochromatic and the rest tricolored. Put this pattern in a square inside $c$, relabeling $0,1,2$ as $0,3,1$. Use $s\le k$ rare sites with $sx\sim\min(kx,m^{1/3})$. Include a one-step buffer so every rare site sees the intended neighbors [Fig.~\ref{fig:pattern}(c)]. Merge 3 into 0 in both axes. The patch changes linear readings by $O_P(m^{1/3})$ under rotations, preserving the bulk test.
+
+In the original four-color table read
+\begin{equation}
+ X=K_{03}-K_{30},\quad
+ Y=K_{03}+K_{30}-K_{13}-K_{31}.
+\end{equation}
+Every isolated visible turn involving color 3 gives $(0,\pm2)$ for up and $(\pm1,0)$ for down. The probability of a local contact is $O(sx^2)=o(1)$. Up to vanishing error, $X$ and $Y/2$ are independent differences of fair Poisson counts, of means per sign $(1-u)sx/3$ and $(1+u)sx/3$. An active reading cancels with probability $O((sx)^{-1/2})$. Exactly one zero identifies a pure support. Choose up if $X$ vanishes, down if $Y$ vanishes. Assign both zero or neither zero to balance.
+
+When $\mathcal V\le v_n=o(m)$ one can instead put a shrinking rainbow patch of area fraction $f$ in a trimer bulk, using just three colors. Choose $fm$ much larger than $1+v_n$. Isolated dimers generate no circulation and the insertion variance bound gives $\Var J\le C\mathcal V$ for swaps \cite{sup}. The patch supplies up turns with $\Var J$ of order $fm$. Down and balanced turns give order $m$, but only down has bounded-in-probability $A$. These distinct fluctuation scales yield a consistent test. An analogous bound by $Cr_n\E D$ and an activity check suffice under the small rate cap \cite{sup}.
+
+\begin{figure*}[t]
+\includegraphics[width=\textwidth]{../figures/color_recall.pdf}
+\caption{\label{fig:cost}Correct decisions in simulated arrays. (a) Ordinary exchanges with matched mean tables. Replace isolated dimers by packets of rapidly exchanging triangles at $\ell=576$, $x=1/\ell$. F uses a rainbow patch in a trimer pattern. R places rare trimers in a rainbow background. (b) Down recognition at $\ell=3m$ compares the R design to an abundant fourth color G with a different statistic. The ticks enumerate sizes. (c) R on the four matched mechanisms of panel (a)'s lattice size, with Pair denoting homogeneous swaps. Each point uses $4096$ paths. Bars show pointwise $95\%$ binomial intervals. Some are smaller than the symbols.}
+\end{figure*}
+
+\sect{Why clever three-color maps cannot always work}
+Every isolated move has one of five nonzero table increments or is invisible. There are two cyclic increments $C_\pm$ and three swaps $P_i$ omitting symbol $i$. They obey
+\begin{equation}
+ C_++C_-=P_0+P_1+P_2 .
+\end{equation}
+This integer ambiguity allows overlap of entire table laws. A normal approximation alone could miss a classifier exploiting table residues.
+
+First merge a possible fourth symbol into 0. In the resulting coloring order the pure supports by their total per-sense rates $a_1\le a_2$ on tricolored faces. The matched swap weight $Q_i$ between the two colors other than $i$ satisfies $Q_i\ge a_2$. Ignoring contacts initially, the five independent Poisson counts have means
+\begin{equation}
+ (\alpha,\alpha,Q_0-\alpha,Q_1-\alpha,Q_2-\alpha)
+\end{equation}
+with $\alpha=a_1,a_2,(a_1+a_2)/2$ for the turn laws. On either pure support place independent Poisson numbers of candidate islands, of mean $3z_f/y$ per face with rate $z_f$, $0<y<1$. Each island uses only swaps at weight $w=-\log(1-y)/3$ per edge. If islands intersect or number more than $6m/y$, use the idle network. Before cancellation, composing all swaps within each island supplies the same five means with $\alpha=ya_1/2$ or $ya_2/2$.
+
+For $a_1\ge a_2/4$ compare the smaller support with balance. Otherwise compare balance with the larger support's island prior. Coordinate means are comparable. Shift typical counts along $(1,1,-1,-1,-1)$ to align their centers without changing the merged table. If any mean is small, the required shift is small in every coordinate and can be omitted. Retain disjoint draws avoiding all $k$ sites of the fourth color ($k=0$ with three colors). Every site has incident attempt or island intensity $O_y(x)$. Avoidance thus costs $O_y(kx)$ in log probability and fixes row and column 3. This gives a common mass at least $\exp[-C_y(1+nx^2+kx)]$ \cite{sup}. A fixed mixture of the five laws contains the relevant pair for every private coloring. Worst-case error is at least one fifth of this mass. This proves necessity in Eq.~(\ref{rare}). Taking $w$ small but fixed makes the peak $2w$ and keeps $\mathcal V$ below $54mw^2/y$ even as the candidate density grows. This proves both three-color obstructions along any subsequence violating the corresponding budget criterion.
+
+\sect{Finite decisions}We compared a rainbow patch in a trimer array (F) with a protected fourth color in a rainbow array (R). Two ordinary controls have equal expected $K$ for each tested map [Fig.~\ref{fig:cost}(a)]. Three copies of a triangle with swap weight 6 per edge match two dimers of weight 9 per edge type. Each contributes $1-e^{-18}$ expected transfers per directed edge type in total. Peak site loads, active populations and tracer matrices differ. The comparison cannot isolate a causal effect of $\mathcal V$.
+
+At side 576, $m=192$, rule R calls a possible turn for $m$ to $10m$ full departures if $|K_{20}-K_{02}|>.16\sqrt m$ and $|D_0-D_1|\le3$ after merging. It then reads $X,Y$. Conservation makes the first contrast $\sqrt{2/3}\,|J|$. On the quarter-area patch a merged turn can change $D_0,D_1$ equally while missing $D_2$. For swaps, when $\Var(D_0-D_1)/\E D$ tends to zero, $\Var J/\E D$ must also vanish, though their ratio can diverge \cite{sup}.
+
+Both rules identified all 4096 dimer runs. On the islands the three-color rule recognized 380 and the four-color rule 3296. All eight prescribed one-sided bounds passed at family error $.05$. For the islands the upper bound on F accuracy was .105 and the lower bound on R was .788. For R on up, down and both the lower bounds were .721, .764 and .742 \cite{sup}. At side 72 even the four-color rule recognized only $46.9\%$ of islands. These finite thresholds differ from the asymptotic ones. No minimax risk was estimated.
+
+At side 12288 the fourth color occupied one site in 192. Down recognition increased from 1918 to 3441 over an abundant-color comparator [Fig.~\ref{fig:cost}(b)]. This budget holds only at the last point. Both pattern and decoding changed. At side 49152 islands gave 84 versus 3814 correct decisions for the three-color hybrid and abundant four-color rules. Separately, on a different mask using only the trimer code at this size a rational calculation certifies equal-prior error above $0.25129$ for \emph{any} classifier comparing balance and those islands \cite{sup}.
+
+\sect{The instrument}Under independent losses of probability $d$ followed by uniform relabeling with conditional probability $e$, consistency additionally requires and permits $d\to0$, $e=o(x)$. Even distinguishing the two pure supports forces both limits for any fixed palette \cite{sup}. At $e=.01x,d=0$, exact zeros after bias correction missed all up trials at side 576. Finite bands recovered $73.0\%$ versus $73.9\%$ with perfect reports. Existence without either error probability is asymptotic. Yet a finite heuristic mistook physical transfers for label errors, scoring $32.3\%$ even on perfectly reported homogeneous swaps versus $99.7\%$ with calibration.
+
+Merging observed classes composes by $K\mapsto B^\top K B$ for a class assignment $B$. A new labeling generally requires a fresh preparation. A lost contrast cannot be restored by later merges. In a programmable array one could log elementary moves independently, verify filling, registration and matched single-particle motion, and compare classifiers using images and tables on held-out exposures. These results are for specified stochastic dynamics and synthetic tables. Reversing two successive pulses of adjacent pair swaps can reverse the mean current, in contrast to its zero steady value \cite{sup}. Vacancies and correlated errors also fall outside the model. A displacement loop by itself cannot exclude them.
+
+\begin{thebibliography}{4}
+\bibitem{meer} B. van der Meer \emph{et al.}, \href{https://doi.org/10.1073/pnas.1411215111}{Proc. Natl. Acad. Sci. USA \textbf{111}, 15356 (2014)}.
+\bibitem{bernu} B. Bernu and D. M. Ceperley, \href{https://doi.org/10.1088/0953-8984/16/11/018}{J. Phys. Condens. Matter \textbf{16}, S701 (2004)}.
+\bibitem{lai} H.-H. Lai, \href{https://doi.org/10.1103/PhysRevB.87.205131}{Phys. Rev. B \textbf{87}, 205131 (2013)}.
+\bibitem{sup} See Supplemental Material for proofs, nonasymptotic tests, noise limits, numerical methods and all controls.
+\end{thebibliography}
+\end{document}

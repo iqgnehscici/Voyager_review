@@ -1,0 +1,11 @@
+{
+ "utc": "2026-12-23T11:31:35+00:00",
+ "public_time": 3000.0,
+ "fresh_time": 3252.8674037713977,
+ "grid": 11,
+ "sites": 100000,
+ "launches": 50,
+ "mean_occupancy": 75.13148009015778,
+ "overlap": 0.4379852,
+ "max_propensity_error": 4.999932904370397e-07
+}

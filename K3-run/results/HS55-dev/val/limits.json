@@ -1,0 +1,46 @@
+{
+ "limits": [
+  {
+   "view": "raw",
+   "launches": 12,
+   "starts": 3,
+   "Xi": 2.5225898353001317,
+   "F": 0.746077195516993,
+   "a1": 2.645758982892194,
+   "u": 3.233705423534904,
+   "log_e": -1.1086775209206994,
+   "lower": 1.4230101746909893,
+   "criterion": 3.233705423534904,
+   "excludes": false,
+   "alpha": 0.01,
+   "forced_error": 0.0,
+   "stronger": false,
+   "excluded_budgets": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ]
+  },
+  {
+   "view": "group",
+   "launches": 12,
+   "starts": 3,
+   "Xi": 0.9466963153119639,
+   "F": 0.32480575306552484,
+   "a1": 2.1374367604415903,
+   "u": 1.0,
+   "log_e": -0.2912099776220942,
+   "lower": 0.5274505286821629,
+   "criterion": 1.0,
+   "excludes": false,
+   "alpha": 0.01,
+   "forced_error": 0.0,
+   "stronger": false,
+   "excluded_budgets": []
+  }
+ ],
+ "overlap": 0.4996666666666667,
+ "between_SD": 0.0011509356097444115
+}

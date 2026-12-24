@@ -1,0 +1,13 @@
+device cuda
+studentized 40 [1, -1, -1, 1] max error 2.220446049250313e-15
+studentized 40 [1, -1] max error 1.3322676295501878e-15
+loge 40 max error 3.552713678800501e-15
+studentized 80 [1, -1, -1, 1] max error 3.1086244689504383e-15
+studentized 80 [1, -1] max error 1.9984014443252818e-15
+loge 80 max error 7.105427357601002e-15
+studentized 120 [1, -1, -1, 1] max error 2.4424906541753444e-15
+studentized 120 [1, -1] max error 1.3322676295501878e-15
+loge 120 max error 7.105427357601002e-15
+studentized 160 [1, -1, -1, 1] max error 3.9968028886505635e-15
+studentized 160 [1, -1] max error 2.6645352591003757e-15
+loge 160 max error 1.4210854715202004e-14

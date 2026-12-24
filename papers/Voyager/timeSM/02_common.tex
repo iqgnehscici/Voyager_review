@@ -1,0 +1,64 @@
+\section{What can be learned on one octave?}\label{sec:bands}
+To study frequencies $du$ on an octave, replace the time variable by $dT$ and use the response $g(t/d)$. Hence use dimensionless rates $1\le u\le2$ throughout a local argument. Choosing $d=a,2a,\ldots$ and, if needed, the last left endpoint $b/2$ covers the given band by $J\asymp\ellb$ full octaves, with at most a bounded overlap.
+
+\subsection{An analytic grid}
+For bounded $g$ the Taylor series of $f$ about $3/2$ has coefficient of order $j$ bounded by
+\[
+ \int_0^\infty e^{-3t/2}t^j\,\dt t/j!=(2/3)^{j+1}.
+\]
+Consequently $Y$ on an octave admits a polynomial of degree $p=O(m)$ with uniform error at most $\eps/32$, using the difference and multiplying by $u$. The same holds for $Y(u)/u$. The maximum absolute value of a degree-$p$ polynomial on $[1,2]$ is controlled by a grid of $M+1$ points
+\begin{equation}
+ u_l=3/2-\tfrac12\cos(\pi l/M),\quad 0\le l\le M ,
+ \qquad M=2^j,\quad 4\pi p\le M<8\pi p .
+ \label{eq:cos}
+\end{equation}
+Indeed composition with the displayed cosine is a degree-$p$ trigonometric polynomial on the circle. The Bernstein derivative bound $p$ times its supremum gives the result by the mean value theorem, with a loss less than $1/4$ at the nearest point. A constant multiple of this derivative bound suffices as well. To see this directly multiply the trigonometric polynomial by $z^p$, $z=e^{i\theta}$, obtaining an ordinary polynomial of degree $2p$. Its modulus off the unit circle is at most the circle supremum times $\max(1,|z|^{2p})$ by the maximum principle inside and by inversion outside. Cauchy's estimate at radius $1/(2p)$ followed by division by $z^p$ gives the required $O(p)$ bound, with a correspondingly larger constant in \cref{eq:cos}. Thus a promised deviation of $\eps$ forces a discrepancy at least $c_0\eps$ on the grid of either $Y$ or $Y/u$. The grid does not require a minimum eigenvalue separation. Different universal choices for $c_0>0$ will be used below.
+
+\subsection{Detection versus uniform reconstruction}
+Here are the finite decision arguments used throughout. We state them to track logarithmic factors. If a scalar estimator has variance $\sigma^2$ per independent release, a mean of $\lceil C\sigma^2/t^2\rceil$ observations (at least one) has absolute error at most $t$ with probability $.9$ by Chebyshev. Taking the median over $C\log(2/\alpha)$ independent groups changes failure to $\alpha$ by a binomial tail. The same amplification works for simultaneous accuracy on a function class by taking pointwise medians whenever at least half the curves satisfy a uniform bound.
+
+\block{Adaptive search inside a finite set}
+For $M_0$ bounded-variance arms, known arm-specific offsets are free. To obtain a value within $t$ of the largest mean with failure at most $.05$, retain the better half in each round \cite{Median}. Use estimates of accuracy $t_j=c t(3/4)^j$ on survivors in round $j\ge0$, with individual failure probability $\alpha_j=c'2^{-j}$. If the current best is estimated well and fewer than half the arms are badly estimated, one survivor is within $2t_j$ of the current best. Indeed if the best is excluded, some well-estimated survivor ranks at least as high. Markov's inequality for the number of failures and a separate bound for the best give probability of loss at most $3\alpha_j$. Sum the tolerances and probabilities, and confirm the last candidate with fresh data. The number of queries is
+\[
+ O\left(M_0\sum_{j\ge0}2^{-j}(1+j)
+ [1+\sigma^2 t^{-2}(4/3)^{2j}]\right)=O(M_0(1+\sigma^2/t^2)).
+\]
+Rounding up the number of survivors costs at most a constant factor until one remains. For absolute changes include both signs. A shared set of offsets with simultaneous error $\le t/8$ is also allowed. Condition on the successful initial sample and work with the fixed perturbed means. No errors from that initial sample accumulate across selection rounds.
+
+\block{Adaptive search across octaves}
+An octave test need only distinguish zero from a promised separation. Intermediate signals need not be classified. Repeat this test on the survivors, with failure $\alpha_j=c2^{-j}$ per octave at stage $j\ge0$, using $O(1+j)$ fresh repetitions. If more than $\lfloor J/2^{j+1}\rfloor$ survive, reject the global null immediately. Under the global null the conditional expected number of survivors is at most $\alpha_j J/2^j$, giving probability at most $2\alpha_j$ of this event. Under the alternative at least one genuine octave is retained with probability $1-\sum\alpha_j$ until rejection, including when the permitted survivor count becomes zero. The worst-case total number of octave tests is $O(J)$. This addresses bands with unpromised weak signals. A preset schedule can instead use simultaneous bounds at confidence $1-O(1/J)$ per octave. 
+
+\block{Serial cost}
+For either type of design, schedule the octaves in advance with per-octave error $c2^{-j}$ on the $j$th successive octave, counted from the slow end. Adaptivity can still be used \emph{within} each octave when allowed. The rate cost is reduced by $2^{-j}/a$ and $\sum_{j\ge0}(1+j)2^{-j}<\infty$.
+
+\subsection{Blind and logged baselines}
+Without an age, average $F$ at each cosine node and subtract the known reference, or average independent differences. The preceding selection argument gives $O(m/\eps^2)$ adaptively per octave. Estimating every node to error $c\eps$ by a union bound costs $O(m\log(2m\ellb)/\eps^2)$ per octave in a preset design.
+
+If the age is stored, sample at rate one. At target $u$ the estimator $u e^{-(u-1)T}F$ is unbiased for $A(u)$. Its value and derivative have uniformly bounded second moments on $[1,2]$. For a differentiable empirical error $E_n$ the elementary inequality
+\begin{equation}
+ \E\sup_{u\in[1,2]}|E_n(u)|
+ \le \|E_n(1)\|_{L^2}+\int_1^2\|E_n'(u)\|_{L^2}\,\dt u
+ \label{eq:derivative}
+\end{equation}
+gives $O(n^{-1/2})$. Use Markov and the octave arguments above.
+
+\block{Replacing the full log by a comparator}
+For $T,U$ independent at rate $1/2$ and $v=u-1/2$, record $b_*=\one_{T\le U}$. An unbiased estimator at $u$ is
+\begin{equation}
+ 4u v\, e^{-(v-1/2)U} b_* F .
+ \label{eq:compare}
+\end{equation}
+Indeed integrating over $U\ge T$ gives the required likelihood ratio. Values and derivatives have bounded second moments, also for a corrected bit with known error. Apply \cref{eq:derivative}. The timing setting $U$ is supplied by the apparatus and known to the analyst. An identical threshold on all trials is a different observation.
+
+A useful in-band version takes $T\sim\mathrm{Exp}(1)$, $U$ the square of an independent standard normal with density $q(U)=e^{-U/2}/\sqrt{2\pi U}$. At $\lambda=u-1$ an unbiased estimator of $A(u)/u$ is
+\begin{equation}
+ F\left[e^{-\lambda}+
+ \frac{\lambda e^{-\lambda U}}{q(U)}(b_*-\one_{1\le U})\right].
+ \label{eq:anchored}
+\end{equation}
+Conditional on $T$, the integral in the second term is exactly $e^{-\lambda T}-e^{-\lambda}$. For the ideal bit, the squared difference of indicators has expectation at most $U$ below one and $e^{-U}$ above one conditional on $U$. The derivative of the random term has second moment bounded by
+\[
+ C\int_0^\infty (1+\lambda t)^2 e^{-2\lambda t}
+          t^{3/2}e^{-t/2}\,\dt t\le C'(1+\lambda)^{-5/2}.
+\]
+For $t\ge1$ we used $\sqrt t\le t^{3/2}$, and below one the factor $e^t$ is bounded. Thus \cref{eq:derivative} extends to $[1,\infty)$ for this estimator of $f$. This stronger weighted control helps when the reference is unknown. It relies on the exact indicator or additional tail control.

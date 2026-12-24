@@ -1,0 +1,107 @@
+\documentclass[aps,prl,reprint,amsmath,amssymb,showkeys,balancelastpage]{revtex4-2}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,graphicx,bm,xcolor}
+\definecolor{teal}{HTML}{006B70}
+\usepackage[colorlinks=true,linkcolor=teal,citecolor=teal,urlcolor=teal]{hyperref}
+\newcommand{\E}{\mathbb E}
+\newcommand{\one}{\mathbf1}
+\newcommand{\cI}{\mathcal I}
+\newcommand{\cN}{\mathcal N}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\cW}{\mathcal W}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\sect}[1]{\par\emph{#1.}\enspace}
+\newcommand{\smref}{\cite{SwitchSup}}
+\begin{document}
+\title{Where and When to Move a Single Detector to Resolve Collective Exchange}
+\author{Voyager Research Draft}
+\noaffiliation
+\date{15 December 2026}
+\begin{abstract}
+A particle loop can close through a single rotation or a succession of swaps. How should one watch to tell the two mechanisms apart? We study exchange networks where even a fully resolved two-color movie cannot do so. With three colors and one region read per frame, we find an exact spatial requirement for detection on an unknown network. Each site must have a distinct pattern of membership in the available regions. Three readings are always blind, yet a four-time statistic can reveal a rotation rate. For every separating set of regions we derive the minimum observation duration up to constants. With limited changes of view, reacting to a particle jump can save a logarithmic factor over every preprogrammed schedule. We obtain a strict finite-duration advantage on three sites and quantify how response latency limits the gain.
+\end{abstract}
+\maketitle
+
+In two-dimensional colloidal crystals, particle loops contribute to stress relaxation. Cooperative motion and the closure of an open string can both produce a loop \cite{Meer}. Suppose two frames show three particles that have cycled through each other's sites [Fig.~\ref{fig:loop}(a)]. Even perfect particle identification leaves the intervening history ambiguous. Can a sequence of \emph{coarser} frames determine how often loops occur in one step?
+
+Patterned illumination can direct the signal from one selected region to a detector \cite{DIRECT}. Event-driven microscopy can change acquisition when a transient occurs \cite{EventCam}. We ask where and when to look in an ideal version of this experiment. The instrument can change its field of view without perturbing the particle rates, but has a limited number of changes. One can plan them in advance or save some to react to the specimen. In controlled sensing, observations and the cost of selecting them enter the same decision problem \cite{Sensing,Markov,Switching}. Here the specimen evolves autonomously. The benefit of reacting comes from revisiting a region before unseen swaps erase the evidence.
+
+\begin{figure*}[t]
+\includegraphics[width=.985\textwidth]{../figures/switch_views.pdf}
+\caption{\label{fig:loop}How a rotation changes two counts at once. (a) Number sites clockwise from the top in the order $0,2,1$. A single rotation and swaps $01$ then $12$ give the same endpoint. (b) A fourth site, unchanged, completes a four-site array. The two masks $c$ and $b$ distinguish all four sites by membership alone. (c) Read counts of A and B with the change between the two central frames. A single swap cannot produce this area. Two swaps in that gap can.}
+\end{figure*}
+
+\sect{Matched transport}
+Place one particle at each of $N$ sites. Independent Poisson clocks exchange pairs $ij$ at unknown rates $w_{ij}$ on a connected graph \cite{Kovchegov}. In a competing model, a triangle $f$ rotates at rate $r_f/2$ in each direction. Reduce its three swap rates by $r_f/2$, summing deductions over incident triangles. All rates remain nonnegative. We test pure swaps against a specified small total rotation rate $r=\sum_f r_f>0$.
+
+This replacement preserves every tracer's path law. It even preserves the full trajectory of a binary coloring. A mixed triple has a minority particle whose two possible destinations have unchanged rates. This cancellation is related to a three-spin identity \cite{Bieri}. Within state-independent permutation clocks, the balanced replacements exhaust the ambiguity against swaps when all initial binary words are admitted \smref. For a suitable coloring a longer cycle or disjoint cycles would alter at least four sites at once. Equality of the rates for changing just two sites, as a third site's color is varied, then forces equal rotation rates in opposite directions.
+
+\sect{Spatial condition}
+Give the occupants three passive colors, with known positive totals and uniformly random initial placement. Each reading gives the counts of two of the colors inside one of $m$ available masks. Each site has an $m$-bit address of memberships [Fig.~\ref{fig:loop}(b)]. Take $r$ sufficiently small, rates bounded above and away from zero on their support, and target error $0<\varepsilon<1/2$. With a positive switch allowance per unit time, our criterion for a finite worst-case observation time $T^*$ is
+\begin{equation}
+ T^*<\infty\quad\Longleftrightarrow\quad
+ \text{all addresses distinct}.
+ \label{eq:spatial}
+\end{equation}
+If two addresses agree, take a uniform complete graph and put all rotations on a triple containing that pair. Even a camera giving continuous particle identities modulo interchange of the pair sees identical paths in law. Indeed, each visible exchange with the third site still has the same rate, and the two hidden sites have identical external couplings. Waiting cannot resolve this ambiguity.
+Conversely, three distinct binary addresses always project to three distinct corners on some pair of coordinates. Indeed no three vertices of a cube are collinear. Choose an ordered pair of different regions $c,b$ uniformly. Read $c,b,b,c$ at times $0,s,2s,3s$. Denote the two counts in region $a$ by the vector $X_a$ and form the squared area
+\begin{equation}
+ Y=\det\!\big[X_c(3s)-X_c(0),X_b(2s)-X_b(s)\big]^2 .
+ \label{eq:area}
+\end{equation}
+A single swap makes both changes parallel. A rotation outside the central gap leaves the second change zero. In that gap a rotation of three different colors gives $Y=1$ precisely when the two coordinates separate the three sites. With $p$ the probability of three different colors on a given triple and $\rho_f$ its probability of separation by the chosen pair,
+\begin{equation}
+ \left.\frac{\dd}{\dd s}\E Y\right|_{0}
+   =p\sum_f r_f\rho_f\ \ge\ e_* r,\qquad e_*=p\min_f\rho_f>0 .
+ \label{eq:four}
+\end{equation}
+In contrast, every three-reading experiment is blind, even with feedback. Given the middle configuration, trace the sites in each outer region to this configuration. The resulting subsets evolve by the common binary law, independently on the two sides by reversibility and the Markov property. Their contents determine both outer histograms. This gives equal probabilities branch by branch \smref.
+
+Equation~\eqref{eq:four} gives separating systems \cite{Katona} a kinetic meaning. With unrestricted shapes, $\lceil\log_2 N\rceil$ settings suffice and are necessary. One can even give each setting $\lfloor N/2\rfloor$ sites by using complementary pairs of addresses. Intervals in a prescribed spatial order require $\lceil N/2\rceil$ settings. Scanning from outside one end to outside the other, $m$ intervals can change membership at most $2m$ times and must return to the initial address. Consecutive translates of a half-size interval attain the bound. The first penalty relative to unrestricted shapes occurs at $N=7$ \smref. The site order here restricts the optics alone.
+
+\sect{Time and a limited switch budget}
+Use a fixed microscopic time unit for durations and its reciprocal for rates. The detector reads one histogram every $h$ units and may move at most $\lfloor T/D\rfloor$ times over duration $T$. It may spend these changes in bursts. A reading can inform the choice of setting only after latency $\ell$, a positive multiple of $h$. A schedule chosen in advance has $\ell=\infty$. Every decoder can use the full acquired record.
+
+Let $T^*$ be the minimum duration to bring the mean of the worst false-positive and worst false-negative probabilities at most $\varepsilon$. The two worst cases may have different swap rates. For every separating menu, as $r\downarrow0$,
+\begin{align}
+ T^*&\asymp \frac{h+r+D/G}{r^2},\label{eq:duration}\\
+ G&=1+\log\!\left(1+\frac{\min(1,D)}{\ell+r}\right).\nonumber
+\end{align}
+This holds uniformly for arbitrary $D>0$, admissible latency and bounded frame spacing. Constants can depend strongly on $N$, the menu, error target, rate bounds and color totals, all fixed. Even a camera seeing every particle at each frame must pay the first two terms. It needs time for a rotation to occur. For $h\ge r$, two swaps give a background probability of order $h^2$ for either orientation in one short gap, against a change of order $rh$. The squared Hellinger distance of the entire permutation increment is at most order $r^2$ per frame \smref.
+
+\begin{figure*}[t]
+\includegraphics[width=.998\textwidth]{../figures/switch_time.pdf}
+\caption{\label{fig:time}Timing matters even for perfect color readings. (a) A single search on the unit triangle. For outcomes including timeout, affinity is $\sum_x\sqrt{P_0(x)P_r(x)}$. With $h=r$, a one-frame return produces a slope $1/16$ against $\log(1/h)$. We use natural logarithms unless marked. A fixed absolute delay ends the growth. (b) Upper bounds for a reactive detector and lower bounds for every preset detector. Open symbols denote bounds before numerical refinement. Path estimates show 95\% Monte Carlo intervals. Here $h=1/4096$, with up to 1024 comparisons per search and $r=1/32,1/64,1/64$ from left to right. (c) False positives of a fixed rule at increasing duration and then finer active spacing, for the same simulated paths within each host. Intervals are 95\% Wilson intervals for 256 simulations each.}
+\end{figure*}
+
+The switch cost comes from a different variable. Three distinct marks carry the sign of a permutation, reversed by a swap and preserved by a rotation. In the general process this difference acts on oriented particle pairs, along the boundaries of active triangles \smref. On a uniform triangle of edge rate $w$, every fixed region hides a pair on the same side. Give the decoder the continuous path of all identities modulo this pair, with the actual order revealed at both ends of a run. Only one bit, the final order relative to transporting by visible swaps, carries evidence. Given a run of length $t$ with $k$ visible exchanges between the pair and the third site, its mean at gross rate $z=0$ or $r$ is
+\begin{equation}
+ e^{-(2w-z)t}(1-z/w)^k .
+\end{equation}
+Unseen swaps flip the order. At each visible exchange a rotation can reverse it. At any preset time the relative entropy of this bit averages to at most order $r^2$. A controller can instead stop soon after a jump. In a short run with one visible event the information can reach order $r^2/(t+r)$. Integrating the event rate against $1/[\max(t,\ell)+r]$ and summing over runs bounds the gain by $G$ \smref.
+
+To attain that gain, read $c$, move to $b$, watch for its first change in bin $j$, then return to $c$. A single move to $b$ thus tests many potential intervals. For suitable comparison step $s\ge h$ and return delay of order $s$, rotations can contribute at order $rs$ in each early bin. Accidental pairs cost order $js^2$. Weighting the area by $1/(js)$ gives a harmonic sum in both the mean contrast divided by $r$ and the variance bound. Different networks under the two hypotheses can each produce accidental pairs at unknown rates. We use the variation with bin and spacing to separate the families of possible means. The mean differentiated in Eq.~\eqref{eq:four} is a finite sum of exponentials of $s$. Interpolating $\log x$ at their decay factors $x$ bounds the difference in derivatives by differences on a finite lag grid, even for coincident limits of the decay rates. For the stopped experiment the additional modes describe survival without a visible change at $b$ \smref. The argument is uniform at fixed $N$ but can demand many lags. For example, at $D=1$ and $\ell=h=r$, reacting saves an order $\log(1/r)$ in duration. Holding $\ell>0$ fixed caps this advantage [Fig.~\ref{fig:time}(a)].
+
+\sect{What locality buys}
+For a known set of allowed triangles, let $G_{\rm loc}$ contain just their sides. Suppose the activity can concentrate on any one face. In the regime $h+r+D/G\to0$, resolving exchange in time $o(r^{-2})$ is possible uniformly exactly when the addresses properly color $G_{\rm loc}$. Thus the unrestricted minimum falls to $\lceil\log_2\chi(G_{\rm loc})\rceil$, where $\chi$ is the chromatic number. Two masks suffice on any finite patch of the planar triangular lattice. Select two of the three site classes in a periodic three-coloring, independently of particle marks.
+
+To see the obstruction even on an asymmetric lattice, split off a symmetric process on a colliding face. Disclose all other clocks and the actual order whenever one touches the face. Between these disclosures, the same pair stays hidden through every available change of view. The bit bound now requires order $r^{-2}$ time or longer. An asymmetric environment can eventually reveal the mechanism, so finite detection and rapid detection are distinct criteria \smref.
+
+\sect{The first possible gain}
+Take three sites of unit edge rates, one particle of each color, and two moves allowed. Write $\alpha=e^{-3h}$ and $Z_z=\alpha^{2-z}$. In four readings even unlimited feedback can only match the preset variation distance $V_4=\alpha^2(Z_r-Z_0)/2$. In five readings, the optimal preset and next-frame values are
+\begin{align}
+ V_{\rm pre}/V_4&=\max\{1,(Z_0+Z_r+16\alpha)/9\},\nonumber\\
+ V_{\rm next}/V_4&=[2+\max\{1,Z_0+Z_r+2\alpha\}]/3 .
+ \label{eq:five}
+\end{align}
+Whenever $Z_0+Z_r+2\alpha>1$, read spots $c,b,b$. Return immediately on a change at $b$, wait one more frame on a repeat. This beats every preset. At $\alpha=9/16$, $r=1/2$ the gain in variation is $19\%$, though the absolute gain in equal-prior error $(1-V)/2$ is only $0.00172$. With four permissible moves the gain vanishes. Simply alternate spots \smref.
+
+A larger absolute gap is possible. At $r=1/32$ and $h=\ell=1/4096$, share a return gap between successive searches. Add the marginal log likelihood ratios and use a randomized logistic decision. The bound accounts for the dependence across shared gaps. With 8193 changes and at most $8\,396\,802$ readings, a particular causal test has error below $0.082886$, while every preset has error above $0.093384$. We selected this low switch count after a grid search. The original target at 16\,385 changes was initially unresolved and separated upon refinement. The inequalities use outward-rounded bounds on the joint score law and a bound on information in the hidden bit. Simulating 4096 paths per hypothesis gave $0.07924\pm0.00203$ (one standard error) [Fig.~\ref{fig:time}(b)].
+
+\sect{When longer movies mislead}
+In trials on three heterogeneous networks a simpler threshold canceled the leading two-swap background. Residual bias drove false positives above one half on two networks. On fresh paths, recording sixteen times longer raised these fractions from $0.598$ to $0.707$ and $0.684$ to $0.945$. At the same long duration and switch allowance, interrogating four times faster with the original return delay cut them to $0.102$ and $0.207$. Returning four times faster as well gave $0.043$ and $0.109$ [Fig.~\ref{fig:time}(c)]. This four-bin comparison tests a finite-spacing bias. Probing the logarithmic gain requires more bins. An optimal observer can always ignore extra readings.
+
+Even complete tracer laws can lose the order of exchanges. What restores that order statistically is a pair of views that breaks the spatial ambiguity, used again before hidden swaps erase the evidence. Testing these predictions in a material requires validating the occupancy model and measuring errors and latency. The results here concern ideal stochastic exchange and simulated readings.
+
+\bibliography{../shared/references}
+\end{document}

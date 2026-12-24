@@ -1,0 +1,51 @@
+\begin{figure}[htbp]\centering
+\figfile[.98]{switch_checks}
+\caption{Finite performance and clutter from ordinary exchange. (a) Exact stationary null biases at $J_0=4$. Circles, triangles and squares identify the four-, five- and six-site graphs, respectively. (b) Simulated errors from \cref{tab:pilotfit}, with pointwise bars of 1.96 SE. (c) Fixed threshold normalized to one, compared with the population means of the two-speed controller under pure swaps. Only the active spacing or response lag changes between points on a given host. (d) Wilson 95\% intervals on the long fine-grid paths of \cref{tab:pace}. The delayed protocol responds after four steps. The fixed return uses only the fourth comparison. The dashed line marks the empirical .15 limit. The hosts of (b) have a separate design.}
+\label{fig:checks}
+\end{figure}
+
+\section{Scope of the conclusions and reproduction}\label{sec:limits}
+\begin{center}\small
+\begin{tabularx}{\linewidth}{@{}p{.31\linewidth}p{.22\linewidth}X@{}}\toprule
+Letter claim&Location and status&Restrictions\\\midrule
+Full binary equivalence & S1, proved & Positive, state-independent permutation clocks. Necessity uses sufficient initial support.\\
+Three readings fail, four can suffice & S2--S3, proved & Three colors, one region per frame, equilibrium. Existence of useful four-time laws permits arbitrary replication.\\
+Spatial requirement & S3, proved & Exact for uniform detection with fixed menu on the full host class. A specific host can be easier.\\
+Weak-rate clock & S4--S6, proved & $N$ fixed, reference rates bounded above and separated from zero on edges, bounded grid step. A symmetric hard face gives the full converse for all $D$.\\
+Local face coloring & S4.5, proved & Sharp for $o(r^{-2})$ with activity allowed on any one face and $h+r+D/G\to0$. On each support the full order matches for bounded $D$.\\
+Two-speed and pilot variants & S7, derived & Subregimes specified there. The general construction may be numerically prohibitive.\\
+Five readings & S8.3--4, proved and enumerated & Exact clean triangle. Read-error envelope only at the specified pair of parameters.\\
+Finite strict separation & S8--S9, computer-assisted & Three sites, known rates, noiseless steps. Uses outward bounds under the model.\\
+Finite decisions on unknown graphs & S10--S11, simulations & Empirical comparisons on listed hosts. Single-speed and several late or coarse rules fail.\\
+Optical or material validity & Open & No measured record establishes the matched clocks or the feedback price.\\\bottomrule
+\end{tabularx}
+\end{center}
+
+The experiment idealizes optical patterning \cite{DIRECT} and rapid event-based acquisition \cite{EventCam}. In particular a region is read instantaneously, without photon fluctuations, registration errors, bleaching, occupancy vacancies or exposure integration. There is no charge for retaining or decoding frames, no restriction on how many disconnected patches a non-interval mask has and no minimum dwell time other than the frame grid. A fixed positive latency can cap the gain even if the detector records very quickly. Beyond the five-frame example, noise that can by itself cause a false trigger calls for a new calculation. The closed rearrangements reported for colloids \cite{Meer} motivate competing histories. They do not supply our kinetic assumptions. A test on a material would need an independently tracked microscopic event stream at finer cadence than the regions, a verified single-occupancy map, independent identification of the reference and challenge rates, a model for the readout errors and a schedule applied with its actual feedback delay.
+
+The controller observes a changing hidden process without controlling it. Results for conditionally independent controlled samples \cite{Sensing}, state-dependent control \cite{Markov} and switching costs \cite{Switching} motivate the comparison. Our result concerns a joint weak-rate, frame and switching limit at a fixed error. Its nontrivial lower bound exploits the unobserved order of a particle pair. The upper bound uses the physical distinction between one rotation and two swaps. Neither bound identifies a particular observed closed loop as a rotation.
+
+\subsection{Computational recipe}
+Use the accompanying replication package. From its root run the following command in an environment satisfying \ttt{requirements.txt}. It constructs a new work directory under the name given by \ttt{--dest} and starts from the specified generators. This subset requires no measured data files.
+{\small
+\begin{verbatim}
+python replay.py --dest rerun-switch --stages switch addresses fast
+python replay.py --dest rerun-switch --resume --only switch_plots
+\end{verbatim}
+}
+The first command can be expensive, chiefly because of the long prefix check. The underlying streams can be generated sequentially by setting \ttt{VOY_CORES=1}. A replay of a subset leaves unrelated tables marked missing in the global comparison. For a plotting-only audit on the archived tables run \verb|python code/switch_plots.py| in a working copy. Compile the two source files from their own directories with \verb|latexmk -pdf Letter.tex| and \verb|latexmk -pdf SM.tex|, retaining the sibling \ttt{shared} and \ttt{figures} directories.
+
+\begin{center}\small
+\begin{tabularx}{\linewidth}{@{}p{.33\linewidth}X@{}}\toprule
+Scripts (extension \texttt{.py})&Recipe and outputs under \ttt{results/}\\\midrule
+\ttt{block_masks}, \ttt{switched} & Integer visibility and pair-space checks. Tables \ttt{binary_cuts}, \ttt{binary_faces}, \ttt{switch_exact}.\\
+\ttt{trigger}, \ttt{delay} & Marginals, bounds for disjoint searches and latency curve in the Letter. Tables prefixed \ttt{trigger_}, \ttt{delay}.\\
+\ttt{relay}, \ttt{relay_refine}, \ttt{blink} & Bounds in \cref{tab:finite}, observed errors and paired comparisons in \cref{tab:path}. Tables prefixed \ttt{relay_}, \ttt{blink_}.\\
+\ttt{pilot_plan}, \ttt{pilot} & Planning means, fitted weights, raw scores, Wilson intervals, paired errors, \cref{tab:pilotfit}. Tables prefixed \ttt{pilot_}.\\
+\ttt{codetime}, \ttt{code_trials}, \ttt{pace} & Enumerations, collision check, finite matrix expectations, all individual scores, confidence intervals and diagnostic contrasts. Prefixes \ttt{address}, \ttt{coding_}, \ttt{pace_}.\\
+\ttt{local_zero}, \ttt{five}, \ttt{envelope} & Face and lattice checks, integer transfer, and exact envelopes. Files \ttt{local_crystal}, \ttt{local_codes} and prefixes \ttt{five_}.\\
+\ttt{switch_plots} & First main figure is a worked example. The second reads \ttt{delay}, \ttt{relay_certificate}, \ttt{relay_tight}, \ttt{blink_summary}, \ttt{pace_risks}. Figure~\ref{fig:checks} also uses \ttt{coding_bias}, \ttt{pilot_risk} and \ttt{pace_means}.\\\bottomrule
+\end{tabularx}
+\end{center}
+
+All data tables above are CSV files. Let $y=0,1$ index the ground truth, $i$ a zero-based design index in table order, and $j$ the zero-based path number. Seeds are $80\,000\,000+10^5i+10^4y+j$ in \cref{tab:path}, plus $10^6$ for double spacing and a separate offset $2\times10^6$ for the uniform decision. They are $121\,500\,000+20\,000i+5000y+j$ in \cref{tab:pilotfit}. The minimal banks use $152\,000\,000+10^4 N+2000y+j$ and the diagnostic uses $163\,000\,000+10^4 N+1000y+j$. Thresholds are set before sampling and use no fitted exponents. The reference implementations and the individual score tables, including the failed settings, are the record of all comparisons. This manuscript and its proofs have had AI review. Independent human verification is pending.

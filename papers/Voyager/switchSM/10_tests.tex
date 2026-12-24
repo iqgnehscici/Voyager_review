@@ -1,0 +1,59 @@
+\section{Tests of the spatial identities and a paid pilot}\label{sec:tests}
+The following are deterministic checks and synthetic experiments. None uses measured event trajectories. The plans in \ttt{protocol/} were frozen in the project directory with local SHA-256 records. They have no independent time stamp. Several support graphs and all preliminary design calculations were known when later simulations were specified. The independent sampling unit in every path comparison is a \emph{complete} realization, never a frame or a search.
+
+\subsection{Exhaustive cuts}
+\ttt{code/block_masks.py} takes every connected, triangle-containing graph in the NetworkX graph atlas through six vertices. Use each face separately, all cuts up to complementation (including the empty one), an even-as-possible split of colors, and two choices of edge rates. These are unit rates and $1+[(113i+37k^2+5k+19)\bmod211]$, with atlas index $i$ and zero-based lexicographic edge index $k$. Include the two complete four-site controls with and without an extra unit on $03$.
+
+For clarity, the shortest informative word can be calculated without estimating small positive probabilities. Let $M_y$ be diagonal multiplication by a histogram indicator. Start with $V_0=\clspan\{\one\}$ and form the spans
+\[
+ V_{j+1}=\clspan\{\gen^l M_y v:\ v\in V_j,\ l\ge0,\ \text{all }y\}.
+\]
+This is the space of conditional future words with at most $j+1$ readings and arbitrary positive gaps, by finite spectral interpolation. Powers can stop before the configuration dimension. The first $j$ for which $D_f V_j\ne0$ gives minimum order $2j$. Indeed both processes generate the same vectors up to $j-1$ readings. Split a word with fewer than $2j$ readings and expand a changed transition by Duhamel. One side has at most $j-1$ readings and is annihilated. For visibility at $2j$, pick a linear combination $v$ of $j$-reading words with $\IP v{D_f v}>0$. At the central join, the last projection before joining has a common prefix of $j-1$ readings on each side. The bilinear forms on these projected vectors involve a single central propagator. If all such forms agreed for every central gap, their Laplace transforms would agree on every projected vector $u=M_y w$, $w\in V_{j-1}$. For $\lambda>0$, the resolvent difference
+\[
+ (\lambda-\gen-r D_f)^{-1}-(\lambda-\gen)^{-1}
+ \succeq r(\lambda-\gen)^{-1}D_f(\lambda-\gen)^{-1}
+\]
+follows by conjugating and using $(1-x)^{-1}\ge1+x$ for $0\le x<1$. Vanishing would force $D_f(\lambda-\gen)^{-1}u=0$ for all $\lambda$, hence $D_f V_j=0$ by expansion at infinity. Stabilization with zero action gives complete blindness. This also justifies the grid interpretation via independence of finitely many positive exponential sequences.
+
+\ttt{code/cert.py} finds candidate ranks modulo $10^9+7$ and verifies rational reconstruction by integer multiplication. A nonvanishing modular minor bounds the true rank below. Containment of the projected seeds in an invariant rational lift of that dimension bounds it above. Fraction-free elimination supplies a fallback. The code checks the alternating action on every exterior color word. Across 27\,320 face--cut cases, all 14\,739 positive $\mathcal S_B$ had order four. Of the zero-coefficient cases 6396 had order four, 78 had order six and 6171 were blind. Hence using a zero leading coefficient alone as an invisibility test would give many wrong decisions. All integer identities in \cref{eq:fair} and the quarter guarantee held. The two controls are included in these totals.
+
+\subsection{Two independent matrix calculations}
+\ttt{code/switched.py} uses the connected triangle-containing atlas through seven vertices, unit or log-uniform weights $10^U$ for $U\sim{\rm Unif}[-1,1]$ with seed $11423+i$, the first face or all faces, and
+$r_f/2=0.6\min_{e\subset f}w_e/m_e$ with $m_e$ the number of selected faces containing $e$. We used $(du,dv)=(.05,.05),(.25,.75),(1.2,.8)$. Evaluating \cref{eq:signal} on the pair space gave 10\,872 cases, with maximal baseline discrepancy $2.81\times10^{-15}$ and no bound violation over $10^{-8}$. The discrepancy denominator is $\max(1,|\text{reference}|)$.
+
+For the 228 cases through five sites we also enumerated all color words and summed over singleton masks, which implements the isotropic sum. For example for states $i,j$ let $X_{ij},Z_{ij},W_{ij}$ be the squared lengths of the color-0 and color-1 indicator changes and their inner product, respectively. Put $P_t=e^{t\gen_r}$. The directly summed statistic is
+\[
+ \frac1{\#\text{states}}\sum_{ij}(P_v)_{ij}
+ \left[(P_u X P_u)_{ij}Z_{ij}+(P_u Z P_u)_{ij}X_{ij}
+       -2(P_u W P_u)_{ij}W_{ij}\right].
+\]
+This uses stationarity to reverse the first gap. Direct and pair calculations of the signed and squared-change contrasts differed by at most $2.29\times10^{-15}$ and $2.73\times10^{-14}$ in the stated normalization. The implementation now checks stochasticity before using a transition matrix.
+
+\subsection{Testing an explicitly calibrated controller}
+We next examine the increment pilot of \cref{sec:construct} when extra settings are available. The three hosts are as follows. In the notation $ij:w$ the two digits denote an edge and $w$ its reference rate.
+\begin{enumerate}[label=\textbf{\Alph*.}]
+ \item Unit triangle $012$, all activity on this triangle.
+ \item $01:1.30,\ 02:.58,\ 12:.88,\ 23:.51$, activity on $012$.
+ \item $01:.5,\ 02:.82,\ 12:.6,\ 34:.9,\ 35:.65,\ 45:.45,\ 23:.23$, activity split $30:70$ across $012$ and $345$.
+\end{enumerate}
+The scoring rule receives the number of sites, balanced totals (extra occupants in color order), $r=.12$ and cadence $h=1/512$. It does not receive the graph, edge rates or active faces. We used the exact stationary means $\mu_i$ and marginal variances $\sigma_i^2$ for planning sample size only. For example, bin $j$ uses the restriction of $P_h$ to words with the first observed inner color, raised to $j-1$, followed by an exit step to a different observed color. The two outside readings are summed conditional on these endpoints. With $z_\gamma=\Phi^{-1}(\gamma)$, rounding
+$[(z_{.90}\sigma_0+z_{.80}\sigma_1)/(\mu_1-\mu_0)]^2$
+up gave $671,3776,25\,213$ for the next-frame controller. Choosing the next powers of two gave $m'=1024,4096,32\,768$ windows. These planning calculations ignore serial dependence and calibration uncertainty. Host-dependent durations are design inputs here, so these trials do not implement a uniform stopping rule.
+
+Each of 512 realizations per class and host starts uniformly and runs without resets. The pilot divides $\lfloor m'/(2h)\rfloor$ increments evenly over $l=N(N+1)/2$ singleton and pair settings, dropping the remainder. Allow one further frame per setting and one before the test. Clip the eigenvalues of the estimated propagator to $[e^{-4(N-1)h},1]$, apply the matrix logarithm and clip estimated off-diagonal rates to $[0,2]$, setting rates below $.1$ to zero. No true positive edge has rate below $.2$. Of 3072 estimated graphs 18 were disconnected and were kept. The pilot occupies approximately 80\% of elapsed time. Each decision window costs $64h$ and at most three changes, in addition to at most $l$ changes to cover the pilot and transition to the test.
+
+Use two uniformly chosen distinct singleton sites per window. On first change within 32 comparisons use $Y_j/[r+(j+1+\lambda)h]$ with return delay $\lambda=1,8$ frames. The programmed comparisons use the unweighted area bit at just the first or the 32nd comparison and a one-frame return. Each controller uses only the readings it can collect. Apply a common decision recipe, declaring a rotation when the average exceeds the fitted pure stationary mean plus $1.281551565545$ fitted marginal standard deviations divided by $\sqrt{m'}$. This threshold is nominal. The simulations test its actual performance.
+
+\begin{table}[htb]
+\centering\small
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+Host&FP&Power&Risk (SE)&Late risk&Fixed 32&Fixed 1\\\midrule
+A&.1113&.8887&.1113 (.0098)&.1465&.2695&.4160\\
+B&.1016&.7871&.1572 (.0113)&.2119&.3076&.4199\\
+C&.1152&.8086&.1533 (.0112)&.2314&.3213&.3906\\\bottomrule
+\end{tabular}
+\caption{Estimated reference with calibration time charged. FP, power and risk refer to the one-frame return. All methods used the same latent path within a row and replicate.}\label{tab:pilotfit}
+\end{table}
+All one-frame rows passed the specified empirical conditions FP $\le.15$ and power $\ge.70$. The paired reductions in error against the fixed 32-bin policy were $.1582$, $.1504$ and $.1680$ with approximate 95\% intervals $[.1323,.1841]$, $[.1249,.1759]$ and $[.1416,.1943]$. Each interval clears $.04$. The eight-frame return had powers $.8086,.6777,.6660$, failing on B and C. Of 24 checks of raw means, the largest absolute deviation was $1.92$ observed standard errors, below the $4.5$ alarm. \ttt{results/pilot_risk.csv} also reports Wilson intervals and the true-reference controls. None of these comparisons is an optimization over preprogrammed designs.
+\input{10_addresses}

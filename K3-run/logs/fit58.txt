@@ -1,0 +1,249 @@
+2026-12-23T21:05:47+00:00 HS58 models\HS58-short cuda 64 16 auxiliary True
+loaded dev 0
+loaded train 20
+loaded train 40
+loaded train 60
+loaded val 0
+2026-12-23T21:06:40+00:00 HS58 seed 0 0 loss 0.604424 0.529159 best 0.529159 seconds 2.21
+2026-12-23T21:06:45+00:00 HS58 seed 0 3 loss 0.473261 0.474151 best 0.474151 seconds 6.26
+2026-12-23T21:06:48+00:00 HS58 seed 0 6 loss 0.463634 0.472561 best 0.465478 seconds 10.22
+2026-12-23T21:06:52+00:00 HS58 seed 0 9 loss 0.453729 0.465318 best 0.463376 seconds 14.21
+2026-12-23T21:06:56+00:00 HS58 seed 0 12 loss 0.451813 0.458902 best 0.458902 seconds 18.22
+2026-12-23T21:07:01+00:00 HS58 seed 0 15 loss 0.447391 0.460226 best 0.458902 seconds 22.3
+2026-12-23T21:07:05+00:00 HS58 seed 0 18 loss 0.434069 0.452728 best 0.452633 seconds 26.31
+2026-12-23T21:07:09+00:00 HS58 seed 0 21 loss 0.436295 0.460985 best 0.452633 seconds 30.35
+2026-12-23T21:07:13+00:00 HS58 seed 0 24 loss 0.423946 0.453304 best 0.450292 seconds 34.35
+2026-12-23T21:07:17+00:00 HS58 seed 0 27 loss 0.419723 0.449365 best 0.449365 seconds 38.33
+2026-12-23T21:07:21+00:00 HS58 seed 0 30 loss 0.420511 0.450834 best 0.449365 seconds 42.3
+2026-12-23T21:07:25+00:00 HS58 seed 0 33 loss 0.416241 0.450097 best 0.449365 seconds 46.33
+2026-12-23T21:07:29+00:00 HS58 seed 0 36 loss 0.411808 0.449676 best 0.449365 seconds 50.39
+2026-12-23T21:07:33+00:00 HS58 seed 0 39 loss 0.409283 0.450494 best 0.449365 seconds 54.35
+2026-12-23T21:07:34+00:00 HS58 seed 1 0 loss 0.620194 0.536083 best 0.536083 seconds 1.45
+2026-12-23T21:07:38+00:00 HS58 seed 1 3 loss 0.486997 0.482498 best 0.482498 seconds 5.5
+2026-12-23T21:07:42+00:00 HS58 seed 1 6 loss 0.465983 0.482202 best 0.462793 seconds 9.37
+2026-12-23T21:07:46+00:00 HS58 seed 1 9 loss 0.449727 0.467492 best 0.457926 seconds 13.31
+2026-12-23T21:07:50+00:00 HS58 seed 1 12 loss 0.441791 0.45947 best 0.457926 seconds 17.24
+2026-12-23T21:07:54+00:00 HS58 seed 1 15 loss 0.432931 0.459518 best 0.450754 seconds 21.09
+2026-12-23T21:07:58+00:00 HS58 seed 1 18 loss 0.430419 0.453129 best 0.450754 seconds 25.08
+2026-12-23T21:08:02+00:00 HS58 seed 1 21 loss 0.427052 0.45201 best 0.450356 seconds 29.15
+2026-12-23T21:08:06+00:00 HS58 seed 1 24 loss 0.424368 0.454109 best 0.450356 seconds 33.09
+2026-12-23T21:08:10+00:00 HS58 seed 1 27 loss 0.420715 0.44906 best 0.44906 seconds 37.17
+2026-12-23T21:08:14+00:00 HS58 seed 1 30 loss 0.417304 0.449364 best 0.44906 seconds 41.13
+2026-12-23T21:08:18+00:00 HS58 seed 1 33 loss 0.415966 0.449207 best 0.44906 seconds 44.94
+2026-12-23T21:08:22+00:00 HS58 seed 1 36 loss 0.414794 0.450047 best 0.44906 seconds 48.97
+2026-12-23T21:08:26+00:00 HS58 seed 1 39 loss 0.412274 0.450138 best 0.44906 seconds 52.87
+2026-12-23T21:08:27+00:00 HS58 seed 2 0 loss 0.598944 0.540733 best 0.540733 seconds 1.35
+2026-12-23T21:08:31+00:00 HS58 seed 2 3 loss 0.46798 0.472744 best 0.472744 seconds 5.35
+2026-12-23T21:08:35+00:00 HS58 seed 2 6 loss 0.458681 0.47993 best 0.466467 seconds 9.67
+2026-12-23T21:08:39+00:00 HS58 seed 2 9 loss 0.447149 0.462758 best 0.462758 seconds 13.71
+2026-12-23T21:08:43+00:00 HS58 seed 2 12 loss 0.443687 0.46044 best 0.46044 seconds 17.64
+2026-12-23T21:08:47+00:00 HS58 seed 2 15 loss 0.436945 0.455872 best 0.454872 seconds 21.62
+2026-12-23T21:08:51+00:00 HS58 seed 2 18 loss 0.434534 0.470608 best 0.454872 seconds 25.62
+2026-12-23T21:08:55+00:00 HS58 seed 2 21 loss 0.425658 0.45809 best 0.451985 seconds 29.51
+2026-12-23T21:08:59+00:00 HS58 seed 2 24 loss 0.419727 0.451771 best 0.451075 seconds 33.47
+2026-12-23T21:09:03+00:00 HS58 seed 2 27 loss 0.420212 0.451986 best 0.451075 seconds 37.4
+2026-12-23T21:09:07+00:00 HS58 seed 2 30 loss 0.414385 0.451468 best 0.450818 seconds 41.5
+2026-12-23T21:09:11+00:00 HS58 seed 2 33 loss 0.412688 0.452937 best 0.450818 seconds 45.44
+2026-12-23T21:09:15+00:00 HS58 seed 2 36 loss 0.40945 0.451587 best 0.450818 seconds 49.43
+2026-12-23T21:09:19+00:00 HS58 seed 2 39 loss 0.40894 0.45168 best 0.450818 seconds 53.35
+2026-12-23T21:09:20+00:00 HS58 seed 2 40 loss 0.408371 0.452014 best 0.450818 seconds 54.75
+2026-12-23T21:09:21+00:00 HS58 chosen by validation NLL 1 [0.44936513900756836, 0.44905978441238403, 0.4508180320262909]
+2026-12-23T21:09:21+00:00 HS58 models\HS58-long cuda 64 16 auxiliary extended
+loaded dev 0
+loaded train 20
+loaded train 40
+loaded train 60
+loaded val 0
+2026-12-23T21:09:43+00:00 HS58 seed 0 0 loss 0.53363 0.446815 best 0.446815 seconds 1.44
+2026-12-23T21:09:47+00:00 HS58 seed 0 3 loss 0.398719 0.402329 best 0.402329 seconds 5.39
+2026-12-23T21:09:51+00:00 HS58 seed 0 6 loss 0.382928 0.388891 best 0.388891 seconds 9.33
+2026-12-23T21:09:55+00:00 HS58 seed 0 9 loss 0.377295 0.382022 best 0.382022 seconds 13.28
+2026-12-23T21:09:59+00:00 HS58 seed 0 12 loss 0.371597 0.379444 best 0.379444 seconds 17.27
+2026-12-23T21:10:03+00:00 HS58 seed 0 15 loss 0.366031 0.381675 best 0.376912 seconds 21.34
+2026-12-23T21:10:07+00:00 HS58 seed 0 18 loss 0.355388 0.372055 best 0.371287 seconds 25.3
+2026-12-23T21:10:11+00:00 HS58 seed 0 21 loss 0.360501 0.38317 best 0.371287 seconds 29.31
+2026-12-23T21:10:15+00:00 HS58 seed 0 24 loss 0.346121 0.376056 best 0.369964 seconds 33.34
+2026-12-23T21:10:19+00:00 HS58 seed 0 27 loss 0.343195 0.371471 best 0.368955 seconds 37.44
+2026-12-23T21:10:24+00:00 HS58 seed 0 30 loss 0.339416 0.368665 best 0.368229 seconds 41.56
+2026-12-23T21:10:28+00:00 HS58 seed 0 33 loss 0.339051 0.371063 best 0.368229 seconds 45.68
+2026-12-23T21:10:32+00:00 HS58 seed 0 36 loss 0.333067 0.368853 best 0.368229 seconds 49.82
+2026-12-23T21:10:36+00:00 HS58 seed 0 39 loss 0.330621 0.370076 best 0.368229 seconds 53.98
+2026-12-23T21:10:37+00:00 HS58 seed 0 40 loss 0.329978 0.369899 best 0.368229 seconds 55.3
+2026-12-23T21:10:39+00:00 HS58 seed 1 0 loss 0.551765 0.458254 best 0.458254 seconds 1.33
+2026-12-23T21:10:43+00:00 HS58 seed 1 3 loss 0.404234 0.399635 best 0.399635 seconds 5.45
+2026-12-23T21:10:47+00:00 HS58 seed 1 6 loss 0.376195 0.397841 best 0.382148 seconds 9.7
+2026-12-23T21:10:51+00:00 HS58 seed 1 9 loss 0.370384 0.389192 best 0.382148 seconds 13.81
+2026-12-23T21:10:55+00:00 HS58 seed 1 12 loss 0.354809 0.373698 best 0.373698 seconds 17.86
+2026-12-23T21:11:00+00:00 HS58 seed 1 15 loss 0.355171 0.375315 best 0.373109 seconds 22.05
+2026-12-23T21:11:04+00:00 HS58 seed 1 18 loss 0.356012 0.375668 best 0.370456 seconds 26.19
+2026-12-23T21:11:08+00:00 HS58 seed 1 21 loss 0.351584 0.370467 best 0.370033 seconds 30.17
+2026-12-23T21:11:12+00:00 HS58 seed 1 24 loss 0.347618 0.372707 best 0.370033 seconds 34.28
+2026-12-23T21:11:16+00:00 HS58 seed 1 27 loss 0.343093 0.367197 best 0.367197 seconds 38.36
+2026-12-23T21:11:20+00:00 HS58 seed 1 30 loss 0.340917 0.369768 best 0.367197 seconds 42.47
+2026-12-23T21:11:24+00:00 HS58 seed 1 33 loss 0.338907 0.367604 best 0.367197 seconds 46.59
+2026-12-23T21:11:28+00:00 HS58 seed 1 36 loss 0.337245 0.369343 best 0.367197 seconds 50.73
+2026-12-23T21:11:32+00:00 HS58 seed 1 39 loss 0.335707 0.370153 best 0.367197 seconds 54.66
+2026-12-23T21:11:34+00:00 HS58 seed 2 0 loss 0.527302 0.454285 best 0.454285 seconds 1.37
+2026-12-23T21:11:38+00:00 HS58 seed 2 3 loss 0.396522 0.408241 best 0.406693 seconds 5.43
+2026-12-23T21:11:42+00:00 HS58 seed 2 6 loss 0.377174 0.39044 best 0.39044 seconds 9.48
+2026-12-23T21:11:46+00:00 HS58 seed 2 9 loss 0.367851 0.379284 best 0.379284 seconds 13.39
+2026-12-23T21:11:50+00:00 HS58 seed 2 12 loss 0.360487 0.378252 best 0.378252 seconds 17.43
+2026-12-23T21:11:54+00:00 HS58 seed 2 15 loss 0.35847 0.374958 best 0.373767 seconds 21.39
+2026-12-23T21:11:58+00:00 HS58 seed 2 18 loss 0.354483 0.387817 best 0.373067 seconds 25.46
+2026-12-23T21:12:02+00:00 HS58 seed 2 21 loss 0.349566 0.391824 best 0.373067 seconds 29.6
+2026-12-23T21:12:06+00:00 HS58 seed 2 24 loss 0.341894 0.369809 best 0.369809 seconds 33.56
+2026-12-23T21:12:10+00:00 HS58 seed 2 27 loss 0.340194 0.372981 best 0.369809 seconds 37.6
+2026-12-23T21:12:14+00:00 HS58 seed 2 30 loss 0.337591 0.370326 best 0.369809 seconds 41.67
+2026-12-23T21:12:18+00:00 HS58 seed 2 33 loss 0.334191 0.370623 best 0.369809 seconds 45.74
+2026-12-23T21:12:22+00:00 HS58 seed 2 36 loss 0.331609 0.371669 best 0.369809 seconds 49.76
+2026-12-23T21:12:22+00:00 HS58 chosen by validation NLL 1 [0.3682289123535156, 0.36719709634780884, 0.36980897188186646]
+2026-12-23T21:12:22+00:00 HS58 models\HS58-none cuda 64 16 auxiliary False
+loaded dev 0
+loaded train 20
+loaded train 40
+loaded train 60
+loaded val 0
+2026-12-23T21:12:38+00:00 HS58 seed 0 0 loss 0.755762 0.67933 best 0.67933 seconds 1.34
+2026-12-23T21:12:42+00:00 HS58 seed 0 3 loss 0.58688 0.58888 best 0.58888 seconds 5.36
+2026-12-23T21:12:46+00:00 HS58 seed 0 6 loss 0.572793 0.587722 best 0.587722 seconds 9.44
+2026-12-23T21:12:50+00:00 HS58 seed 0 9 loss 0.572641 0.605225 best 0.587722 seconds 13.45
+2026-12-23T21:12:54+00:00 HS58 seed 0 12 loss 0.56565 0.578309 best 0.578309 seconds 17.57
+2026-12-23T21:12:58+00:00 HS58 seed 0 15 loss 0.558392 0.57823 best 0.57823 seconds 21.52
+2026-12-23T21:13:02+00:00 HS58 seed 0 18 loss 0.551661 0.575908 best 0.573621 seconds 25.44
+2026-12-23T21:13:06+00:00 HS58 seed 0 21 loss 0.551749 0.576017 best 0.573621 seconds 29.33
+2026-12-23T21:13:10+00:00 HS58 seed 0 24 loss 0.538859 0.5727 best 0.5727 seconds 33.09
+2026-12-23T21:13:14+00:00 HS58 seed 0 27 loss 0.535306 0.570971 best 0.570971 seconds 36.99
+2026-12-23T21:13:18+00:00 HS58 seed 0 30 loss 0.538077 0.574066 best 0.570971 seconds 40.96
+2026-12-23T21:13:21+00:00 HS58 seed 0 33 loss 0.529818 0.571496 best 0.570971 seconds 44.88
+2026-12-23T21:13:25+00:00 HS58 seed 0 36 loss 0.525996 0.573559 best 0.570971 seconds 48.72
+2026-12-23T21:13:29+00:00 HS58 seed 0 39 loss 0.523945 0.573111 best 0.570971 seconds 52.55
+2026-12-23T21:13:30+00:00 HS58 seed 1 0 loss 0.768557 0.688634 best 0.688634 seconds 1.17
+2026-12-23T21:13:34+00:00 HS58 seed 1 3 loss 0.594563 0.612567 best 0.612567 seconds 4.89
+2026-12-23T21:13:38+00:00 HS58 seed 1 6 loss 0.582266 0.598907 best 0.586147 seconds 8.64
+2026-12-23T21:13:43+00:00 HS58 seed 1 9 loss 0.565516 0.591692 best 0.583798 seconds 13.7
+2026-12-23T21:13:47+00:00 HS58 seed 1 12 loss 0.556677 0.590364 best 0.583798 seconds 17.68
+2026-12-23T21:13:51+00:00 HS58 seed 1 15 loss 0.562387 0.594335 best 0.580243 seconds 21.54
+2026-12-23T21:13:55+00:00 HS58 seed 1 18 loss 0.552425 0.58062 best 0.57721 seconds 25.51
+2026-12-23T21:13:58+00:00 HS58 seed 1 21 loss 0.553989 0.583309 best 0.576769 seconds 29.05
+2026-12-23T21:14:02+00:00 HS58 seed 1 24 loss 0.545904 0.580909 best 0.576769 seconds 32.63
+2026-12-23T21:14:06+00:00 HS58 seed 1 27 loss 0.540244 0.575416 best 0.574254 seconds 36.45
+2026-12-23T21:14:09+00:00 HS58 seed 1 30 loss 0.536834 0.573919 best 0.573051 seconds 39.99
+2026-12-23T21:14:13+00:00 HS58 seed 1 33 loss 0.537202 0.575378 best 0.573051 seconds 43.69
+2026-12-23T21:14:16+00:00 HS58 seed 1 36 loss 0.528842 0.573056 best 0.573051 seconds 47.18
+2026-12-23T21:14:20+00:00 HS58 seed 1 39 loss 0.527293 0.575844 best 0.573051 seconds 50.76
+2026-12-23T21:14:22+00:00 HS58 seed 1 41 loss 0.523468 0.57466 best 0.573051 seconds 53.16
+2026-12-23T21:14:24+00:00 HS58 seed 2 0 loss 0.758082 0.681778 best 0.681778 seconds 1.24
+2026-12-23T21:14:27+00:00 HS58 seed 2 3 loss 0.583748 0.597683 best 0.597683 seconds 4.96
+2026-12-23T21:14:32+00:00 HS58 seed 2 6 loss 0.571909 0.592916 best 0.592916 seconds 9.07
+2026-12-23T21:14:35+00:00 HS58 seed 2 9 loss 0.565153 0.588995 best 0.588995 seconds 12.59
+2026-12-23T21:14:39+00:00 HS58 seed 2 12 loss 0.556609 0.581018 best 0.581018 seconds 16.14
+2026-12-23T21:14:43+00:00 HS58 seed 2 15 loss 0.552283 0.574636 best 0.574636 seconds 20.05
+2026-12-23T21:14:46+00:00 HS58 seed 2 18 loss 0.548923 0.590897 best 0.574403 seconds 23.54
+2026-12-23T21:14:50+00:00 HS58 seed 2 21 loss 0.549609 0.591337 best 0.574403 seconds 27.23
+2026-12-23T21:14:53+00:00 HS58 seed 2 24 loss 0.539451 0.586429 best 0.57312 seconds 30.79
+2026-12-23T21:14:57+00:00 HS58 seed 2 27 loss 0.54414 0.579092 best 0.57312 seconds 34.33
+2026-12-23T21:15:00+00:00 HS58 seed 2 30 loss 0.532021 0.573343 best 0.57312 seconds 37.91
+2026-12-23T21:15:04+00:00 HS58 seed 2 33 loss 0.523787 0.575967 best 0.57312 seconds 41.29
+2026-12-23T21:15:05+00:00 HS58 seed 2 34 loss 0.525226 0.577714 best 0.57312 seconds 42.54
+2026-12-23T21:15:05+00:00 HS58 chosen by validation NLL 0 [0.5709707736968994, 0.5730507969856262, 0.5731202363967896]
+2026-12-23T21:15:05+00:00 HS58 chosen long 1 0.36719709634780884
+2026-12-23T21:15:09+00:00 HS58 particle summaries 0 dev 0
+2026-12-23T21:15:14+00:00 HS58 particle summaries 20 train 20
+2026-12-23T21:15:19+00:00 HS58 particle summaries 40 train 40
+2026-12-23T21:15:23+00:00 HS58 particle summaries 60 train 60
+2026-12-23T21:15:29+00:00 S len R 0.0 amp [0.226 0.23  0.2   0.217 0.205 0.161] loss 0.9067870400350867 vs 0.9073692494687314
+2026-12-23T21:15:29+00:00 S dir R 0.0 amp [0.193 0.093 0.009 0.163 0.043 0.   ] loss 3.3463484724016674e-06 vs 0.00012552314134065158
+2026-12-23T21:15:30+00:00 L len R 4.0 amp [0.579 0.621 0.578 0.602 0.592 0.484] loss 0.8888877609458489 vs 0.9061394879859613
+2026-12-23T21:15:30+00:00 L dir R 2.5 amp [0.758 0.637 0.481 0.673 0.443 0.277] loss 0.00037902108022040183 vs 0.013064599202435166
+2026-12-23T21:15:36+00:00 models\HS58 val 1 16 seconds 2.25
+2026-12-23T21:15:47+00:00 models\HS58 val 6 16 seconds 13.98
+2026-12-23T21:15:59+00:00 models\HS58 val 11 16 seconds 25.54
+2026-12-23T21:16:10+00:00 models\HS58 val 16 16 seconds 37.02
+n 16 overlap 0.49899 Xi/limit/cut [('raw', 4.301, 3.9589, 3.0696), ('group', 1.1525, 1.0497, 1.0)]
+{'formal': False, 'screen_PSL': False, 'screen_waves': False, 'raw': True, 'group': True, 'wave_margin': True, 'wave_supported': False, 'L_totals': False, 'L_transfer': False, 'all_scientific_criteria': False}
+2026-12-23T21:16:22+00:00 models\HS58 val 1 16 seconds 3.89
+2026-12-23T21:16:44+00:00 models\HS58 val 6 16 seconds 25.59
+2026-12-23T21:17:05+00:00 models\HS58 val 11 16 seconds 46.29
+2026-12-23T21:17:26+00:00 models\HS58 val 16 16 seconds 67.58
+n 16 overlap 0.49899 Xi/limit/cut [('raw', 4.301, 3.9589, 3.0696), ('group', 1.1525, 1.0497, 1.0)]
+{'formal': False, 'screen_PSL': False, 'screen_waves': False, 'raw': True, 'group': True, 'wave_margin': True, 'wave_supported': False, 'L_totals': False, 'L_transfer': False, 'all_scientific_criteria': False}
+HS58 256 vs 512, max change by arm {'P': 0.0149, 'S': 0.0106, 'L': 0.0135, 'E2': 0.0159, 'E4': 0.0042, 'vector': 0.0125}
+design base-40 s 3.6 {'raw': np.float64(1.0), 'group': np.float64(1.0), 'E2': np.float64(1.0), 'E4': np.float64(1.0), 'physics': np.float64(1.0), 'rawW': np.float64(0.0), 'rawD': np.float64(1.0), 'cageW': np.float64(0.661), 'cageD': np.float64(1.0), 'transferW': np.float64(0.0), 'transferD': np.float64(1.0), 'L': np.float64(0.0), 'transfer': np.float64(0.0), 'joint_available': np.float64(0.0)}
+design signal-40 s 3.3 {'raw': np.float64(1.0), 'group': np.float64(1.0), 'E2': np.float64(1.0), 'E4': np.float64(1.0), 'physics': np.float64(1.0), 'rawW': np.float64(0.0), 'rawD': np.float64(1.0), 'cageW': np.float64(0.0), 'cageD': np.float64(1.0), 'transferW': np.float64(0.0), 'transferD': np.float64(1.0), 'L': np.float64(0.0), 'transfer': np.float64(0.0), 'joint_available': np.float64(0.0)}
+design dispersion-40 s 3.3 {'raw': np.float64(1.0), 'group': np.float64(1.0), 'E2': np.float64(1.0), 'E4': np.float64(1.0), 'physics': np.float64(1.0), 'rawW': np.float64(0.0), 'rawD': np.float64(1.0), 'cageW': np.float64(0.319), 'cageD': np.float64(1.0), 'transferW': np.float64(0.0), 'transferD': np.float64(1.0), 'L': np.float64(0.0), 'transfer': np.float64(0.0), 'joint_available': np.float64(0.0)}
+design base-80 s 4.4 {'raw': np.float64(1.0), 'group': np.float64(1.0), 'E2': np.float64(1.0), 'E4': np.float64(1.0), 'physics': np.float64(1.0), 'rawW': np.float64(0.0), 'rawD': np.float64(1.0), 'cageW': np.float64(0.957), 'cageD': np.float64(1.0), 'transferW': np.float64(0.0), 'transferD': np.float64(1.0), 'L': np.float64(0.0), 'transfer': np.float64(0.0), 'joint_available': np.float64(0.0)}
+design signal-80 s 4.4 {'raw': np.float64(1.0), 'group': np.float64(1.0), 'E2': np.float64(1.0), 'E4': np.float64(1.0), 'physics': np.float64(1.0), 'rawW': np.float64(0.0), 'rawD': np.float64(1.0), 'cageW': np.float64(0.0), 'cageD': np.float64(1.0), 'transferW': np.float64(0.0), 'transferD': np.float64(1.0), 'L': np.float64(0.0), 'transfer': np.float64(0.0), 'joint_available': np.float64(0.0)}
+design dispersion-80 s 4.4 {'raw': np.float64(1.0), 'group': np.float64(1.0), 'E2': np.float64(1.0), 'E4': np.float64(1.0), 'physics': np.float64(1.0), 'rawW': np.float64(0.0), 'rawD': np.float64(1.0), 'cageW': np.float64(0.695), 'cageD': np.float64(1.0), 'transferW': np.float64(0.0), 'transferD': np.float64(1.0), 'L': np.float64(0.0), 'transfer': np.float64(0.0), 'joint_available': np.float64(0.0)}
+design base-120 s 5.9 {'raw': np.float64(1.0), 'group': np.float64(1.0), 'E2': np.float64(1.0), 'E4': np.float64(1.0), 'physics': np.float64(1.0), 'rawW': np.float64(0.0), 'rawD': np.float64(1.0), 'cageW': np.float64(0.996), 'cageD': np.float64(1.0), 'transferW': np.float64(0.0), 'transferD': np.float64(1.0), 'L': np.float64(0.0), 'transfer': np.float64(0.0), 'joint_available': np.float64(0.0)}
+design signal-120 s 5.9 {'raw': np.float64(1.0), 'group': np.float64(1.0), 'E2': np.float64(1.0), 'E4': np.float64(1.0), 'physics': np.float64(1.0), 'rawW': np.float64(0.0), 'rawD': np.float64(1.0), 'cageW': np.float64(0.0), 'cageD': np.float64(1.0), 'transferW': np.float64(0.0), 'transferD': np.float64(1.0), 'L': np.float64(0.0), 'transfer': np.float64(0.0), 'joint_available': np.float64(0.0)}
+design dispersion-120 s 5.9 {'raw': np.float64(1.0), 'group': np.float64(1.0), 'E2': np.float64(1.0), 'E4': np.float64(1.0), 'physics': np.float64(1.0), 'rawW': np.float64(0.0), 'rawD': np.float64(1.0), 'cageW': np.float64(0.892), 'cageD': np.float64(1.0), 'transferW': np.float64(0.0), 'transferD': np.float64(1.0), 'L': np.float64(0.0), 'transfer': np.float64(0.0), 'joint_available': np.float64(0.0)}
+design base-160 s 7.0 {'raw': np.float64(1.0), 'group': np.float64(1.0), 'E2': np.float64(1.0), 'E4': np.float64(1.0), 'physics': np.float64(1.0), 'rawW': np.float64(0.0), 'rawD': np.float64(1.0), 'cageW': np.float64(1.0), 'cageD': np.float64(1.0), 'transferW': np.float64(0.0), 'transferD': np.float64(1.0), 'L': np.float64(0.0), 'transfer': np.float64(0.0), 'joint_available': np.float64(0.0)}
+design signal-160 s 6.9 {'raw': np.float64(1.0), 'group': np.float64(1.0), 'E2': np.float64(1.0), 'E4': np.float64(1.0), 'physics': np.float64(1.0), 'rawW': np.float64(0.0), 'rawD': np.float64(1.0), 'cageW': np.float64(0.0), 'cageD': np.float64(1.0), 'transferW': np.float64(0.0), 'transferD': np.float64(1.0), 'L': np.float64(0.0), 'transfer': np.float64(0.0), 'joint_available': np.float64(0.0)}
+design dispersion-160 s 6.9 {'raw': np.float64(1.0), 'group': np.float64(1.0), 'E2': np.float64(1.0), 'E4': np.float64(1.0), 'physics': np.float64(1.0), 'rawW': np.float64(0.0), 'rawD': np.float64(1.0), 'cageW': np.float64(0.9535), 'cageD': np.float64(1.0), 'transferW': np.float64(0.0), 'transferD': np.float64(1.0), 'L': np.float64(0.0), 'transfer': np.float64(0.0), 'joint_available': np.float64(0.0)}
+control library val 0
+control library val 1
+control library val 2
+control library val 3
+control library val 4
+control library val 5
+control library val 6
+control library val 7
+control library val 8
+control library val 9
+control library val 10
+control library val 11
+control library val 12
+control library val 13
+control library val 14
+control library val 15
+synthetic studies 40 done
+synthetic studies 80 done
+synthetic studies 120 done
+synthetic studies 160 done
+design base-160 s 7.3 {'raw': np.float64(1.0), 'group': np.float64(1.0), 'E2': np.float64(1.0), 'E4': np.float64(1.0), 'physics': np.float64(1.0), 'rawW': np.float64(0.0), 'rawD': np.float64(1.0), 'cageW': np.float64(1.0), 'cageD': np.float64(1.0), 'transferW': np.float64(0.0), 'transferD': np.float64(1.0), 'L': np.float64(0.0), 'transfer': np.float64(0.0), 'joint_available': np.float64(0.0)}
+design signal-160 s 7.0 {'raw': np.float64(1.0), 'group': np.float64(1.0), 'E2': np.float64(1.0), 'E4': np.float64(1.0), 'physics': np.float64(1.0), 'rawW': np.float64(0.0), 'rawD': np.float64(1.0), 'cageW': np.float64(0.0), 'cageD': np.float64(1.0), 'transferW': np.float64(0.0), 'transferD': np.float64(1.0), 'L': np.float64(0.0), 'transfer': np.float64(0.0), 'joint_available': np.float64(0.0)}
+design dispersion-160 s 6.9 {'raw': np.float64(1.0), 'group': np.float64(1.0), 'E2': np.float64(1.0), 'E4': np.float64(1.0), 'physics': np.float64(1.0), 'rawW': np.float64(0.0), 'rawD': np.float64(1.0), 'cageW': np.float64(0.9535), 'cageD': np.float64(1.0), 'transferW': np.float64(0.0), 'transferD': np.float64(1.0), 'L': np.float64(0.0), 'transfer': np.float64(0.0), 'joint_available': np.float64(0.0)}
+design base-120 s 5.9 {'raw': np.float64(1.0), 'group': np.float64(1.0), 'E2': np.float64(1.0), 'E4': np.float64(1.0), 'physics': np.float64(1.0), 'rawW': np.float64(0.0), 'rawD': np.float64(1.0), 'cageW': np.float64(0.996), 'cageD': np.float64(1.0), 'transferW': np.float64(0.0), 'transferD': np.float64(1.0), 'L': np.float64(0.0), 'transfer': np.float64(0.0), 'joint_available': np.float64(0.0)}
+design signal-120 s 5.8 {'raw': np.float64(1.0), 'group': np.float64(1.0), 'E2': np.float64(1.0), 'E4': np.float64(1.0), 'physics': np.float64(1.0), 'rawW': np.float64(0.0), 'rawD': np.float64(1.0), 'cageW': np.float64(0.0), 'cageD': np.float64(1.0), 'transferW': np.float64(0.0), 'transferD': np.float64(1.0), 'L': np.float64(0.0), 'transfer': np.float64(0.0), 'joint_available': np.float64(0.0)}
+design dispersion-120 s 5.8 {'raw': np.float64(1.0), 'group': np.float64(1.0), 'E2': np.float64(1.0), 'E4': np.float64(1.0), 'physics': np.float64(1.0), 'rawW': np.float64(0.0), 'rawD': np.float64(1.0), 'cageW': np.float64(0.892), 'cageD': np.float64(1.0), 'transferW': np.float64(0.0), 'transferD': np.float64(1.0), 'L': np.float64(0.0), 'transfer': np.float64(0.0), 'joint_available': np.float64(0.0)}
+design base-80 s 4.4 {'raw': np.float64(1.0), 'group': np.float64(1.0), 'E2': np.float64(1.0), 'E4': np.float64(1.0), 'physics': np.float64(1.0), 'rawW': np.float64(0.0), 'rawD': np.float64(1.0), 'cageW': np.float64(0.957), 'cageD': np.float64(1.0), 'transferW': np.float64(0.0), 'transferD': np.float64(1.0), 'L': np.float64(0.0), 'transfer': np.float64(0.0), 'joint_available': np.float64(0.0)}
+design signal-80 s 4.4 {'raw': np.float64(1.0), 'group': np.float64(1.0), 'E2': np.float64(1.0), 'E4': np.float64(1.0), 'physics': np.float64(1.0), 'rawW': np.float64(0.0), 'rawD': np.float64(1.0), 'cageW': np.float64(0.0), 'cageD': np.float64(1.0), 'transferW': np.float64(0.0), 'transferD': np.float64(1.0), 'L': np.float64(0.0), 'transfer': np.float64(0.0), 'joint_available': np.float64(0.0)}
+design dispersion-80 s 4.3 {'raw': np.float64(1.0), 'group': np.float64(1.0), 'E2': np.float64(1.0), 'E4': np.float64(1.0), 'physics': np.float64(1.0), 'rawW': np.float64(0.0), 'rawD': np.float64(1.0), 'cageW': np.float64(0.695), 'cageD': np.float64(1.0), 'transferW': np.float64(0.0), 'transferD': np.float64(1.0), 'L': np.float64(0.0), 'transfer': np.float64(0.0), 'joint_available': np.float64(0.0)}
+design base-40 s 3.2 {'raw': np.float64(1.0), 'group': np.float64(1.0), 'E2': np.float64(1.0), 'E4': np.float64(1.0), 'physics': np.float64(1.0), 'rawW': np.float64(0.0), 'rawD': np.float64(1.0), 'cageW': np.float64(0.661), 'cageD': np.float64(1.0), 'transferW': np.float64(0.0), 'transferD': np.float64(1.0), 'L': np.float64(0.0), 'transfer': np.float64(0.0), 'joint_available': np.float64(0.0)}
+design signal-40 s 3.3 {'raw': np.float64(1.0), 'group': np.float64(1.0), 'E2': np.float64(1.0), 'E4': np.float64(1.0), 'physics': np.float64(1.0), 'rawW': np.float64(0.0), 'rawD': np.float64(1.0), 'cageW': np.float64(0.0), 'cageD': np.float64(1.0), 'transferW': np.float64(0.0), 'transferD': np.float64(1.0), 'L': np.float64(0.0), 'transfer': np.float64(0.0), 'joint_available': np.float64(0.0)}
+design dispersion-40 s 3.2 {'raw': np.float64(1.0), 'group': np.float64(1.0), 'E2': np.float64(1.0), 'E4': np.float64(1.0), 'physics': np.float64(1.0), 'rawW': np.float64(0.0), 'rawD': np.float64(1.0), 'cageW': np.float64(0.319), 'cageD': np.float64(1.0), 'transferW': np.float64(0.0), 'transferD': np.float64(1.0), 'L': np.float64(0.0), 'transfer': np.float64(0.0), 'joint_available': np.float64(0.0)}
+All 168 power rows agree exactly in reverse order
+prepared review input HS58 val 16 24
+HS58-val 16 starts 24 launches
+raw     Xi=4.301008  lower=3.958922  threshold=3.069630  passed=True
+group   Xi=1.152533  lower=1.049693  threshold=1.000000  passed=True
+L    raw       W                 ratio=1.189992  passed=False
+L    raw       D                 ratio=1.056121  passed=True
+L    cage      W                 ratio=1.061795  passed=False
+L    cage      D                 ratio=1.053372  passed=True
+L    transfer  W                 ratio=1.181598  passed=False
+L    transfer  D                 ratio=1.055873  passed=True
+E2   cage      MD_over_model_Xi  ratio=6.699731  passed=True
+E4   cage      MD_over_model_Xi  ratio=6.913932  passed=True
+Numerical decisions reproduced. Eligibility and physical interpretations require the study report.
+HS58 80 raw 2000 0.6
+HS58 80 group 2000 1.1
+HS58 80 paired bootstrap 200 4.2
+HS58 80 paired bootstrap 400 7.4
+HS58 80 paired bootstrap 600 10.7
+HS58 80 paired bootstrap 800 14.0
+HS58 80 paired bootstrap 1000 17.3
+HS58 80 paired bootstrap 1200 20.5
+HS58 80 paired bootstrap 1400 23.6
+HS58 80 paired bootstrap 1600 26.9
+HS58 80 paired bootstrap 1800 30.1
+HS58 80 paired bootstrap 2000 33.4
+Verified base design HS58 80 {'raw': 2000, 'group': 2000, 'E2': 2000, 'E4': 2000, 'rawW': 0, 'rawD': 2000, 'cageW': 1914, 'cageD': 2000, 'transferW': 0, 'transferD': 2000, 'physics': 2000, 'L': 0, 'transfer': 0, 'joint_available': 0}
+2026-12-23T21:20:57+00:00 HS58 val reach [('S', 'len', 3, 1), ('S', 'len', 4, 4), ('S', 'dir', 3, 1), ('S', 'dir', 4, 4), ('L', 'len', 3, 83), ('L', 'len', 4, 39), ('L', 'dir', 3, 78), ('L', 'dir', 4, 39)] clipped [('E2', 0, 0.00125), ('E2', 1, 0.000268), ('E4', 0, 0.107292), ('E4', 1, 0.020938)]
+results\review\HS58-val\structure-zero.npz 1164184 3ebbb85d618d5ea015b082ed926992d7d20493fa5feffd6d146486622ff8e901
+HS58-val structure 0 at t 3252.8674037713977
+raw pairs 276 mean W, D, ratio 1563.46732 360.588804 4.335873
+cage pairs 276 mean W, D, ratio 1871.171042 342.3692 5.46536
+group pairs 276 mean W, D, ratio 35.270851 30.194442 1.168124
+transfer pairs 276 mean W, D, ratio 1045.897309 369.100957 2.833635
+All recorded comparisons on the selected structure reproduced.

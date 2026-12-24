@@ -1,0 +1,36 @@
+{
+  "python": "3.11.15 | packaged by conda-forge | (main, Mar  5 2026, 16:59:26) [Clang 19.1.7 ]",
+  "tasks": [
+    {
+      "task": "aperture/aperture --check",
+      "seconds": 1.995
+    },
+    {
+      "task": "aperture/panel_score",
+      "seconds": 166.115
+    },
+    {
+      "task": "aperture/panel_plot",
+      "seconds": 12.715
+    }
+  ],
+  "inputs": [
+    "results/ranks/T04685.npz",
+    "results/ranks/T056.npz"
+  ],
+  "comparison": {
+    "identical": [
+      "results/aperture/adapt.csv",
+      "results/aperture/batches.csv",
+      "results/aperture/checks.json",
+      "results/aperture/floor.csv",
+      "results/aperture/population.csv",
+      "results/aperture/risk.csv",
+      "results/aperture/starts.csv",
+      "figures/rank_panel.pdf",
+      "figures/rank_panel.png"
+    ],
+    "different": [],
+    "new": []
+  }
+}

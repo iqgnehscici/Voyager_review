@@ -1,0 +1,50 @@
+\documentclass[11pt,a4paper]{article}
+\newcommand{\secmark}{S}
+\newcommand{\headkind}{Supplemental Material}
+\newcommand{\runningtitle}{When recording time can replace a preparation}
+\input{../shared/layout}
+\fancyfoot[L]{\footnotesize\sffamily\color{graytext}Voyager \enspace / \enspace 16 December 2026 \enspace / \enspace Research draft}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\exr}{\mathcal R}
+\newcommand{\exs}{\mathcal S}
+\newcommand{\law}{\mathcal L}
+\newcommand{\HH}{\mathsf H}
+\newcommand{\kk}{\boldsymbol{k}}
+\newcommand{\spos}[1]{\left[#1\right]_+}
+\newcommand{\KL}{D_{\mathrm{KL}}}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\diagf}[1]{\mathop{\mathrm{diag}}\nolimits(#1)}
+\newcommand{\Epi}{\mathbb E_\pi}
+\newcommand{\sig}{\mathsf X}
+\newcommand{\KK}{\mathcal K}
+\newcommand{\Bop}{\mathcal B}
+\newcommand{\Aop}{\mathcal A}
+\newcommand{\iid}{i.i.d.}
+\begin{document}
+\cover{Supplemental Material}{When Can a Longer Movie Replace a Fresh Preparation?}{Two decisions about the same exchange dynamics can put different values on time.}
+We consider a choice between resetting some particles to known sites and continuing to observe a system whose initial condition has been forgotten. A test of two kinetic mechanisms supplies a precise version of the question. Can the output of one design be generated from the other by a randomized rule that does not know the mechanism? We derive the weak-detection experiment of a whole movie, give a criterion in terms of rare patterns, and work through two kinds of spatial pooling. All motion records in this study are calculations or simulations. 
+{\small\setlength{\parskip}{0pt}\tableofcontents\par}
+\block{Reading order}
+Sections S1--S5 give the decision theory. S6--S10 give the exchange model, the loss of a coincidence label, and an example where the spacing distribution reverses the direction of conversion. S11 onward separate the numerical certificates from typical errors and finite-movie performance. The statements about an infinite cost concern comparison for \emph{all} decisions after the weak-detection limit. A specified test can still have finite cost.
+\clearpage
+\input{01_problem}
+\input{02_memory}
+\input{03_reduce}
+\input{04_price}
+\input{05_prior}
+\input{06_exchange}
+\input{07_module}
+\input{08_identity}
+\input{09_space}
+\input{10_clock}
+\input{11_certificate}
+\input{12_risk}
+\input{13_code}
+\input{14_finite}
+\input{15_limits}
+\input{15_rare}
+\input{15_dark}
+\input{16_reproduce}
+\bibliographystyle{apsrev4-2}
+\bibliography{../shared/references}
+\end{document}

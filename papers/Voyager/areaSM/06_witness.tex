@@ -1,0 +1,59 @@
+\section{One connected network with several measurement costs}\label{sec:witness}
+
+\subsection{Construction}
+Take $m$ ordinary and three exceptional four-site cells, $n=4(m+3)$. Each cell starts as a complete graph with all six edge rates equal to one. Add a rate $r$ on $12$ in each exceptional cell, then the following unit increments.
+\begin{center}
+\begin{tabular}{llll}
+\toprule
+Cell & Additional unit edges & Designated face & Reason for its order\\
+\midrule
+O & none, no rapid bond & $123$ & no suppression\\
+I & $14$ & $123$ & different links from $1,2$ to $4$\\
+II & $13,34$ & $123$ & two couplings needed\\
+III & none & $123$ & sites $1,2$ are exchangeable\\
+\bottomrule
+\end{tabular}
+\end{center}
+Finally add rate $c/n$ to \emph{every} pair, including pairs within the cells. Fix $c>0$ and $n>c$. Exactly $4(m+3)=n$ triangles can support a unit diversion, all internal to the cells. Other eligible faces in each exceptional cell need not have the same class as $123$. We call a face containing its rapid pair a rapid face. All tests compare to the same reference. The reference and every alternative have the same tracer matrix. Its positive spectral gap is at least $c$.
+
+\block{Why the global exchange can be applied last}
+The sum of all transpositions is central in the permutation algebra. Its exponential commutes with all local propagators. Hence the experiment can first evolve independent cells and then apply a uniform exchange process. This final process is a common probability kernel on the pooled table. Choose two site records without replacement and swap their terminal colors. Only the table multiplicities are needed to do this. Repeating the rule a Poisson number of times of mean $c(n-1)x/2$ implements the channel. The same statement holds after independent read errors. For a given terminal permutation, permuting independent terminal reports has the law of making independent reports on the permuted colors. Read errors on the first frame stay attached to the first frame.
+
+On $\Lambda^2\one^\perp$ the bath adds $2c I$ to the lifted generator. Every face vector lies in that space. Consequently, with superscript $\mathrm{loc}$ indicating a single four-site cell before the bath,
+\begin{equation}
+ \Delta_f(x)=e^{-2cx}\Delta_f^{\rm loc}(x),\qquad
+ K_f(x)=e^{-2cx}K_f^{\rm loc}(x).
+ \label{eq:bath}
+\end{equation}
+In probability comparisons giving the observer the pre-bath table and the unaffected exceptional cells separately can only make a test easier. The selected cell stays pooled with the ordinary ones.
+
+\subsection{Simultaneous growth at fixed positive delay}
+\begin{theorem}[Four orders on the same network]\label{th:four}
+At fixed $x>0$, for ideal readout, the four designated tests in order O, I, II, III require
+\begin{equation}
+     R^*(x)\asymp m^2 \ \times\
+            \big(1,\ r^4,\ r^8,\ e^{4rx}\big),
+     \label{eq:four}
+\end{equation}
+component by component as $m,r\to\infty$ at any relative speed. In particular $r=m$ gives the polynomial orders $m^2,m^6,m^{10}$ and the exponential order $m^2e^{4mx}$.
+\end{theorem}
+\begin{proof}
+The amplitudes follow from \cref{th:fast} and \eqref{eq:bath}. Conditional on any endpoint permutation, $S$ is the sum of $F$ bounded, centered variables, each dependent on at most two others. A fourth-moment expansion gives $\E[S^4\mid\pi]\le C F^2$. Indeed any term having an isolated factor vanishes, leaving either one connected group with $O(F)$ choices or two pairs with $O(F^2)$ choices. Since $F\le n$, averaging $S^2$ costs at most $C n^2/(\Delta_f^{\rm loc})^2$. The matching all-decision bound follows from \eqref{eq:mixsmooth} below with $x$ fixed. The constants in that inequality are independent of $m,r$. This avoids applying a fixed-host result with uncontrolled dependence on its size.
+\end{proof}
+
+\subsection{A uniform inequality for all delays}
+For all $x>0$ let $b_x=\min\{1,x\}$. A local four-site comparison has
+\begin{equation}
+       0<\Delta^{\rm loc}_f(x)\le C b_x,\qquad
+       \Delta^{\rm loc}_f(x)\le C/(1+r)\quad\text{on rapid faces}.
+       \label{eq:localuniform}
+\end{equation}
+The first claim follows from \eqref{eq:area} at short time and interlacing at long time. For the second, on the exterior square of the centered four-site space the unperturbed unit clique contributes $8I$. Thus $A\ge8I+2rP$ there. For large $r$, \eqref{eq:graph} gives $\|e^{-sA}a\|\le e^{-2rs}+C e^{-8s}/r$ for $a$ on a rapid face. The lower cluster has overlap $O(1/r)$ with $a$ and the other cluster has eigenvalues at least $2r$. By Duhamel and contractivity,
+\[
+         \Delta_f^{\rm loc}(x)
+         \le 6\int_0^\infty \|e^{-sA}a\|\,\dt s .
+\]
+This is $O(1/r)$, and enlarging the constant covers bounded $r$. By \eqref{eq:dsix} the one-release TV distance on any rapid face is at most $C/(1+r)$, also after the bath or any read errors.
+
+\block{The noise question}
+The construction isolates two independent limits. The tracer can lose contrast rapidly in a single cell, even though the network has no long-wavelength transport obstruction. The observation can also introduce apparent motion over the entire graph. For the same rates we ask whether placing the second frame earlier can overcome both losses, even when the observer needs to decide if a change occurred somewhere on the graph.

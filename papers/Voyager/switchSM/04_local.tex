@@ -1,0 +1,32 @@
+\subsection{A bound on every support and an exact local design rule}\label{sec:local}
+The exchangeable example proves the minimax lower bound for an unspecified graph. A specimen with a fixed, irregular wiring diagram might have no such symmetry. In this case it is useful to distinguish \emph{ever} detecting the perturbation from detecting it \emph{faster than} $r^{-2}$.
+
+\begin{proposition}\label{prop:local}
+For \emph{every} fixed reference in the stated class and any allocation $(r_f)$, even when both hypotheses are supplied to the detector, all policies satisfy
+\begin{equation}
+ T_\ell^*\ \gtrsim\ r^{-2}\{h+r+\min(1,D)/G\} . \label{eq:locallow}
+\end{equation}
+Here $T_\ell^*$ denotes the corresponding simple-pair clock. If the entire activity is on a triangle with a pair of identical addresses, then $T_\ell^*\gtrsim r^{-2}$ for any $D$. The constants are uniform at fixed $N,a,b,h_0,\eps$.
+\end{proposition}
+\begin{proof}
+The full-coverage proof above applies unchanged with all the rates scaled by a common parameter in $[0,r]$, since each rotation factors into two supported swaps. It remains to pay for the changes of view. Connect the two laws by hybrids, converting one triangle at a time. Fix an increment of gross size $z=r_f>0$. Split off rate $w=a/2$ on each of its three edges. This is possible on the earlier side, since all earlier deductions on an edge total at most $r/2$ and we take $r\le a/4$. This also ensures $z\le w/2$, as required in \cref{eq:KLone}. The isolated triangle now has rates $w$ on one side and $w-z/2$ plus two rotations of rates $z/2$ on the other. Everything outside this isolated process, including residual clocks on its own edges, has identical rates in the two hybrids. These independent clocks provide a common schedule.
+
+Reveal this schedule including the actual permutations, and give ordered configurations at actual setting changes and at every common event \emph{touching the triangle}. Ordered states just before and after a common event determine each other. Disjoint events give a known evolution off the triangle and do not require cuts. Give the initial and final orders as well. The original controller still acts only on admissible observations. Between consecutive cuts it uses a fixed region, hence hides at least one pair on the isolated triangle. The quotient construction and \cref{eq:bit} apply with gross rate $z$. Conditional on the common schedule a cut due to the next common event is a known cap, possibly off grid. Every switch choice in the first $\ell$ time units of a segment depends only on information known at its start. This includes choices whose reaction times straddle a cut.
+
+Let $C_T$ count the common events touching the triangle. Conditional on the common schedule pad to $k=1+\lfloor T/D\rfloor+C_T$ segments. For each random segment the stopped bound \cref{eq:stopped} applies in the direction earlier to later hybrid. In particular, a short deterministic cap $t<z$ still costs at most $Cz^2$ after averaging over the Poisson quotient, by $\E M_t^2=O(t)$ in \cref{eq:KLone}. Sum the expected concave functions of the \emph{actual} durations as in \cref{eq:KLall}. Since $T/k\le D$ and $\E C_T\le C T$, averaging over schedules gives
+\[
+ \kl(\mathbb P_{\rm earlier}\Vert\mathbb P_{\rm later})
+ \le C z^2(1+T/D+T)\left[1+\log\left(1+\frac{\min(1,D)}{\ell+z}\right)\right].
+\]
+The schedule contributes no divergence. The right side increases with $z$ and can be bounded by $Cr^2(1+T/D+T)G$. Apply Pinsker's inequality and the triangle inequality for variation over at most $\binom{N}{3}$ hybrids. As $r^2G\to0$ uniformly, a nonvanishing separation implies \cref{eq:locallow}.
+
+For a single active triangle with a pair hidden by \emph{all} masks, keep that same pair throughout. Switches no longer require cuts. Conditional on the schedule there are at most $1+C_T$ intervals of deterministic length. The deterministic bit bound gives divergence $\le Cr^2(1+T)$, proving the second assertion.
+\end{proof}
+
+Denote by $\mathcal F$ a known nonempty set of allowed triangles, and by $G_{\mathcal F}$ the graph whose edges are the union of their sides. Suppose the class permits concentrating activity on any one of these faces. In the regime $h+r+D/G\to0$, a menu achieves a uniform $o(r^{-2})$ time \emph{if and only if} its addresses properly color $G_{\mathcal F}$. Indeed, the lower bound uses the colliding face alone. For sufficiency take the minimum in \cref{eq:admission} over $\mathcal F$ alone. The constructions in \cref{sec:program,sec:feedback} use only positivity of that minimum. Consequently the minimum number of unrestricted binary masks for this speed is
+\begin{equation}
+ m_{\min}=\lceil\log_2 \chi(G_{\mathcal F})\rceil .\label{eq:chromatic}
+\end{equation}
+Encode an ordinary proper coloring in bits. Conversely, $m$ bits supply at most $2^m$ colors. For $D$ bounded, \cref{eq:locallow} matches the upper order for any such menu. The proof gives only the truncated lower bound in general when $D$ diverges.
+
+For instance on an $L'\times L'$ patch with positive edge directions $(1,0),(0,1),(1,-1)$ take $(i-j)\bmod 3$ as the color of site $(i,j)$. Two masks selecting the first and second classes distinguish all $2(L'-1)^2$ faces at once. These site classes are independent of the random particle colors. Two independent random masks each of size $k=\lfloor N/2\rfloor$ expose a prescribed face with probability $6[k(N-k)/(N(N-1))]^2$, approaching $3/8$. This follows by counting the three choices of the first odd site and two for the second. The two masks in the explicit coloring need not each have size $k$. We verified every face for $2\le L'\le32$ and enumerated all 1,039 nonempty families of triples on three to five labeled sites, checking the least number of bits directly over partitions and testing all minors on the small cubes. On the four faces of a tetrahedron the conflict graph needs four site classes. Both examples use two bits. These checks concern addresses alone. No common error constant as the crystal grows is implied.

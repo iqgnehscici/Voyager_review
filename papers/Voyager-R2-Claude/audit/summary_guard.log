@@ -1,0 +1,14 @@
+results/summary/cell_end.csv: OK
+results/summary/cell_times.csv: FAILED
+results/summary/color_signed.csv: OK
+results/summary/color_statistics.csv: OK
+results/summary/controls.csv: OK
+results/summary/decisions.csv: OK
+results/summary/endpoint.csv: OK
+results/summary/halfstep.csv: OK
+results/summary/paired.csv: OK
+results/summary/paired_cells.csv: OK
+results/summary/shared.csv: OK
+results/summary/shells.csv: OK
+results/summary/subscales.csv: OK
+results/summary/times.csv: OK

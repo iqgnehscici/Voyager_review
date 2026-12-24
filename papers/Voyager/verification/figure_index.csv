@@ -1,0 +1,49 @@
+figure,recipe,cited_in_TeX
+figures/active_clock.pdf,code/active_plots.py,activeSM/11_measure.tex
+figures/active_ladder.pdf,code/active_plots.py,activeSM/06_ladder.tex
+figures/active_marks.pdf,code/active_plots.py,activeSM/13_tracks.tex
+figures/active_release.pdf,code/active_plots.py,activeLetter/Letter.tex activeSM/10_exact.tex
+figures/active_response.pdf,code/active_response.py,activeLetter/Letter.tex guide/12_paint.tex
+figures/analog.pdf,code/note_plots.py,notes/laboratory.tex
+figures/apertures.pdf,code/plots.py,guide/12_paint.tex letter/Letter.tex
+figures/area_bounds.pdf,code/area_plots.py,areaLetter/Letter.tex guide/11_trials.tex
+figures/area_check.pdf,code/area_plots.py,areaSM/18_trials.tex guide/11_trials.tex
+figures/area_concept.pdf,code/area_plots.py,areaLetter/Letter.tex guide/10_moments.tex
+figures/area_internal.pdf,code/area_plots.py,areaSM/17b_internal.tex guide/11_trials.tex
+figures/area_noise.pdf,code/area_plots.py,areaLetter/Letter.tex guide/11_trials.tex
+figures/bounds.pdf,code/plots.py,supplementary diagnostic
+figures/channel_scales.pdf,code/slot_plots.py,channels/Note.tex
+figures/channel_views.pdf,code/slot_plots.py,channels/Note.tex
+figures/flow_clocks.pdf,code/flow_plots.py,flowSM/protocol.tex
+figures/flow_controls.pdf,code/flow_plots.py,flowSM/protocol.tex
+figures/flow_pole.pdf,code/coarse_plots.py,flowSM/11_controls.tex
+figures/flow_sign.pdf,code/coarse_plots.py,flowSM/07_patterns.tex
+figures/flow_time.pdf,code/coarse_plots.py,flowSM/11_controls.tex
+figures/flow_tracks.pdf,code/coarse_plots.py,flowSM/12_tracks.tex
+figures/flow_twins.pdf,code/flow_plots.py,flowLetter/Letter.tex guide/06_twins.tex
+figures/hierarchy.pdf,code/plots.py,guide/12_paint.tex letter/Letter.tex
+figures/inversion.pdf,code/plots.py,sm/11_tests.tex
+figures/open_records.pdf,code/open_plots.py,sm/16_local.tex
+figures/palette_finite.pdf,code/palette_plots.py,guide/12_paint.tex paletteLetter/Letter.tex
+figures/palette_signal.pdf,code/palette_plots.py,paletteLetter/Letter.tex
+figures/regimes.pdf,code/plots.py,sm/11_tests.tex
+figures/rg_controls.pdf,code/rg_panels.py,flowSM/profile.tex
+figures/rg_joint.pdf,code/rg_panels.py,flowLetter/Letter.tex guide/08_scaling.tex
+figures/slot_series.pdf,code/slot_plots.py,flowSM/slot.tex
+figures/slot_signs.pdf,code/slot_plots.py,flowLetter/Letter.tex guide/09_observed.tex
+figures/switch_checks.pdf,code/switch_plots.py,switchSM/11_limits.tex
+figures/switch_time.pdf,code/switch_plots.py,switchLetter/Letter.tex
+figures/switch_views.pdf,code/switch_plots.py,guide/13_repeat.tex switchLetter/Letter.tex
+figures/tag_clock.pdf,code/tag_plots.py,tagSM/12_risk.tex
+figures/tag_compare.pdf,code/tag_plots.py,tagSM/13_code.tex
+figures/tag_finite.pdf,code/tag_plots.py,guide/13_repeat.tex tagLetter/Letter.tex tagSM/14_finite.tex
+figures/tag_order.pdf,code/tag_plots.py,tagLetter/Letter.tex tagSM/07_module.tex
+figures/tag_tail.pdf,code/tag_plots.py,tagSM/15_rare.tex
+figures/timer_design.pdf,code/time_plots.py,supplementary diagnostic
+figures/timer_dust.pdf,code/time_plots.py,timeSM/15_menu.tex
+figures/timer_examples.pdf,code/timing_letter.py,timeLetter/Letter.tex
+figures/timer_pair.pdf,code/time_plots.py,supplementary diagnostic
+figures/timer_power.pdf,code/time_plots.py,timeSM/13_power.tex
+figures/timer_sort.pdf,code/timing_letter.py,guide/13_repeat.tex timeLetter/Letter.tex
+guide/cluster.pdf,guide/illustrate.py,guide/09_observed.tex
+guide/shift.pdf,guide/shift.py,guide/15_readout.tex

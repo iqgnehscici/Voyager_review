@@ -1,0 +1,64 @@
+\pstart
+\section{Identical binary movies, different spatial codes}\label{s:geom}
+
+\subsection{The minority particle is the entire binary state of one triangle}
+
+Fix a painting with two colors. On a triangle that is uniformly painted, every allowed event is invisible. Otherwise the minority particle specifies the binary state. A cyclic rotation at weight $z$ in each sense sends this particle to either alternative site at weight $z$ each. Independent swaps of the three edges at weight $z$ each give exactly the same transitions. Thus after projection to a binary configuration each generator depends only on that configuration. Adding the projected generators proves equality of the Markov path laws even for overlapping supports. Every edge belongs to one $U$ and one $D$ face. Consequently the matched swap weight is $x/3$ per edge for every $u$ in \eqref{eq:gates}. This proves the last assertion of Theorem~\ref{th:three}.
+
+For a single tag the same argument gives the generator $Q$ with off-diagonal entries $x/3$ on neighbors and diagonal $-2x$. In particular
+\begin{equation}\label{eq:means}
+ \E K=V\T \exp(Q)V
+\end{equation}
+for \emph{every} fixed map and all three turn laws and matched swaps. This equality need not hold for other swaps. The binary equivalence is a marginal statement for each initial binary pattern. Several distinguishable patterns measured jointly on the \emph{same} realization need not have the same law. The underlying permutations carry the additional information.
+
+\lead{A local algebraic precedent}
+On a triple the difference of the two jump generators, divided by the per-sense weight, is
+\[
+ I-P_{12}-P_{23}-P_{31}+P_{123}+P_{321}=6\,{\rm Alt}_3.
+\]
+Here the permutations act on tensor factors with one basis symbol for each color. Summing the six permutations with their signs gives six times the alternating projection. This projection vanishes on two symbols and has rank one on three. The two-state reduction is familiar in spin exchange \cite{bernu}, with a different role for a three-site term in three-state models \cite{lai}. These precedents concern Hamiltonians. We use the identity on classical configurations. Access to three different symbols on a face can distinguish \emph{one elementary move}. It need not separate the laws of one table accumulated over a whole lattice.
+
+\subsection{Two ways to aggregate the same sites}
+For $p=(i,j)$ set
+\begin{equation}\label{eq:codes}
+ c(p)=i-j\pmod3,\qquad
+ d_{\rm t}(p)=i+j-1-\one\{c(p)=0\}\pmod3 .
+\end{equation}
+The letter $d_{\rm t}$ denotes a trimer coloring and $d$ alone denotes a probability of loss. The ordinary $c$ coloring gives three colors on every face. To construct $d_{\rm t}$ attach the three sites of each $D_p$ with $c(p)=0$ to a single region of color $i+j$ modulo three. Every site belongs to exactly one such group. Indeed the three downward bases of incident faces have distinct $c$. Formula \eqref{eq:codes} follows by solving for the relevant base. Translation by $(1,1)$ permutes the markings, so all classes have $n$ sites. In each period the trimer coloring has the following incidence counts.
+\begin{center}
+\begin{tabular}{lrrr}
+\toprule
+Support & One color & Two colors & Three colors\\
+\midrule
+Upward & $0$ & $3n$ & $0$\\
+Downward & $n$ & $0$ & $2n$\\
+\bottomrule
+\end{tabular}
+\end{center}
+All three possible two-color pairs occur equally often. These facts also follow by substituting $c=0,1,2$ into the formulas for the four corners of one rhombus. Each site has two neighbors of each color under $d_{\rm t}$. For $c$ it has three of each \emph{other} color. Hence every zero-sum color contrast propagated by $Q$ decays by $e^{-2x}$ for $d_{\rm t}$ and by $e^{-3x}$ for $c$. Replacing $x$ by $3x/2$ for $d_{\rm t}$ matches the entire expected table of $c$. It does not match the joint laws of the two tables.
+
+\begin{figure}[!ht]
+\centering\includegraphics[width=\linewidth]{../figures/color_geometry.pdf}
+\caption{Coordinates of three preassigned colorings. The two marked faces refer to the spatial supports, regardless of the sense of rotation. (a) Every edge joins different colors. (b) Thick links join equal colors. One third of the downward triangles are monochromatic. (c) A coding region in lattice coordinates $[1,5)^2$, dashed, uses the second pattern after relabeling. The protected trimer in its interior contains every site of the fourth color in this example. The general map is given in S9. These diagrams are exact small examples, not simulated data.}\label{fig:pattern}
+\end{figure}
+
+\lead{Geometric extremum}
+For any three-coloring let $r_U,r_D$ count the tricolored faces and $b_U,b_D$ the bichromatic ones. An unlike edge appears once on each side, whence
+\[
+ 3r_D+2b_D=3r_U+2b_U\le 6n+r_U.
+\]
+It follows that $r_D-r_U\le 2n-2r_U/3$. Interchanging the supports gives $|r_D-r_U|\le 2n$, attained by $d_{\rm t}$. Equality in the positive direction requires every up face bichromatic and no down face bichromatic. This optimization concerns the first response in the variance of the signed transfer. It is not a variational result on the optimal error over arbitrary codes.
+
+\subsection{Why a different observation time cannot replace a different code}
+
+Reflection $(i,j)\mapsto(-j,-i)$ preserves each $c$ class and interchanges the two supports. Thus the entire aggregate $c$-movie has the same law at $u$ and $-u$. More strongly, at any $u$ the first two moments of its entries coincide with their values at zero. Here is a direct proof of the second assertion.
+
+On ordered pairs split into a diagonal part, functions symmetric off the diagonal and antisymmetric functions. The first two parts are the tag law and the unordered-pair law, fixed by the binary projection. For the third part use the action on $\bigwedge^2\R^{3n}$. Each face contributes, relative to the matched swap law, $6 z_f$ times the orthogonal projector on its oriented area
+\[
+ a_{ijk}=(e_i\wedge e_j+e_j\wedge e_k+e_k\wedge e_i)/\sqrt3.
+\]
+To verify this, split the site space into the centered plane of that triple and its fixed complement. On two centered inputs each swap has determinant $-1$ and each turn determinant $1$. On a single centered factor the generators agree, and neither acts on the complement. This also fixes the sign of the correction.
+
+The wedge of the two centered $c$-contrasts is invariant under translations, since each translation permutes the three colors cyclically. The full generator preserves this sector. For a translation-invariant antisymmetric array the circulation around each upward triangle is a common scalar. The oppositely traversed corresponding downward boundary has the opposite circulation. Inspect one edge, using counterclockwise boundaries on both supports. Edge orientation also reverses. Therefore the two sums of boundary projectors coincide on this sector. Wedges with the constant profile see only tag transport. This proves independence of the two-particle projection from $u$. For unequal times condition the later factor on the earlier permutation using the tag eigenspace above.
+
+The construction illustrates the difference between an observed cycle and a topological invariant. The antisymmetric two-particle space consists of arrays on \emph{all} unordered pairs with a sign convention. A graph cochain space would retain only edges of a specified complex. Its cycle sector can be split further into boundaries and harmonic cycles after faces, metrics and boundary conditions are specified. None of the area identities identifies a complex-independent harmonic signal.

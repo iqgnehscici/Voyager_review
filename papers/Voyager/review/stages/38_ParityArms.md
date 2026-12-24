@@ -1,0 +1,9 @@
+# Voyager exchange 38 · An unbounded hierarchy under an explicit change of kinetics
+
+**Question.** Is there a fixed graph on which successive spatial merges drive the required order of correlation high? How far does the nine-site result generalize?
+
+**GPT.** Consider r central sites with r−1 additional leaves on each arm. A clock selects a uniform odd permutation of the central sites. The alternative diverts a fraction of this clock to a uniform even permutation including the identity. Merging k+1 center colors while retaining the appropriate leaf types gives least order r−1+k and onset power 2k+1. At least r−1 marked centers are needed for a nonzero alternating component and k more external marks distinguish the merged arms. Transferring k selected leaf marks provides an explicit witness. One last merge restores blindness. For the norm I used an independent [determinant calculation](../../checks/arms_norm.md).
+
+**Neon and verification.** [R253](../Neon_R253.txt) checked the combinatorial count, first possible transfer and serial scaling, including the contribution from a false return. The two derivations agreed on the signed contraction. All 57 integer comparisons passed. In the endpoint stress test the grid used 39,900 rates and returned two ratios above one trillion. In 547 of 700 cases the optimizer was on a boundary. These values are illustrations within capped searches. See the [extension](../../activeSM/12_parity.tex) for conditions.
+
+**Boundary.** The r-site parity shuffle changes the microscopic alternatives. It does not prove unbounded first moment order for dynamics generated exclusively by two-body swaps and three-body cycles. It does show that finite observation hierarchies can distinguish arbitrarily high orders without an assumption on spectral dimension.

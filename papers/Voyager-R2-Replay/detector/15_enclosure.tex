@@ -1,0 +1,42 @@
+\pstart
+\section{Integer comparison on 18 to 360 sites}
+\lead{Averaging without discarding rare events}
+For A the third row is determined by the first two. Compute the pulse law as in D12. Round tile masses and products down on the $2^{-96}$ grid. All updates are positive, so this gives pointwise subprobabilities. The kernel splits multiplications into 48-bit limbs. Within each first row apply an exact averaging operator to the remaining two rows. By joint color symmetry one need only sort the first row and restore its orbit size $1,3$ or $6$. Reflected assignments have equal weight.
+
+Given first-row counts $r_i$ let $m_i=n-r_i$ and let $t_i$ count color $i$ in the second old cell. Choose a hidden subset of $n$ out of the $2n$ remaining carriers at distance $j=n/2$ from that cell. Distance counts the carriers replaced. Define $A_j$ as the sum of unit transfers to all subsets at distance $j$, pushed forward to count space. $A_1$ gives $t\mapsto t-e_i+e_l$ weight $t_i(m_l-t_l)$, including no-change moves. Write $v_j=A_jv$ for the vector of unnormalized masses. A last elementary replacement after a distance-$j$ transfer gives
+\[
+ (j+1)^2v_{j+1}=[A_1-2j(n-j)I]v_j-(n-j+1)^2v_{j-1}.
+\]
+Indeed a target at distance $j+1$ has $(j+1)^2$ neighbors closer to the source, a target at $j-1$ has $(n-j+1)^2$ farther away, and a target at $j$ has $2j(n-j)$ unchanged in distance. Pushforward commutes because replacement counts depend only on $t$. Start at $v_0=v,v_1=A_1v$. Integer divisions have remainders checked to vanish. The final denominator is $2^{96}\binom{n}{n/2}^2$. We use six 64-bit limbs with overflow checks. A small complete check uses direct allocations over $\mathbb Q(\sqrt3)$ and tests stationarity on the equilibrium measure.
+
+\lead{Propagating the error}
+If $p'\le p$ loses mass $r$, then $2\|\sqrt p-\sqrt{p'}\|_2\le2\sqrt r$. Add this allowance from each arm to the uncertainty in $\sqrt{\mathcal I}$. The square roots for individual numerators are floored with 70 additional binary places. A difference of two floors differs from the true difference by at most one in the corresponding integer units. The outer square roots use a decimal grid of step $10^{-42}$. B uses the exact paired-sample law, tracking marked factorial coefficients, and rational brackets for roots. Checks include the $k=2,3$ signed averages, nesting and complete enumeration at $n=6$. The methods are independent of the leading terms used as predictions.
+
+\pstart
+\subsection{What the distances establish}
+For $\rho=1/n$, the table gives the least certified $k$ with $\mathcal I_{B,k}>\mathcal I_A$. The leading calculation uses the finite falling factorials in Theorem~\ref{splitthm} and the strict inequality. Under each column we checked the smaller $k$ and retained all discrepancies.
+\begin{center}
+\small
+\begin{tabular}{l*{10}{r}}
+\toprule
+$n$&6&12&18&24&36&48&60&72&96&120\\
+\midrule
+Leading&3&3&4&4&5&5&6&6&7&8\\
+Certified&4&4&5&5&5&6&6&7&7&8\\
+\bottomrule
+\end{tabular}
+\end{center}
+At $n=120$ the 27,243,271 possible tables give, in units of $10^{-11}$,
+\[
+ \mathcal I_{B,7}\simeq1.25032,\qquad
+ \mathcal I_A\in[1.49484,1.49555],\qquad
+ \mathcal I_{B,8}\simeq1.66710 .
+\]
+The worst relative deviations from the distance predictions at this size were below $9.08\%$ for A and $.278\%$ over $k=2,\dots,9$ for B. The predeclared limits were $20\%$ and $15\%$. The observed $8/\sqrt{120}=.7303$ is within $.18$ of the limiting constant $.61384$ and the crossing is in the specified range $5$--$9$. All checks passed. Six smaller sizes required one more observation than the leading prediction. The integers do not follow simply by rounding the asymptotic scale.
+
+The additional $n=36,96$ cases probe $\rho=1,1/(1000n)$ and intermediate values $1/6,1/10$ respectively. At the weakest $n=96$ setting the enclosure of A divided by its prediction spans $.962$--$1.156$. The denominator is too small for the downward rounding to distinguish a percent correction. The output directory includes all 17 full and 98 sampled comparisons. The summary filename changed before the B calculation to preserve a separate certificate. The rule and threshold stayed fixed.
+
+\callout{\textbf{The scale matters.} Eight paired marks beat a census of 360 in a single-release distance. These distances are about $10^{-11}$. A decision at fixed accuracy may still require many billions of releases. This comparison does not prove smaller decision error at any specified finite horizon. D13 and D16 address that different question at $n=6$.}
+
+\lead{Replication record}
+Use \code{split_coeff.py}, \code{split_identity.py}, \code{split_law.py}, the integer kernel \code{split.cpp} and \code{split_marks.py}. The first exploratory Newton calculation had its difference transform reversed and failed a growth check. The certificate uses forward differences and direct checks. The correction preceded the general identities. Outputs beginning \code{split_} in the tuned directory include the additional contrasts.

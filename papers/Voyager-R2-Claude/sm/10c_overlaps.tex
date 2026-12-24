@@ -1,0 +1,109 @@
+\pstart
+\section{What a large collection of overlapping sources does to a quantile}\label{sec:overlap}
+This section gives auxiliary asymptotic results. All finite population tests in the paper use the preceding finite inequalities. We want to know whether overlap can destroy the factor $2a$ in Theorem~\ref{thm:disjoint}. The exchange of one group used there does not extend directly. One particle can use very many inputs.
+
+\begin{thm}[Quantiles with shared inputs]\label{thm:quant}
+At one start, suppose the scores before the free transformations have the independent-input form of Theorem~\ref{thm:star}, with no additional conditioning variable. Fix the integer $a$ and the number $q$ of species. Allow any finite number of inputs and any partition at each size. Let $I=\sum_i\Var h_i$ and $V=\tr\Cov Y$.
+\begin{enumerate}[label=(\roman*)]
+\item For smooth ranks, $\sqrt V\le\sqrt{2aI}+Cqa$ with an absolute constant $C$.
+\item For binary selection of the first $m_\alpha$ ranks in each species, assume every species has positive limiting proportion and its selected fraction stays bounded away from zero and one. If $I\to\infty$ then $\limsup V/I\le2a$.
+\end{enumerate}
+Thus the binary constant remains sharp as $I$ grows. There is no computable small-error assertion for the molecular sample sizes in part (ii).
+\end{thm}
+
+\subsection{Reduction to uniform pooled marginals}
+At a fixed size round each real score down on a grid of mesh tending to zero. The chance that any unequal pair coalesces tends to zero by bounded convergence and finiteness. Resolve the discrete bins by the fixed ID order and add a separate independent uniform coordinate within each bin--ID atom. Transform by the \emph{pooled} marginal distribution in each species, assigning the interval of each atom its probability under the uniformly mixed marginal law. The transformed scores $P_i\in[0,1]$ have continuous marginal cdfs $F_i$, with $\sum_{i\in\alpha}F_i(t)=n_\alpha t$ on $[0,1]$. The ranks are unchanged after rounding and the number of users of a single input is still at most $a$. Rounding comes first because two sites may share the very same continuous value with positive probability. A pooled cdf alone could lose their specified order. For (i) pass to the limit at each fixed size. For (ii) choose a fine enough grid at each size that the two rank variance errors tend to zero. This proves that it suffices to work with the transformed variables.
+
+For centered functions $f_i$ of the individual inputs, meaning functions of all variables used by particle $i$, the orthogonal expansion in Theorem~\ref{thm:star} implies
+\begin{equation}
+ \E\left\|\sum_i f_i\right\|^2\le a\sum_i\E\|f_i\|^2.
+ \label{eq:read}
+\end{equation}
+Indeed each nonempty component can occur at most $a$ times. This includes arbitrary deterministic weights.
+
+\subsection{Smooth ranks}
+For any subset of $l$ sites in one species, the empirical count obeys
+\begin{equation}
+ \E\sup_{0\le t\le1}\left|\sum_{i\in{\rm subset}}\{\ind_{P_i\le t}-F_i(t)\}\right|^2
+ \le C a l.
+ \label{eq:uniform}
+\end{equation}
+For $l<a$ use the deterministic bound $l$. Otherwise divide the pooled expected count on that subset into nested dyadic intervals down to a mean in $[a,2a)$. For an interval of expected count $\mu\ge a$ the centered count $Z$ satisfies
+$\E e^{tZ}\le\exp[\mu(e^{at}-1-at)/a]$.
+To see this, integrate a product of nonnegative functions over one independent coordinate at a time. Apply H\"older with power $a$ to the at most $a$ factors using it, adding constants if necessary. Iteration bounds the expectation by the product of the $L^a$ norms. Insert the individual Bernoulli exponential moments and use $1+x\le e^x$. Evaluating at both signs of $(a\mu)^{-1/2}$ gives $\E Z^4\le C a^2\mu^2$. At level $j$ take a maximum over $2^j$ intervals, bounding the fourth power by a sum. The $L^2$ norm of the maximum absolute discrepancy is at most $C\sqrt{al}\,2^{-j/4}$. A grid prefix uses at most one interval of each size. A remaining piece of a last interval costs at most the last maximum plus $4a$. Sum the geometric series by the triangle inequality. This also proves the bound for left limits.
+
+Suppress the species index, writing $n$ for its size and $e_i$ for its site's regional unit vector. Let
+\[
+ f(t)=\frac1n\sum_i e_i F_i(t),\quad
+ \lambda_{ij}=\E F_j(P_i),\quad
+ H_{ij}=\ind_{P_i>P_j}-F_j(P_i)+F_i(P_j)-(1-\lambda_{ij}).
+\]
+Independent marginal copies give $\E F_i(P_j)=1-\lambda_{ij}$. For distinct sites $H_{ij}=-H_{ji}$. Up to a deterministic vector the regional sum from this species is
+\begin{equation}
+ \sum_i\{e_iP_i-f(P_i)\}+\frac1n\sum_{i<j}(e_i-e_j)H_{ij}.
+ \label{eq:proj-quant}
+\end{equation}
+To verify, sum the comparison indicators and use $\sum_i F_i(t)=nt$. The two diagonal cdf terms cancel. Increments of $f$ for increasing argument are nonnegative with sum the argument increment. The map $t\mapsto e_it-f(t)$ has squared Lipschitz constant at most two. Thus the trace variance of all first sums \emph{combined} is at most $2a I_0$ with $I_0=\sum_i\Var P_i$, by Eq.~\eqref{eq:read}.
+
+For the second sum put $D_{ij}=(e_i-e_j)H_{ij}=D_{ji}$ and $Q_i=\sum_{j\ne i}D_{ij}$. For a nonempty component $T$ choose one of its input indices with user set $A_T$. Then
+\begin{equation}
+ P_T\sum_{i<j}D_{ij}=\sum_{i\in A_T}P_T Q_i-\sum_{i<j\ \mathrm{in}\ A_T}P_T D_{ij}.
+ \label{eq:rows}
+\end{equation}
+Only pairs incident with $A_T$ contribute. The subtraction corrects double counting. Orthogonality over $T$ and Cauchy--Schwarz bound the trace variance of the left-hand sum before projection by
+$2a\sum_i\E\|Q_i\|^2+a^2\sum_{i<j}\E\|D_{ij}\|^2$.
+The last sum without its coefficient is $O(n^2)$. In each row $i$, apply Eq.~\eqref{eq:uniform} to $\ind_{P_j<P_i}-F_j(P_i)$ in the total and in each cell. The supremum permits the random threshold $P_i$. The squared norms sum over cells, so the bound is $O(an)$ because the cell sizes sum to $n$. The remaining centered $F_i(P_j)$ terms cost $O(an)$ by Eq.~\eqref{eq:read}. Hence after division by $n$ the centered remainder in Eq.~\eqref{eq:proj-quant} has $L^2$ norm $O(a)$, independently of the number of cells.
+
+Finally Eq.~\eqref{eq:uniform} on each whole species gives $\sum_i\E(h_i-P_i)^2=O(qa)$, including the midpoint adjustment. In the direct sum of centered scalar $L^2$ spaces, $|\sqrt I-\sqrt{I_0}|\le C\sqrt{qa}$. Sum the $q$ remainder norms to obtain part (i).
+
+\subsection{A central limit lemma for bounded variables}
+For the binary proof we need Gaussian approximation for a finite set of projections. The following argument allows dense overlap of the input lists. Consider bounded scalars $|X_i|\le1$ with independent inputs as above. Let $J\to\infty$ be a normalizing sequence with $\sum_i\Var X_i=O(J)$. Along any subsequence for which $\Var(\sum_i X_i)/J\to v$, we have
+\begin{equation}
+ \frac1{\sqrt J}\sum_i(X_i-\E X_i)\ \Longrightarrow\ \mathcal N(0,v).
+ \label{eq:readCLT}
+\end{equation}
+Fourth moments of these normalized sums are bounded. No claim of normality at fixed size is needed.
+
+Reveal the independent inputs in an arbitrary fixed order. For conditional expectations $\E_j$ given the first $j$ inputs, write $d_{ji}=(\E_j-\E_{j-1})X_i$ and $D_j=\sum_i d_{ji}$. Let $B_j$ denote the at most $a$ users of input $j$. All terms outside $B_j$ vanish. Set
+\begin{align*}
+ A_i&=\sum_j\E_{j-1}d_{ji}^2,&
+ C_{il}&=\sum_j\E_{j-1}d_{ji}d_{jl},&
+ Q_i&=\sum_l C_{il},&
+ V_*&=\sum_{il} C_{il}=\sum_j\E_{j-1}D_j^2 .
+\end{align*}
+$A_i$ depends only on the inputs of $i$ and $\E A_i=\Var X_i$. After any stopping index the conditional expected remaining sum in $A_i$ is at most one by the terminal conditional variance bound. Each jump of this nondecreasing sum is at most four. At the first crossing of $6r$, the overshoot is at most four, so conditional Markov gives probability at most $1/2$ of reaching $6(r+1)$. At the first level use $\Prob(A_i\ge6)\le\Var X_i/6$. It follows that $\sum_i\E A_i^2=O(J)$ and $\|\max_i A_i\|_{L^2}=O(\log(2+J))$. Equation~\eqref{eq:read} gives $\E(\sum_i A_i)^2=O_a(J^2)$ and $0\le V_*\le a\sum_i A_i$.
+
+By conditional Cauchy--Schwarz over $j$,
+\[
+ \sum_i Q_i^2\le a\max_i A_i\, V_*,
+ \qquad \sum_{il}C_{il}^2\le a\max_i A_i\sum_l A_l.
+\]
+For the first bound sum $Q_i^2\le A_i\sum_{j:i\in B_j}\E_{j-1}D_j^2$. For the second replace $D_j$ by $d_{jl}$, then sum over $l$. The inputs of $C_{il}$ lie in the union of the two lists. For nonempty $T$ the ordered-pair form of Eq.~\eqref{eq:rows} is
+\[
+ P_T V_*=2\sum_{i\in A_T}P_T Q_i-\sum_{i,l\in A_T}P_T C_{il}.
+\]
+Here $A_T$ is the chosen user set, unrelated to the scalar $A_i$. Orthogonality gives $\Var V_*\le C_a\{\sum_i\E Q_i^2+\sum_{il}\E C_{il}^2\}=O_a(J\log(2+J))$. Consequently $V_*/J$ concentrates at $v$. Each normalized martingale increment is at most $2a/\sqrt J$ in magnitude. The martingale central limit theorem \cite{lalley} gives Eq.~\eqref{eq:readCLT} when $v>0$, and Chebyshev covers $v=0$. To see uniform integrability, one may instead bound the fourth moment directly by applying the product H\"older bound used in Eq.~\eqref{eq:uniform} to the centered $X_i$ at $t=\pm J^{-1/2}$. Taylor's inequality gives a log moment bound $O_a(J^{-1}\sum_i\Var X_i)=O_a(1)$.
+
+\subsection{Binary quantiles}
+In each species set $c_\alpha=m_\alpha/n_\alpha$ and $B_i=\ind_{P_i\le c_{\alpha(i)}}$. Reuse $I_0$ now for $\sum_i\Var B_i$. Define
+\[
+ Z=\sum_i e_i(B_i-\E B_i),\qquad
+ T_\alpha=\sum_{i\in\alpha}(B_i-\E B_i).
+\]
+Rank selection differs from this fixed threshold in exactly $\sum_\alpha |T_\alpha|$ places. Thus $|I-I_0|\le\sum_\alpha\E|T_\alpha|\le\sqrt{qaI_0}$, since $x(1-x)$ is 1-Lipschitz on $[0,1]$. In particular $I_0\to\infty$. Put $\mu_\alpha(t)=\sum_{i\in\alpha}e_iF_i(t)$ and
+\[
+ f_\alpha(r)=\mu_\alpha(c_\alpha)-\mu_\alpha(c_\alpha-r/n_\alpha).
+\]
+Extend the cdfs by constants at the endpoints. This nondecreasing vector path is 1-Lipschitz in the one-norm. We claim
+\begin{equation}
+ Y-\E Y=Z-\sum_\alpha\{f_\alpha(T_\alpha)-\E f_\alpha(T_\alpha)\}
+       +o_{L^2}(\sqrt{I_0}).
+ \label{eq:rank-path}
+\end{equation}
+
+On $|T_\alpha|\le L\sqrt{I_0}$ consider the shifted cut $c_\alpha-T_\alpha/n_\alpha$. For fixed $L$ this lies within $[0,1]$ eventually by the proportion hypotheses and $I_0\le k/4$. At any deterministic grid point $r$ in this window, the centered change in cell counts and the centered change in their total each have expected squared norm at most $a|r|$ by Eq.~\eqref{eq:read}. On a mesh of step $\delta\sqrt{I_0}$ the sum of these bounds over the fixed number of points is $O_{L,\delta,a}(\sqrt{I_0})$. Between adjacent mesh points the error is bounded by the total count in their interval plus its mean. Its centered part obeys the same grid estimate and its mean is at most $\delta\sqrt{I_0}$. The expected change in total at the shifted cut, evaluated as a deterministic function of the shift, is $-T_\alpha$. Thus the discrepancy between the observed count at the shifted cut and $m_\alpha$ is just the centered increment there. Its absolute value bounds the distance in cell counts to the exact selected set, since the sets are nested. Outside the window the original error before centering is at most $2|T_\alpha|$. Apply the fourth-moment bound with $J=I_0$ and then refine the mesh and enlarge the window. This proves Eq.~\eqref{eq:rank-path}.
+
+Replace $(Z,T)/\sqrt{I_0}$ by a Gaussian vector of the same covariance when computing the normalized trace variance of the main term. For clarity, the pure $Z$ second moment is unchanged. Interpolate each rescaled path $f_\alpha(r\sqrt{I_0})/\sqrt{I_0}$ on a fixed mesh in $[-L,L]$ and hold it constant outside. Only finitely many projections of $Z/\sqrt{I_0}$ on mesh vectors occur in the other terms. Their coefficients are bounded by $L$ and Eq.~\eqref{eq:read} bounds $\E\|Z\|^2/I_0$. From any subsequence extract one on which the finite covariance matrices of these projections and totals, and the Gram matrices of the path vectors, converge. Equation~\eqref{eq:readCLT} with bounded linear combinations gives the joint Gaussian limit. Uniform fourth moments give convergence of the cross terms and expectations of the interpolated paths in these coordinates. The mesh and tail errors tend to zero as before for both laws. Thus the replacement error is $o(1)$ in the normalized variance, with no bound on the number of cells.
+
+For the Gaussian calculation let $X$ be the centered Gaussian vector with the covariance of all the $B_i$. This covariance is bounded by $a\,\diag(\Var B_i)$ in positive order by Eq.~\eqref{eq:read}. Form $\sum_i e_iX_i-\sum_\alpha f_\alpha(\sum_{i\in\alpha}X_i)$. Its derivative in column $i$ is $e_i-f_{\alpha(i)}'$ evaluated at the appropriate sum, of squared norm at most two. The derivative of the path has nonnegative entries and sum at most one. Smooth each path first by convolution to cover singular Gaussian laws. Gaussian Poincar\'e, applied to each output and summed, bounds the trace variance by $2aI_0$. This inequality follows by expanding a function of independent standard normals in Hermite polynomials, where the gradient norm weights each nonconstant coefficient by its degree, followed by a linear covariance map. Remove the smoothing by the Lipschitz bound. We conclude $V\le2a I_0+o(I_0)=2aI+o(I)$, proving part (ii).
+

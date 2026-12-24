@@ -1,0 +1,29 @@
+\section{A time-domain test with three capacitors}
+A passive example keeps the roles of mixing speed and observable overlap separate. All results here are simulations. Our launch is a pattern of voltages and the observable is its later overlap. This example concerns ordered one-body dynamics. It makes no statement about microscopic permutations in any measured material.
+
+\begin{figure}[ht]
+ \centering\figfile{analog}
+ \caption{A local relaxation can speed up after a conductance is reduced. (a) The hard center readout of Sec.~\ref{sec:hard}, $M=100$. Curves are analytical and markers identify the four numerical comparisons. (b) A different three-level analog readout with symmetric end masses. Linear ordinate, logarithmic time. The upper dotted line shows the uniform bound on the drop for noiseless reversible dynamics.}
+ \label{fig:analog}
+\end{figure}
+
+Let $C=\diag(12,1,12)\ \mu{\rm F}$ and let $L$ be a path conductance Laplacian. The law $C\dot U=-LU$ has symmetrized positive generator $C^{-1/2}LC^{-1/2}$. For $U_0=(0,1,-.30)^\top$ V, set $f=U_0-\one(\one^\top C U_0)/(\one^\top C\one)$. Read $f^\top C U(t)/(f^\top C f)$. The reference resistances are $100\ \Omega$ and $10$ k$\Omega$. Increase the first to $1$ M$\Omega$. The two rates near $15.89$ and $10925.78$ per second both fall by a factor of 100 by reflection symmetry. The squared projection on the slower nonconstant direction falls from $.48638$ to $.14037$.
+
+\begin{center}\small
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Delay&Reference&Reduced&Drop&Bound \eqref{eq:chord}&Exponential drop\\\midrule
+27 ms&.316698&.184765& .131933& .132505&$-.015313$\\
+270 ms&.006664&.134476&$-.127813$& .006516&$-.070671$\\
+\bottomrule
+\end{tabular}
+\end{center}
+At 27 ms the drop reaches $98.7\%$ of the uniform supremum. The less demanding certificate, twice $C_A(18\ {\rm ms})-C_A(9\ {\rm ms})^2$, gives .375345. On 506 delays between 0 and 2 s, uniform slowing, the two pure reference modes separately and the exponential protocol showed no positive drop above $10^{-12}$. Numerical circuit integration with ngspice, trapezoidal stepping and two maximum step choices ($10$ and $2\,\mu$s) gave 16 absolute deviations below $1.7\,10^{-8}$ across the two arms and the specified times, as recorded in \ttt{ladder_spice.csv}. This comparison includes 9 and 18 ms.
+
+\block{Stress conditions}
+The internal plan \ttt{protocol/PATH.md} lists the component documents and the separate modeling assumptions. We aggregated 25 independent $1\,\mu$F elements with uniform relative errors $\pm5\%$ and used $\pm1\%$ for each resistance. For the loaded comparison add 12 pF and a $10$ M$\Omega$ shunt with $\pm1.5\%$ dispersion at each node and a 1,250 s leakage constant for the bank. The design reuses the same bank in the two arms. Simulate independent centered Gaussian errors of 1 mV in initial voltages and readings, and a uniform time error within $50\,\mu$s each way. The nominal launch and calibrated capacitances including probe loads define the denominator. Loss propagation includes the common voltage offset. A lossy and noisy apparatus need not obey the exact noiseless theorem.
+
+Of 50,000 draws (seed 161202), all had an early drop of at least .10 and a negative late drop, for the bare, loaded and noisy variants. The one-sided 95\% binomial lower limit is $.05^{1/50000}=.9999401$ within each simulation law. In the noisy case the middle 95\% intervals were $[.12635,.13702]$ and $[-.13948,-.11602]$. The noisy maximum .14351 exceeds $C_0$ without contradiction. Population overlaps and their imperfect measurements are different quantities. No trial measured manufacturing yield or a physical circuit.
+
+\block{Reconstruction checks}
+The path calculation in \ttt{paths.py} used 32 stratified spectra per size $m=2,3,4,6,8,12$ with Dirichlet weights, seed 161201, and 201 times from 0 to 10. The largest of 192 per-path maximum errors for the two reconstructed curves and the drop was below $2.8\,10^{-15}$. The two-atom sequence $p\delta_{x_*}+(1-p)\delta_{2^j}$ for $j=1,\ldots,40$ reached a drop within $3.1\,10^{-13}$ of $C_0$. High-precision bisection in \ttt{path_limit.json} gives $a_*=2.933862931454\ldots$, $s_*=.578999485798\ldots$. The difference between $C_0/2$ and the published 40-digit approximation in Table 1 of Ref.~\cite{CarpenterRV} was below $3\,10^{-42}$. This is a consistency check on a known scalar approximation constant.

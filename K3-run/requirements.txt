@@ -1,0 +1,7 @@
+# See REPRODUCE.md for compiler, architecture and PyTorch requirements.
+numpy==2.3.5
+scipy==1.16.3
+matplotlib==3.10.6
+torch==2.10.0+cu128
+psutil==7.0.0
+reportlab==5.2.0

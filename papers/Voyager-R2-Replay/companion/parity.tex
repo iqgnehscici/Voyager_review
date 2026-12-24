@@ -1,0 +1,46 @@
+\section{A signed measurement across resolutions}
+Here the observation changes. Every identity is distinct. Observe its current cell assignment, and separately the final permutation parity $Y$ with independent sign attenuation of mean $\eta>0$. This access is richer than a binary occupancy movie. Let $K$ be the subgroup of permutations within cells. An event changes the observed assignment exactly when it is outside $K$, independent of the past. Write $V_e,V_o,H$ for the integrated rates of visible even, visible odd and invisible odd events, $V=V_e+V_o$ and $\rho=V_e/V$ when $V>0$. Independent Poisson clocks give
+\[
+ J\sim{\rm Pois}(V),\qquad
+ \E[Y(-1)^J\mid J=j]=\eta e^{-2H}(1-2\rho)^j .
+\]
+Indeed, conditional on the number of visible moves the number of even ones is binomial, and every invisible odd move changes parity. For nested views the newly hidden visible masses are the fine minus coarse values of $V(1-\rho)$ and $V\rho$. These differences compose. With a common attenuation the log ratio of the fine and coarse intercepts divided by two equals the newly hidden odd mass. Independent-clock structure is sufficient, not implied by these relations.
+
+For binary cuts the visible even rate of balanced triangular turns is the cut weight after assigning $\sum_{f\supset e}g_f$ to edge $e$ (two edges cross each split face). Pair co-degrees do not in general specify all $g_f$. On six vertices take one vertex from each of three disjoint pairs, and separate these eight triples by parity of the three choices. The two color classes have identical pair co-degrees. With three particular sites separated as singletons and the rest one region, visible even mass is twice the total weight of faces touching the singleton set. Inclusion--exclusion using its nonempty subsets of sizes one through three recovers precisely the weight of the chosen triple. Other even permutations break this identification.
+
+\subsection{A one-frame inequality}
+Now use rates per unit time. Suppose rates are constant and inverse-symmetric on permutations. Use the positive generator $G=\sum_\pi r_\pi(I-L_\pi)$ in the left regular representation, $O=V_o+H$ and $k_-=\1_K\operatorname{sgn}/\sqrt{|K|}$. Then
+\[
+ a=\E Y/\eta=e^{-2Ot},\quad
+ f=\E[Y\1_{\{\mathrm{same}\}}]/\eta=\langle k_-,e^{-tG}k_-\rangle,\quad
+ W=a-f .
+\]
+The matrix element for a single permutation is its sign if it preserves the cells and zero otherwise, so $-f'(0)=2H+V_o+V_e$. Since $f$ is a positive mixture of exponentials, Jensen yields
+\[
+ V_e-V_o\ge t^{-1}\log(a/f).
+\]
+The bound is observable without knowing a common positive attenuation. Log convexity of $f$ makes it nonincreasing from the exact initial rate difference to the smallest exponent seen by $k_-$ minus $2O$. Unless $k_-$ is an eigenvector the decrease is strict. A positive $W$ certifies an even majority among visible events by rate. Only a positive-to-negative crossing is possible. It occurs at a finite lag exactly when the starting bound is positive and the limiting bound negative. Simultaneous disjoint swaps are one example of an alternative even event.
+
+With $m$ equal sampling intervals, each visible assignment either changes or stays put. These indicators are independent by independent relative increments and identity observation. If $p$ is the one-interval probability of no observed change, conditional on $j$ changes the mean corrected sign is
+$\eta(f/p)^{m-j}[(f-a)/(1-p)]^j$, on the support of the conditioning. Counting microscopic moves and counting changed frames are different experiments. In the 023 example with 23 grouped, use turn rates 1 each and a swap 02 of rate $7/4$. One obtains $a=e^{-3.5t}$ and $f=a/3+(2/3)[.75e^{-3t}+.25e^{-6.5t}]$ by diagonalizing the three-site tracer. The contrast changes from $+.012375$ at .1 to $-.005515$ at .9.
+
+\subsection{Driving and two independent replicates}
+Homogeneity is essential above. On 023 with 23 grouped, let $u=(e_2-e_3)/\sqrt2$. Direct evaluation on the six permutations gives $f=a/3+(2/3)u\T S u$ for arbitrary schedules. Apply only swaps in order 02,23,03 with net transfer .49 in each interval. Matrix multiplication gives $W=.112455>0$ although no even event occurred.
+
+Use instead independent terminal samples $(Y_i,M_i)$ at the same schedule, where $M_i$ is the full assignment to cells. With $T=\E L_\pi$ the time-ordered terminal operator,
+\[
+ W_2=\E[Y_1Y_2\1_{\{M_1\ne M_2\}}]/\eta^2
+     =(\E\operatorname{sgn}\pi)^2-\|T\T k_-\|^2 .
+\]
+Equality of assignments means the relative permutation is in $K$. If all nonidentity events are odd, every instantaneous generator has norm at most twice the aggregate odd rate. The inverse evolution has norm at most $\exp(2\int O)$ by Gronwall's inequality. Thus $W_2\le0$ for arbitrary deterministic schedules of these events. This certifies some even activity when positive, not a general majority. For static inverse-symmetric schedules $W_2=W(2t)$. Mixtures of unmatched schedules require separate control.
+
+A different test with full calibrated access follows from Liouville's formula for the determinant of a fundamental solution. With integrated rates $\Lambda_\pi$,
+\[
+ \log\frac{\E\operatorname{sgn}\pi_{\rm end}}{\det(\E P)}
+  =\sum_\pi\Lambda_\pi (|\operatorname{supp}\pi|-2\1_{\{\pi\ {\rm odd}\}}).
+\]
+The right side is positive for any positive dose of nonidentity nonswaps and zero for swaps alone. It contains no location of the visible events. The two-release test uses only a sign and a cell-coincidence comparison.
+
+\paragraph{Checks.}
+Protocol 04 used 4,400 graph--partition pairs, 35,200 static rows, 845 visible-majority views and 100 reversals. No sign implication failed beyond the locked tolerance. The initial validation compared the doubled .02 delay with .05 by indexing adjacent grid rows. Recomputing the proper union of lags gave $7.8\,10^{-15}$ maximum error for the two-replicate check. The determinant log relation reached $2.58\,10^{-12}$, below its own $10^{-10}$ margin. In the driven controls, 3,782 of 8,800 uses of the static rule were false positives. None survived the two-replicate test. The three-site fit forecast the sign correctly on all 20 seeds after constraints; 14 unconstrained fits were invalid. Allowing unequal revelation probabilities in the flanks reversed two of nine control signs. This is a measurement failure even when the dynamics are specified.
+

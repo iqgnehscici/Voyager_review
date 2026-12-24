@@ -1,0 +1,89 @@
+\pstart
+\section{A replication at two distinct state and time pairs}\label{sec:G5}
+
+\lead{Question}At comparable global overlap, is the regional disagreement bounded by the same simple benchmark? The first round used a mixture of resolutions at one temperature. Here the origin and the $4^3$ grid were fixed. We had seen earlier values at both state and time pairs. This is a new set of structures and velocities for these two previously explored settings. Neither the comparison of global means nor the fixed potential holds temperature or elapsed time separately constant.
+
+\lead{Order of decisions}After the original 19 procedures and nine resolution checks had closed, we reopened the simulation program for a separately locked replication, G5. Earlier exploratory data suggested capped ratios near 1.61 and 0.90. A pilot resampled the earlier pairs in 2,000 repetitions for design. Its pairing and bets were approximate, as documented in protocol 17. No pilot outcomes enter the following test. We made no changes to the earlier family. These local design records, and the later G6 protocols, are not outside registrations.
+
+\lead{Data and checks}The two settings are $(T,t)=(0.4685,73.2)$ and $(0.56,1.65)$, abbreviated C and W only within this comparison. For each use the public training starts with IDs $7+25j$ for $0\le j<16$, disjoint from the earlier cohorts at that temperature. Only the positions, species, box and temperature are used. The $k=4096$ particles have equal masses. Use Sec.~\ref{sec:protocol} with step .003, 24,400 or 550 steps, and 24 independent velocity draws from seed lists $[620426,t_{\rm code},{\rm ID},b]$, $b=0,\ldots,23$, $t_{\rm code}=4685$ or $56$. Repeat the first eight launches on IDs 7 and 32 at half the timestep. Return requires a minimum-image distance at most .30 in the initial coordinates.
+
+All 800 integrations passed, including 768 distinct velocity inputs and 32 half-step controls. The minimum initial separation exceeded .760, the first-structure direct-force discrepancies were below $1.5\times10^{-15}$ in relative RMS, and the largest recorded energy error per particle and center-of-mass displacement were below $1.63\times10^{-4}$ and $3.0\times10^{-14}$. There was no removal or lag adjustment. These checks do not imply faithful tracking of a continuum trajectory to the longer delay.
+
+\begin{table}[ht]
+\centering\small
+\caption{\label{tab:G5}G5, all $16\binom{24}{2}=4416$ pairs per setting for description. $U_D=\min(D_\Pi,k)$, $p=\overline{\Prob}(D_\Pi>S)$, $Q=\overline{\E}R/k$. Bars give each start the same weight. The cap column on the right is the sample fraction with $D_\Pi>k$.}
+\begin{tabular}{lrrrrrrrr}
+\toprule
+ & $Q$ & $\bar D_\Pi$ & $\bar U_D$ & $\bar S$ & $\delta_\Pi$ & $\delta_{\rm cap}$ & $p$ & cap \\
+\midrule
+C & .51198&2895.30&2817.46&1728.33&1.67520&1.63016&.87092&.13542\\
+W & .45298&1707.58&1707.58&1866.42&.91490&.91490&.35530&0\\
+\bottomrule
+\end{tabular}
+\end{table}
+$\delta_{\rm cap}=\overline{\E} U_D/\overline{\E} S$ in the population. The capped comparison is necessary for a useful lower range on an upper-tail betting factor. An upper limit for this ratio is not an upper limit for the uncapped one. On the matched sixteen-launch diagnostic per setting, halving the timestep changed $\delta_\Pi$ from 1.928 to 1.815 (C) and .948 to .958 (W). The corresponding capped values changed from 1.836 to 1.761 (C) and .948 to .958 (W).
+
+\subsection{Five decisions on one grid}
+For the first four rows of Table~\ref{tab:G5e}, generate 32 successive PCG64 permutations of $0,\ldots,23$ starting at seed $[620431,t_{\rm code},{\rm ID},2]$, and pair consecutive entries. For $1+\lambda x$, multiply over 12 disjoint pairs in each permutation, average over permutations, multiply over starts and average over $\lambda$. For the fourth row match the two states by start index, permutation number and pair number. For the last row use the product over all 384 independent pairs of single launches matched by $j,b$ and then average over $\lambda$. Take the smaller of the two sign-specific scores. At least one sign is null under nonequivalence. The first three rows use $\lambda=.25,.5,.90,1$ and the last two use $.25,.5,.75,.95$. Nonnegativity follows from the indicated bounds on $D_\Pi,U_D,S$ or the indicators. The argument in Sec.~\ref{sec:statistics} applies to conditional averages over heterogeneous starts.
+
+\begin{table}[ht]
+\centering\small
+\caption{\label{tab:G5e}Locked G5 alternatives, factor increments and base-ten log evidence. $Z=\ind_{D_\Pi>S}$. The cutoff was 100 on the unlogged scale, controlling family error at .05. Every row also passed 660 and 820 as arithmetic sensitivity checks.}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Alternative & $x$ in $1+\lambda x$ & $\log_{10} e$\\
+\midrule
+$\delta_{\Pi,{\rm C}}>4/3$ & $(3D_{\Pi,{\rm C}}/4-S_{\rm C})/k$ &7.8450\\
+$\delta_{{\rm cap},{\rm C}}>4/3$ & $(3U_{D,{\rm C}}/4-S_{\rm C})/k$ &6.8052\\
+$\delta_{{\rm cap},{\rm W}}<1.10$ & $(1.10 S_{\rm W}-U_{D,{\rm W}})/k$ &6.1414\\
+$p_{\rm C}-p_{\rm W}>.15$ & $(Z_{\rm C}-Z_{\rm W}-.15)/1.15$ &19.2603\\
+$|Q_{\rm C}-Q_{\rm W}|<.10$ & $(.10\pm(R_{\rm C}-R_{\rm W})/k)/.90$ &6.0459\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+For the two cold lower curves the certified outward lower endpoints at cutoffs 100, 660 and 820 are respectively $(1.562438,1.525840,1.521764)$ and $(1.520804,1.485232,1.481268)$. In each case the next millionth failed. For instance the first ratio forces $C/V>0.35997$ at 100 for an ordered explanation. Here $C/V$ is the covariance share in Theorem~\ref{thm:share}. The two scores for overlap equivalence were $8.28\times10^{24}$ and $1.11\times10^6$. Passing this test does not make the mean overlaps equal.
+
+\subsection{A fixed spatial range can give all five population results}
+Take 64 cells of 64 sites, each comprising four independent, fixed groups of 16. A group uses a common fair bit with probability $r$ and otherwise independent fair bits. Set $r=.01$ in W and $1$ in C. The normalized correlation profile is the same group indicator, with $Q=.5$ and $\E S=2048$ throughout. In W the difference in one cell has variance $v=8(4+60r)=36.8$ and fourth moment at most $64v+3v^2$, by summing eight independent centered variables bounded by 8. Hence $\delta_\Pi\le.575$. Using $\Var S=1024(1+15r^2)$, the event $D_\Pi>S$ implies $S<1800$ or $\sum_b x_b^2>3600$. Chebyshev gives
+\[
+ p_{\rm W}\le\frac{1024(1+15r^2)}{248^2}
+    +\frac{64(64v+3v^2)}{(3600-64v)^2}<.282 .
+\]
+In C, $v=512$ with fourth moment below $3v^2$. Each of the positive and negative square sums has mean $16384$ and variance at most $64(5/4)v^2$ by symmetry. Applying the one-sided variance inequality and a union bound gives $\Prob(D_\Pi>4096)\ge1-2w/(w+12288^2)>.756$ with $w=64(5/4)v^2$. It follows that $p_{\rm C}>.756$ and $\delta_{{\rm cap},{\rm C}}>1.512$. The entire pattern can arise from strengthening coordination on unchanged groups. The data do not establish a growing length.
+
+\pstart
+\section{How much identity information must survive?}\label{sec:agreement}
+This section is a secondary recording check, T28. Assume access to the \emph{actual} return counts by region for both launches, so $D_\Pi$ is measured. With fresh independent fair signs $g_i=\pm1$ shared within a pair put
+\begin{equation}
+ A=\sum_b\left[\sum_{i\in b} g_i(h_i+h_i'-1)\right]^2 .
+\end{equation}
+Write $t_b$ for the number of agreements in cell $b$. Conditional on the two binary records, $\E_g A=k-S$ and $\Var_g A=2\sum_b t_b(t_b-1)$ since the fourth moment of a sum of $t$ signs is $3t^2-2t$. Thus the factor
+\[
+ 1-\lambda+\lambda(D_\Pi/u+A)/k
+\]
+is nonnegative and has the correct mean for testing at $u$. The conditional variance of $A/k$ is at most $2(m_\Pi-1)/k$. Using instead the square of a randomized \emph{difference} in a term subtracted from one can give negative factors. The sign trick works here because agreement enters with a positive coefficient.
+
+With independent sign masks across disjoint pairs the conditional expectation of the product matches the corresponding identity product. Taking the other averages and products in the same order preserves the equality. A second channel uses one uniform probe per pair as in Sec.~\ref{sec:statistics}. A shared color observed at a spatial location does not generally test whether the original particle returned. Neither channel here supplies the missing identity in an experiment that observes only occupancy. A fresh mask for every reuse of a launch also requires a retained record or several synchronized readouts.
+
+\begin{table}[ht]
+\small\centering
+\caption{\label{tab:masks}Conditional replay on the already opened G2 and G4 binary records. At each $u$, the base-ten log difference from the full score has quantiles 5, 50 and 95\%. Last column gives the mean ratio in linear units with Monte Carlo standard error. The exact mean is one. These 512 masks are not fresh launches. The table uses the original resolution mixture.}
+\begin{tabular}{llrrrrr}
+\toprule
+Set & Channel & $u$ & 5\% & 50\% &95\% &mean (SE)\\
+\midrule
+G2&signs&1&$-.185$&$-.019$&.140&.981 (.010)\\
+&one&1&$-2.073$&$-.691$&.610&1.173 (.225)\\
+&signs&1.1&$-.191$&$-.020$&.144&.981 (.010)\\
+&one&1.1&$-2.198$&$-.779$&.616&1.182 (.254)\\
+G4&signs&1&$-.173$&$-.015$&.150&1.002 (.010)\\
+&one&1&$-1.997$&$-.778$&.426&.655 (.071)\\
+&signs&1.1&$-.182$&$-.016$&.155&1.003 (.011)\\
+&one&1.1&$-2.121$&$-.862$&.407&.612 (.072)\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The file \code{results/replay/mask_summary.csv} includes all 16 rows, with the $4^3$-only diagnostics. Use PCG64 seed lists $[282012,g,j,{\rm ID}]$ with $j=0,\ldots,31$ for batches of 16, applying one independent 16-bit sign word to the agreeing subset of each fine cell. All fine cells fit within the word. The same signs give nested coarse sums. The stated quantiles and empirical ratios are conditional on exactly these 32 original matchings. The one-probe ratios have a long upper tail, so a finite-run standard error for their mean can be misleading. The experiment checks retention of an already measured statistic, without a new rejection or a prospective power claim.
+

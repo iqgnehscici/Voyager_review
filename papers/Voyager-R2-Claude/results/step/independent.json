@@ -1,0 +1,9 @@
+{
+  "non_polynomial_curve_calls": 48,
+  "comparison_count": 318,
+  "aggregate_rows": 54,
+  "precision": 50,
+  "all_agree": true,
+  "comparison_tolerance": "2e-13",
+  "scope": "Point ratios, primary scalar e-values and crossings, recorded worst intervals only. No independent optimization of the gap or source-data verification."
+}

@@ -1,0 +1,51 @@
+\section{Rare completions and the cost of programming}\label{sec:raretest}
+The protocol \texttt{RARE.md} tests three separate aspects of the proof. It specifies no fit to a sample-complexity exponent.
+
+\subsection{Can the rational profiles be evaluated?}
+Use \cref{eq:unit} at $n=4,8,16,32,64$ and $z=1,5/4,3/2,7/4,2$. At each simple pole of $Y(x)/x$ compute the residue by evaluating its polynomial numerator and multiplying out all remaining factors. In the numerator cancel the double zero at $z$ before dividing. Test the transfer and the log derivative against the finite sums
+$\sum c_j x/(x+b_j)$ and $\sum c_j x b_j/(x+b_j)^2$, including frequencies $z\pm10^{-10}$ and the continuous value at $z$. We used 324 decimal digits. The largest absolute discrepancies were below $6\,10^{-75}$. With $p=2n+3$ poles and the pair preparation of \cref{sec:pulse}, we used amplitude
+\[
+ \eta=\min\{(4\sum_j|c_j|)^{-1},(2p\max_j|c_j|)^{-1}\}.
+\]
+The maximum $\log_{10}\eta$ over the five centers was $-13.93,-28.78,-59.55,-122.84,-250.95$, respectively. Direct numerical inversion on the spin graph for $n\le8$ gave absolute errors below $5.3\,10^{-17}$ but a relative error as large as $1.14\,10^{14}$ for $n=8$. This second test has little resolving power. It corroborates the conditioning concern in \cref{sec:weak}.
+
+\subsection{Numerical overlap checks}
+For $M=2^j$, $4\le j\le10$, use $M$ equally spaced centers in $[1,2]$. Take equal weights over the $K$ dyadic scales from $2^{\lceil j/2\rceil}$ through $M$, or use only the last scale. Each location is normalized to central value one. In a fair binary experiment write $Y_i$ for the mean shift and $b_i$ for the shift on observations carrying the survival bit, whose marginal probability is $p$. We compare
+\begin{equation}
+ D_i=b_i^2/p+(Y_i-b_i)^2/(1-p)=Y_i^2+(b_i-pY_i)^2/[p(1-p)].
+\end{equation}
+The physical one-release chi-square distance is $\eta^2 D_i$ for a feasible common amplitude $\eta$. The normalized score need not itself arise from probabilities. Compute $b_i$ with the exact exponential, divided-difference or derivative formula. For example, the equal-step value before bit error is
+$Y_i(s+\lambda)/(1+r)+r(Y_i(s+\lambda)-(s+\lambda)Y_i'(s+\lambda))/(1+r)^2$, $r=\lambda/s$. A flip replaces $b_i$ by $(1-2e)b_i+eY_i$ and $p$ by $(1-2e)p+e$. The identities agreed within $1.6\,10^{-12}$ scaled by $\max(1,D_i)$.
+
+Use 81 log-spaced rates from $1/16$ to 16 and $2M+1$ linear nodes from 1 to 2, with $r=2^{-14},\ldots,2^4$ in factors of two. For a noiseless one-step timer and nested scales the scan found
+\begin{center}
+\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule
+$M$ &16&32&64&128&256&512&1024\\\midrule
+$K$ &3&3&4&4&5&5&6\\
+$(K^2/M)\max\sum_i D_i$ &9.72&10.93&16.59&17.78&22.75&23.24&27.42\\
+$(K/M^{3/4})\max\sum_i\sqrt{D_i}$ &6.11&7.50&10.55&10.64&13.60&12.94&15.89\\
+\bottomrule
+\end{tabular}
+\end{center}
+Both normalized maxima drift appreciably. This finite scan alone gives no uniform bound. S6.3 proves the estimates analytically. In the post-review calculation below we resolve the drift of the first row of maxima and distinguish settings that scale with $M$ from a fixed timer menu. Results for the narrowest scale alone, two-step timers with $\miss=0,1$, and $e=0,.02$ are retained in \texttt{rare\_mesh.csv} and \texttt{rare\_fine.csv}.
+
+\subsection{Numbers of settings and variance}
+Construct every anchor for $\miss=1,1/2,1/4,1/16,1/64$ and $H=1/16,1/256,1/1024$ in place of $H_*$. Use 257 evenly spaced targets $u\in[1,2]$ and a displaced target $1.501$. Direct integration of the conditional bit law for $f(x)=1/(x+a)$, $a=0,1/32,1,8,256$, and $f(x)=e^{-2x}/x$ checks all anchor and target recursions. With both $e=0,.02$, the maximum discrepancies were $1.18\,10^{-14}$ and $6.33\,10^{-15}$, rounded up. In the theorem range the safety checks passed. The $H=1/16$ stress test initially stopped on a rate floor of $.5$. For $\miss=1/16,1/64$ the last inputs approached $.441,.486$. We required positive inputs on these stress cases and retained the stricter checks for $H\le1/256$. The warning column counts stages with inputs below $.75$. The coarse runs do not qualify for the small-mesh proof.
+
+For a fair independent sign, the variance of the corrected completion observation at $(s,\lambda)$ is
+\[
+ V(s,\lambda)=\frac{1}{s^2}\left[
+ \frac{\lambda}{s+\lambda}
+ \frac{(1+\miss)\lambda}{s+(1+\miss)\lambda}
+ +\frac{e(1-e)}{(1-2e)^2}\right].
+\]
+The second term follows by conditioning on the true bit. Combine all coefficients of reused observations by reverse substitution in \cref{eq:cascade}. For the stored observations let $\gamma_i$ be these coefficients, with relative allocations $c_i=1$ for initial nodes and $\miss h^{3/2}$ for insertions at interval size $h$. Let $\xi_j$ be the coefficients of fresh terms. Entries with no bit have variance $1/s^2$. For large total release count $n$ the program variance times $n$ for estimating $A(u)$ is
+\begin{equation}
+ K_u=u^2(1+\sum_i c_i)
+ \left[\sum_i\gamma_i^2V_i/c_i+
+       \left(\sum_j|\xi_j|\sqrt{V_j}\right)^2\right].
+\end{equation}
+Here one allocation unit is split optimally among fresh terms. Minimizing $\sum d_j^2 V_j/p_j$ over probabilities gives $p_j\propto|d_j|\sqrt{V_j}$ by Cauchy--Schwarz. Reallocating all observations to a single target gives the diagnostic column \texttt{opt\_15} at $u=1.5$. It cannot describe a simultaneous search.
+
+At $H=1/1024$ the stored program uses 3689 settings for $\miss=1$ and 152526 for $\miss=1/64$, counting inserted nodes before any deduplication. Across the noiseless grid $K_u$ was at most 10.75. In the latter design, retaining the fine mesh with $e=.02$ gives $K_{1.5}=2343.61$ even though pointwise reallocation gives 1.43. Such a fine mesh violates the choice $H_*\ge\sqrt e$. For matched rates \cref{eq:invert} avoids the mesh. At $u=1.5$, using one quarter of releases for the anchor and the rest for the integral, the corresponding constants are 3.667 and 3.780 for $e=0,.02$. They follow by integrating the second moment of the suffix readout with the indicated density. These calculations quantify the price of a particular design. They do not give optimal constants for unknown time responses.

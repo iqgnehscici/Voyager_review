@@ -1,0 +1,62 @@
+\pstart
+\section{One fully tracked endpoint versus two coarse releases}\label{sec:restart}
+In S7--S9 the reference class $\mathcal N_N$ consists of all deterministic schedules of independent Poisson swaps. There is no bound on total time and the graph can be unknown. Every launch starts from the same preparation and uses the \emph{same} schedule with fresh independent event noise. A prescribed time-varying intensity is allowed. Feedback, conditioning on the realized random trajectory and a freshly drawn hidden schedule in each repetition are excluded. We give the observer only endpoints. An identity-resolved movie of individual jumps would pose an entirely different problem.
+
+\subsection{Why one endpoint can be useless}
+\begin{thm}[One observation]\label{thm:oneshot}
+Take any fixed number $b$ of source groups of size $n$ and $b$ destination regions of size $n$. Their intersections at preparation give a public table $K^*$. Suppose an alternative endpoint permutation is uniform conditional on its table $K$ and $\Prob(\min K_{ai}\ge c_0 n)\to1$ for some fixed $c_0>0$. Any one-endpoint test, even with every particle identity, has power at most its worst-case size over $\mathcal N_N$ plus $o(1)$. For table-only tests the conditional uniformity assumption can be dropped.
+\end{thm}
+\begin{proof}
+For every target table in the stated bulk we construct a deterministic schedule attaining that table with probability $1-o(1)$ uniformly. Regard $K-K^*$ as an integer flow in the complete bipartite graph of colors and cells. A positive entry points from the color to the cell, a negative one the other way. The zero margin sums give a circulation. Extract a simple directed cycle with the minimum edge flow as its weight and repeat on the remainder. There are at most $b^2$ cycles since at least one edge disappears each time. No entry ever changes in both directions.
+
+For a cycle of weight $m$ write the decrements as $(D_i,c_i)$, $1\le i\le l$, with increments $(D_{i+1},c_i)$ and cyclic indexing. Take $m$ pivot sites from $(D_1,c_1)$ and
+\[
+ M=m+\ceil{\sqrt n\log n}
+\]
+fresh donor sites from each of the other decrements. Separate all assignments across cycles. The reserve at any one decremented entry is at least $c_0n$ after allocating its required moves, so the extra $O_b(\sqrt n\log n)$ sites fit for large $n$. Sweep the pivots against donors in $D_2$, then $D_3$, and so on. For each sweep, send pivot $i=1,\ldots,m$ against donors $j=1,\ldots,M$ in order, independently switching the pair with probability $1/2$. At the beginning of a successful sequence of sweeps all new donors carry the next color. If all pivots acquire this color, the donor cell has received exactly $m$ of the preceding color. At the end the pivots carry the final color to $D_1$.
+
+For one sweep let $u(i,j)$ be the probability that the $i$th pivot retains the preceding color just after its $j$th switch. The two endpoints of a fair switch have equal marginal laws immediately afterward. Consequently
+\begin{equation}
+ \begin{split}
+ u(i,j)&=\{u(i,j-1)+u(i-1,j)\}/2,\quad u(i,0)=1,\quad u(0,j)=0,\\
+ u(i,M)&=\Prob\{\mathrm{Bin}(i+M-1,1/2)<i\}.
+ \end{split}
+ \label{eq:sweep}
+\end{equation}
+The last line follows from Pascal recursion. It is at most $\exp[-(M-i+1)^2/(2(i+M-1))]$ by the binomial tail bound. The exponent in magnitude grows at least as a positive constant times $\log^2 n$. A union bound over $O_b(n)$ final pivot positions in all sweeps suffices. Conditioning on earlier successes is used in the analysis only. The schedule has no outcome-dependent instructions.
+
+A Poisson swap of integrated intensity $r$ gives switching probability $(1-e^{-2r})/2$. Choosing finite $r$ growing as $3\log n$ makes the total approximation error for $O_b(n^2)$ switches vanish. An independent uniform shuffle within the source groups before the sweeps and within the destination cells afterward gives the required conditional uniformity. It does not change the prepared or completed counts. Each shuffle can be approximated arbitrarily well at fixed $n$ by a finite time of connected swaps within each cell. If the observer has only the table, omit the two shuffles.
+
+Finally use a \emph{prior} on these deterministic schedules with weights equal to the probabilities of the alternative tables. Give the negligible nonbulk weight any fixed schedule. The resulting mixture is $o(1)$ in TV from the alternative. Its rejection probability cannot exceed the supremum of rejection probabilities across the individual schedules. The prior proves an upper bound on power. It does not add random protocol changes to the null.
+\end{proof}
+
+\subsection{A sparse version for the central crossing}
+For the pulse, $\|K-K^*\|_\infty\le C\sqrt n\log n$ with probability tending to one, by bounded independent tiles. Use the four elementary integer rectangles based at the last row and column to express this displacement. Each unit rectangle replaces $(a,i),(b,j)$ by $(a,j),(b,i)$. Take a pivot with color $i$ at $a$ and send it against $\ceil{12\log n}$ fresh sites of color $j$ at $b$, using switching probability $1/4$. Once the pivot acquires $j$, all subsequent switches keep its color. Failure probability per rectangle is $(3/4)^{\ceil{12\log n}}$. There is enough space asymptotically for disjoint blocks of donors. If bounded degree is required, use two paths of $\ceil{n^{1/3}}$ donors per pivot with the pivot as the common endpoint. Uniformize on the first path including the pivot, then on the second including the pivot. Failure probability is $(1+\ceil{n^{1/3}})^{-2}$ per unit. The total reserve is $O(n^{5/6}\log n)$, and the total failure probability tends to zero. With the two outer shuffles on paths, the union graph has maximum degree at most six. These programs depend on the target and allow long operation. The proof does not impose a common known graph or a fixed time budget on the adversary.
+
+\subsection{Two fresh records remove the unknown mean}
+For any pure swap $g$, $g-I$ has rank one. Thus for arbitrary vectors $x,y$,
+\begin{equation}
+ gx\wedge gy-x\wedge y=(g-I)x\wedge y+x\wedge(g-I)y.
+\end{equation}
+There is no term containing both increments. The mean two-vector action evolves by the induced differential equation with the sum of these generator terms. The exterior square of the site mean solves the same equation with the same initial value, even when consecutive generators do not commute. Therefore
+\begin{equation}
+ \E[\wedge^2 P]=\wedge^2(\E P),\qquad
+ \E d(Z)=d(\E Z),\qquad \E d(Z-\E Z)=0
+ \label{eq:wedge}
+\end{equation}
+for the three-by-three table under every pure swap program. The middle identity uses composition with the fixed input and output contrasts. It also follows from the $2\times2$ Cauchy--Binet formula. The last uses polarization. Section S2 gives $\E d(Z)=2A\rho$ and $\E Z=0$ for the balanced pulse.
+
+For independent repetitions set $X=(Z_1-Z_2)/\sqrt2$, $U=\|X_+\|^2$, $V=\|X_-\|^2$. Under swaps, $\E U=\E V=\tau$ for some unknown $\tau\ge0$. Under pure turns, $V=0$ exactly. For any fixed $q<1$ in the pure pulse, $U$ converges to $2A$ times a $\chi^2_2$ variable.
+\begin{thm}[Two observations]\label{thm:twoshot}
+Reject the composite null if $U\ge a_N$ and $V\le b_N$, where $a_N,b_N>0$, $a_N\to0$, $b_N/a_N\to0$ and $N^{-1/6} b_N^{-2}\to0$. Uniform false alarm probability tends to zero. Power tends to one against the specified pure pulse for every fixed positive duration.
+\end{thm}
+\begin{proof}
+Under the null Markov's bound gives $\tau/a_N$. If $\tau>0$, at least one reflection coordinate has variance $\ge\tau/2$. For a centered projection $Y$ along that coordinate, $V\le b_N$ implies $|Y|\le\sqrt{b_N}$. Use a smooth compactly supported majorant of $\ind_{[-1,1]}$ at this scale. Fourier inversion against Theorem~\ref{thm:CLT} for the two independent terms gives
+\[
+ \Prob(V\le b_N)\le C\sqrt{b_N/\tau}+C N^{-1/6}b_N^{-2}.
+\]
+The error follows by integrating $1+|\xi|^4/b_N^2$ against the rapidly decreasing Fourier transform of the fixed majorant. The Gaussian mass gives the first term. Splitting at $\tau=(a_N^2 b_N)^{1/3}$ proves a uniform bound of order $(b_N/a_N)^{1/3}+N^{-1/6} b_N^{-2}$. The alternative follows from its continuous positive limiting $U$ and $V=0$.
+\end{proof}
+
+One can take $a_N=n^{-1/48},b_N=n^{-1/16}$. These very slow cuts perform poorly for small devices (S14). A perturbation of the differenced matrix with mean squared norm $o(b_N)$ preserves the proof by Markov's inequality and the triangle inequality. In particular if $k=N-r$ and $r=o(N)$, the rescaled sample estimate of a full table has conditional mean square error $O(r/N)$ in standardized units. Take $b_N=\max(N^{-1/16},\sqrt{r/N})$ and $a_N=\sqrt{b_N}$. This particular consistency statement does not allow noise with fixed standardized variance.
+

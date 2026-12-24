@@ -1,0 +1,68 @@
+\section{A local limit for a signed change of table law}\label{sec:lattice}
+\subsection{Uniform supply of short cycles}
+Under the reference, write $C_k$ for the number of terminal cycles of length $k$. Isolate a site by requiring no incident event. Isolate a dimer by requiring a single swap and no other event touching its sites. Isolate three sites as a three-cycle by requiring exactly two adjacent swaps on different edges and no other event touching those sites. In the last calculation the two clocks can occur in either order, and the resulting event identifies the wedge. Thus
+\[
+ \E C_1\ge ne^{-K_*x},\qquad
+ \E C_2\ge \tfrac{x}{2} e^{-2K_*x}\sum_i d_i,\qquad
+ \E C_3\ge \tfrac{x^2}{2}e^{-3K_*x}H .
+\]
+Since $\sum_i d_i\ge H/K_*$ all three are at least $c n$. The same conclusion applies to the process with the three unit face clocks simply removed. This removal changes $H$ by $O(1)$ under \eqref{eq:class}.
+
+Inserting one swap at any time changes the final permutation by a single conjugate swap. It splits one cycle or joins two. Each $C_k$ changes by at most two. The total event count $N_x$ is Poisson of mean $O(n)$. Conditional on $N_x=j$, events are obtained by sorting $j$ independent marked times. Replacing one input costs at most four. The conditional mean is Lipschitz in $j$ with constant two by inserting one independent event. Bounded differences and Poisson concentration therefore give
+\begin{equation}
+    \pr\{\min(C_1,C_2,C_3)<c n\}\le C e^{-c'n},\qquad
+    \E|C_k-\E C_k|^p=O_p(n^{p/2})
+    \label{eq:cycles}
+\end{equation}
+for fixed $p\ge2$, with the subscript on $O$ denoting dependence on the moment order. For example, conditional deviations have tails bounded by $2\exp[-t^2/(8j)]$ for $j>0$. Comparing the conditional expectation to its value at $\lfloor\E N_x\rfloor$ handles the remaining fluctuation. Interpolation of the three clocks as in \cref{th:pgf} costs only a Poisson number of edits of bounded mean. A turn is two transpositions. Coupling gives the same extensive lower estimates and moment bounds uniformly along the interpolation.
+
+These calculations show $c n\le V_a\le V_t,V_0\le Cn$. Also $0<c\le\Delta_f\le1$ by \eqref{eq:area} and \eqref{eq:class}. Throughout the proof we can take a subsequence on which all normalized variances, $b/n,u_2/n$ and $\Delta_f$ converge. All statements will hold along each such subsequence. This is sufficient for uniformity, by taking a hypothetical family violating an estimate and extracting a convergent subsequence of its parameters.
+
+\subsection{A Gaussian limit before taking the likelihood}
+First treat $f_\pi$ under the reference. Let $P_s$ be the permutation matrix up to time $s$. The martingale $M_s=\tr[e^{-(x-s)L}P_s]$ is the conditional expectation of $f_\pi$ at the endpoint. The predictable quadratic variation is
+\[
+   B_x=\int_0^x\sum_{i<j}W_{ij}
+   \left(\tr[e^{-(x-s)L}(T_{ij}-I)P_{s-}]\right)^2\,\dt s .
+\]
+The jump sizes are bounded by four. Inserting one event at time $t$ changes the rows of $P_s$ by a transposition for $s\ge t$, possibly a different transposition at every $s$. In the integrand at most the edges meeting those two rows can be affected. Their total rate is bounded by $2K_*$. The change in $B_x$ is bounded independently of $n$. The conditioning argument of \eqref{eq:cycles} now gives $\var B_x=O(n)$, and $\E B_x=\var_0 f_\pi$ by the martingale isometry.
+
+For completeness a terminal-time argument suffices, without assuming a limiting quadratic variation function. Divide the jump integrand by $\sqrt n$ and call it $h_s(ij)$. For real $\theta$ the exponential
+\[
+ \exp\left\{ i\theta\frac{M_x-M_0}{\sqrt n}
+ -\int_0^x\sum_{i<j}W_{ij}
+   (e^{i\theta h_s(ij)}-1-i\theta h_s(ij))\,\dt s\right\}
+\]
+has expectation one. Indeed, in an interval of length $\dt s$ a jump $ij$ multiplies the exponential by $e^{i\theta h_s(ij)}$ to leading order, with probability $W_{ij}\dt s$. Between jumps the compensating drift of $M$ and the integral in the exponent cancel the conditional rate of change $\sum W_{ij}(e^{i\theta h_s(ij)}-1)$. The modulus is bounded by $\exp(C\theta^2)$ since $\sum W_{ij}=O(n)$. Thus this is a true martingale starting at one. The integral equals $-\theta^2 B_x/(2n)+O_\theta(n^{-1/2})$. Concentration proves a centered normal limit with variance $\lim v_*/n$, allowing the degenerate case. This is the small-jump mechanism in martingale central limit theorems \cite{Whitt}.
+
+Conditional on $\pi$, each entry of $D$ is a sum of bounded functions using at most two independent paints. Each summand shares a paint with at most two other summands. In a fixed scalar projection, a mixed cumulant is zero if its dependency graph splits into independent groups. There are $O_p(n)$ connected lists of length $p$ including repetitions, with each cumulant bounded in terms of $p$ alone \cite{Janson}. The conditional centered cumulants of order $p>2$ after normalization by $\sqrt n$ therefore vanish. The normalized conditional covariance converges in probability, since it depends on $f_\pi/n,u_\pi/n$ by the calculation in \cref{lem:cov}. Moment convergence to the normal law proves the conditional characteristic function limit, including zero-variance directions. Its modulus is at most one. Multiplying it by the characteristic factor of the random conditional mean and averaging gives the product limit by bounded convergence in probability. The conditional mean itself has Gaussian fluctuations by the preceding martingale argument. Mark replacement affects at most two entries' contributions, so bounded differences and \eqref{eq:cycles} give convergence of all fixed polynomial moments. The same conclusions hold under the interpolation and individual alternatives by the bounded-edit coupling.
+
+\subsection{The six-dimensional lattice}
+Write $E_{ij}$ for one-entry tables. Subtract $nE_{11}$ to reach the lattice of integer tables of zero total and equal row and column margins. A basis consists of the two diagonal changes $E_{jj}-E_{11}$, $j=2,3$, the three pair changes $E_{ij}+E_{ji}-2E_{11}$, $i<j$, and the cycle $E_{12}+E_{23}+E_{31}-3E_{11}$. Subtract integer multiples of the last vector to remove the common skew, then the pair changes, then the diagonal differences. This proves generation and uniqueness. Use these integer coordinates throughout Fourier inversion. On rescaling, the limiting covariance $\Sigma$ of the table divided by $\sqrt n$ is nonsingular by \eqref{eq:Y}--\eqref{eq:V} and the uniform bounds on the coordinate transformation.
+
+Conditional on the permutation, different cycles use disjoint paints. The support differences of a fixed point, dimer and three-cycle together include the listed basis. The absolute value of the characteristic function of their joint contribution is strictly below one on the dual torus outside zero. At zero its quadratic decay is nondegenerate. By compactness it is bounded by $\exp[-c\,\dist(t,0)^2]$. Isolating $c'n$ disjoint triples of cycles and using \eqref{eq:cycles} thus bounds the reference characteristic function by
+\begin{equation}
+       \exp[-c n\dist(t,0)^2]+C e^{-c'n}.
+       \label{eq:decay}
+\end{equation}
+The same bound with a constant multiplier applies to $\Gamma_f$ in \cref{th:pgf}, using its own origin at $(n-3)E_{11}$. Indeed, fixing the colors at the face and its three preimages leaves all cycles that avoid these sites untouched. At most six cycles are removed. The sign vanishes unless the residual table is balanced.
+
+\subsection{Why the signed insertion sees the same bulk}
+For a bounded rescaled Fourier argument we need more than decay. The sign $\eta$ in \cref{th:pgf} depends on three incoming labels and at most six paints. Explore the three paths ending at the face backwards. At each time query only clocks touching at least one currently traced site. Move the three labels to their previous sites at every encountered event. The exposed rate is bounded by $3K_*$ throughout, since the total rate of clocks moving a given site in the interpolation is its tracer exit rate. The expected number of exposed events is bounded by $3K_*x$.
+
+Here is a justification of the independence used in this construction. At each step the next time is the first backward event among a specified finite set of clocks. Conditionally on the time and identity of that event, the others in the set were silent on the exposed interval. Every other clock there has its unrestricted Poisson law, and all earlier increments are fresh by memorylessness. Inducting at successive events shows that, given the exploration, every unqueried interval still has its original independent law. Refill the queried portions with fresh copies of their clocks, including the previously silent intervals. The resulting full history has the original distribution independently of the exploration. Repaint the exposed initial colors independently as well. This is possible before conditioning on any bulk table value.
+
+The expected number of removed and inserted events is at most $6K_*x$. An event edit changes the terminal colors at at most three positions up to conjugation. A repaint affects at most two entries of the table sum. The restored table therefore differs from the residual one, after the harmless shift in total, by $O(1)$ in expected norm. It is independent of the sign. Its law differs from the reference by another coupling of $O(1)$ expected edits. It follows that the centered characteristic function of $\Gamma_f$ at $t/\sqrt n$ equals
+\begin{equation}
+         (\Delta_f/27)\exp(-t^\transp\Sigma t/2)+o(1)
+         \label{eq:bulk}
+\end{equation}
+on each bounded dual set. The centering is the reference lattice mean, with the residual origin shifted as above.
+
+\subsection{Local expansion}
+Let $y=(D-\E_0 D)/\sqrt n$ in the lattice basis and $T$ the subsequential limit of $\cov_f D-\cov_0 D$ there. Since $Q_{n,f}-P_n=\dd*\Gamma_f$, the constant and first Taylor coefficients of the signed multiplier vanish. Its second moment times $\Gamma_f$'s mass is the covariance increment, by equality of the original means. In particular, in the rescaled limit the Fourier transform of $n(Q_{n,f}-P_n)$ converges to $-\tfrac12t^\transp Tt\,e^{-t^\transp\Sigma t/2}$. Bounds \eqref{eq:decay} and $|\widehat{\dd}(t)|\le C\dist(t,0)^2$ give an integrable Gaussian majorant times a polynomial on the rescaled torus, plus an exponentially small error with integral $O(n^4e^{-c'n})$. Fourier inversion yields the local limit for $n^3P_n$ equal to the normal density. For $n^4(Q_{n,f}-P_n)$ it yields half the contraction of $T$ with the Hessian of that density. Both errors vanish uniformly on compact $y$ sets. Dividing by the positive normal density there gives
+\begin{equation}
+ n\left(\frac{Q_{n,f}(D)}{P_n(D)}-1\right)
+   =\tfrac12\{y^\transp\Sigma^{-1}T\Sigma^{-1}y-\tr(\Sigma^{-1}T)\}+o(1).
+ \label{eq:local}
+\end{equation}
+A central approximation alone leaves open the possibility of rare but highly informative tables. The next step rules them out.

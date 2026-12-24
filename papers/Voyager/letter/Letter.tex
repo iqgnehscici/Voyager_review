@@ -1,0 +1,173 @@
+\documentclass[aps,prl,reprint,amsmath,amssymb,showkeys,balancelastpage]{revtex4-2}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,graphicx,bm,xcolor}
+\definecolor{teal}{HTML}{006B70}
+\usepackage[colorlinks=true,linkcolor=teal,citecolor=teal,urlcolor=teal]{hyperref}
+\newcommand{\E}{\mathbb E}
+\newcommand{\one}{\mathbf1}
+\newcommand{\cI}{\mathcal I}
+\newcommand{\cN}{\mathcal N}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\cW}{\mathcal W}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\sect}[1]{\par\emph{#1.}\enspace}
+\newcommand{\smref}{\cite{Supplement}}
+\begin{document}
+\title{How Many Time Points Resolve Collective Exchange?}
+\author{Voyager Research Draft}
+\noaffiliation
+\date{15 December 2026}
+\begin{abstract}
+Can a particle movie distinguish collective rearrangements from successive pair swaps? We construct exchange processes with identical two-color movies. With three colors, merging sites can raise the first distinguishing order from two times to four, eight, or complete blindness. At one site on a generic weighted graph four times suffice. Yet on a triangle, even an optimal test of pooled four-time counts can lose almost all local precision. Visible changes track hidden parity flips long after a tracer has relaxed. To retain a fixed information fraction the counts must combine a growing number of readings over a growing time span. We derive both requirements in a weak-signal limit for known and unknown rates. A two-variable recursion on the uncompressed movie attains the leading sensitivity.
+\end{abstract}
+\maketitle
+
+A ring of particles has changed places between two frames. Was it a single collective event or a succession of pair swaps? In two-dimensional colloidal crystals such rearrangements help relax local stress \cite{Meer}. The endpoints allow either history. Can many repetitions distinguish the mechanisms?
+
+Multitime correlations reveal exchange rates and pathways that two-time relaxation can leave undetermined \cite{Heuer,Marcus}. If four times identify a mechanism, what could one gain by correlating forty? Information can escape a moment hierarchy \cite{Carron}. We find that this happens even with six hidden states, noiseless marks and an exact four-time rate formula. We study a stochastic exchange model \cite{Kovchegov}. Testing these clocks in a material remains open.
+
+\sect{What a coarse camera discards}
+One particle occupies each vertex of a connected, finite weighted graph. Each edge $ij$ has an independent Poisson swap clock of constant rate $w_{ij}$. To make an alternative, subtract $g_\Delta\ge0$ from each of the three swaps of triangle $\Delta$ and add $g_\Delta$ to each oriented rotation. All residual rates must remain nonnegative. The gross rotation rate is $r=2\sum_\Delta g_\Delta$.
+
+With two passive colors the entire movies have identical laws. When a triple has a minority color, it reaches the same two destinations at the same rates [Fig.~\ref{fig:cells}(a)]. This local cancellation is familiar in spin exchange \cite{Bieri}. It exhausts the ambiguity against constant, state-independent Poisson permutations if every initial binary configuration is admitted and all sites are seen. Longer or disjoint cycles could change four bits at once. Varying bit $k$ while fixing unlike bits $i,j$ forces equal orientation rates on $ijk$ by comparing flips of $i,j$ \smref.
+
+\begin{figure*}[t]
+\includegraphics[width=\textwidth]{../figures/apertures.pdf}
+\caption{\label{fig:cells}Losing particle identity and spatial resolution. (a) The illustrated swap and rotation have the same two-color endpoint. Equal rates in the matched construction extend this coincidence to all movies. (b) On the unit-rate graph with the red triangle active and color counts $(3,2,2)$, dark sites are read individually and gray sites form a single cell. The first visible order doubles twice, then the laws coincide. At one tested set of lags a mirrored eight-reading probability changes by only about $4\times10^{-16}$ \smref.}
+\end{figure*}
+
+Give the particles three colors, all present, and start in uniform equilibrium at fixed counts. The camera reports counts of each color in each cell of a partition. Write the generator on color words as $Q$ for pure swaps and $Q+rD$ for the alternative. Thus $D=\sum_\Delta(6g_\Delta/r)P_\Delta$, where $P_\Delta$ projects onto functions that change sign under transpositions within the triple. It acts only on triples of distinct colors. A third color can encode the sign of the permutation, which two colors erase.
+
+Use a reachability construction \cite{Tzeng} starting with the span of constants. At each round multiply the preceding space by all indicators of one reading and close the resulting span under $Q$. If $j$ is the first round on which $D$ acts nontrivially, the first distinguishable joint law requires exactly
+\begin{equation}
+ K_{\min}=2j .
+ \label{eq:depth}
+\end{equation}
+If the space stabilizes without a hit, even continuous observation is blind. For shorter words, telescope the two probabilities over propagators. Every insertion of $D$ has fewer than $j$ readings on one side and vanishes by reversibility. Mirror a suitable $j$-reading history across a gap $u$. For its conditional probability vector $f$, let $k$ be the first power with $DQ^kf\ne0$. The leading change in probability,
+\(
+ r u^{2k+1}\langle Q^k f,DQ^k f\rangle/(2k+1)!,
+\)
+is positive since $D\succeq0$. Real spectra allow interpolation on any frame grid with arbitrary skips \smref. Spatial merging can only raise $K_{\min}$ [Fig.~\ref{fig:cells}(b)].
+
+Merging also changes the time needed at fixed equal-prior error below $1/2$. Consider one active triangle on a calibrated graph. In reference rate units take $r\to0$ at bounded or shrinking frame interval $h$. If the vertices occupy three different cells, the duration has order $1/r+h/r^2$. A visible rotation can arise from one rare event or two accidental swaps in a frame. If two vertices share a cell and the change is still identifiable, the duration has order $r^{-2}$ even under continuous observation. One swap can now be hidden on either side of a visible jump. Randomizing its time bounds the continuous-record information per unit time \smref. A blind camera requires infinite time.
+
+\sect{One observed site}
+All laws through three prescribed readings agree at one site. The chance that any two occupants coincide is a tracer return probability. A triple coincidence needs returns on both successive gaps, whose permutation increments are independent. These probabilities fix the coincidence pattern, and equilibrium fixes its coloring.
+
+Let $F,G$ be centered indicators of two colors at the observed site, $J(a,b)=F(a)G(b)-G(a)F(b)$, and
+\[
+ C=\E[J(u,0)J(u+v,u+v+u')].
+\]
+For positive gaps, pure swaps predict
+\begin{align}
+ C_0=\tfrac p3\big[&g(v)g(v+u+u')\nonumber\\
+                &-g(v+u)g(v+u')\big].\label{eq:closure}
+\end{align}
+Here $p$ is the probability that three distinct sites carry three different colors and $g$ is the tracer return minus $1/N$ for $N$ sites. It can be read from the color covariance. The determinant follows by conditioning on the two middle frames. An alternating pair propagates under swaps by the exterior square of the one-particle propagator. The matched rotations subtract $6g_\Delta$ times the projector along each oriented unit triangle boundary from the pair decay operator. In the Hodge decomposition on pairs of sites, the change acts on circulation and annihilates gradients \cite{Jiang,Supplement}. Tracers therefore cannot sense it.
+
+On any connected support with an active triangle, four times suffice for almost all positive weights. The tracer distributions from one site then span the centered space after subtracting equilibrium. With an additional pair-rank condition the data determine $r$, though inversion can be ill-conditioned \smref. In a census of 7182 graph and camera settings through six sites, 1611 of 2677 unit-weight single-site settings were blind, 990 needed four readings, and 76 needed six. The tested unequal weights gave order four in all 2677. More locally, at port 0 the cubic coefficient of $3(C-C_0)/p$ at equal gaps is $\sum_{\{0,i,j\}}2g_{\{0,i,j\}}(w_{0i}-w_{0j})^2$. A finite grid recovers it to controlled accuracy without a rank condition \smref.
+
+\sect{A long memory in a fast movie}
+Give the three particles on a triangle distinct marks and see site 0 alone. Set reference rates $w(1\pm e)$ on its incident edges and $\eta w$ on the hidden edge. Define $t=wh$, $\rho=r/w$, with $0\le\rho\le2\min(1-|e|,\eta)$. The centered alternating pair now has one dimension. Thus for $e\ne0$
+\begin{equation}
+ C/C_0=\exp(3rv).
+ \label{eq:simple}
+\end{equation}
+At $e=0$ the denominator vanishes and all movies at this port coincide.
+
+To track what survives between frames, number the colors cyclically. Let $d=0,\pm1$ be a color increment modulo three and $\sigma=\pm1$ the parity of the hidden ordering relative to the observed color. Swaps flip $\sigma$ while rotations preserve it. For the one-particle propagator $M=\exp(-hL)$ of the weighted rate Laplacian $L$ define
+\begin{align*}
+ a&=(3M_{00}-1)/2,\quad f=(M_{01}-M_{02})/2,\\
+ y&=(M_{11}+M_{22}-2M_{12})/2,\quad b=f^2,\\
+ z&=(ay-3b)e^{3\rho t}.
+\end{align*}
+Set $p_d=(1+2a,1-a,1-a)_d/3$ and $D_d=(z+2y,z-y,z-y)_d/3$ in order $0,+1,-1$. Summing the six possible net permutations yields the predictive law and exact update for $x=f\E[\sigma\mid\mathrm{past}]$,
+\begin{equation}
+ \Pr(d\mid\mathrm{past})=p_d+d x,\qquad
+ x'=\frac{-bd+D_d x}{p_d+d x}.
+ \label{eq:filter}
+\end{equation}
+Start at $x=0$. The centered, normalized tracer returns at $h,2h,3h$ give $a,a^2+3b,a^3+6ab+3by$, determining $a,b,y$ for $b>0$.
+
+At $e=\rho=0$, the increments are independent, $a=e^{-3t}$ and $y=e^{-(1+2\eta)t}$. The tracer modes decay at rates $3w$ and $(1+2\eta)w$. Unconditional parity decays at $(4+2\eta)w$. Yet a single visible swap reveals a parity flip without revealing the sign. The response to a small error in the predicted sign transmits through a frame with multiplier
+\begin{equation}
+ c_d=D_d/p_d=y\left(\frac{a+2}{1+2a},-1,-1\right)_d .
+\end{equation}
+The loss of squared memory is
+\begin{equation}
+ 1-H=1-\E c_d^2\sim4t\delta,\qquad \delta=\eta+t .
+\end{equation}
+An unseen swap contributes at rate $\eta$ and two moves inside a frame at rate of order $t$ in units of $w$. The memory covers order $1/(t\delta)$ frames but only order $1/\delta$ visible changes. This is a conditional response near symmetry. At exact symmetry there is no signal.
+\begin{figure*}[t]
+\includegraphics[width=.96\textwidth]{../figures/hierarchy.pdf}
+\caption{\label{fig:hier}Information in pooled correlations. (a) With unrestricted span, $64/31\le\kappa<2.494$ gives bands for Eq.~\eqref{eq:gamma}. Fractions use separate full-information denominators. Upward and downward triangles bound the unknown-rate fraction from above and below at finite $\delta$, including a four-reading boundary cost in the construction. (b) At $t=\eta$ filled and open symbols bound the required order from below and above. (c) With no order limit, even half the information needs a span of 876 frame gaps at $1/64$. Both (b) and (c) use unknown rates. No parameters are fitted.}
+\end{figure*}
+
+\sect{How many times per correlation?}
+Use arbitrary functions of up to $K$ readings spanning at most $m$ gaps, with all translations allowed. Maximize squared mean slope divided by variance over their linear span and normalize by full-movie information. This fraction $f_{K,m}$ is a squared projection of the score onto low coordinate degree \cite{Projection,Kunisky}. With unknown rates project out the rate scores in both experiments. At fixed $K,m$, $f_{K,m}$ governs \emph{every} decoder of the corresponding tuple counts pooled over all valid starts without wrapping.
+
+Take the weak local limit first. At fixed $t,\eta>0$, let $e,\rho\to0$ with $n e^4\rho^2$ tending to a nonzero finite constant for $n$ increments. Then take $\delta\to0$. The leading information for $\rho$ per unit of dimensionless time $wT$ is asymptotic to
+\begin{equation}
+ \cI_{\rm eff}\sim\frac{e^4}{2\delta^2},\qquad
+ \cI_{\rm cal}\sim\frac{e^4}{8\delta^3}
+\end{equation}
+for unknown and externally calibrated reference rates respectively. To leading order a fixed local decision risk requires $wT\rho^2\cI$ of order one. With unknown rates the fraction is zero through order three. For $K\ge4$ and $m\ge3$,
+\begin{equation}
+ f_{K,m}\asymp\min\{1,(K\delta)^2,(mt\delta)^2\}.
+ \label{eq:cost}
+\end{equation}
+More precisely, let $K\delta\to x$, $mt\delta\to u$ and put $s=4\min\{x/\kappa,u\}$. With $F_j$ the cumulative distribution of a unit-rate gamma variable of shape $j$,
+\begin{equation}
+ f_{K,m}\to F_2(s),\quad
+ f_{K,m}^{\rm cal}\to F_3(s),\quad 64/31\le\kappa<2.494 .
+ \label{eq:gamma}
+\end{equation}
+Each fraction refers to its own optimum. Calibration increases the total information.
+
+Why can nonlinear processing of the table do no better? Its counts are additive on a finite chain of overlapping words. After removing exact constraints and accounting for the boundary words, a lattice local limit gives a Gaussian shift in total variation, up to reversible rounding. Its best contrast is linear \smref. The maximum lag must be fixed as $n\to\infty$. If it grows, even pair counts can reveal a growing prefix of the movie by differences of their margins.
+
+At $t=\eta=1/64$, we bound $f_{4,\infty}\le0.007627$, taking the span limit last. Any fixed-span four-time table thus costs at least 131 times the efficient exposure at matched local risk, allowing the nuisance rates to vary separately in each test. To retain half the information, the minimum order at unrestricted span lies between 30 and 39. Independently, the minimum span at unrestricted order is 876 gaps [Fig.~\ref{fig:hier}]. At $1/4096$ these become 1777--2154 and $3\,520\,681$ gaps.
+
+\sect{Origin of the two shapes}
+Linearize Eq.~\eqref{eq:filter} in $b$ and differentiate in $\rho$. The leading score sums over pairs of direction factors $d_i d_j$. Between them, replace one $c_d$ by $V_d=tay/p_d$ and sum over its positions. A change in the hidden rate can imitate the component of $V$ parallel to $c$ in the $p$ inner product. Removing it leaves a multiple of
+$
+ B=(1-a,1+a/2,1+a/2)
+$
+orthogonal to $c$. The calibration information in the parallel component is unavailable when the rate is unknown.
+
+Different endpoints and orthogonal insertion positions are mutually orthogonal under the independent increment law. For $l$ interior frames the normalized share of squared score is therefore
+\begin{equation}
+ \nu_l=l(1-H)^2 H^{l-1}.
+\end{equation}
+A span limit simply removes $l>m-2$. The surviving share at unlimited order is $1-H^{m-2}[1+(m-2)(1-H)]$. On the scale $(1-H)l$ the unrestricted weights give shape two. With known rates the parallel insertions add coherently. Their weight is proportional to $l^2H^l$ and dominates, giving shape three. Summing both contributions with the endpoint factors gives the stated information rates \smref.
+
+To count required readings, expand their colors in Fourier characters on three letters. An increment frequency word $s_i=0,\pm1$ represents the product $\prod_i\exp(2\pi\mathrm i s_i d_i/3)$. Each change in frequency costs one reading, including the two changes at the boundaries. A common initial color can be averaged out. Long intervals transmit the sign of the number of jumps, so approximating this parity by a limited number of frequency changes is the relevant problem.
+
+In the continuum limit of a rate-two signed Poisson walk, project this parity on the span of words with at most $j$ internal changes in length $R$. The squared norm defines the cumulative distribution of an auxiliary order $J_R$. Cutting a word in two costs at most one extra change on rejoining. Product-space projection then brackets $J_{R+S}$ in stochastic order between independent sums $J_R+J_S$ and $J_R+J_S+1$. Hence $\kappa=\lim_{R\to\infty}\E J_R/R$ exists. We bound it from below by tracking which frequencies are forced in an isometric expansion, and from above by concatenating admissible words with matching boundaries. Independent long blocks give concentration of the required order at $\kappa lt$, even with one orthogonal insertion \smref. Integrating the retained lengths against the two shapes gives Eq.~\eqref{eq:gamma}.
+
+\sect{A compact readout}
+Two real variables implement many orders. For a fixed even weight $|W|<1$ update simultaneously from zero,
+\begin{equation}
+ U'=d+W(d)U,\qquad Z'=B_dU+W(d)Z .
+\end{equation}
+Before updating, accumulate $dU$ and $dZ$. The stationary population contrast is
+\begin{equation}
+ -\E[dZ]+\tfrac34\big(\E[dU]\big)^2
+ =\frac{4b(z-ay+3b)}{(1-\sum_d D_d W_d)^2}.
+\end{equation}
+It vanishes for every pure swap null. The empirical square has finite-sample bias. Tuning $W$ consistently toward $c$ from three returns attains the efficient tangent with extra calibration or a second pass. A preset uses $a$ for $y$.
+
+In simulations ($e=.25$, $t=.04$, $wT=105\,606$) we compared $(\eta,\rho)=(.5,0)$ to $(.4375,.125)$. With 128 movies per class the errors (one standard error) were $.426(.023)$ for a strided four-time rule, $.133(.021)$ for the preset, $.113(.020)$ for $y=a^{2/3}$ assuming $\eta=.5$, and $.098(.019)$ for the informed likelihood. The last uses equal priors, the others a nominal 10\% false-positive threshold \smref.
+
+Estimating $\eta$ from three adjacent returns costs an asymptotic variance proportional to $t^{-3}$ at fixed exposure normalization. Calibration at gaps near $1/(3w)$ avoids this penalty while retaining fine frames for tracking. In 6656 fresh synthetic movies, the 2048 at $t=.04$ gave fewer fallbacks ($.330$ vs $.539$), smaller mean absolute error in the weight actually used ($.042$ vs $.184$) and lower classification error ($.254$ vs $.306$) with spaced returns. The preset still did better ($.230$).
+
+For weak hidden bonds, differentiate $\E[dU]$ along the weight amplitude to estimate memory directly \smref. In 5120 further trials, at $t=\eta=1/16,1/32,1/64$ mean error fell from $.358$ with spaced returns to $.140$ with direct fitting. The $\eta=.5$ control reversed this ranking ($.184$ vs $.314$).
+
+One cannot exchange the limits freely. At $e^2/\delta=1$ a separate filter limit for \emph{full} information gives only $.4318$ and $.2150$ of the weak predictions for unknown and known rates. At four other ratios, simulations at $\delta=1/1024$ agreed to within $2.4\%$, while three of twelve calibrated settings at $1/128$ missed the tolerance \smref.
+
+Coarse observation can preserve a distinctive signature while moving much of the evidence to long sequences of changes. A physical test needs independently identified exchanges in one specimen. Pooling two pure swap systems can mimic rotations \smref. A weakly coupled cage can retain parity between exchanges with its exterior \smref. Extending the order law to the bulk remains open.
+
+\paragraph*{Data availability.}Code and source tables accompany the supplemental derivations.
+\bibliographystyle{apsrev4-2}
+\bibliography{../shared/references}
+\end{document}

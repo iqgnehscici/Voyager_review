@@ -1,0 +1,80 @@
+\section{What if an address sometimes reports by mistake?}\label{s:dark}
+This is a separate extension motivated by the zero-background assumption in the first review. A false report occurs \emph{before} coding. It is different from flipping an already recorded bit. Each monitored address independently issues a spurious hit with probability $\gamma$, even when its owner is absent. The detector takes the logical OR of that hit and the genuine independent report. Thus its hit probability at address $j$ is $\gamma+(1-\gamma)\alpha I_j$. Assume all rates and $\gamma$ known. All preparations here are pair-pinned as in Sec.~\ref{s:exchange}. We use the equal exterior couplings of Sec.~\ref{s:module}.
+
+\begin{theorem}[The cost of a nonzero background]\label{th:dark}
+Fix the graph, cadence and a constant $\gamma_0<1$. Uniformly over $0<\alpha\le1$ and $0\le\gamma\le\gamma_0$, put
+\[
+ \zeta=\frac{\alpha^2}{\alpha+\gamma}.
+\]
+For a fixed target equal-prior risk in $(0,1/2)$ and nonadaptive films with $\tau\ge0$ setup frames per film, the optimal cost in frame units has order
+\begin{equation}
+ \min\{(1+\tau)\zeta^{-2},\ \tau+\zeta^{-4}\}.
+ \label{eq:dark}
+\end{equation}
+The lower bound allows the complete lists of reporting addresses. The upper bound uses only counts. For $r$ nonempty films with $m$ total frames the relative entropy in either direction is at most $C(r\zeta^2+m\zeta^4)$.
+\end{theorem}
+
+\begin{proof}
+If $\alpha>1/2$, every prediction before a read is bounded below entrywise by $p_*>0$ under both mechanisms. The emission kernel at each site is common, so every predictive likelihood ratio on its support is at most $1/p_*$. The relative entropy per frame is then at most $\log(1/p_*)=O(\zeta^4)$ since $\zeta\ge 1/[4(1+\gamma_0)]$. Henceforth let $0<\alpha\le1/2$. When $\gamma\le\alpha$, the noisy output is a garbling of complete addressed reports with $\gamma=0$. Lower site products agree to the required degrees also for the addressed detector. Apply Lemma~\ref{lem:slot} and $\zeta\ge\alpha/2$.
+
+\block{A uniform bound for larger backgrounds}
+Suppose $\gamma\ge\alpha>0$. First give the observer the identities at every reporting address. Divide the probability for each set $V$ of reports by its mass under independent background alone,
+$b_V=\gamma^{|V|}(1-\gamma)^{M-|V|}$. Replace the remaining factor by the polynomial
+\[
+ B_V(x,y)=\prod_{j\notin V}(1-xI_j)\prod_{j\in V}(1+yI_j),
+ \qquad x=\alpha,\quad y=\alpha(1-\gamma)/\gamma .
+\]
+On the rectangle $0\le x\le1/2,\ 0\le y\le1$ these weights are bounded above and below by constants depending only on $M$. For taking derivatives, the artificial weights need not define an emission law away from the physical curve. A filter step just reweights and renormalizes. The contraction and derivative argument for \eqref{eq:forget} therefore applies to all mixed derivatives up to order four with constants uniform on this rectangle. Start each suffix from the unconditioned prediction at its first time, independent of both formal variables.
+
+Consider an increment $f$ of the difference of the normalized next-mark probabilities in the suffix telescoping sum in Sec.~\ref{s:memory}. For the stationary part put $J=4$, $D=\rho_0^\ell$ where $\ell$ is the suffix length. For the difference between the prepared and stationary parts put $J=2$, $D=\rho_0^t$, with $t$ the frame number. Each partial derivative through order $J$ is bounded by $CD$. Write $K$ for the number of reports in the suffix, $h=|V|$ for the next set, and $H=K+h$.
+Two cancellations apply to $f$.
+\begin{enumerate}
+\item All derivatives at $(0,0)$ of total order below $J$ vanish. For each conditional ratio this follows by expanding numerator and denominator. A coefficient of total degree $j$ involves at most $j$ single-address indicators. The respective joint moments agree between the two laws, and the denominator at the origin is one.
+\item As a function of $x$ at \emph{any} fixed $y$ in this rectangle, its derivatives at zero of order below $d=(J-H)_+$ vanish. In the numerator, at most $H$ home indicators can come from the factors containing $y$, no matter how these factors are chosen. Adding fewer than $d$ others gives a degree below $J$. The denominator has the same property and is bounded away from zero at $x=0$. This argument uses the unnormalized products first, before forming the conditional ratio. Shorter suffixes only reduce $H$.
+\end{enumerate}
+Use Taylor's formula $d$ times in $x$ and bound $\partial_x^d f$ by a Taylor expansion from the origin in both variables, using the first cancellation. This gives
+\[
+ |f|\le CD x^d(x+y)^{J-d}\le C'D\alpha^J\gamma^{-\min(J,H)} .
+\]
+In either law $K$ is dominated by $\Bin(M\ell,2\gamma)$ when $2\gamma\le1$, and in all cases $\Prb(K\ge j)\le C_j(1+\ell)^j\gamma^j$ for $j\le J$. Multiplying by $b_V$ for the chi-square weight and splitting at $K=(J-h)_+$ yields
+\begin{equation}
+ b_V\E f^2 \le C(1+\ell)^J D^2\alpha^{2J}\gamma^{-J}.
+\end{equation}
+Indeed $h+j-2\min(J,h+j)\ge-J$. The reference conditional probability is bounded below by $c b_V$. Sum the square roots over suffixes by Minkowski's inequality, absorbing a polynomial in $t$ into a slightly slower exponential for the prepared correction. Sum over the finite alphabet. Since $\alpha^2/\gamma\le2\zeta$, the conditional relative entropy averaged under the true law is bounded by $C(\zeta^4+\rho^t\zeta^2)$ for some $\rho<1$. Chain summation gives the asserted bound. The cost lower bound follows as for \eqref{eq:power}.
+
+\block{Count measurements that attain this order}
+Let $C_t$ count all reported addresses at a frame and let $U_t=\binom{C_t}{2}$. For one prepared frame the difference of means of $U_1$ is $(1-\gamma)^2\alpha^2\delta_1$ by \eqref{eq:base}. In stationarity the analogous difference for $U_t U_{t+1}$ is $(1-\gamma)^4\alpha^4 p\delta_1$. Expand the hit probabilities and cancel every term of lower site degree. Here $\delta_1>0$ is fixed, and $\gamma\le\gamma_0$. The respective second moments are $O((\alpha+\gamma)^2)$ and $O((\alpha+\gamma)^4)$ since at least two or four reports are needed and $M$ is fixed.
+
+Independent preparations and Chebyshev's inequality give the first cost. For the second cost, take one long prepared film, discarding a fixed number of initial frames sufficient to be within a small fraction of the target error of stationarity in total variation. For disjoint two-frame windows separated by $k$ transitions, their covariance is bounded by $C(\alpha+\gamma)^8\rho^k$. Indeed, conditional on the hidden chain the readouts in disjoint windows are independent. Each conditional window mean is bounded by $C(\alpha+\gamma)^4$, and the finite chain mixes geometrically. The sample mean over $l$ disjoint windows therefore has variance at most $C(\alpha+\gamma)^4/l$. A midpoint test reaches the target after $O(\zeta^{-4})$ frames. The burn-in cost is absorbed. This proves both upper bounds.
+\end{proof}
+
+For $\gamma=c\alpha^k$ with $0<c<1$ fixed and $0\le k\le1$ the two exposure powers become $2(2-k)$ and $4(2-k)$. At fixed positive background this gives four and eight. The crossover price of a fresh start grows like $\zeta^{-2}$. This comparison concerns a specified testing error. It says nothing about the ability to simulate every other decision.
+
+\subsection{A common unknown dark probability}
+There is a distinction between knowing the background precisely and knowing how many samples to budget. Suppose $\alpha$ and both candidate exchange laws (hence the tracer law) are known, the background is constant and common to all addresses and times, and only $0\le\gamma\le\bar\gamma\le\gamma_0$ is specified. The minimax order \eqref{eq:dark} holds with $\bar\gamma$ in place of $\gamma$. The lower bound uses the endpoint $\bar\gamma$. To see the upper bound, set $u=\alpha+\bar\gamma$. Consider either of the two designs with $l$ measurements of the relevant moment of degree $J$, where $l\ge A u^J/\alpha^{2J}$ and $A$ is a large constant. Measure the mean fraction reporting on the first frame of each window, using the same data. Its expectation is $\gamma+(1-\gamma)\alpha h_{\rm home}$ with $h_{\rm home}$ the known mean fraction home under the appropriate preparation or stationary distribution. This number is common to the two mechanisms by tracer agreement. Moreover $h_{\rm home}<1$ by positivity, so inversion and clipping to $[0,\bar\gamma]$ estimate $\gamma$ with mean squared error $O(u/l)$, by the same covariance argument. For the long movie analyze the stationary version first, transferring the final decision after burn-in.
+
+Both candidate moment means have derivatives in $\gamma$ bounded by $C u^{J-1}$, by their finite expansions into products of $J$ hit probabilities. Their midpoint evaluated at the clipped estimate therefore has mean squared error $O(u^{2J-1}/l)=O(\alpha^{2J}/A)$ since $u\le2$. The empirical moment itself has the same bound. A union bound and Chebyshev's inequality suffice for the plug-in decision even though the two errors are dependent. This proof does not cover a time-dependent or site-specific dark level, nor does it justify an exact simulation rule with unknown parameters.
+
+\subsection{A vanishing background can change exact simulation}
+Suppose $\gamma/\alpha\to c$ with $0\le c<\infty$. Under the same assumptions as Theorem~\ref{th:triangle}, the sparse-record limit holds with each $I_j$ replaced by $I_j+c$ in the leading reporting products, leaving the preparation $X$ unchanged. To verify this, first hold $d=\gamma/\alpha$ fixed in a bounded interval. A positive-hit probability is now $\alpha(d+(1-d\alpha)I_j)$. Every coefficient of total degree $j$ uses at most $j$ indicators. The normalized emissions, their finitely many derivatives and the all-home lower bound in Secs.~\ref{s:memory}--\ref{s:proof} are uniform in $d$. The binomial domination uses success probability at most $(1+d)\alpha$ and the same series truncation works with this enlarged constant. For the triangular array $d\to c$, use convergence on each finite set of spans and the uniform geometric difference tails of \eqref{eq:sum}. This step allows the individual rates of common marks to change without summing their absolute changes over an infinite alphabet.
+
+For $c>0$ each informative two-hit symbol in \eqref{eq:decomp} acquires a strictly positive extra residual. For simultaneous hits the added terms are constant and linear in home indicators. For split hits replace $Z$ by $Z+cM$, giving a constant and two common single-particle terms. The coefficients $c_m$ and increments in \eqref{eq:base} are unchanged. All terminal $W_j$ have a strictly positive residual, even for a code reserved for pair $01$. Both maximum ratios above one are attained. Their numerators minus denominators go to zero as any gap diverges, while every used denominator has a uniform positive lower bound at fixed $c$. Each informative stationary ratio is strictly below its corresponding prepared ratio by \eqref{eq:base}. The price of exact simulation of the prepared experiment from the stationary one is therefore infinite by the strict maximum-ratio argument of Sec.~\ref{s:module}. The opposite sharp coefficient remains $ph$. For $c=0$ the original prices apply. At fixed exposure the experiments themselves are continuous in Le Cam distance as $c\downarrow0$, by the same finite-span truncation. For any $\eta>0$ and fixed prepared exposure $a$, an exposure $a/(p\eta)$ of the stationary channel therefore still simulates the prepared channel up to an error tending to zero as $c\downarrow0$. Ordinary bounded risks are continuous. This comparison assumes perfect pinning, a fixed graph and code, and known statistical laws including the background.
+\subsection{An exact check with spurious reports}\label{sec:darkshort}
+We locked the following test after the first review, separately from the original simulations. Use $N=4$, unit face swaps, three exterior weights $1/2$, diversion zero or one, and fresh unlogged rate-one exponential gaps. Monitor $013$. Invert $I+A_i$ on all 24 permutations by rational arithmetic. Propagate the uniform pair-pinned distribution for one step, or use the stationary joint law on two adjacent frames. Sum the contributions of all $8$ or $64$ possible addressed observations and push them forward to counts. Independently expand all multilinear latent home moments, checking that the lower degrees cancel. Here $\delta_1=(1/2-1/8)/6=1/16$ and $p=1/12$. All factorial-moment identities in the proof held exactly.
+
+For each record and $\alpha=2^{-d}$, $d=2,4,\ldots,32$, compute $\sum_y(P_1(y)-P_0(y))^2/P_0(y)$ with rational probabilities. These short-window divergences have order $\zeta^J$ with $J=2,4$ respectively. The upper bound follows from the one-step argument using only the stationary part for stationary starts, and comparison of all finite-string probabilities under the two laws by the latent likelihood ratio. The reverse bound follows by Cauchy--Schwarz using the two moments. The final two scales were prescribed for the local log ratio. The 24 absolute discrepancies were all below $.02$, the maximum being $5.51\times 10^{-5}$ rounded upward. Pooling never increased divergence.
+
+\begin{center}\small
+\begin{tabular}{lrrr}
+\toprule
+Background & Predicted slopes & Prepared & Stationary\\\midrule
+$0$ & $2,4$ & .006239 & .00016591\\
+$\alpha^2$ & $2,4$ & .006239 & .00016591\\
+$\alpha$ & $2,4$ & .002606 & .00001818\\
+$\sqrt\alpha$ & $3,6$ & .001302 & .000003014\\
+$1/64$ & $4,8$ & .001262 & .000002830\\
+$1/4$ & $4,8$ & .0007324 & .0000009537\\
+\bottomrule
+\end{tabular}
+\end{center}
+The last two columns are the pooled divergences divided by $\zeta^J$ at $d=32$, so they measure coefficients and are not slopes. In particular even this small example has a large price ratio between the two types of evidence. These calculations test the powers for short records and the normalization of an exactly solvable model. They do not test the plug-in estimator, prove the long-film converse or establish the background process of a physical camera. See \path{protocol/DARK.md}, \path{code/dark_movie.py}, and the \texttt{dark\_coeff}, \texttt{dark\_profile}, \texttt{dark\_test} tables.

@@ -1,0 +1,39 @@
+\pstart
+\section{Any bounded positive range of later exposures}\label{sec:late}
+
+We complete the theorem without extending the small-$x$ logarithm past its guaranteed convergence radius. Let $S=(F,r)$ denote the four lattice coordinates and $Z=(S-\E S)/\sqrt n$. Here $0<x_0\le x\le H_*<\infty$. All constants in this section can depend on the two endpoints.
+
+\subsection{Fourier and cumulant control}
+
+The separated patches from Section~\ref{sec:smooth} now have uniformly positive probabilities for zero, two clean unit translations and defect translations projecting to both coordinate vectors. They can be chosen using upward triangles only for $0\le u\le1$. The resulting displacements form an integer basis, since the defect translations differ from the defect basis by integer clean shifts. Therefore $\Sigma=\Cov(S)/n$ is uniformly positive definite by conditional variance. The characteristic function satisfies on $[-\pi,\pi]^4$
+\begin{equation}
+ |\varphi_S(t)|\le e^{-cn\|t\|^2}+C e^{-cn}.\label{eq:late}
+\end{equation}
+Indeed each independent Bernoulli factor has modulus at most $\exp[-c\sin^2(t\cdot b/2)]$ for displacement $b$. The sum of these squares dominates $\|t\|^2$ on the frequency cube, by the basis property and compactness. Average over the successful patch event and its complement. The laws at negative $u$ are identical to those at $|u|$.
+
+Each coordinate is a sum of bounded scores depending on a site's initial class and final color. Revealing the Poisson events in time order gives the martingale of the conditional expectation of any such sum. A jump changes at most three terms under a coupling with the same future permutations. Hence jumps are uniformly bounded and predictable variance is at most a constant times $n$, by the total clock intensity. In particular $\Sigma$ is bounded. For a centered martingale terminal value $X$ with jump bound $J_0$, the compensator of $e^{sX}$ is bounded using $e^{sr}-1-sr\le e^{|s|J_0}s^2r^2/2$ on each jump $r$. Integrating gives $\E e^{sX}\le e^{Cns^2}$ for $|s|\le1/J_0$. Thus the tail $\Prob(\|Z\|\ge C'\sqrt{\log n})$ can be made $O(n^{-10})$ by choosing $C'$ large.
+
+Joint cumulants of any fixed order $j$ of $S$ are $O_j(n)$ uniformly. To see this, trace the final color at one site backwards through the event list. It takes a Poisson number of steps of mean at most $2H_*$. Coupling to the calculation retaining only clocks inside a radius-$R$ ball fails with probability at most $\Prob(\Pois(2H_*)\ge R-2)$. Bounded scores therefore have a local approximation with a factorially decaying error. For $j$ fixed sites of diameter $d$, removing the longest edge of their minimal spanning tree splits them into two sets separated by at least $d/(j-1)$. This uses pairwise graph distances as tree edge weights. Truncation at $\lfloor d/(4j)\rfloor$ gives independent groups for $d$ sufficiently large. Their joint cumulant is zero. Expand the original cumulant in moments to bound the discrepancy by a constant times the truncation probability. Per root the number of tuples of diameter at most $d$ is $O_j((1+d)^{2j-2})$, summable against this bound. Repeated sites require no change.
+
+\subsection{Conversion to lattice distances}
+
+For a uniform remainder, truncate all site scores to radius $C\log n$ at once. The total mismatch probability is smaller than any inverse power of $n$ and the scores are bounded. The truncation changes any fixed-order moment by the same negligible order. The truncated variables have a dependency graph of degree $O(\log^2 n)$ by disjoint clock independence. Apply the partition and tree argument of Section~\ref{sec:sparse} to their joint cumulants, summing over site tuples with repetitions. The resulting order-$j$ directional cumulants are bounded by $n j!(C\log^2 n)^j$ on unit directions. Consequently the Taylor series of the log characteristic function converges on the central ball $\|t\|\le C_1\sqrt{\log n}/\sqrt n$ and its tail past degree four there is $O(n^{-3/2}\log^C n)$. Only the remainder uses this rough logarithmic loss.
+
+Use inversion on the central ball, with original fixed-order cumulants restored, and \eqref{eq:late} elsewhere. Choose $C_1$ to make the discarded contribution smaller than $n^{-12}$ in absolute value. Writing $y=(k-\E S)/\sqrt n$, one obtains
+\begin{equation}
+ P_u(k)= n^{-2}\left\{g_\Sigma(y)\left(1+\frac{P_{3,u}(y)}{\sqrt n}
+  +\frac{P_{4,6,u}(y)}{n}\right)+O(n^{-3/2}\log^C n)\right\}.
+\end{equation}
+Here $g_\Sigma$ is the centered Gaussian density. Explicitly, set $T_j=\kappa_j(S)/n$ and $L_j=T_j:(-\nabla)^{\otimes j}/j!$ with full tensor contraction. The two polynomials times $g_\Sigma$ are $L_3 g_\Sigma$ and $(L_4+L_3^2/2)g_\Sigma$. This follows by exponentiating the cumulant expansion through order $1/n$ and Fourier-inverting the Gaussian times each monomial. All displayed polynomial coefficients are bounded uniformly. The original centering and covariance are common to both models.
+
+On the spatial box $\|y\|\le C'\sqrt{\log n}$ the polynomials give uniformly small corrections, so the approximants there are positive. The total absolute remainder on the box is $o(1/n)$ because there are $O(n^2\log^2 n)$ sites. Its squared-root distance is at most its total absolute mass. Outside the box both laws have negligible mass by the martingale bound. Squaring the leading difference of the two square roots now gives
+\begin{equation}
+ H^2(P_0,P_u)=
+ \frac{1}{48n}\left\|
+ (\Sigma^{-1/2})^{\otimes3}\frac{\Delta\kappa_3(S)}{n}\right\|_F^2+o(1/n).
+\end{equation}
+Indeed the factor $1/8$ from Hellinger expansion is multiplied by $1/3!$ by orthogonality of third Gaussian derivatives, obtained by differentiating the generating function $e^{s\cdot y-\|s\|^2/2}$. The Gaussian-polynomial Riemann sums converge uniformly under bounded coefficients and bounded, uniformly invertible covariances. The result gives the asserted upper bound even at a possible zero of the cubic response.
+
+\lead{Optimization}
+For $z=\sqrt n x$ outside a compact positive interval, the small-exposure comparison bounds $\sqrt n H^2$ by $C\min(z,1/z)$, and on any bounded later interval the last estimate gives $O(1/\sqrt n)$. The upper comparison is uniform in $u$ by its path proof. Thus no sequence going to zero or infinity in $z$ beats a positive limiting coefficient. This also proves the optimization statement for the risk, by subsequences and the bound on product Hellinger distance. If a future common bounded exposure is chosen conditionally on previous results of independent launches, its conditional affinity at any given past record is at least $1-C/\sqrt n$. Iteration makes the whole affinity at least $(1-C/\sqrt n)^B$. The conclusion for $B=o(\sqrt n)$ follows, allowing random choices by including their identical random seeds. This proves Theorem~\ref{th:clock}. \hfill$\square$
+

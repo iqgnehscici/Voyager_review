@@ -1,0 +1,89 @@
+\section{A solvable detector and its latency cutoff}\label{sec:trimer}
+We now give the camera a known reference, one occupant of each of three colors and three sites. Set all three reference swap rates to one. Under $z\in\{0,r\}$ each swap has rate $1-z/2$, each rotation $z/2$. The prior is uniform. Even with this information, an arbitrary preprogrammed schedule has limited power. The purpose of this example is to compare \emph{attainable finite errors} at the same deadline, frame clock and switch limit. Its constants do not apply to the entire unknown-graph class.
+
+\subsection{A finite lower bound with all frames retained}
+On a run of deterministic length $\tau$ the information in the oracle of \cref{eq:bit} is
+\begin{align}
+ I_z(\tau)&=\E\frac{B_z^2}{1-B_z^2}
+          \left(\tau-\frac{M_\tau}{1-z}\right)^2 \nonumber\\
+ &\le \frac{2\tau+(1+z)^2\tau^2}{(1-z)^2(e^{(4-2z)\tau}-1)}
+ \le C_r=\frac{2}{(1-r)^2(4-2r)},\qquad 0\le z\le r\le1/4 .
+\end{align}
+The quotient record has zero score, $M_\tau$ is Poisson with mean $2\tau$, and the bound follows by keeping the first two terms of $e^x-1$ and using $(1+r)^2\le4-2r$. A zero length adds no information. With densities taken relative to the common quotient law and counting measure on the bit, the derivative of the square root of the density has squared norm $I_z/4$. The triangle inequality along this curve gives conditional affinity at least $1-C_r r^2/8$. Integrate the last run first and continue backwards, conditioning on a common history and seed. For every preprogrammed camera with at most $K$ changes the affinity is at least $(1-C_r r^2/8)^{K+1}$. Cauchy--Schwarz on the difference of the densities now gives
+\begin{equation}
+ P_{\rm pre}\ \ge\ \tfrac12\left[1-\sqrt{1-(1-C_r r^2/8)^{2(K+1)}}\right].
+ \label{eq:pre}
+\end{equation}
+This includes all choices of spatial masks, arbitrary time allocation, and any processing of every frame. The bound even allows unlimited calendar time at fixed $K$.
+
+\subsection{Disjoint searches}
+Call sites 0 and 1 the outer and inner spots. Read the outer spot at 0, the inner at $h$, then the inner at intervals $h$ until its first different color in bin $j\in\{1,\ldots,J_0\}$. After a change read the outer spot at delay $\ell$ and record $(j,Y)$, with $Y\in\{0,1\}$ from \cref{eq:two}. On timeout record a single symbol $*$. Pad the window to $(1+J_0)h+\ell$ and start again with its last frame. The statistic ignores names of the three marks. Its law is identical conditional on every starting order, so disjoint windows give independent outcomes even when the common frame is reused. They cost at most two changes each.
+
+At step $t$ put $a_t=e^{-3t}$ and $Z_t=e^{-(6-3z)t}$. The probabilities of the identity, each transposition, and each rotation are respectively
+\[
+ \frac{1+Z_t+4a_t}{6},\qquad\frac{1-Z_t}{6},\qquad\frac{1+Z_t-2a_t}{6}.
+\]
+Conjugate permutations have the same probability. The expectation of the sign is $Z_t$ by the parity of the Poisson number of swaps. One site retains its initial mark with probability $(1+2a_t)/3$. These two facts and normalization solve the three equations. Define
+\[
+ q=\frac{2(1-a_h)}3,\quad
+ \beta_z=\frac{2a_h+Z_h}{1+2a_h},\quad
+ c_z=\frac{a_h-Z_h}{1-a_h},\qquad \pi(t)=\frac{2+a_t}{6}.
+\]
+The trigger mass $p_j=q(1-q)^{j-1}$ and timeout mass $(1-q)^{J_0}$ are independent of $z$. The conditional success probability is
+\begin{equation}
+ f_z(j)=\pi(h)+\pi(\ell)-2\pi(h)\pi(\ell)
+     -\tfrac12 a_h a_\ell\, c_z\beta_z^{j-1} .
+ \label{eq:hit}
+\end{equation}
+To see this, fix the two different colors of the inner readings. The remaining third color must appear at exactly one of the two outer readings for $Y=1$. At the first and last inner readings, its indicators at the outer site have mean $1/2$ by symmetry of the unobserved pair. Each unchanged inner step preserves the hidden order with signed bias $\beta_z$ (identity versus the swap of the other two). At the changed step, conditional on the observed destination, the swap versus cycle has bias $c_z$. These are ratios of the probabilities above. Thus the two indicators have covariance $c_z\beta_z^{j-1}/4$. At the outer times the conditional indicator means take the form $(1-a_t)/3+a_t I$ with $I$ the corresponding indicator at the inner time. The two outer gaps are conditionally independent by the Markov property, using reversibility on the left. This gives \cref{eq:hit}. A uniform starting order can be used throughout this calculation by invariance of the final statistic.
+
+\input{08_five}
+
+\subsection{The coefficient of the logarithm}
+Write $F$ for one minus affinity per search, so
+\[
+ F=\tfrac12\sum_{j=1}^{J_0}p_j
+ \left[(\sqrt{f_r(j)}-\sqrt{f_0(j)})^2+
+ (\sqrt{1-f_r(j)}-\sqrt{1-f_0(j)})^2\right].
+\]
+For $h=r\to0$, $J_0h=1/4$ and $\ell\to0$,
+\begin{equation}
+ F/r^2=\tfrac1{16}\log\frac1{h+\ell+r}+O(1).\label{eq:coef}
+\end{equation}
+Here is a uniform small-time argument. Put $x=(j-1)h$ and $\delta=h+\ell+r$. In a fixed small neighborhood of zero the removable factors in $c_z,\beta_z$ give
+\[
+ c_z=1-z+O(h),\quad
+ \log\beta_z=-(2-z)h+O(h^2),\quad p_j=2h[1+O(x+h)].
+\]
+The first two expansions have the same remainder orders after one $z$ derivative. In particular
+\[
+ f_0(j)=x+3h+3\ell/2+O((x+h+\ell)^2),\qquad
+ \partial_z f_z(j)=1/2+O(x+h+\ell+z).
+\]
+Use $(\sqrt u-\sqrt v)^2=(u-v)^2/(\sqrt u+\sqrt v)^2$. The first term per bin divided by $r^2$ is bounded by $Ch/(x+\delta)$ throughout this neighborhood. For $x\ge\delta$ it is
+$h[1+O(x+\delta/x)]/(16x)$. The complementary outcome contributes $O(h)$ per bin. Bins $x<\delta$ and bins outside the neighborhood contribute $O(1)$ in all. Summing the intermediate bins proves \cref{eq:coef}.
+
+At fixed $\ell>0$ the limiting conditional success probability at zero rate is $(1-v_x)/2$, with derivative $(1-x)v_x/2$, where $v_x=e^{-3\ell-2x}$. Both outcome probabilities are bounded below on the search interval, so the limit by Riemann summation is
+\[
+ \lim_{h=r\to0}F/r^2=\int_0^{1/4}
+ \frac{2e^{-2x}v_x^2(1-x)^2}{8(1-v_x^2)}\,\dt x.
+\]
+In the four designs in \ttt{protocol/DELAY.md}, the secants of $F/r^2$ against $\log(1/h)$ from $h=2^{-14}$ to $2^{-18}$ were $0.062347$, $0.028788$, $0.000121$ and $0.0000074$. The delays were respectively $h$, $h2^{\lfloor j'/2\rfloor}$ for $h=2^{-j'}$, $1/64$ and $1/8$. All met the recorded tolerances around $1/16,1/32,0,0$. For these secants both exponents $j'$ are even. At $r=1/64$, $h=1/4096$ the value of $F/r^2$ fell from $0.19182$ to $0.00711$ on increasing the delay from one to 1024 frames. This calculation describes the reduction of the gain in a specified detector. It does not set a sharp finite latency for every policy.
+
+\subsection{An independent-search certificate}
+For search symbol $x$ of probabilities $P_x,Q_x$ let $L_x=\log(Q_x/P_x)$, $a_x=\sqrt{P_x Q_x}$, $A=\sum a_x=1-F$ and $U(t)=\sum a_x e^{it L_x}$. Below write $m'=M_{\rm win}$. Integrating $\exp(-|\sum L_x|/2)$ under the product of the square-root weights gives the exact error of the optimal decision using these symbols,
+\[
+ P_{\rm dis}=\tfrac12\int_{\R}\frac{\Re[U(t)^{m'}]}{2\pi(1/4+t^2)}\,\dt t.
+\]
+The Fourier integral follows by integrating $e^{-|x|/2}$ on each half-line and inverting. For $|t|\le R$ keep only cross terms with the timeout, $L_*=0$, and $|L_x|\le1/R$ in $A^2-|U(t)|^2$. Since $1-\cos y\ge11y^2/24$ on this range,
+\[
+ |U(t)|^{m'}\le A^{m'}e^{-B t^2},\qquad
+ B=\frac{11m'a_*^{\rm out}}{24 A^2}\sum_{|L_x|\le 1/R}a_x L_x^2 ,
+ \qquad a_*^{\rm out}=(1-q)^{J_0}.
+\]
+The Gaussian integral against the displayed Cauchy density is $e^{B/4}\operatorname{erfc}(\sqrt B/2)$, by writing the reciprocal denominator as an exponential integral. The mass outside is at most $1/(\pi R)$. We used the minimum of $A^{m'}/2$ and
+\[
+ \tfrac12 A^{m'}[e^{B/4}\operatorname{erfc}(\sqrt B/2)+1/(\pi R)],
+ \qquad R=2,4,\ldots,128\ \text{in powers of two}.
+\]
+Every choice is an upper bound. With $\ell=h=r=2^{-12}$, $J_0h=1/4$, $m'=4/r^2=67\,108\,864$, $K=2m'$, the resulting upper error is $<0.088988$ while \cref{eq:pre} gives $>0.102399$. Of 24 comparisons using outward rounding, 11 were strict. The large switch cost motivates the next protocol.

@@ -1,0 +1,67 @@
+\section{What changes in a matched exchange experiment?}\label{sec:setup}
+
+A graph has $N\ge3$ occupied sites $V$. The permutation of the occupants changes at independent Poisson times. A passive mark is carried by a particle without affecting the clocks. The experiment starts with a uniform permutation of the occupants, hence a uniform word of colors conditional on their totals. Three colors have known positive totals $n_0,n_1,n_2$. The reference exchanges the occupants of each unordered pair $ij$ at rate $w_{ij}=w_{ji}$. Its graph of positive rates is connected. No embedding, growth condition or spectral dimension is assumed.
+
+\begin{center}\small
+\begin{tabularx}{\linewidth}{@{}lX@{}}\toprule
+Symbol&Meaning\\\midrule
+$\gen,\gen_r$&Continuous-time generators on configurations, nonpositive in equilibrium.\\
+$L,M(t),d$&Positive rate Laplacian, $M(t)=e^{-tL}$, maximum weighted degree $d$.\\
+$f,r_f,r$&Unordered active triple, rate of both orientations combined, $r=\sum_f r_f$.\\
+$p,c_F$&Probability three specified sites have distinct colors, variance factor for color 0.\\
+$A_2,H_2,J$&Positive pair decay operators and their difference $J=A_2-H_2$.\\
+$\mask,m$&Library of allowed regions, number of distinct settings in it. The complement supplies equivalent data.\\
+$h,\ell,T$&Frame spacing, feedback latency (a grid multiple or infinity), fixed deadline.\\
+$D,K$&Inverse allowed average switch rate, $K=\lfloor T/D\rfloor$ changes.\\
+$G$&Logarithmic factor in the duration comparison.\\
+$s,j,J_0$&Interrogation step, first changed bin, comparison cap in a search.\\
+$Y,Y_j$&Squared area for a quartet, and squared area on a first change in bin $j$, zero otherwise.\\
+$\HH_b$&Harmonic number $\sum_{j=1}^b 1/j$.\\
+$M_{\rm win}$&Number of repeated windows in the finite triangle example.\\\bottomrule
+\end{tabularx}
+\end{center}
+
+\subsection{The generators}
+Write $(\pi x)_i=x_{\pi^{-1}i}$ for the action on the occupied sites and $P_\pi F(x)=F(\pi x)$. Pool rates of identical permutations and omit idle clocks. With $e_i$ a site coordinate vector, put
+\begin{equation}
+ \gen=\sum_{i<j}w_{ij}(P_{ij}-\Id),\qquad
+ L=\sum_{i<j}w_{ij}(e_i-e_j)(e_i-e_j)^\top,\qquad
+ d=\max_i L_{ii}.
+\end{equation}
+Each eligible triple $f=\{i,j,k\}$ is a triangle of the positive support. Add both orientations of its three-cycle at $r_f/2$ each, reducing every edge rate to
+\begin{equation}
+ w'_{ij}=w_{ij}-\tfrac12\sum_{f\supset ij}r_f\ge0 .
+ \label{eq:match}
+\end{equation}
+The resulting generator is
+\begin{equation}
+ \gen_r=\gen+\sum_f r_f D_f,\qquad
+ D_f=\tfrac12(\Id-P_{ij}-P_{jk}-P_{ik}+P_{ijk}+P_{ikj})
+       =3\Pi_{{\rm alt},f}\succeq0 .\label{eq:sign}
+\end{equation}
+Here and below the inner product on a finite configuration space uses the uniform probability. The signed average over the six permutations of the triple is a self-adjoint idempotent by the group law. Its range changes sign under every transposition. This cancellation is elementary and related identities occur in spin exchange \cite{Bieri}. Both generators are self-adjoint. For functions of just a single tracer their difference is zero. Thus each particle has the same full Markov law in the two processes.
+
+\subsection{Why this alternative is natural}
+The matched family has the following maximality property among independent, configuration-independent permutation clocks \cite{Kovchegov}. In this paragraph all sites can be watched. A binary preparation with full support means that every initial two-color assignment has positive probability and its value is recorded.
+
+\begin{proposition}[Binary observation]\label{prop:binary}
+Within this class, \cref{eq:match} and the corresponding balanced rotations give exactly the alternatives with identical full binary path law from a full-support preparation. The same classification holds on connected support for equality from a single specified binary word containing at least two occupants of each color.
+\end{proposition}
+\begin{proof}
+A mixed triple has one minority mark. The two destinations of that mark have the same total rates after \cref{eq:match}, so the binary generator is unchanged. This gives sufficiency, also for arbitrary starting laws.
+
+Conversely the short-time transition derivatives must agree at every available word. On connected support the transpositions reach every word in a fixed sector with positive probability at every positive time. Two nontrivial disjoint cycles in a clock would allow a distinct red site and its blue successor on each. A cycle of length at least four would allow four consecutive sites marked alternately. Either choice forces at least four altered colors (in the alternating case at least three, hence at least four by conservation). These assignments are feasible with two marks of each color. A reference swap cannot have this effect, so positivity excludes every such clock. Only pair swaps of residual rates $s_{ij}$ and individual rotations of possibly unbalanced rates $c_{ijk}$ remain.
+
+For red $i$ and blue $j$, the rate of a color swap at this pair is
+\[
+ s_{ij}+\sum_{k\ne i,j}c_{ijk}
+ +\sum_{k\ne i,j:\,x_k={\rm red}}(c_{ikj}-c_{ijk})=w_{ij}.
+\]
+Here $c_{ijk}$ moves $i$ to $j$ to $k$ to $i$. Full support allows each mark to vary. With $a$ red particles fixed in $[2,N-2]$, equality of sums over all subsets of $a-1$ indices forces $d(i,j,k)=c_{ikj}-c_{ijk}$ constant in $k$. It is alternating. A fourth vertex $l$ gives
+\[
+ d(i,j,k)=d(i,j,l)=-d(i,l,j)=-d(i,l,k)=d(i,k,l)=d(i,k,j)=-d(i,j,k).
+\]
+Thus the orientations have equal rates and \cref{eq:match} follows. A zero edge precludes any incident rotation.
+\end{proof}
+
+A single tracer alone permits more ambiguity. A simultaneous double swap $(12)(34)$ has the same one-particle generator as two independent swaps at its rate. Identical additional clocks on both sides can make the reference connected. Throughout the rest of this supplement all three colors are present, $r$ is the rate of the concerted clock population, and only \cref{eq:match} is used. We do not label individual observed loops as elementary events.

@@ -1,0 +1,55 @@
+\section{What can be measured from two marked frames?}\label{c:color}
+\subsection{A ternary unbiased readout}
+Let $X$ be the initial one-hot mark matrix. The second frame is $P X$. Define the color table $D=X^\top K P X$ and $J=D_{01}-D_{10}$. For a symmetric doubly stochastic $K$ the row and column totals agree. With three colors the three cyclic differences are equal. With two colors all vanish. For the block kernel, $D_{ab}$ is a sum over cells of the product of the initial number of $a$ and final number of $b$ divided by the cell size. Particle identities between frames are unnecessary.
+\begin{proposition}
+Condition on any fixed permutation $P$. Under independent colors of probabilities $\pi_0,\pi_1,\pi_2$ put $p=6\pi_0\pi_1\pi_2$. For a uniform assignment with prescribed counts put $p=6n_0 n_1 n_2/[N(N-1)(N-2)]$. In either case
+\begin{equation}
+ \E_X J=0,\qquad \E_X J^2=(p/3)\mathcal S_K.
+ \label{c:paint}
+\end{equation}
+In particular $27J^2/2$ with uniform independent colors estimates the number $M$ on endpoint cycles of length at least three at fine resolution.
+\end{proposition}
+\begin{proof}
+Let $W=KP-P^\top K$. It is skew with $W\one=0$. Write $J=\sum_{i<j} W_{ij}(\one_{X_i=0,X_j=1}-\one_{X_i=1,X_j=0})$. Disjoint pairs have zero cross expectation by exchanging two vertices. Each edge contributes $2n_0n_1/(N)_2$ times its square, where $(N)_k$ denotes a falling factorial. Each pair with a shared tail contributes $n_0n_1(n_0+n_1-2)/(N)_3$ times the product of the two weights, with opposite sign when only one incidence is reversed. By summing the squared row sums, the sum of products on unordered incident pairs directed out of the shared vertex equals $-\sum_{i<j}W_{ij}^2$. Include the factor two for cross terms to get \cref{c:paint}. Conditioning the independent law on counts and then averaging proves its version.
+\end{proof}
+Zero mean holds even under directed transport. A single signed value with known preparation may reveal orientation but averaging that sign over exchangeable labels cannot measure handedness. At equal cell sizes, coloring all occupants of a given origin cell together and normalizing the final counts by that size instead estimates $\mathcal C_B$. The occupation law of independently colored microscopic particles gives $\mathcal S_K$. The excesses coincide only after the comparison of \cref{ct:excess}.
+
+\subsection{Exact risk of one random marking}
+For $q\ge3$ independent uniform colors and the fine aperture set
+\begin{equation}
+ U=\tfrac12\|X^\top(P-P^\top)X\|_F^2,\qquad
+ d_q=(q-1)(q-2),\qquad p_q=d_q/q^2 .
+\end{equation}
+Let $b_j$ count endpoint cycles of length $j$, so $M=\sum_{j\ge3}j b_j$. Both endpoint color words are available, without the particle identities.
+\begin{theorem}[Single preparation]\label{ct:risk}
+For every $P$,
+\begin{align}
+ \E U&=p_q M,\nonumber\\
+ \var(U/p_q)&=\frac{4M^2+(5q-18)M+12q b_3+(16q-24)b_4}{d_q}
+ \le\frac{3q-2}{d_q}M^2 .\label{c:var}
+\end{align}
+Among estimators vanishing almost surely whenever $M=0$, the minimax squared relative error over $M>0$ is $1-p_q$, achieved by $U$. With conditional unbiasedness imposed it is $(1-p_q)/p_q$, achieved by $U/p_q$. The parameter set contains every permutation on a fixed $N\ge3$.
+\end{theorem}
+\begin{proof}
+Replace one-hot marks by centered vectors $v_i=e_{X_i}-\one/q$. The linear terms telescope around each cycle. Up to an overall sign, $U$ is the squared norm of $\sum_{i\to j} v_i\wedge v_j$. One- and two-cycles cancel exactly. On longer cycles each edge vector has mean zero and covariance $(2/q^2)I$ on the centered exterior space of dimension $d_q/2$. Distinct edges have zero covariance because some endpoint is unique. This gives the mean.
+
+For an isolated triple, $U=3$ only on three different colors and otherwise zero. For an isolated four-cycle, $U=4$ for four distinct marks, $3$ for exactly three with the repeated pair adjacent, and zero otherwise. Consequently $\E U^2=p_q(16-12/q)$ in the latter case, by counting $(q)_4$ and $4(q)_3$ assignments. For a single cycle of length $m\ge5$, any term in the fourth moment with a vertex of degree one vanishes by conditioning on it. The only remaining edge multiplicities are a quadruple and two doubles. Write $A_e=v_i\wedge v_j$. Its squared norm is $1-2/q$ for distinct colors and zero otherwise, with mean $p_q$ and second moment $p_q(1-2/q)$. Squared norms of distinct edges are uncorrelated, including adjacent edges by conditioning on their common vertex. For two neighbors the expected squared inner product is $p_q^2/(q-2)$, since conditional on the shared vector their two covariances are scalar on the $(q-2)$-dimensional plane of wedges with that vector and have trace $p_q$. For disjoint edges it is $2p_q^2/d_q$. Counting $m$ adjacent and $m(m-3)/2$ disjoint edge pairs gives
+\[
+ \var(U/p_q)=m/(q-1)+4m/(q-2)+4(m^2-3m)/d_q .
+\]
+Independent cycles of lengths $m_i,m_j$ add cross variance $8m_i m_j/d_q$ by isotropy. Combining these terms gives the equality. The correction to $4M^2$ in the numerator is bounded by $9(q-2)M$. Use $M\ge3$ when positive. Equality is attained for a single moving triangle.
+
+For a moving triangle plus fixed sites, unless its marks are all different the observed endpoints are attainable by an involution. Hence every permitted estimator must be zero on a set of probability at least $1-p_q$ under this permutation. This proves the first lower bound, and Cauchy--Schwarz with conditional unbiasedness proves the second. The variance bound gives the upper bounds, for $U$ after adding the squared relative bias $(1-p_q)^2$. This proves minimax risk, not uniqueness or admissibility. For instance clipping $U$ at $N$ may help some permutations.
+\end{proof}
+For $q=3$, $U=3J^2$ and $\var(27J^2/2)=2M^2-3M/2+18b_3+12b_4$. The worst relative variance is $7/2$. One can also derive this by writing each ternary edge difference as $0,\pm1$. The differences on an $m$-cycle are independent uniform entries conditional on total zero modulo three. Their sum divided by three gives the signed current. Any $m-1$ entries are independent, which explains the exceptional third and fourth cycles. A single nonzero current certifies a long endpoint cycle, but the best unbiased readout can be noisy. Prescribed balanced assignments, multiple fresh markings, a restricted support for $P$, or accepting false positives on involutions change the minimax problem.
+
+\subsection{A dimension-independent fourth moment}
+Here is a useful bound even without a permutation. For any real skew matrix $M_0$ let $z_i$ be independent uniform cube roots of unity, $Y=-\mathrm i z^\dagger M_0 z$, and $r_i^2=\sum_j (M_0)_{ij}^2$. With $m_{ij}=(M_0)_{ij}$,
+\begin{align}
+ \E Y^2&=\|M_0\|_F^2,\nonumber\\
+ \E Y^4&=3\|M_0\|_F^4+6\tr(M_0^4)-12\sum r_i^4
+      +3\sum_{ij}m_{ij}^4+12\sum_{ij}m_{ij}^2(M_0^2)_{ij}
+      \le6\|M_0\|_F^4 .\label{c:m4}
+\end{align}
+To verify, expand over four directed edges. In-degree minus out-degree must vanish modulo three at every vertex. For exact balance the possibilities are two digons or a four-cycle. Two distinct digons on unordered pairs $e,f$ contribute $24m_e^2m_f^2$ once per unordered pair of digons. A repeated digon contributes $6m_e^4$. Four distinct vertices on a directed cycle contribute six times the distinct-index part of $\tr M_0^4$. This part is $\tr M_0^4-2\sum r_i^4+\sum_{ij}m_{ij}^4$ by removal of repeated opposite vertices. The only remaining configuration has two parallel edges $i\to j$ and a two-step path $i\to k\to j$, giving the last sum. Finally
+$|(M_0^2)_{ij}|\le(r_i^2+r_j^2-2m_{ij}^2)/2$ for $i\ne j$ and $2\tr M_0^4\le\|M_0\|_F^4$ by paired singular values. For $M_0=W/2$ as in \cref{c:paint}, $Y^2=27J^2/4$, so the relative variance is at most 5. A nonnegative weighted average with the same coloring shares this bound by Cauchy--Schwarz. A small difference of two large signals has no such relative guarantee.

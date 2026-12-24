@@ -1,0 +1,41 @@
+\section{Lower bounds for any decision rule}\label{sec:testing}
+\subsection{A common testing calculation}
+Consider $P$ alternatives and one null. For a specified query $z$ let the probability change in category $c$ under alternative $i$ be $\Delta_i(c)$, and put $v_i(c)=\Delta_i(c)/\sqrt{p_0(c)}$. Categories of zero null mass also have zero alternative mass in our constructions. Replace sums by integrals for a recorded age. Define
+\begin{equation}
+ D_2(z)=\sum_{i,c}|v_i(c)|^2,\qquad
+ D_1(z)=\sum_c\left(\sum_i |v_i(c)|\right)^2 .
+\end{equation}
+Subscripts indicate summing across alternatives. Absolute values permit cancellations of either sign in the response. In the applications all one-query likelihood ratios lie in $[1/2,3/2]$. The budgets below also allow additional model-independent samples.
+
+\begin{lemma}[Adaptive and preset prices]\label[lemma]{lem:test}
+Suppose $D_2(z)\le A c(z)$ for every query, with $c=1$ for counts or $c=1/s$ for expected waiting. Then any successful adaptive design has expected cost at least $c_1P/A$ under the null. If in addition $D_1(z)\le A P^{1-\alpha}C c(z)$ for fixed $\alpha>0$ and constant $C$, the preset lower bound is $c_2P\log(2P)/A$ with a sufficiently small $c_2$.
+\end{lemma}
+\begin{proof}
+A decision with the stated errors has reverse relative entropy bounded below by a positive constant between null and each alternative, by processing to the answer. On one trial $\KL(p_0\Vert p_i)\le C'\sum_c v_i(c)^2$ by expansion of the log on this compact interval. Conditional on the past and all design randomization, the same estimate applies. Sum the chain rule up to stopping and then over $i$. Equivalently truncate at a deterministic horizon, apply the finite chain rule and use monotonicity of relative entropy and almost sure termination. This gives the adaptive lower bound, a resource allocation argument related to adaptive sensing \cite{Castro}.
+
+For preset rates condition on the design and let
+$D_{ij}=\sum_{\rm trials}\sum_c |v_i(c)v_j(c)|$.
+Write $b_*$ for the sum of the query costs. Independence bounds the likelihood product under the null by
+$\E_0 L_iL_j\le\exp(D_{ij})$.
+We have $\sum_iD_{ii}\le A b_*$ and $\sum_{ij}D_{ij}\le C A P^{1-\alpha} b_*$. For $b_*\le c_3 P\log(2P)/A$ discard the at most $P/10$ indices with $D_{ii}>(\alpha/2)\log P$, for $P$ large and $c_3$ small. By Cauchy--Schwarz the same upper threshold holds for $D_{ij}$ among survivors. For their uniform mixture the chi-square divergence from the null is bounded by
+\[
+ \frac1{(.9P)^2}\sum_{i,j\ {\rm retained}}(\exp D_{ij}-1)
+ \le C'P^{-\alpha/2}\log(2P).
+\]
+Its total variation tends to zero. The uniform mixture over \emph{all} alternatives differs from this design-dependent trimming by at most $.1$ in total variation. Hence one fixed prior, independent of the random design, suffices. If only the expected preset cost is bounded, apply Markov with an extra constant factor to omit a set of designs of probability at most $.1$. The resulting total variation is too small for errors both below $.1$. A bounded $P$ follows from the adaptive assertion.
+\end{proof}
+
+\subsection{A finite reversible physical subclass}
+The null is a fair sign independent of age. For any positive poles $b_j$, $1\le j\le D$, consider
+\begin{equation}
+ g(t)=\sum_{j=1}^D c_j e^{-d b_jt},\qquad
+ Y(s)=\sum_{j=1}^D c_j\frac{s}{s+d b_j},
+ \quad |c_j|\le1/D,\quad \sum_j |c_j|\le1/2 .
+ \label{eq:spin}
+\end{equation}
+The alternative sign is positive with probability $(1+g(t))/2$ conditional on time. This can be realized without time-dependent emission noise. On $2D$ sites use a complete graph with conductance $d b_{\min}/(2D)$ on every edge, and add $d(b_j-b_{\min})/2$ inside the $j$th pair. The odd contrast within each pair is an eigenfunction with rate $d b_j$. Give the two members of pair $j$ initial masses $1/(2D)\pm c_j/2$. Report their sign at readout without reporting the pair. The walk is symmetric and irreducible, and the reference is the stationary uniform preparation. The initial readout has zero mean in every example with $\sum c_j=0$. Relative changes of the conditional probabilities are at most $1/2$, also after any timing operation. The system and preparation are unknown. The observable and the role of the clock are fixed. There is no claim that the calibrated graph is common to all the examples in this general subclass. A common-host result will be given separately.
+
+\block{If the entire age is available}
+For each $d=a2^j$ up to $b/2$ choose the response
+$g_d(t)=6\eps(e^{-dt}-e^{-2dt})$.
+Then $Y_d(d)=\eps$ and at any $t$ the sum of absolute means is at most $6\eps$ by telescoping. Use two pairs in \cref{eq:spin}. Even with age reported, $D_1,D_2\le C\eps^2$, integrating the squared sums of conditional means under the common age law. Apply \cref{lem:test} to $P\asymp\ellb$ for the full age. Every other channel follows by data processing. For waiting, a single example at $a$ satisfies $g_a(t)^2\le C\eps^2 at$, giving $D_2\le C\eps^2 a/s$. This proves the first necessary terms for the two-step timer. The next section produces the cost of a continuum of possible response locations within one octave.

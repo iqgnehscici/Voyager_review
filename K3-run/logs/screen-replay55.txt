@@ -1,0 +1,7 @@
+HS55 MD propensity ratios [1.174653 1.171776] power ratio 1.0 adequate True
+HS55 P propensity ratios [0.845543 0.85475 ] power ratio 0.388203 adequate False
+HS55 S propensity ratios [0.843136 0.854124] power ratio 0.388075 adequate False
+HS55 L propensity ratios [0.842367 0.853338] power ratio 0.992641 adequate False
+HS55 vector propensity ratios [0.843425 0.853854] power ratio 1.244693 adequate False
+HS55 E2 propensity ratios [0.84429  0.854304] power ratio 1.008154 adequate False
+HS55 E4 propensity ratios [0.8443   0.854972] power ratio 1.016021 adequate False

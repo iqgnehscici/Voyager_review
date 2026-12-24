@@ -1,0 +1,7 @@
+# Independence of power scenarios
+
+23 December 2026, 12:32 UTC. A logic check of the first warm model's power table found an inconsistency. The validation mean ratio of cage W to MD was 0.875966, below the lower equivalence margin 0.90. Yet the first base design estimate at 80 starts claimed a 98.3% chance of passing that component.
+
+In locks/snapshots/power-v1.py the unchanged-means branch of tune returned a view. Shrinking positive excess in the signal stress therefore changed the source array reused for other candidate sizes. The resulting empirical design table under results/HS55/design-withdrawn is invalid. The synthetic generator library and controls use separate input arrays. The issue affects no fit, validation measurement, deterministic theorem, trajectory or exclusion inversion. It was found before dense model fitting and before either test.
+
+The corrected power.py makes immutable original arrays and detached working copies. Every calculation restarts from the validation measurements. The raw L stress also uses the same maximum a1 over the sampled roster as the raw e-test. Neither change alters the acceptance rule. Check equality of validation pair averages and observed summaries before calculation. Repeat all 2,000-study estimates in reverse sample-size order under identical seeds for each state. Require exact agreement of all 168 reported rows before any freeze. The two evaluations constitute one numerical design calculation.

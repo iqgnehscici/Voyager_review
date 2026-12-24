@@ -1,0 +1,93 @@
+@article{Aldous,author={P. Caputo and T. M. Liggett and T. Richthammer},title={Proof of {Aldous'} spectral gap conjecture},journal={J. Am. Math. Soc.},volume={23},pages={831--851},year={2010},doi={10.1090/S0894-0347-10-00659-4}}
+
+@article{Alon,author={G. Alon and G. Kozma},title={The probability of long cycles in interchange processes},journal={Duke Math. J.},volume={162},pages={1567--1585},year={2013},doi={10.1215/00127094-2266018}}
+
+@article{Berest,author={N. Berestycki and G. Kozma},title={Cycle structure of the interchange process and representation theory},journal={Bull. Soc. Math. France},volume={143},pages={265--281},year={2015},doi={10.24033/bsmf.2686}}
+
+@article{Bieri,author={S. Bieri and M. Serbyn and T. Senthil and P. A. Lee},title={Paired chiral spin liquid with a {Fermi} surface in {$S=1$} model on the triangular lattice},journal={Phys. Rev. B},volume={86},pages={224409},year={2012},doi={10.1103/PhysRevB.86.224409}}
+
+@article{Birk,author={T. Yamaguchi and M. Ogawa and A. Takemura},title={Markov degree of the {Birkhoff} model},journal={J. Algebr. Comb.},volume={40},pages={293--311},year={2014},doi={10.1007/s10801-013-0488-z}}
+
+@article{Bobkov,author={S. G. Bobkov and G. P. Chistyakov and F. G{\"o}tze},title={{R\'enyi} divergence and the central limit theorem},journal={Ann. Probab.},volume={47},pages={270--323},year={2019},doi={10.1214/18-AOP1261}}
+
+@article{Bowker,author={A. H. Bowker},title={A test for symmetry in contingency tables},journal={J. Am. Stat. Assoc.},volume={43},pages={572--574},year={1948},doi={10.1080/01621459.1948.10483284}}
+
+@misc{Etingof,author={P. Etingof},title={{Lie Groups and Lie Algebras I \& II}},howpublished={MIT OpenCourseWare, 18.755, Spring 2024},year={2024},note={Secs. 27.4 and 29.1},url={https://ocw.mit.edu/courses/18-755-lie-groups-and-lie-algebras-ii-spring-2024/mit18_755_s24_lec_full.pdf}}
+
+@article{Janson,author={S. Janson},title={Normal Convergence by Higher Semiinvariants with Applications to Sums of Dependent Random Variables and Random Graphs},journal={Ann. Probab.},volume={16},pages={305--312},year={1988},doi={10.1214/aop/1176991903}}
+
+@article{Kovchegov,author={Y. Kovchegov},title={Exclusion processes with multiple interactions},journal={Stochastic Process. Appl.},volume={115},pages={1233--1256},year={2005},doi={10.1016/j.spa.2005.03.003}}
+
+@book{LastPenrose,author={G. Last and M. Penrose},title={Lectures on the {Poisson} Process},publisher={Cambridge University Press},address={Cambridge},year={2017},doi={10.1017/9781316104477}}
+
+@book{LeCam,author={L. {Le Cam} and G. L. Yang},title={Asymptotics in Statistics: Some Basic Concepts},edition={2nd},publisher={Springer},year={2000},doi={10.1007/978-1-4612-1166-2}}
+
+@article{Meer,author={B. {van der Meer} and W. Qi and R. G. Fokkink and J. {van der Gucht} and M. Dijkstra and J. Sprakel},title={Highly cooperative stress relaxation in two-dimensional soft colloidal crystals},journal={Proc. Natl. Acad. Sci. U.S.A.},volume={111},pages={15356--15361},year={2014},doi={10.1073/pnas.1411215111}}
+
+@article{Optical,author={E. Cereceda-L{\'o}pez and A. P. Antonov and A. Ryabov and P. Maass and P. Tierno},title={Overcrowding induces fast colloidal solitons in a slowly rotating potential landscape},journal={Nat. Commun.},volume={14},pages={6448},year={2023},doi={10.1038/s41467-023-41989-x}}
+
+@article{Richter,author={S. G. Bobkov and G. P. Chistyakov and F. G{\"o}tze},title={{Richter's} local limit theorem, its refinement, and related results},journal={Lith. Math. J.},volume={63},pages={138--160},year={2023},doi={10.1007/s10986-023-09598-9}}
+
+@article{UnitLaw,author={A. P. Antonov and A. Vonhusen and A. Ryabov and P. Maass},title={Cluster sizes, particle displacements and currents in transport mediated by solitary cluster waves},journal={Nonlinear Dyn.},volume={113},pages={31529--31539},year={2025},doi={10.1007/s11071-025-11626-x}}
+
+@article{Wald,author={A. Wald and J. Wolfowitz},title={Optimum Character of the Sequential Probability Ratio Test},journal={Ann. Math. Statist.},volume={19},pages={326--339},year={1948},doi={10.1214/aoms/1177730197}}
+
+@article{Whitt,author={W. Whitt},title={Proofs of the martingale {FCLT}},journal={Probab. Surv.},volume={4},pages={268--302},year={2007},doi={10.1214/07-PS122}}
+
+
+paletteLetter/Letter.tex L19  Meer
+In colloidal crystals groups of particles move around closed loops \cite{Meer}. Two snapshots of a loop leave an ambiguity. Was it a single rearrangement, or did ordinary steps happen close together? Both histories can produce exactly the same permutation of three particles [Fig.~\ref{fig:tri}(a)]. Even a continuous record of a chosen particle may fail to separate them. Resolving the order of individual jumps would settle the issue in a jump process. We study what can still be learned if intermediate frames and site addresses are lost.
+
+paletteLetter/Letter.tex L22  Alon Kovchegov
+There is one particle per site of a weighted network of $N=3M$ sites. In the reference, independent Poisson clocks interchange the particles on each bond at rate $W_{ij}=W_{ji}$ \cite{Kovchegov,Alon}. Rates are in units of a specified $w$, delays in units of $1/w$. On each triangle $f$ remove a nonnegative rate $g_f$ from each of its swaps and introduce the two cyclic permutations at $g_f$ each. Residual rates must be nonnegative. Compare $G=\sum_f g_f=0$ with $G=1$. The fastest bond can grow with system size.
+
+paletteLetter/Letter.tex L75  Birk
+Both sums give the all-ones matrix. This cubic relation is familiar from the Birkhoff model \cite{Birk}. Expand each atom $U$ as $P+(U-P)$. The linear term is proportional to the law change convolved with two copies of $P$. The remaining products have two or three centered factors. Averaging over placements among $M$ independent groups gives a variance penalty of order $M^{-j}$ for $j$ centered factors. Distinct index sets give orthogonal products. Charging for the rare rotations gives a chi-square upper bound $O(1/(M^2x^2))$ per release. Averaging a single centered factor instead gives $O(1/M)$, and coupling the changed clocks costs $O(x)$ in total variation.
+
+paletteLetter/Letter.tex L105  Wald
+For the converse, allow even a histogram of the $M$ individual triangle tables at the unit-triangle reference. Under one diversion the likelihood ratio averages $M$ independent local ratios. Each has reference variance at most $8/27$ including the chance of a rainbow painting. A one-sided fluctuation bound gives a relative entropy per release at most $4/(27M)+O(M^{-3/2})$, with a strict leading loss for bounded $Mx$. The decision requires at least $.8\log9$ relative entropy. As in sequential testing \cite{Wald}, accumulating information to the stopping time gives the cost. The conditional argument for adaptive lags is in the Supplement \cite{PaletteSup}.
+
+paletteLetter/Letter.tex L112  Optical
+A continuous Brownian simulation at two confinement widths allowed a comparison at delays chosen to match one tracer mode. A rule counting three-color alarms passed its primary accuracy target, though the finer integration check remained inconclusive. In measured optical-ring coordinates \cite{Optical}, even apparently pure shifts by one site can have crossings spread throughout the interval \cite{PaletteSup}. These controls expose the ambiguity of endpoint pictures. Neither experiment identifies the assumed microscopic clocks in a material.
+
+paletteSM/01_model.tex L11  Aldous Bieri Kovchegov
+Put $G=\sum_f g_f$. The test in the Letter has $G=0$ against $G=1$. In particular $W$ is a tracer rate matrix in both arms. A triangle with two colors has either no minority site or exactly one. In the second case the two possible moves of its minority occur at the two rates subtracted from swaps. Hence the entire binary transition generator agrees for every initial binary pattern. Overlapping substitutions present no problem since generators add. Equivalently, the difference on one triple is a signed sum over its six permutations, which kills every binary pattern because it has a transposition stabilizer. This is related to the exchange identity in two-component spin models \cite{Bieri}. We use permutation clocks on labeled sites in the sense of stirring processes \cite{Kovchegov,Aldous}. No coherent superposition is assumed.
+
+paletteSM/01_model.tex L22  Bowker
+This is a skew contrast of a square table. Classical tests of such tables include Bowker's symmetry test \cite{Bowker}. The mechanism here is tested through the \emph{fluctuation} of the contrast. Its mean is zero in both arms. Sections S3 and S10--S12 explicitly mark a second painting convention, one of each color in each disjoint trimer. No controller may plant a special color at a suspected defect, retain a map of the assignments, or read out individual cells separately.
+
+paletteSM/02_trace.tex L10  Janson
+Here and below $\pi$ in a trace denotes the permutation matrix. For the last estimate, among four ordered edge occurrences any occurrence disjoint from all the others makes the product average zero. On cycles there are at most two neighbors of a given edge, so there are $O(F)$ choices for a connected cluster of up to four edges, with repetition. At most two such clusters occur. This proves the bound with an absolute constant. It is also possible to derive the requisite moment estimates by bounded-degree dependency methods \cite{Janson}.
+
+paletteSM/02_trace.tex L53  LastPenrose
+The expectations in \eqref{eq:count} follow from the factorial moments of independent Poisson processes \cite{LastPenrose}. Expanding $U^2$, identical pairs contribute $\E U$ and disjoint lists of occurrences contribute $(\E U)^2$. A third occurrence added to one of the two edges has total possible rate at most $4K$ when all exits are bounded by $K$. Thus
+
+paletteSM/03_pool.tex L28  Birk
+For the second estimate let $U_X=X-P$ for each of the six atoms. The cubic identity $A*B*C=D*E*F'$ holds since the two sums of three permutation matrices give the matrix of ones. This particular relation in the three-by-three Birkhoff model is used within the theory of integer relations among permutation matrices \cite{Birk}. Expanding after centering gives
+
+paletteSM/06_pilot.tex L11  LastPenrose
+For each candidate inserted by factorial integration, another event touching its support $I$ has probability bounded by $\sum_{i\in I}\min(1,xd_i)$, using the independent remaining clocks \cite{LastPenrose}. Put $f_i=\min(1,d_i/M)$, so the summands are at most $r f_i$. For a swap pair with central site $j$, the sum of path weights times $f_j$ is at most $\sum_j H_j f_j$ since $W'\le W$. The cost of one endpoint is bounded by
+
+paletteSM/06_pilot.tex L55  Whitt
+Here $B$ is standard Brownian motion. The mean conditional on the pilot tends to the indicated drift, uniformly in probability. For the centered sum the largest jump is $O(1/b)$, while $4Mp(x)(1-p(x))/(9b^2)\to8\alpha/27$ by \eqref{eq:unif}. These are the vanishing-jump and quadratic-variation conditions of the martingale functional central limit theorem \cite{Whitt}. When $\alpha=0$ the maximal inequality alone suffices. Along the same subsequence $\est\al\to\alpha$ in probability.
+
+paletteSM/06_pilot.tex L64  Wald
+with the continuous interpretation $e_0=0$. One derivation solves the two-boundary hitting problem with the martingale $\exp(-2\mu S/\sigma^2)$ for positive drift, then uses $S(t)-\mu t$. The exit time has a geometric tail on a fixed grid since each sufficiently long independent increment has a positive probability of exceeding the entire width. Equivalently one may stop at a finite cap and pass to the limit. The boundaries implement the usual sequential test in the Brownian limit \cite{Wald}. For $\alpha\ge1/2$, $e_\alpha=\eta$ and $t_\alpha=\alpha(1-2\eta)L_\eta/\mu$. For smaller $\alpha$, $e_\alpha<\eta$ and $t_\alpha\le L_\eta/(2\mu)$. Thus the maximal mean is $(1-2\eta)L_\eta/\mu$, tending to $C_*$.
+
+paletteSM/06_pilot.tex L78  LeCam
+For the lower bound grant the anonymous histogram on the trimer witness. For either delay $y=x,z$, $My\to\infty$, $y\to0$, and $\E \xi^2\to8/27$. From the actual probabilities $\E\xi^4=O(1/y^2)$, so $\E Z^4=O(M^{-2}+M^{-3}y^{-2})$. For $tM+o(M)$ independent trials with any predetermined mixture of these two delays, the sum of these fourth moments tends to zero. The sum of $Z$'s converges under the reference to a normal with variance $V=8t/27$, the sum of $Z^2$'s tends to $V$, and the largest absolute $Z$ vanishes in probability. Thus $\sum\log(1+Z)\Rightarrow\mathcal N(-V/2,V)$ under the reference. The minimum sum of errors is the reference expectation of the likelihood ratio truncated above at one. By bounded convergence in distribution this tends to $2\Phi(-\sqrt V/2)$, proving the claim. This is a local Gaussian limit of experiments \cite{LeCam}. The connected witness uses the same histogram with one fewer group. This coefficient is for the two-delay design and does not optimize over all fixed-count schedules with arbitrary lags.
+
+paletteSM/11_integer.tex L14  Bobkov Richter
+The familiar suppression of higher moments under averaging motivates the exponent. For context on divergence and local normal approximations see \cite{Bobkov,Richter}. We need a comparison between two sums with a different law for a small subset of the summands, including the probability of rare totals. We give an argument using bounded-degree products before conditioning, so no density approximation in the tails is needed. A linear change of coordinates on the real span preserving the observation is harmless. Arbitrary infinite-precision encodings need not have the same sum collisions.
+
+paletteSM/13_characters.tex L10  Alon Berest Etingof
+It is the expected sum over elementary events in one period. It need not equal $\E f(\pi_1)$. Denote by $\rho_\lambda$ a real orthogonal irreducible representation of the symmetric group with partition $\lambda\vdash N$, dimension $d_\lambda$ and character $\chi_\lambda$. Let $\ell(\lambda)$ be the number of rows. A sector is called visible if $\ell(\lambda)\le q$. We use the ordinary symmetric-group character identities and Schur--Weyl decomposition \cite{Etingof}. Individual cycle counts and interchange processes have been studied with these tools \cite{Alon,Berest}.
+
+paletteSM/14_lags.tex L32  Alon Berest
+Here we give an explicit evaluation of the ranks for $f_k$. The character expansion of individual cycle counts is classical \cite{Alon,Berest}. For a direct derivation, the characteristic symmetric function of $j c_j$ is $p_j h_{N-j}$, where $p_j$ is the power sum and $h_s$ is the complete homogeneous polynomial. This follows by marking a $j$-cycle in the cycle index. In the character expansion the coefficient for $\lambda$ is zero unless removing the first $N-j$ cells of the top row leaves a connected rim hook with no two-by-two square. If present its coefficient is $(-1)^{\rm height}$, where height is the number of occupied rows minus one, by the ordinary rim-hook character rule.
+
+paletteSM/17_optical.tex L3  Optical
+Cereceda-L\'opez and coauthors \cite{Optical} report a colloidal soliton in a rotating optical landscape. We use their publisher's source-data archive, Figure 1d files \ttt{first.txt} and \ttt{second.txt} with the common filename prefix \ttt{Figure 1d }. This is a digital reanalysis of real coordinates. The original discovery and interpretation of the soliton belong to the experimental authors. Here the question is whether a cyclic shift between two pictures implies tightly synchronized motion. The trap array has a different meaning from our rank slots. Overcrowding alone precludes identifying one occupant with each well.
+
+paletteSM/17_optical.tex L37  UnitLaw
+In the primary 500 frames the total angular displacement was $-28.57524$ rad and the unwrapped first-mode phase displacement $-14.27987$ rad. The minimum first-mode modulus was $.67914$, maximum absolute phase step $.13797$ rad. Their displacement ratio was $2.00109$. For candidate integer $Q$ the magnitude of the mean of $\exp[i(Q\arg U_t-\sum_i\theta_i(t))]$ was $.10770$ for one and $.99216$ for two. The second is a follow-up diagnostic on the same movie. This ratio is coordinate dependent. It does not measure an elementary cycle length or test a unit-displacement result for prescribed deterministic cluster dynamics \cite{UnitLaw}.

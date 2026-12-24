@@ -1,0 +1,34 @@
+\documentclass[11pt,a4paper]{article}
+\newcommand{\secmark}{S}
+\newcommand{\headkind}{Supplemental Material}
+\newcommand{\runningtitle}{Collective exchange under coarse observation}
+\input{../shared/layout}
+\begin{document}
+\cover{Supplemental Material}{How Many Time Points Resolve\\Collective Exchange?}{Standalone derivations, computational tests and limits of inference}
+A camera reports particle colors. We determine when its output has a different law under two exchange mechanisms, how much observation time this can cost, and what fraction of the distinguishability can be retained in correlations of prescribed order. All three statements refer to specified instruments. The order and span curves apply to every decoder that receives a fixed collection of pooled histograms in the stated local experiment. Sections S8.9--S8.10 distinguish pooled noncircular tables from individual sequences and solve several fixed-alternative tests. Section S9 treats a different, simultaneous limit for total information. Sections S13--S16 give a record-based estimate, a connected-network extension, a check for spurious signals from entry selection and two local readouts for unknown hosts. The numerical records in this document come from the model. The measured cluster analysis in the separate companion tests an endpoint readout only.
+\tableofcontents
+\newpage
+\input{01_model}
+\input{02_depth}
+\input{03_time}
+\input{04_port}
+\input{05_filter}
+\input{06_tangent}
+\input{07_order}
+\input{08_limit}
+\input{08_tighter}
+\input{08_span}
+\input{08_tables}
+\input{09_transition}
+\input{10_events}
+\input{11_tests}
+\input{11_tuning}
+\input{11_tables}
+\input{12_limits}
+\input{13_direct}
+\input{14_open}
+\input{15_residence}
+\input{16_local}
+\bibliographystyle{apsrev4-2}
+\bibliography{../shared/references}
+\end{document}

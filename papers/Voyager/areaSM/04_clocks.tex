@@ -1,0 +1,39 @@
+\section{What is optimized and how to certify a finite result}\label{sec:decision}
+\subsection{Two budgets}
+At a fixed delay $x$, $R_f^*(x)$ denotes the smallest deterministic number of independent preparations making both the false-alarm probability and the miss probability at most $0.10$. A randomized decision is allowed. If the location is unspecified, the requirement holds simultaneously against every eligible single-face alternative. The face remains the same throughout the experiment. A separate test for each location has a weaker guarantee.
+
+Let $\mathcal R_f$ be the infimum of the larger mean number of preparations, over strategies choosing each new lag from past results and possibly private randomness. They may stop based on the same information and must satisfy the same two error constraints. There is an analogous supremum over alternatives for an unknown face. No experiment stores the intermediate frames of a release. An observer already storing the full movie can simply ignore a late frame. Our results compare the placement of the endpoint of each release. Each lag costs one preparation. With overhead $w$ and physical reference rate $g$, the duration of $R$ equal releases run serially is $R(w+x/g)$. No value of $w$ is presumed.
+
+\subsection{Probability inequalities}
+For the two one-release laws $P,Q$ write
+\[
+ \begin{aligned}
+ \rho&=\sum_z\sqrt{P(z)Q(z)},& d_{\rm H}^2&=1-\rho,\\
+ \TV(P,Q)&=\tfrac12\sum_z|Q(z)-P(z)|,&
+ \chi^2(Q\|P)&=\sum_{z:P(z)>0}\frac{(Q(z)-P(z))^2}{P(z)}.
+ \end{aligned}
+\]
+We use $\chi^2$ only when $Q\ll P$. Here each unit turn can be realized as two legal swaps under the reference. All finite-clock sequences of positive-rate events have positive probability at a positive lag. Thus the required dominance holds, even if some outcomes disappear under the diversion. Any common output channel contracts $\chi^2$, TV and $d_{\rm H}$ by conditional expectation, or equivalently by Cauchy--Schwarz and the triangle inequality. The affinity of $R$ independent repetitions is $\rho^R$.
+
+\begin{lemma}[A finite bracket for a specified alternative]\label{lem:bound}
+When $0<\rho<1$,
+\begin{equation}
+ \left\lceil\frac{\log(3/5)}{\log\rho}\right\rceil
+ \le R_f^*(x)\le
+ \left\lceil\frac{\log(1/10)}{\log\rho}\right\rceil .
+ \label{eq:aff}
+\end{equation}
+\end{lemma}
+\begin{proof}
+By Cauchy--Schwarz, $\TV(P,Q)\le\sqrt{1-\rho^2}$. A test meeting the two constraints needs TV at least $0.8$ on the product, so $\rho^R\le0.6$. For the reverse direction, the likelihood test at threshold one has error sum equal to the sum of the smaller masses. This is at most $\rho^R$. Controlling the sum at $0.1$ controls both errors.
+\end{proof}
+A necessary bound with one specified location is a necessary bound when the location is unknown. The upper bound in \eqref{eq:aff} does not transfer by this argument.
+
+\block{Adaptive budgets}
+Suppose a uniform bound $d_{\rm H}^2(P_x,Q_x)\le b_*$ holds for every single-release choice. The conditional affinity when both histories have the same observed prefix is at least $1-b_*$. Indeed the action distribution at this prefix is identical under both hypotheses. Inductively the affinity of the first $k$ steps, padding after a stop, is at least $(1-b_*)^k$. One may replace $b_*$ by any upper bound for $\TV$ or $\chi^2/2$ since both bound $d_{\rm H}^2$. If the worst mean number of releases is $M$, truncate at $\lceil10M\rceil$ and return the reference on truncation. The error sum rises by at most $.1$. The resulting TV must be at least $.7$. Thus $M\gtrsim1/b_*$ for small $b_*$. Independently $M\ge.8$, since before a single observation the same decision must be made under either hypothesis. This proof allows arbitrary data-dependent delays and sequential stopping.
+
+\block{A sufficient budget}
+For a scalar whose mean changes by at least $d>0$ in a known direction, with variance at most $v$ under all relevant laws, threshold the sample mean halfway across the smallest gap. By Chebyshev, $\lceil40v/d^2\rceil$ releases suffice for both errors. The reference mean, a common gap floor and a variance bound are required. We use sharper binomial or normal bounds for finite claims.
+
+\subsection{A simple lower bound on elapsed waiting}
+Couple the common clocks and all paints and read errors. The differing clocks have total rate $3+2=5$. Up to the first disagreement, two adaptive strategies with the same random seed choose identical actions. By a union bound conditional on each past, the chance they ever disagree is at most $5\E_0\sum_i x_i$. Therefore meeting the two error constraints requires $\E_0\sum_i x_i\ge .16$. This elementary lower bound does not make the optimal preparation count an optimum in wall time.

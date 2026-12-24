@@ -1,0 +1,148 @@
+\pstart
+\section{Measured quantities in the simulations}\label{sec:data}
+\subsection{One pair, then the full samples}
+The example in Fig.~1(a) uses the first two launches of training structure 1 in G2, chosen to illustrate the definition. Index cubes by $(x,y,z)$ with the last index fastest. The eight counts were
+\[
+ (180,183,223,201,218,241,219,239),\qquad
+ (218,237,212,267,196,219,221,312).
+\]
+The differences sum to $-178$, yet three entries contribute $11^2+22^2+22^2=1089$ to the positive square. The negative square is $38^2+54^2+66^2+2^2+73^2=14049$. For the same pair at $d=4$ the sums are 2062 and 6188. At $d=8$ they are 1427 and 2197. Thus $D$ ranges from zero (global) to 2062, against a fixed $S=1816$. One pair is an illustration. The proof of a population lower limit does not declare any pair exceptional.
+
+\begin{table}[!ht]
+\caption{Raw spatial comparisons. $d$ is the number of divisions along each axis. $\bar m_\Pi$ averages the cell size seen by a random particle over starts. $D,S$ are all-pair means. $\hat\delta_\Pi$ is their ratio. The weighted gap has descriptive 95\% start ranges. The last two columns are full-group spectral tails minus the within-cell charge, per particle, before the nonnegative factor transformation.}
+\centering\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrlrr@{}}
+\toprule
+Set & $d$ & $\bar m_\Pi$ & $D$ & $S$ & $\hat\delta_\Pi$ & $D_w-B_w$ & Rank 1 & Rank 2\\
+\midrule
+G2 &2 &512.12&2268.6&1825.0&1.243&$0.87\ [0.50,1.24]$&0.759&0.461\\
+   &4 &64.18&2355.0&1825.0&1.290&$8.21\ [7.09,9.31]$&0.494&0.412\\
+   &8 &8.25&1400.7&1825.0&0.768&$-55.03\ [-57.29,-52.83]$&0.150&0.124\\
+G4 &2 &512.14&2505.5&1829.3&1.370&$1.32\ [0.89,1.78]$&0.784&0.483\\
+   &4 &64.17&2417.2&1829.3&1.321&$9.12\ [7.97,10.30]$&0.507&0.424\\
+   &8 &8.24&1420.9&1829.3&0.777&$-53.07\ [-55.99,-50.32]$&0.153&0.127\\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+At $d=4$ in G2, $\widehat W/(Jk)=0.8134$, and the all-pairs estimates of the lower bound on $V/W$ and the ratio $I/W$ are 0.3534 and 0.2739. In G4 they are 0.3554 and 0.2690 for $\widehat W/(Jk)=0.8302$. The difference is a descriptive lower-bound functional for $C/W$. Only the C6 inversion gives the reported confidence statement about $C/V$. The mean population of a cell as seen by a random particle is useful for characterizing the observation. The worst-case scaling of Theorem~\ref{thm:threshold} has not been measured in these trajectories.
+
+\begin{figure}[!ht]
+\centering\includegraphics[width=.98\linewidth]{../figures/weighted.pdf}
+\caption{\label{fig:w}Contraction under mergers, read from right to left. (a) Mean $D_w$ and $B_w$ of Eq.~\eqref{eq:weighted}. (b) Their difference can change sign. (c) Plug-in $(\sqrt{\overline D_w}-\sqrt{\overline B_w})_+^2$. Vertical segments show descriptive 95\% start ranges. The first two ordinates are linear for magnitude below one and logarithmic outside. Values for one cell and for individual sites are structural controls.}
+\end{figure}
+
+\pstart
+\subsection{Total overlap and a spatially restricted comparison}
+\begin{table}[!ht]
+\caption{Overlap and fixed-model variance accounting. Bars over starts are implicit. $G=\chi-i_0-b_0$. The fraction is a ratio of means. The G1 time is a mean of selected delays. The tests in Table~\ref{tab:tests} specify which rows are inferential. Initial structure counts are 40 per G1 row, 16 per G2 and G4 row except for four at 0.4685.}
+\centering\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrrrrrrr@{}}
+\toprule
+Set & $T$ or readout & Delay & $Q$ & $\chi$ & $i_0$ & $10^6 b_0$ & $G$ & $G/\chi$\\
+\midrule
+G1 &0.44 &4199.31&.476&12.970&.198&214.84&12.772&.985\\
+   &0.4685 &89.59&.480&5.970&.214&38.66&5.756&.964\\
+   &0.50 &10.10&.480&2.853&.224&3.26&2.629&.922\\
+   &0.56 &1.60&.466&.949&.228&0&.720&.760\\
+\midrule
+G2 &0.4685 &73.2&.507&6.611&.210&15.26&6.400&.968\\
+   &0.50 &10.8&.463&2.602&.223&5.09&2.379&.914\\
+   &0.50, A only&10.8&.485&2.267&.226&0&2.041&.900\\
+   &0.56 &1.65&.454&.896&.228&0&.668&.745\\
+\midrule
+G4 &Raw &10.8&.465&2.668&.223&0&2.445&.916\\
+   &Averaged&10.8&.500&3.134&.220&1.27&2.913&.930\\
+   &Minimized&10.8&.525&4.617&.215&3.81&4.402&.953\\
+   &Independent&---&.478&.233&.250&2.54&$-.016$&$-.070$\\
+   &Wave&---&.479&339.636&.249&0&339.387&.999\\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+Raw G2 and G4 95\% start ranges for $\chi$ are $[2.350,2.882]$ and $[2.144,3.239]$. At block lengths 1, 2 and 4 the $G/\chi$ intervals are $[.905,.923],[.908,.920],[.911,.917]$ and $[.896,.931],[.893,.932],[.895,.932]$. The adjacent-ID correlations of $\chi$ are $-0.405$ and $0.369$. The fractions above 90\% concern the much more restrictive fixed budget. They neither measure $C/V$ nor count a fraction of moving particles. Varying temperature, pressure, box and delay together in G1 does not identify a temperature effect.
+
+For the primary G2 sample the initial-distance contributions to $G$ over $[0,1)$, $[1,2)$, $[2,4)$, $[4,6)$, $[6,L_{\rm box}/2)$ and $[L_{\rm box}/2,\infty)$ were 0.1091, 0.6281, 0.9824, 0.4993, 0.1541 and 0.0061. The corresponding excess per ordered pair in the third shell exceeded the fifth by 0.003508, with range $[0.003343,0.003662]$. At cutoffs 2, 4 and 6 the total excess per probe from greater or equal separations was $1.642\ [1.387,1.926]$, $0.660\ [0.405,0.954]$ and $0.160\ [-0.069,0.415]$. The far comparison at 2 passed both its test and descriptive sign requirement. Displacements of at least $1.70$ occurred at frequency 0.000383. No reciprocal hits in the primary sample came from distance $\ge2$. These numbers do not imply physical transport over each such separation. A common external influence with spatially variable loading can also correlate the two returns.
+
+\pstart
+\subsection{Earlier times and changes to the readout}
+\begin{figure}[!ht]
+\includegraphics[width=\linewidth]{../figures/history.pdf}
+\caption{\label{fig:history}G2, $T=0.50$. (a) Mean self overlap. (b) Total return variance per probe and single-particle variance per probe, with start-resampling bands. (c) All-pair ratios $\overline D_\Pi/\overline S$, undefined at delay 0.03 where all particles returned. The dotted line is one. The prespecified endpoint is 10.8. Earlier points are descriptive observations on the same launches.}
+\end{figure}
+
+The $d=4$ gap $(\overline D-\overline B)/(2k)$ in G2 at $0.25,0.30,0.35$ was $0.0390,0.0647,0.0736$. The corresponding $\chi$ values were $2.121,2.602,2.507$. Removing uniform translation left the primary results unchanged. Permuting the launch indices independently at each home preserved $i_0=0.22278$ and gave $\chi=0.2080$. This is a negative control, not a replacement null for a conditional exchange process.
+
+In G4, filtering over 41 frames and minimizing both increased the mean overlap relative to raw. Their respective start ranges for $\chi$ were $[2.539,3.755]$ and $[4.012,5.306]$. The $d=4$ gaps were $0.1022\ [0.0922,0.1125]$ and $0.1715\ [0.1595,0.1836]$, compared with $0.0718\ [0.0627,0.0810]$ raw. The weighted gaps were $12.99\ [11.71,14.30]$ and $21.81\ [20.24,23.38]$. The corresponding squared-distance plug-ins in Fig.~\ref{fig:w}'s convention were 1.227 and 3.160. Filtering can couple particles. These larger values at different $Q$ cannot be attributed solely to removing vibrations.
+
+\subsection{Independent and coherent displacements}
+Use the 16 G4 initial configurations. In the first control add independent Gaussian displacements with component standard deviation $\sigma=0.20$. In the second, for component $\alpha$ use
+\begin{equation}
+ u_{i,\alpha}=A_\alpha\cos(2\pi x_{i,\alpha+1}/L_{\rm box})
+                +B_\alpha\sin(2\pi x_{i,\alpha+1}/L_{\rm box})
+\end{equation}
+with cyclic indexing and six independent centered Gaussian amplitudes of variance $\sigma^2$ per launch. There is no exchange process in either control. At a fixed particle the two vector laws coincide. The unwrapped probability of returning is $\Prob(\chi_3\le1.5)=0.47783$, where $\chi_3$ denotes a chi variable with three degrees of freedom. Periodic-image corrections are negligible at these box sizes and the two marginal laws still agree exactly. The observed $\chi$ differs by more than three orders of magnitude. The descriptive fixed and ordered log scores are $-0.250,-3.692$ for independent displacements and $738.105,8.936$ for the coherent control.
+
+For the wave, squared displacement is periodic under a shift by half the box in any one coordinate. Thus in a uniform continuum every one of the eight half-side cubes has the same return fraction in a given realization. Every comparison has a common direction on that grid. Discrete points give a small residual. Finer quarter-side cells need not agree. For example, use only one component with amplitude $\sqrt2$ times the return radius. A shift in phase translates the subthreshold bands of width $L_{\rm box}/4$. Another shift by a quarter box interchanges returning and nonreturning bands. Phases can align these bands with the quarter cells. Open neighborhoods of these two choices still give opposite changes and have positive Gaussian probability. This is a mechanism for apparent scale preference with no hard rearrangements. The empirical ratios at $d=2,4,8$ are $0.00079,1.979,0.789$ against $0.279,0.415,0.467$ for independent motion.
+
+\subsection{Neighborhood subtraction after opening the outcomes}
+This uses no new trajectory or significance threshold. Following the idea of cage-relative displacements \cite{mahajan}, use the initial neighbor radius $1.64\rho^{-1/3}$, $\rho=k/L_{\rm box}^3$. This is our three-dimensional convention. Across the 32 structures the neighbor counts excluding self ranged from 10 to 23 with mean 16.14. Let $P=\mathrm{Id}-W$ subtract the uniform mean over each initial neighbor list. Apply $P$ to the unwrapped displacements, which we verified give the original binary records before filtering. The control permutation shuffles the 24 whole vectors at each site independently \emph{before} applying $P$. It is a fresh shuffle convention, distinct from the earlier indicator control.
+
+\begin{table}[!ht]
+\caption{\label{tab:cage}All eight diagnostic comparisons at $d=4$. Each arrow denotes the same displacement record before and after applying $P$. The dash denotes a zero denominator. All five resolutions are in \code{results/exploratory/cage.csv}.}
+\centering\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llccc@{}}
+\toprule
+Source & Shuffle & $Q$ & $\chi$ & Ratio of sums\\
+\midrule
+G2 & No & $.463\to.573$ & $2.602\to1.797$ & $1.290\to1.331$\\
+G2 & Yes & $.463\to.462$ & $.232\to.262$ & $.410\to.436$\\
+G4 & No & $.465\to.574$ & $2.668\to1.941$ & $1.321\to1.345$\\
+G4 & Yes & $.465\to.463$ & $.213\to.257$ & $.418\to.437$\\
+Independent & No & $.478\to.452$ & $.233\to.268$ & $.415\to.439$\\
+Independent & Yes & $.478\to.452$ & $.256\to.276$ & $.408\to.425$\\
+Wave & No & $.479\to1.000$ & $339.636\to0$ & $1.979\to\text{---}$\\
+Wave & Yes & $.479\to.480$ & $.253\to.310$ & $.412\to.459$\\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+For independent Gaussian motion the filtered variance in one component at site $i$ is $\sigma^2(1+1/d_i)$ with degree $d_i$, so the predicted mean overlap is 0.45167. Correlations are induced even here. Standardize $PP^\top$ to a correlation matrix $R_c$. The centered return function is even. For two standard Gaussian vectors with cross-correlation $r\mathrm{Id}$, a degree-$j$ orthonormal Hermite mode has cross expectation $r^j$ against the same mode and zero against another. This follows by comparing coefficients of $\E\exp(t\cdot X-\norm{t}^2/2)\exp(v\cdot Y-\norm v^2/2)=\exp(r\,t\cdot v)$. Only degrees at least two occur. Cauchy--Schwarz bounds the absolute binary covariance by $r^2/4$. The computed $\sum_{i\ne j}(R_c)_{ij}^2/(4k)$ was below 0.038 in every structure. For the wave, the RMS gain of $P$ on the three fundamental harmonics ranged from 0.0499 to 0.0504 (rounded). All simulated hits then became one. This is a loss of dynamic range. It cannot demonstrate elimination of every elastic alternative.
+
+\pstart
+\subsection{What survived color compression}
+\begin{table}[!ht]
+\caption{C5. Primary $\log_{10}e$ and 5th, 50th and 95th percentiles over 128 additional colorings of each fixed set of launches. The last column is the trial-zero log score without a common-clock allowance.}
+\centering\small
+\begin{tabular*}{.94\linewidth}{@{\extracolsep{\fill}}lrrrrrr@{}}
+\toprule
+Set & Colors & Primary & 5\% & Median & 95\% & Unopposed\\
+\midrule
+G2 &2&$-.544$&$-.557$&$-.546$&$-.534$&13.288\\
+G2 &3&$-.247$&$-.272$&$-.257$&$-.240$&25.738\\
+G4 &2&$-.433$&$-.445$&$-.434$&$-.421$&13.728\\
+G4 &3&$.032$&$-.011$&$.014$&$.037$&26.452\\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+At the local cutoff 80, zero of 128 additional encodings crossed in each ordered comparison. All 128 crossed in each unopposed comparison. These are sensitivity checks on repeated encodings of the same trajectories. They are neither extra hypotheses in Table~\ref{tab:tests} nor independent molecular replicates. The C6 three-color curves also miss at one and hence everywhere above one. A non-rejection can reflect a conservative variance allowance, loss of information in the readout, finite sampling or a combination. Failure alone does not guarantee improvement with more runs. For the independent displacement controls, the binary and ternary C5 order scores in log units were $-1.310,-1.955$. For the waves they were $1.321,3.183$. These are also descriptive.
+
+\begin{table}[!ht]
+\caption{Paired ternary colors. The target is the signed covariance difference per probe in Sec.~\ref{sec:paint}. Column 4 is the appropriate matched reference for trial zero and the auxiliary mean. The last column measures variability across masks with fluid trajectories fixed.}
+\centering\small
+\begin{tabular*}{.96\linewidth}{@{\extracolsep{\fill}}lrrrrrr@{}}
+\toprule
+Set & $d$ & All pairs & Matched pairs & Trial 0 & Aux. mean & Mask SD\\
+\midrule
+G2 &1&2.37920&2.51165&2.48271&2.51100&.02599\\
+   &2&1.20247&1.19860&1.20814&1.19873&.00704\\
+   &4&.59066&.59051&.58960&.59062&.00216\\
+G4 &1&2.44501&2.53046&2.52251&2.53261&.02436\\
+   &2&1.25669&1.25077&1.24851&1.25168&.00719\\
+   &4&.60686&.60079&.59668&.60075&.00217\\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+The common mask can recover a signed difference in expectation. A discrepancy between the auxiliary mean and the all-pairs reference can persist even for infinitely many masks because different trajectory pairs entered the calculation. For example the two G2 global reference values differ by 0.13245 before any colors are drawn. Joint observation of more channels changes the estimand. This experiment provides no lower limit on the latent residual share after changing to fresh masks.

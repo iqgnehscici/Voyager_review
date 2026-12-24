@@ -1,0 +1,6 @@
+analytic infinite-cell limit {'rho': -0.08333333333333333, 'cov': 0.0004697317269132807, 'loss_per_cell': 0.07891493012143115, 'W_per_cell': 2.31322296546361, 'fraction': 0.03411470977922581, 'chance': 0.041666666666666664}
+27 64 retrieval 0.056 fraction 0.03778 seconds 0.12
+216 48 retrieval 0.1024 fraction 0.03288 seconds 0.68
+1728 32 retrieval 0.3867 fraction 0.03516 seconds 4.07
+8000 12 retrieval 0.8785 fraction 0.03428 seconds 10.03
+27000 4 retrieval 1.0 fraction 0.03319 seconds 17.77

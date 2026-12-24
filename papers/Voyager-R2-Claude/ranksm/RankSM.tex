@@ -1,0 +1,38 @@
+\input{Style}
+\begin{document}
+{\sffamily\color{sea}\large SUPPLEMENTAL MATERIAL\par}
+{\sffamily\bfseries\color{ink}\LARGE How Many Particles Must Share a Fluctuation in a Glass?\par}
+\vspace{3pt}
+\callout{\textbf{A test of shared fluctuations.} Keep the initial positions, vary the initial velocities and sort the displacements. Can a model with very local sources of randomness reproduce both the changes of order between particles and their effect on whole regions?}
+\lead{Scope}Throughout, an input reaches a score if the final score before sorting can depend on it. A chain of two-particle encounters can transmit an input to many final scores. The number reached differs from the number entering a microscopic force term. We derive finite constraints on the joint fluctuations at fixed starting configurations. No equilibrium distribution over these configurations is required.
+
+\begingroup
+\setlength{\parskip}{0pt}
+\small
+\tableofcontents
+\endgroup
+\medskip
+\lead{Reading paths}The direct proof for smooth ranks is in Sec.~\ref{sec:star}. Equation~\eqref{eq:loss} bounds the accuracy of a different stochastic simulator. Sections~\ref{sec:rankkac} and \ref{sec:edgeHodge} concern constraints on initial velocities and information under spatial aggregation. The large-sample theory of quantiles in Sec.~\ref{sec:overlap} can be skipped for the simulations.
+\par
+\lead{Evidence}We use published computer-generated configurations and perform new molecular dynamics, then examine separately archived trajectories after correcting for their time selection. All confidence claims are conditional on the listed positions, velocity distribution, numerical procedures and analysis family. No laboratory trajectories are used. The proofs have not been verified by a human referee.
+\input{01_sorting}
+\input{01b_footprint}
+\input{02_geometry}
+\input{02b_four}
+\input{03_limits}
+\input{04_method}
+\input{05_tests}
+\input{06_first}
+\input{06b_four}
+\input{07_replication}
+\input{07b_external}
+\input{07c_archive}
+\input{07cc_foot}
+\input{07cd_duo}
+\input{07d_masks}
+\input{07e_local}
+\input{07f_risks}
+\input{07g_transfer}
+\input{08_discuss}
+\input{References}
+\end{document}

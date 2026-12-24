@@ -1,0 +1,19 @@
+{
+  "full_pass": true,
+  "sampled_pass": true,
+  "crossing_pass": true,
+  "last": {
+    "n": 120,
+    "k": 8,
+    "known_below": 6,
+    "known_above": 2,
+    "scaled": 0.7302967433402214,
+    "limit": 0.6138432632653601,
+    "smallest_predicted": 8,
+    "err_A": 0.09072253634458471,
+    "err_B": 0.0027739509035801246
+  },
+  "rows_A": 17,
+  "rows_B": 98,
+  "evidence": "Integer-enclosed model distances, no finite decision claim."
+}

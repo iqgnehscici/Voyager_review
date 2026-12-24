@@ -1,0 +1,110 @@
+\section{Boundary bias from the durations alone}\label{sec:boundary}
+A measurement that begins when three colors first arrive can give a different answer from a measurement that begins at a preassigned time. Here we quantify the effect exactly, allowing an arbitrary attachment to a finite exterior. Use the second flag of \cref{sec:open}, a connected chain in its equilibrium communicating class, positive flag probability and positive exit flux. We use the uniform ensemble of all colorings with the fixed counts. All states communicate, as holds for positive reference swap rates on a connected spanning graph remaining after substitution.
+
+\subsection{Two choices of origin}
+Write $Q$ for the positive generator restricted to the flag-up states with killing at exit. It is symmetric and positive definite, even if the restricted states are disconnected. Write $\mu$ for the uniform distribution on these states, $\langle u,v\rangle_\mu=\mu(uv)$, $l=Q\one$ for the exit rates, and $\bar\lambda=\mu l$. If the cut has total weight $S$, at each outside site the single matching inside location is uniform. Consequently $\bar\lambda=2S/3$ and $0\le l\le 3\bar\lambda/2$. Each entrance under stationary flux has density $l/\bar\lambda$ relative to $\mu$ by detailed balance. This is the law of a typical complete visit indexed by entry number. It differs from the distribution of the first entry one happens to see after an arbitrary time origin.
+
+For visit duration $\tau$ at a typical entry, put
+\begin{align}
+ S_e(s)&=\Prb_{\rm entry}(\tau>s)=\IP{l}{e^{-sQ}\one}_\mu/\bar\lambda,\qquad
+ \E_{\rm entry}\tau=1/\bar\lambda,\nonumber\\
+ R(s)&=\IP{\one}{e^{-sQ}\one}_\mu
+      =\frac{\E_{\rm entry}(\tau-s)_+}{\E_{\rm entry}\tau}.
+ \label{eq:residual}
+\end{align}
+The second line gives survival starting at a stationary observation time conditioned on the flag being up. Both identities follow by integration of the first formula. Each curve is a mixture of exponentials with positive weights on the same frequencies. Indeed the probabilities for $R$ are $\|P_E\one\|_\mu^2$, where $P_E$ projects onto eigenvalue $E$ of $Q$. For $S_e$ multiply these by $E/\bar\lambda$.
+
+\begin{proposition}[A population check on the gate]\label{prop:dwell}
+For each $h>0$,
+\begin{equation}
+ S_e(2h)-S_e(h)^2\ge0,\qquad
+ G_h:=R(h)-e^{-h\bar\lambda}\ge0 .
+\end{equation}
+Equality in either test at one positive $h$ is equivalent to statewise constant hazard. Moreover $-S_e'(0)\E_{\rm entry}\tau=1+\var_\mu(l)/\bar\lambda^2$.
+\end{proposition}
+\begin{proof}
+The first gap is the variance of $e^{-hE}$ under the entry mixture. The second uses strict convexity under the stationary mixture, whose first moment is $\bar\lambda$. Support at one eigenvalue means precisely $Q\one=\bar\lambda\one$. Differentiate \cref{eq:residual} for the last identity.
+\end{proof}
+These are population criteria. A small empirical gap with uncertain sampling error cannot certify the equality.
+
+\subsection{Any statistic on a window starting in laboratory time}
+\begin{theorem}[Stationary window bound]\label{thm:window}
+Condition on the flag being up at a preassigned stationary time. Independently rename the colors as in \cref{sec:open}. Let $P_s$ be the law of the internal record conditional on no exit for the next $s$ units, and $P_s^0$ its isolated-triangle law. For every record event $A$,
+\begin{equation}
+ e^{-\bar\lambda s}P_s^0(A)\ \le\ R(s)P_s(A)\
+ \le\ \frac{1+2e^{-3\bar\lambda s/2}}3\,P_s^0(A).
+ \label{eq:window}
+\end{equation}
+Consequently the observable distribution $P_s$ is a mixture containing weight at least $e^{-\bar\lambda s}/R(s)$ of $P_s^0$.
+\end{theorem}
+\begin{proof}
+Run the internal and exterior permutation clocks without the cut. A cut event between equal colors is invisible and leaves the color state unchanged. Conditional on the path of this uncut chain, absence of a destructive event has probability
+$q=\exp[-\int_0^s l(X_v)\,dv]$.
+Given the permutation clocks alone, at each time the hidden state is uniform because the permutations preserve $\mu$. The mean integrated hazard over initial orders is therefore $\bar\lambda s$. After a fresh random renaming, the probability of $A$ given the clocks is independent of the actual initial order. Apply Jensen's inequality and the chord bound on $[0,3\bar\lambda s/2]$ to the survival factor before averaging the clocks. Subtracting the lower submeasure leaves a positive measure of the stated residual mass.
+\end{proof}
+This bounds the bias of every bounded statistic by its range times $1-e^{-\bar\lambda s}/R(s)$. Uniform time sampling can also be implemented by a random offset per visit followed by a fixed grid and weighting all valid starts equally. Overlap then creates dependence. Detecting exits between frames is essential. In this argument the cut can be arbitrarily heterogeneous, and $R(s)$ and the mean visit duration suffice.
+
+For true entry sampling there is an extra factor $l(X_0)/\bar\lambda$ inside the expectation, so the same lower bound need not hold. Near a constant cut, hold $S$ fixed and write $l=\bar\lambda+\xi k$ with $\mu k=0$. At fixed internal and exterior clocks the derivative at $\xi=0$ of the integrated weight is proportional to the mean of
+$k(X_0)/\bar\lambda-\int_0^s k(X_v)\,dv$,
+which vanishes. Thus the marginal bias for each finite surviving entry word starts at second order. This does not rule out dependence between visits.
+
+\subsection{A path bound for consecutive visits}
+Consider the retained words of $J_v$ consecutive complete visits starting with the stationary entry law, with visit boundaries but without exact exit times. Let $P$ denote their joint law and $P_0$ the product of closed, randomly renamed triangle words independently killed at rate $\bar\lambda$. Put $c=e^{-h\bar\lambda}$.
+\begin{proposition}[Bounds without a relaxation gap]\label{prop:visitkl}
+The relative entropy per visit satisfies
+\begin{equation}
+ \frac{D_{\rm KL}(P\Vert P_0)}{J_v}
+ \le \min\left\{\log[-S_e'(0)\E_{\rm entry}\tau],
+       \frac{(5-3c)G_h}{c(1-c)^2}\right\}.
+ \label{eq:visitTV}
+\end{equation}
+The first expression applies also with exact durations retained.
+\end{proposition}
+\begin{proof}
+Condition on the past in the chain rule. Both measures can be compared using the same conditional hidden entry distribution as the true path and the same uncut clocks. After renaming, the reference output has the required independent law for \emph{every} such entry distribution. Data processing permits the comparison on this enlargement. Averaging over the true past at each entry restores the stationary entry law.
+
+For a continuously observed killing time the log likelihood is the log hazard ratio at death minus the integral of the hazard difference. Averaging the jump term against the true hazard gives the running cost $l\log(l/\bar\lambda)-l+\bar\lambda$ with $0\log0=0$. The mean occupation measure before exit has density $Q^{-1}l/\bar\lambda=\one/\bar\lambda$ relative to $\mu$. Thus the resulting bound is $\mu[(l/\bar\lambda)\log(l/\bar\lambda)]$. Jensen under entry weighting and \cref{prop:dwell} give the first expression. With a uniform relative error $|l/\bar\lambda-1|\le\delta<1$, a bound for any initial state follows by bounding the running cost by $\bar\lambda\delta^2$ and the expected lifetime by $1/[\bar\lambda(1-\delta)]$.
+
+For the discrete observation, put $U=e^{-hQ}$ and take $q$ as in \cref{thm:window} over one spacing $h$. Let $d(x)=\E_x(q-c)^2$. For $0<z,c\le1$,
+\[
+ (z-c)^2/2\le z-c-c\log(z/c).
+\]
+Indeed the derivative of the right side minus the left is $(z-c)(1-z)/z$. Apply this inequality first to $q$ under $\mu$ and then to the eigenvalues of $U$ in the constant-vector spectral measure. Both have mean $R(h)$ and mean logarithm $\log c$. Consequently
+\[
+ \mu d\le2G_h,\quad \|(U-cI)\one\|_\mu\le\sqrt{2G_h},\quad
+ \|d\|_\mu\le(1-c)\sqrt{2G_h}.
+\]
+The last estimate uses $q\in[c^{3/2},1]$.
+
+At each living grid start compare the next survival bit, given the uncut path, to an independent coin of probability $c$. The binary relative entropy is bounded by the chi-square distance $(q-c)^2/[c(1-c)]$. The expected density of all living grid starts relative to $\mu$ is
+\[
+ Z=(I-U)^{-1}l/\bar\lambda
+   =l/\bar\lambda+\frac c{1-c}\one+
+   \frac{\phi(U)-\phi(c)I}{-\log c}\one,\quad
+ \phi(z)=\frac{-z\log z}{1-z}.
+\]
+Here $\phi(z)=\int_0^1 z/[u+(1-u)z]\,du$ is increasing and concave with $\phi(0)=0$. Hence $|\phi(z)-\phi(c)|\le(\phi(c)/c)|z-c|$. The last vector term has norm at most $\sqrt{2G_h}/(1-c)$. By Cauchy--Schwarz,
+$\mu(Zd)\le 2G_h[3/2+c/(1-c)+1]$.
+Dividing by $c(1-c)$ proves the grid bound.
+\end{proof}
+The two bounds control a model discrepancy. For example a test probability can move by at most the square root of half the total divergence. Estimating a derivative and estimating a small residual excess are separate statistical problems. A finite-difference slope on its own gives no guaranteed upper bound on the derivative.
+
+\subsection{Network checks and a false positive}
+The fixed protocols are \ttt{OPEN.md} and \ttt{DWELL.md}. The second was specified after the first revealed survival bias. The files \ttt{visits.py}, \ttt{visit_movie.py} and \ttt{dwell.py} supply all inputs, with results in \ttt{visit_*} and \ttt{dwell_*}.
+\begin{itemize}
+\item We tested $512$ binary cuts of size $3\times3$ for each exterior population $(1,1,1),(2,1,0),(3,0,0)$ against the algebraic classification, including disconnected cuts in this check alone. All cases agreed. Full killed propagation at $h=.1,.35,1$ on five compatible graphs of sizes 4 to 7 agrees with the projection to $10^{-10}$. At $h=.35$ the largest entrywise discrepancies in two incompatible controls range from $.0224$ to $.0970$ over $\rho=0,.6$. Perturbing one link of the additive balanced case by factors $1.01,1.1,2$ shows discrepancies already greater than $8\times10^{-5}$ for the first factor at this spacing.
+\item We enumerate increment words through length nine and check geometric weighting at $\pi=.25,.7,.95$ for $(t,\eta)=(.05,.08),(.25,.4)$. The largest recorded errors of the information and parity checks are respectively $2.14\times10^{-13}$ and $1.94\times10^{-13}$ or less. These checks include the composition in \cref{eq:blockpar}.
+\item On networks of 15 and 30 sites with balanced counts, an exterior ring with a chord, and one common neighbor at rate $.35$ per interior site, we simulated all permutation events. At $w=1,e=.55,\eta=.5,h=.35$ and $\rho=0,.6$, each cell has 96 independent equilibrium runs of length 5000. There are 350346 complete visits. All 32 registered checks pass the five run-standard-error plus $.002$ tolerance. The largest absolute standardized difference is $2.10$. These include duty, entrance flux, one- and four-step survival, successive survival, retained throughput, the adjacent moment and the null contrast. Ratios use a delete-one-run jackknife. Visits straddling either end enter duty only.
+\item The four-site grid with one exterior site has $2304$ combinations of $e=0,.2,.55,.85$, $\eta=.1,.5,2$, $h=.05,.2,.35,.8$, total cut $.15,1.5,6$, and all 15 allocations in quarters plus equal thirds. Another 240 cases take cut $(.5+u,.5-u/2,.5-u/2)$ with $u=.01,.1,.3,.6,.9$. All have $\rho=0$. We exactly propagate the six flag-up states, weight by entry flux, sum occupation by matrix inversion and normalize moments by retained increments. In 2400 heterogeneous cases the entry gap is at least $3.80\times10^{-7}$. The doubled killing diagonal yields the second moment of $q$ for the chi-square check. The bounds hold to the specified $10^{-9}$ scale but can greatly exceed one.
+\end{itemize}
+In the last grid the zero-filter contrast
+$-\E[d_i B(d_{i+1})d_{i+2}]+3\E[d_i d_{i+1}]^2/4$
+counts only complete intervals, with the same total-increment denominator for both moments. It is positive in 1328 heterogeneous cells and negative in 1072, at a $10^{-13}$ cutoff. The extremes are $-.00186922$ at $e=.2,\eta=.1,h=.8$ with cut $(0,6,0)$, and $+.003893\ldots$ at $e=.85,\eta=.1,h=.35$ with cut $(6,0,0)$. The file \ttt{dwell_extrema.csv} recomputes both at high precision. A positive apparent signal can therefore arise solely from selection, with no triangle rotations. 
+
+\block{An analytic control with equal internal rates}
+Take counts $(2,1,1)$, all three internal swap rates one, and a single cut from site 0 of weight $l_*>0$. Under the flag the exterior color is 0. On the port color the killed transition at a spacing $h$ is $P=\exp[h(\one\one^\top-3I-\diag(0,l_*,l_*))]$. Write $z^\top=(0,1/2,1/2)(I-P)^{-1}$ for the living grid occupations and $M=z^\top P\one$ for the mean number of retained increments. Thus $z_1=z_2$ and $z_0(1-P_{00})=2z_1P_{01}$. Multiply the signed kernel $P_{ij}d(i,j)$ twice, and once on either side of the even kernel $P_{ij}B(d(i,j))$ of \cref{eq:R}. Equivalently use the odd eigenvector $(0,1,-1)$ of the even kernel. The adjacent expectation and contrast are
+\begin{align*}
+ X&=\frac{2z_1}M\left(\frac{2P_{01}^2}{1-P_{00}}-P_{12}\right)(P_{12}-P_{01}),\\
+ \mathcal R&=-[(1-a)P_{11}-(1+a/2)P_{12}]X+\tfrac34X^2 ,
+\end{align*}
+with $a$ one minus $3/2$ times the fraction of retained increments that change. Expanding $P$, the two parentheses in $X$ start with $h^3 l_*(l_*-6)/12$ and $-h^2 l_*/2$, respectively. Also $z_1/M\to1/3$ and the square bracket starts with $3h/2$. Therefore $\mathcal R=h^6 l_*^2(l_*-6)/24+O(h^7)$. Even the sign can change purely through the coupling to the exterior. The next section avoids conditioning on the entire intervening residence.

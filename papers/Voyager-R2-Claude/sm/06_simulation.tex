@@ -1,0 +1,59 @@
+\pstart
+\section{Records, dynamics and controls}\label{sec:protocol}
+\subsection{What was fixed, and when}
+We used the public Kob--Andersen mixture data associated with Bapst \emph{et al.} \cite{bapst,bapsterr,repository,ka}, including cubic periodic boxes, starting coordinates and species. The particles are distinguishable by their initial indices in a simulation. The archive includes repeated launches and selected snapshots. The controlled calculations below use the published starting positions and new velocities. They target a conditional repeated-launch law at these starts. Independent starting structures drawn from an equilibrium distribution are unnecessary for this target. We do not assume an arbitrary molecular experiment gives distinguishable tags or repeatable initial positions.
+
+\begin{table}[!ht]
+\caption{Ledger of the molecular comparison. Times are UTC, 19 December 2026. Original inputs and hashes are listed in \code{protocol/locked.log}. The locks are internal. Results were examined after 14, before 15.}
+\centering\small
+\begin{tabularx}{\linewidth}{@{}llX@{}}
+\toprule
+Time & Lock & Scope\\
+\midrule
+20:01--20:02 &05, 05b &Training-format and geometry checks at three starts per temperature. No scientific comparison.\\
+20:08 &06 &Four fixed-budget tests, independent launches G2 and archive G1.\\
+20:21 &07 &G2 order and affine ranks during simulation. This analysis is called G3. The numeric group 3 in the data files means the step-size check.\\
+20:25 &08 &Disjoint G4 starts, raw and minimized tests, averaging and two displacement controls.\\
+20:47 &13 &C5 fresh and shared masks. Some earlier reductions had been written but their scientific values had not been inspected.\\
+20:51 &14 &C6 cap curves. No further molecular tests before opening.\\
+21:42 &15 &Exploratory neighborhood subtraction after inspecting the other results.\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+The authors' repository documents the source format \cite{repository}. The identifiers use temperature strings 044, 04685, 050 and 056 for $0.44,0.4685,0.50,0.56$. Each object is checked against its catalog size and digest before extracting numeric fields. The early format inspection included some starting coordinates subsequently used with new velocities. It did not supply the G2 or G4 endpoint statistics. The public records and the new calculations are both computational evidence. Only the public records include the other group's velocity launches.
+
+\subsection{Starting structures and independent launches}
+Each structure has $k=4096$ particles (3277 of type A and 819 of type B). Use training IDs $1+25i$, $0\le i<16$, for G2 at 0.50 and 0.56, and $0\le i<4$ at 0.4685. Use $13+25i$, $0\le i<16$, at 0.50 for G4. There is no shared ID at 0.50. The 32 primary boxes have side lengths $15.262$--$15.307$ in units of $\sigma_{AA}$. Keep the given length $L_{\rm box}$ for each calculation, with the axes and origin as stored. No trajectory was used to pick an origin.
+
+For each start draw 24 independent arrays of standard normal velocity components. Subtract the center-of-mass velocity, then scale each array to kinetic energy $3(k-1)T/2$. This fixes total energy given the start and gives a uniform velocity direction in the zero-momentum subspace. Particles within a launch therefore already have a shared constraint. Use unit masses, no external forces, and no thermostat. Integrate velocity Verlet with step $0.003$. In units $\sigma_{AA}=\epsilon_{AA}=1$ and with $x=r/\sigma$, use
+\[
+ \phi(r)=4\epsilon[x^{-12}-x^{-6}-2.5^{-12}+2.5^{-6}]\ind_{\{x<2.5\}},
+ \quad(\sigma,\epsilon)_{AA,AB,BB}=((1,1),(0.8,1.5),(0.88,0.5)).
+\]
+Use nearest periodic images and the original Lennard--Jones force inside the cutoff. The energy is shifted, the force discontinuous there. The integration scheme is our declared realization. Its thermostat, cutoff and stepping conventions should not be inferred for the public archive. Form a neighbor list with extra width 0.30. Rebuild when any displacement from its list position reaches half that width.
+
+The G2 saved steps are $10,30,50,100,200,400,550,1200,2400,3600,7200,14400,24400$ up to the cohort endpoint. At $T=0.50$ use step 3600 (delay 10.8) as primary. At 0.56 use 550 (1.65) and at 0.4685 use 24400 (73.2) descriptively. G4 also saves 3500 through 3700 in increments of five for the averaging check. The primary comparison consists of 768 fresh launches at one temperature. Secondary temperatures contribute another 480 launches. A step-size diagnostic reuses 16 initial velocities and does not increase the sample size.
+
+\lead{Return windows}A hit $Z_{ij}=1$ requires the minimum-image distance from current $j$ to initial $i$ to be at most $0.30$. The home neighborhoods are pairwise disjoint, checked by a minimum separation greater than 0.60. Minimum separations in G1 and G2 exceeded 0.749 and 0.761 respectively. We checked the condition again for G4 and minimized homes. For type A retain only the corresponding submatrix. For a cubic subdivision $d$ use each component of $\lfloor d(x\bmod L_{\rm box})/L_{\rm box}\rfloor$. A displacement crossing a cell boundary never changes its home membership. Multiple hits on a home are allowed. The identity test requires self overlaps alone. Mutual arrivals require general transfer data.
+
+\subsection{Quality, timestep and energy minimization}
+A second direct sum over all ordered pairs on ID 1 at each G2 temperature checked the initial force and forces at steps 2 and 300. Relative norm discrepancies were below $1.46\times10^{-15}$. The displacement recurrence and a list with width 0.22 also passed their checks. Among the fresh runs the largest recorded absolute drift of energy per particle was below $1.47\times10^{-4}$ (bound 0.002) and the largest recorded center-of-mass shift was below $2.513\times10^{-14}$ (bound $10^{-6}$). Velocity arrays in each group were checked for duplicates. In the primary G2 sample the mean within-start standard deviation of the initial kinetic energy was $4.36\times10^{-13}$. There was no meaningful energy or translation variation for a linear adjustment.
+
+Halving the step with the same eight initial velocities at each of IDs 1 and 26 changed $(Q,\chi)$ from $(0.47717,4.399)$ to $(0.47787,3.799)$ and from $(0.50082,3.706)$ to $(0.51596,2.934)$, respectively. These small groups show appreciable variance variation. Energy conservation and the short-step force test do not demonstrate convergence of the long-time statistics at arbitrary precision. We report effects under the specified numerical dynamics.
+
+For G4 the raw reduction uses the exact endpoint. A second, descriptive reduction uses the arithmetic mean of the 41 unwrapped positions around it, retaining original homes. The third separately minimizes each initial and final configuration. Multiply the shifted pair energy by $1-3z^2+2z^3$ in the final strip $2.48<x<2.50$, $z=(x-2.48)/0.02$, including the derivative of the switch in the force. Optimize by limited-memory BFGS with eight correction pairs, recenter translation, and verify force RMS per Cartesian component $\le10^{-6}$, nonincreasing energy, center shift below $10^{-6}$ and at most 20,000 iterations. A direct comparison gave relative force difference $2.08\times10^{-15}$ or less and directional discrepancy $6.60\times10^{-8}$ or less on the separate check.
+
+Of 400 minimizations (16 initial plus 384 final), 319 initially stalled above tolerance. We retained every sample and continued from those points using position increments scaled by $10^{-5}$ and local pairwise energy differences to avoid loss of precision near a minimum. Against a direct difference on perturbed configurations, the largest discrepancy was $5.52\times10^{-10}$ or less. At most 52 further iterations were used, with at most 2,801 in total and worst final RMS $9.999515\times10^{-7}$ or less. All passed the original checks. This procedure finds stationary configurations under a modified potential. It need not select a unique basin or preserve a conditional emission rule. The minimized tests refer to the minimized readout only.
+
+\subsection{Archive selection and validity}
+G1 uses test IDs $10001+10i+V_i$, $i=0,\ldots,39$, with successive independent uniform integers $V_i\in\{0,\ldots,9\}$ from the specified generator at each temperature. There are 160 starts, each with 30 distinct stored velocity arrays, 4,800 launches altogether. All ten stored scattering targets were read. Only the last target ($1/e$) at $T=0.44$ is used in the fixed-budget archive test. Files contain selected indices and the time arrays from which they were chosen. The latter were identical within temperature to the training reference. Grid lengths were $(169,144,136,136)$ in temperature order, and the selected final indices ranged over 131--146, 92--103, 71--76 and 52--54 respectively.
+
+At each start charge the selected zero-based index $j$ with mass
+\begin{equation}
+ \pi_j=0.95\frac{\exp[-(j-j_0)^2/32]}{\sum_{i=0}^{N_t-1}\exp[-(i-j_0)^2/32]}+0.05/N_t,
+\end{equation}
+where $j_0=(139,96,75,54)$ from training metadata. For a fixed setting in Eq.~\eqref{eq:mix} let $e_{s,i}$ be the statistic that would have been obtained at candidate time $i$. The pathwise bound $\pi_j e_{s,j}\le\sum_i\pi_i e_{s,i}$ holds for arbitrary selection. If the fixed-environment null holds at every pre-existing grid time, the right-hand side has expectation at most one. Multiply these inequalities before averaging common settings. The product of the sums has expectation at most one if the full launches are independent across starts conditional on the starts. There is no independence assumption across times. The uncharged $\log_{10}e=904.299$ becomes 857.034 and with uniform weights 815.183. We cannot verify the absence of unrecorded start exclusions or other outcome-dependent archive filtering. The correction does not convert selected-time overlap intervals to fixed-lag intervals.
+
+\subsection{Sensitivity summaries}
+Sample covariances over launches use the number of launches minus one. Compute each at fixed start first, then take equal averages over the stated starts. Pair summaries average all unordered pairs within each start. In particular each raw primary set has $16\binom{24}{2}=4416$ pair comparisons but only 384 independent launches. Uncertainty for the tests uses Eq.~\eqref{eq:mix}. Descriptive intervals in tables and figures use 5,000 resamples of the sorted start IDs with replacement, at the 2.5 and 97.5 percentiles. Also resample circular blocks of lengths 2 and 4, sampling $\lceil J/b\rceil$ blocks of length $b$ and trimming to $J$. Ratios of means are recomputed within each resample. Correlations of adjacent IDs diagnose sensitivity to ordering. IDs have no assumed physical time spacing. These plots and ranges do not provide simultaneous coverage or replace the launch-based tests.

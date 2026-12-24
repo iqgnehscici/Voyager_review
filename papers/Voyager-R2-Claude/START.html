@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Voyager-R2 · 哪些集体运动看得见？</title>
+<style>
+:root{--ink:#142f40;--sea:#006568;--thin:#c5d6d7;--bg:#f7f7f3;--hint:#435d65;--paper:#fff;--warm:#a63f1a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.74 system-ui,"PingFang SC","Microsoft Yahei",sans-serif}
+main{max-width:1120px;margin:0 auto;padding:24px 30px 56px}
+header{display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:space-between;border-bottom:1px solid var(--thin);padding:0 0 12px}
+header span,small,.eyebrow{font-size:.78rem;letter-spacing:.06em;color:var(--hint);font-weight:600}
+h1{font:680 clamp(1.95rem,5vw,3.4rem)/1.23 "Songti SC","STSong",serif;margin:40px 0 18px}
+h2,h3{line-height:1.4;margin:10px 0 12px}h2{font-size:1.55rem}h3{font-size:1.25rem}
+p{margin:0 0 .8em}.intro{max-width:48em;font-size:1.1rem}
+a{color:var(--sea);text-underline-offset:4px;text-decoration-thickness:1px;font-weight:630}
+a:hover,a:focus-visible{color:var(--warm)}
+nav,.links{display:flex;gap:12px 18px;flex-wrap:wrap}
+nav{padding:8px 0 32px}nav a:first-child{background:var(--sea);color:white;text-decoration:none;padding:6px 14px}
+nav{align-items:center}
+section{border-top:2px solid var(--ink);padding:22px 0 20px}
+.columns{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.24fr);gap:24px;align-items:center}
+strong{color:var(--warm)}.eyebrow{color:var(--sea)}
+figure{margin:0;border:1px solid var(--thin);padding:12px 12px 8px;background:white}
+img{display:block;width:100%;height:auto}
+figcaption,footer{font-size:.86rem;color:var(--hint)}
+figcaption{padding:.6em .4em 0}
+.twins{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.twins article{min-width:0}
+details{margin-top:15px;border-top:1px solid var(--thin);padding:10px 0 0}
+summary{color:var(--sea);font-weight:650;cursor:pointer}
+ul{padding:0 0 0 1.25em;margin:10px 0}li{padding:4px 0}
+footer{border-top:1px solid var(--thin);padding:12px 0}
+@media(max-width:760px){main{padding:18px 18px 34px}.columns,.twins{grid-template-columns:1fr;gap:24px}h1{margin:25px 0 18px}body{font-size:15px}nav{gap:12px 16px}section{padding:18px 0}}
+@media print{body{background:white}section,article{break-inside:avoid}main{padding:0}}
+</style>
+</head>
+<body><main>
+<header><span>VOYAGER　/　R2</span><span>集体运动与观测　·　2026 年 12 月</span></header>
+<h1>明明看上去已经混匀，<br>还会漏掉什么？</h1>
+<p class="intro">两种混合方式，可以让每次单独做的双色实验都拍出同样分布的录像。但给同一批粒子同时染三种颜色，一张照片就能把它们分开。这条结论来自交换模型。另一组工作用公开玻璃模拟追问，哪些集体变化藏在单颗粒子的运动统计之外？</p>
+<nav><a href="Explore.html">动手看三种观测 ↗</a><a href="guide/Guide.pdf">中文精读讲义 · 100 页 ↗</a><a href="中文重要结论.md">先看重要结论</a><a href="FOR_CLAUDE.md">English report</a><a href="claims.csv">查证据</a><a href="REPRODUCE.md">复算说明</a></nav>
+<section class="columns"><article>
+<div class="eyebrow">01　/　交换理论主稿 M3</div>
+<h2>看见同一个集体信号，要重复几次？</h2>
+<p>在规定的驱动程序中，144 个位置上用双色录像判别的最小错误率为 <strong>50%</strong>，用校准的三色表约为 <strong>0.86%</strong>。更换探测区域，原来可见的涨落可能消失，留下一个微弱得多的四粒子信号。</p>
+<p>这里算的是独立制备的次数。对任意实际材料能否做到同样的判别，仍需实验。</p>
+<div class="links"><a href="mixing/Mixing.pdf">英文 Letter</a><a href="mixsm/MixingSM.pdf">完整 SM</a><a href="review/stages/16_mixing.md">共同判断</a></div>
+</article><figure><a href="figures/readout.pdf"><img src="figures/readout.png" alt="保留两个、一个、零个独立的空间对比时，独立重复的次数分别为常数阶、平方阶和四次方阶。"></a><figcaption>上排读法由左到右。三种探测区域的交叠方式使独立重复次数变为常数阶、平方阶和四次方阶。下排给出有限系统计算。点击图看矢量原图。</figcaption></figure></section>
+<section class="columns"><article>
+<div class="eyebrow">02　/　玻璃模拟 K3</div>
+<h2>谁会在同一次释放中一起改变名次？</h2>
+<p>比较同一初态下两次独立释放。只在同种粒子之间排名，消除共同的严格递增位移变换。公开低温模拟中，由两对没有公共粒子的比较贡献的区域涨落净份额下界为 <strong>79.05%</strong>。这个数没有测量四体力。</p>
+<div class="links"><a href="ranking/Rank.pdf">英文 Letter</a><a href="ranksm/RankSM.pdf">完整 SM</a><a href="review/stages/39_archive.md">留出检验</a><a href="review/stages/46_rank_close.md">共同判断</a></div>
+</article><figure><a href="figures/rank_result.pdf"><img src="figures/rank_result.png" alt="四颗不同粒子参与的两组比较及其投影给出的区间。"></a><figcaption>右图给出模型的限制。若每个随机输入在每格最多影响一颗粒子，哪怕横跨所有格子，也达不到公开低温记录的下界。</figcaption></figure></section>
+<section class="columns"><article>
+<div class="eyebrow">同一次释放　/　留出的 64 份结构</div>
+<h2>能从 30 张匿名图中认出搭档吗？</h2>
+<p>同一初始位置反复释放，A 类粒子的快慢图能认出与它同时运动的 B 类吗？按初始位置分成 64 格，低温组答对 <strong>960/960</strong>，较高温组答对 <strong>874/960</strong>。把 B 图沿三个方向各挪半个盒子，降至 20 和 35。每组只有 32 份独立结构。</p>
+<p>完整细图可以重新合并。中间尺度的优势限于这项同格比较。</p>
+<div class="links"><a href="review/stages/45_pairing.md">方法与对照</a><a href="results/duo/summary.csv">所有尺度</a><a href="guide/Guide.pdf#page=72">手算与原始例子</a></div>
+</article><figure><a href="figures/rank_duo.pdf"><img src="figures/rank_duo.png" alt="一份结构的得分矩阵、平移对照及共同运动在各层格子里的可见程度。"></a><figcaption>每张图各含一种粒子的相对名次。先按格减去 30 次释放的平均值，再对两类图逐格相乘求和。右下图表示打乱配对损失的区域涨落份额。</figcaption></figure></section>
+<section class="twins"><article>
+<div class="eyebrow">03　/　定位与标记 P3</div><h3>为什么还要第四种颜色？</h3>
+<p>在铺满粒子的三角格上，发现轮转和定位活动区域是不同的问题。第四种颜色的占比可以越来越小，但数量不能增长得太慢。</p><div class="links"><a href="palette/Palette.pdf">英文 Letter</a><a href="palsm/PaletteSM.pdf">完整 SM</a><a href="review/stages/37_palette_close.md">对照与失败</a></div>
+</article><article>
+<div class="eyebrow">04　/　弛豫与相关 V3</div><h3>可能只是整份样品一遍快、一遍慢吗？</h3>
+<p>允许各区域按同一进度先后变化。条件化后，低温模拟仍有超过 35.99% 的剩余区域方差来自不同粒子之间的净协方差。</p><div class="links"><a href="paper/Letter.pdf">英文 Letter</a><a href="sm/SM.pdf">完整 SM</a><a href="review/stages/36_clock_close.md">适用范围</a></div>
+</article></section>
+<section><h2>沿着上一个问题继续读</h2>
+<details open><summary>七份专题说明</summary><ul>
+<li><a href="companion/Exchange.pdf">从 R1 出发，预报空间合并带来的反号</a></li>
+<li><a href="stats/TimeTags.pdf">丢弃时间标签会损失多少信息</a></li>
+<li><a href="detector/Detector.pdf">换一套分区，少读几个标记反而更准确的条件</a></li>
+<li><a href="detector/Twins.pdf">两次带噪读数怎样控制未知混合过程</a></li>
+<li><a href="timing/Timing.pdf">对称制备的代价与等待时间</a></li>
+<li><a href="intervention/Return.pdf">反转互换日程能排除哪种机制</a></li>
+<li><a href="intervention/Assignment.pdf">交换三支初始速度的试验和未分辨的结果</a></li>
+</ul></details>
+<details><summary>核验材料与审查</summary><ul>
+<li><a href="review/stages/47_closeout.md">对照最初方案</a> · <a href="notes/measurement_gate.md">实验条件</a> · <a href="notes/lag_audit.md">三个等大分区的证明复核</a></li>
+<li><a href="audit/R1_recheck.log">R1 快照复核记录</a> · <a href="protocol/00_scope.md">R2 研究约定</a></li>
+<li><a href="review/dialogue.md">英文讨论记录</a> · <a href="review/transport.md">回复状态说明</a> · <a href="REVIEW_PROMPT.md">外部评审提示词</a></li>
+<li><a href="review/stages/44_step.md">成对步长检验</a> · <a href="review/stages/45_pairing.md">跨物种配对</a></li>
+<li><a href="review/stages/43_footprint.md">随机输入的空间限制</a> · <a href="review/stages/41_transfer.md">读数预算的预报与偏差</a></li>
+</ul></details></section>
+<footer>本页可离线阅读。研究稿由 GPT 与 Gemini Neon 讨论和复核。证据包括数学证明、受控计算及公开模拟，尚无人类专家独立审计与实验室实测确认。</footer>
+</main></body>
+</html>

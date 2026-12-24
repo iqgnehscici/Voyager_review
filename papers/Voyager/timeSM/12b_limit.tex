@@ -1,0 +1,84 @@
+\subsection{Why the normalized overlap grows on the first grid}\label{time:const}
+The preceding drift prompted this analysis after inspection of the initial grid. We retain the noiseless one-step channel on one octave with the equally spaced centers including both ends. We allow the dyadic settings to get finer with $M$ and compare with the original finite menu. Neither question asks for a minimax risk constant.
+
+Let $M=2^p$, $\mathcal N_M=\{2^j:\lceil p/2\rceil\le j\le p\}$ and $K=|\mathcal N_M|$. Use the normalized mixture $Y_z=K^{-1}\sum_{n\in\mathcal N_M}Y_{n,z}$ of \eqref{eq:unit}. With $s>0$, $h=\lambda/s$ and survival probability $1/(1+h)$, substitution in $D_i$ gives
+\begin{equation}
+ {\cal E}_M(s,h)=\frac{K^2}M\sum_z
+ \left[Y_z(s)^2+\frac{\{Y_z(s(1+h))-Y_z(s)\}^2}{h}\right].
+ \label{tm:overlapnum}
+\end{equation}
+Define
+\begin{align}
+ \beta(s)&=2\int_2^{5/2}\frac{\sqrt{a/s}}{a+s}\,\dt a,\qquad
+ S_b(\omega)=\sum_{l\in\mathbb Z}\frac{(1-\omega/(2b2^l))_+}{b2^l},\quad \omega>0,\nonumber\\
+ J(b)&=2\pi\int_0^\infty (1-\cos\omega)S_b(\omega)^2\,\dt\omega .
+\end{align}
+
+\begin{proposition}[One octave after the first grid]\label[proposition]{tm:exactlimit}
+Along these powers of two,
+\[
+ \lim_{M\to\infty}\ \sup_{s>0,\ h\in 2^{\mathbb Z}}{\cal E}_M(s,h)
+       =2J(2\beta(2))\simeq41.02400358171327 .
+\]
+The same limit holds if $s$ is restricted to a mesh of width $O(1/M)$ covering $[1,2]$. Restricting $h$ instead by any fixed positive lower bound gives limit zero. In particular the grid with $h\ge2^{-14}$ cannot track the nonzero limiting peak indefinitely.
+\end{proposition}
+
+\begin{proof}
+The first term of \eqref{tm:overlapnum} is $O(M^{-1/2})$ by summing the $\ell^2$ envelope bounds in S6.3 before squaring. With $h$ bounded below the same applies to the second term up to a constant. For $h\to0$ the contribution of one width to the norm before squaring the sum of differences is bounded by
+\[
+ C\min\big(\sqrt{nh},1/\sqrt{nh}\big).
+\]
+Use the two endpoint estimates for $nh\ge1$ and integrate the log derivative for $nh<1$, applying the triangle inequality for the vector indexed by centers. Hence terms with $nh$ outside $[2^{-j},2^j]$ can be dropped at norm cost $O(2^{-j/2})$. The whole expression goes to zero if $Mh\to0$ or $\sqrt M h\to\infty$. The same envelopes show that a nonzero subsequential limit requires $s\to s_0\in[1,2]$ after subselection.
+
+\block{Local profiles}
+For the remaining finitely many $nh=2^l$ put $y=(z-s)/h$. Uniformly on compact $y$-intervals,
+\[
+ Y_{n,z}(s+hv)\longrightarrow
+ \phi(\beta(s_0)2^l(v-y)),\qquad
+ \phi(u)=(\sin u/u)^2,\quad \phi(0)=1,
+\]
+when $v$ converges, with its limit used on the right. Indeed $-\theta'(x)/n$ converges locally uniformly to $\beta(x)$ by Riemann summation. Split the numerator of $R_z(x)$ into $\sin(\theta(z)-\theta(x))$ and $\cos\theta(z)(1-\sqrt{x/z})\sin\theta(x)$. Dividing the second part by $n(x-z)$ costs $O(1/n)$ even arbitrarily near a node. Further $F'_z(z)/n\to\beta(s_0)$, and the prefactor of $R_z^2$ changes by $o(1)$ by its log derivative. The tails in $y$ are bounded by $C_j(1+|y|)^{-2}$ at fixed cut $j$. This controls the weighted squared sums away from any compact interval uniformly for bounded mesh.
+
+\block{Why the center lattice cannot add a larger peak}
+The spacing in $y$ is $1/((M-1)h)$ with summation weight $1/(Mh)$. If $Mh\to\infty$, the finite-width sum of squares is bounded in the limit by the squared integral norm on the real line of
+\[
+ U(y)=\sum_l\{\phi(\beta(s_0)2^l(y-s_0))-\phi(\beta(s_0)2^l y)\},
+\]
+initially keeping only the surviving indices in the cut. Truncating the spatial interval can only decrease the integral. If $Mh$ stays finite and positive it can be taken constant $c$ on a subsequence. The mesh converges along a further subsequence to a translate of $\mathbb Z/c$, possibly truncated at an endpoint. The same bound applies. In the Fourier convention $\int e^{-i\omega y}f(y)\,\dt y$, $\phi(by)$ transforms to $(\pi/b)(1-|\omega|/(2b))_+$ by convolution of two boxes. Since $2^l\le c$, the sum has frequency support in $[-2\beta(s_0)c,2\beta(s_0)c]$, strictly inside $(-\pi c,\pi c)$ by $\beta(s_0)\le1/2$. Fourier series Parseval on the larger interval gives equality between the sum of squared samples on the full lattice divided by $c$ and the squared integral norm. A translation only multiplies the transform by a phase. Omitted samples contribute nonnegative squares.
+
+All transformed terms share the factor $e^{-i\omega s_0}-1$ times nonnegative functions. Extending to all integer $l$ can only increase the squared norm. Plancherel and rescaling $y$ by $s_0$ give the upper bound $s_0 J(s_0\beta(s_0))$. Passing $j\to\infty$ is justified by the geometric norm estimate. For equality at $s_0=2$ take $h$ dyadic of order $M^{-3/4}$ and $s=2-\sqrt h$ up to mesh rounding. Both boundaries recede to infinity in $y$, every fixed index survives and the mesh tends to zero.
+
+\block{Maximization on the octave}
+For $d=b2^l$ such that $d\le\omega\le2d$,
+\[
+ S_b(\omega)=2/d-2\omega/(3d^2),\qquad
+ \omega S_b(\omega)=4u(1-2u/3),\quad u=\omega/(2d).
+\]
+The second expression lies in $[4/3,3/2]$. Its log derivative with respect to $\log d$ has absolute value at most one on each piece and the pieces meet continuously. Also $s\beta(s)$ is an average of $\sqrt{as}/(s+a)$ with log derivatives in $\log s$ equal to $(a-s)/(2(a+s))$ in $[0,3/14]$ on the octave. Thus $s S_{s\beta(s)}(\omega)^2$ increases pointwise with $s$. This proves the limit. Integration using $\int_0^\infty(1-\cos w)\,\dt w/w^2=\pi/2$ bounds it between $32\pi^2/9$ and $9\pi^2/2$.
+\end{proof}
+\block{Integration and a finite lower bound}
+The follow-up \ttt{protocol/RARE_LIMIT.md} set a target of 35.0 for a partial lower bound at the largest size. In \ttt{rare_limit.py} use directed ball arithmetic. At $b=2\beta(2)$ integrate $4\pi(1-\cos\omega) S_b^2$ on $[d,2d]$, $l=-56,\ldots,55$. With $S_b=A-B\omega$ a primitive before the factor $4\pi$ is
+\[
+ A^2\omega-AB\omega^2+B^2\omega^3/3
+ -[(S_b^2-2B^2)\sin\omega-2BS_b\cos\omega].
+\]
+At 272 bits the truncated total is $41.024003581713269720\ldots$. Outside this interval bound the integrand before $4\pi$ by $(3/2)^2\min(1/2,2/\omega^2)$. The missing contribution is below $1.68\,10^{-15}$.
+
+For the finite check let $M=2^{4k}$, $h=2^{-3k}$, $s=2-2^{-k}$, $3\le k\le12$. Retain only centers with $|z-s|\le64h$ and drop the first nonnegative term of \eqref{tm:overlapnum}. Compute the squared norm $E$ of the differences after replacing $Y_{n,z}(x)$ by $\phi(n\beta(s)(x-z))$, summing over widths before squaring with weight $1/(Mh)$. For both arguments $x=s,s(1+h)$,
+\begin{align}
+ |R_z(x)-\mathrm{sinc}(n\beta(s)(x-z))|&\le E_n=11(64h+2/n),\nonumber\\
+ |Y_{n,z}(x)-\phi(n\beta(s)(x-z))|&\le e^{198h}(1+E_n)^2-1 .
+\end{align}
+Here $\mathrm{sinc}(u)=\sin(u)/u$. For $1\le x,z\le2$ the integrand $\sqrt{a/x}/(a+x)$ exceeds $.2$ and both first partial derivatives have magnitude below one. The error of the normalized left sum is at most $1/n$. The denominator $F_z'(z)/n$ exceeds $.19$ since $n\ge64$. The phase and denominator errors in the split used above, divided by $n|x-z|$ for the numerator, cost at most $64h+2/n$ each. The log derivative in $x$ of the prefactor in \eqref{eq:unit} has magnitude at most three and $|x-z|\le66h$. This proves both inequalities by continuity also at removable singularities.
+
+For $L$ retained centers subtract $2\sqrt{L/(Mh)}\sum_n[e^{198h}(1+E_n)^2-1]$ from $\sqrt E$, take the positive part and square. The result bounds the finite objective from below. At 156 bits we compute the sine and cosine at the first width and then double angles. The files \ttt{rare_constant.csv} and \ttt{rare_strip.csv} include all rows.
+\begin{center}\small
+\begin{tabular}{@{}lrrrrrrrrrr@{}}
+\toprule
+$k$&3&4&5&6&7&8&9&10&11&12\\\midrule
+$E$&19.28&26.76&32.13&35.63&37.79&39.07&39.81&40.23&40.47&40.60\\
+Lower, down&0&0&0&13.50&33.24&38.23&39.65&40.19&40.45&40.59\\
+\bottomrule
+\end{tabular}
+\end{center}
+At the first two sizes direct floating-point products give $19.27284$ and $26.74951$ for the retained part. At the last size the bound exceeds $40.5940$. The center count is $2^{48}$, but the strip uses only $524\,288$. This is a mathematical check at unit normalization. The physical amplitude required by the construction would be negligible. It gives neither an onset of the minimax law at attainable precision nor a limit for the square-root sum in S12.2.

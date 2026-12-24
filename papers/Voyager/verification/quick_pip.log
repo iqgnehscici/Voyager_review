@@ -1,0 +1,34 @@
+small
+fixed
+twin_checks
+twin_power
+closure
+ports_census
+ports_box
+ports_trial
+pass restricted kernel dimensions
+pass full group and pair comparison
+pass six-site paired and direct planning numbers
+pass connected six-site census
+pass all 34461 sign decisions
+pass one-face criterion on 3829 hosts
+pass nominal joint detector power
+Nominal successes 3594 of 4096
+pass quick inventory of 21 files
+Separate byte check (sensitive to BLAS and platform)
+7 identical, 14 changed or extra, 674 not produced
+inspect results/closure_connected.csv
+inspect results/closure_sharp.csv
+inspect results/closure_twins.csv
+inspect results/group_audit.csv
+inspect results/ports_fixed.csv
+inspect results/ports_hosts.csv
+inspect results/ports_power.csv
+inspect results/ports_summary.csv
+inspect results/ports_tracer.csv
+inspect results/twin_accuracy.csv
+inspect results/twin_calibration.csv
+inspect results/twin_compound.csv
+inspect results/twin_design.csv
+inspect results/twin_quadrature.csv
+Byte check FAILED. The selected scientific checks passed. Inspect difference.csv.

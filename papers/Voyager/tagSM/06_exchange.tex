@@ -1,0 +1,50 @@
+\section{Exchange on a graph and the first unequal patterns}\label{s:exchange}
+\subsection{Identical tracer motion}
+Consider one distinguishable particle per vertex of a finite undirected connected weighted graph with $N\ge4$ sites. Particle $i$ has home address $i$ regardless of the preparation. The configuration $\sigma$ lists the current site of each particle. The reference acts on the sites of all particles by independent transposition clocks, with rate $w_{ij}$ at the bond $ij$ \cite{Kovchegov,Aldous}. Select a triangle $012$. Remove $g>0$ from each of its three swap rates and add each of the two rotations at rate $g$. Require nonnegative residual rates and irreducibility of the new permutation walk. The uniform law $\pi$ on $N!$ permutations is stationary for both dynamics. Both are reversible, including at independent random times. The total number of particles of each type is conserved.
+
+A tracer on the face has exactly one way to jump to each neighbor by rotation, cancelling the subtracted tracer rates. Even the whole movie of any fixed binary coloring is unchanged, since a mixed face has only one minority color to follow. This cancellation is related to the three-body permutation identity for two-component spins \cite{Bieri}. A detector of return to a particle's \emph{own} address needs more information at acquisition than a binary coloring. We only restrict what it records or transmits. Tracking and subsequent deletion, or a local test for a designated type at each address, could implement the proposed digital operation. We assume that addresses are registered.
+
+Let $I_j(\sigma)=\one\{\sigma(j)=j\}$, let $A$ contain $0,1$ and a nonempty set of exterior addresses, excluding $2$, and set
+\[
+ Z=\sum_{j\in A} I_j,\quad X=I_0 I_1,\quad
+ p=\Epi X=\frac1{N(N-1)},\quad M=|A|.
+\]
+The standard preparation in this section pins particles $0,1$ home and fills the remaining slots uniformly at random, namely $\nu=\pi(\cdot\mid X=1)$. The other initial positions are not observed. Sec.~\ref{s:allhome} also treats a complete reset to the identity.
+
+\subsection{A flag only on two reports}
+Apply \eqref{eq:emit}. When exactly two detections occur, record a symbol $m$ from a fixed stochastic code $a_m(ij)$ for the reporting pair. Otherwise store only the number of reports. Pooling uses a single symbol, a perfect bit tests whether the pair is $01$. Define
+\begin{equation}
+ \eta=\sum_{m\,:\,a_m(ij)=0\text{ for every }ij\ne01}a_m(01).
+ \label{eq:eta}
+\end{equation}
+We call these symbols exclusive. A one-bit rule need store at most $\binom M2\alpha^2$ extra bits per exposure \emph{in expectation}, by a union bound. The count stream already tells which frames carry a bit. Coding and recognition of a pair have no acquisition cost in this comparison.
+
+Use $\langle f,h\rangle=\Epi(fh)$, and $P_i$ for the one-step operator on functions. The linear space spanned by the constant and single-position indicators $\one\{\sigma(a)=b\}$ is invariant and propagated identically. Thus $P_0^\ell Z=P_1^\ell Z$. Index all ways to place two hits at one end of a pattern by
+\begin{equation}
+ W_m=\sum_{a<b\in A}a_m(ab)I_a I_b
+ \quad\text{for one double symbol},\qquad
+ W_{\ell}=Z P_0^\ell Z\quad\text{for two singles $\ell\ge1$ apart}.
+ \label{eq:W}
+\end{equation}
+In the second expression multiplication by the first $Z$ is pointwise. We use a disjoint index set, so that a code name cannot be confused with an integer lag. Write $k\ge1$ for a central gap. The complete list of potentially unequal prepared two-hit rates and stationary four-hit rates is
+\begin{align}
+ u_i(m,k)&=p^{-1}\langle X,P_i^k W_m\rangle,\\
+ v_i(m,k,j)&=\langle W_j,P_i^k W_m\rangle.
+ \label{eq:uv}
+\end{align}
+Here $k$ is the first wait after a preparation or the gap between the second and third hits in a stationary pattern. The left stationary pair gives $W_j$ by reversibility. Relative placements of every split pair are retained.
+
+\begin{lemma}\label[lemma]{lem:thresholds}
+Prepared patterns through one hit and stationary patterns through three hits agree, including the coefficient cancellations of Definition~\ref{def:cancel}. At order four only a genuine gap between the central hits can carry a stationary difference. If some rate on each line of \eqref{eq:uv} differs then $q=2,\ Q=4$.
+\end{lemma}
+\begin{proof}
+Expand a product on distinct times into insertions of multiplication operators and powers of $P_i$. A difference of propagators may occur at any gap. If one side involves at most one hit, the corresponding state function is linear in the single-position indicators. Propagation to that gap is common and a difference there annihilates it. Use self-adjointness to apply this reasoning from the left stationary end. With at most three hits one side is always of this form. A coincident product with no gap has common stationary law. There can be just one two-versus-two cut in a four-hit pattern. The same argument applies to every coefficient of a blank or a missed report, because its order $d$ uses products of at most $d$ single-address indicators at that frame. The prepared assertion through one hit follows by the tracer law.
+\end{proof}
+
+\block{Why a preparation appears spontaneously}
+For an exclusive mark $j$ at the left end, $W_j=a_j(01)X$. On \emph{any} graph satisfying these assumptions the rate is
+\begin{equation}
+ v_i(m,k,j)=p\,a_j(01)\,u_i(m,k).
+ \label{eq:palm}
+\end{equation}
+Thus $\exs\succeq p\eta\exr$ by simply discarding the other left marks and summing independent counts. The conditional state given the origin of a coincidence reproduces the pinned preparation at the order that matters. We do not equate a conditional distribution given an actual finite-efficiency report with the preparation. Blank probabilities at the remaining sites would bias it.

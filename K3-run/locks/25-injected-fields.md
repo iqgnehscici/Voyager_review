@@ -1,0 +1,12 @@
+# Synthetic fields on the same initial geometries
+
+23 December 2026, 13:31 UTC. The original design specifies pure first-shell injections plus private noise, half-wave mixtures, deliberate misfit of the finite mode set and correlated local patches. The private and first-shell cases are also in the design power library. The following implementation uses no trajectory information. This locks the additional demonstrations after the development measurements, before either test panel. Its purpose is to expose sensitivity and blind spots of the measurements. These examples have no role in choosing a model, judging calibration, choosing a roster or making any decision.
+
+Use the actual 12 development structures at each packing fraction and, separately, the test structures on completing the original decisions. Draw four sets of 24 synthetic vector fields per structure from independent keys. Each white three-dimensional component has variance one before setting the common scale. On exactly the same noise draw compare
+
+* independent white displacements,
+* a mixture with half the variance from modes at squared wave number 1, 2, or 4, each shell separately, with equal Gaussian variance across its independent real coefficients,
+* a mixture with 99 percent of the variance from the axial second harmonic, to expose misspecification,
+* a compact indicator of a jump on the initial neighbor graph at range 2.5 or 4 large diameters, multiplying the white vector at each site by 1 or 0.12 according as a locally averaged unit Gaussian field exceeds 0.6 or not. Reuse the same Gaussian drivers across ranges. Normalize the compact weights (1 − r/R)² by row Euclidean norm. This follows the initial design dry run.
+
+Choose scale 0.2 for every displacement component before mixing. The absolute scale does not change any of these rankings. Projection of the first axial case should preserve all white-noise group ranks, because it scales all residual scores by one half. Record numerical residuals, rank changes and rank statistics for every case, with the same graph and grids. Average the four paired panels within each start. Each shell is a different control, neither an independent replication nor an admissible hard-sphere trajectory. The diagonal and second harmonics lie outside the exact span. A deliberately strong synthetic effect there would restrict the interpretation of any positive group result.

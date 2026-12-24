@@ -1,0 +1,107 @@
+@article{Alon,author={G. Alon and G. Kozma},title={The probability of long cycles in interchange processes},journal={Duke Math. J.},volume={162},pages={1567--1585},year={2013},doi={10.1215/00127094-2266018}}
+
+@article{Arb,author={F. Johansson},title={{Arb}: Efficient arbitrary-precision midpoint-radius interval arithmetic},journal={IEEE Trans. Comput.},volume={66},pages={1281--1292},year={2017}}
+
+@article{Berest,author={N. Berestycki and G. Kozma},title={Cycle structure of the interchange process and representation theory},journal={Bull. Soc. Math. France},volume={143},pages={265--281},year={2015},doi={10.24033/bsmf.2686}}
+
+@misc{Berry,author={I. Shevtsova},title={On the absolute constants in the {Berry--Esseen} type inequalities for identically distributed summands},year={2011},eprint={1111.6554},archivePrefix={arXiv},url={https://arxiv.org/abs/1111.6554}}
+
+@article{Bieri,author={S. Bieri and M. Serbyn and T. Senthil and P. A. Lee},title={Paired chiral spin liquid with a {Fermi} surface in {$S=1$} model on the triangular lattice},journal={Phys. Rev. B},volume={86},pages={224409},year={2012},doi={10.1103/PhysRevB.86.224409}}
+
+@article{Birk,author={T. Yamaguchi and M. Ogawa and A. Takemura},title={Markov degree of the {Birkhoff} model},journal={J. Algebr. Comb.},volume={40},pages={293--311},year={2014},doi={10.1007/s10801-013-0488-z}}
+
+@article{Bowker,author={A. H. Bowker},title={A test for symmetry in contingency tables},journal={J. Am. Stat. Assoc.},volume={43},pages={572--574},year={1948},doi={10.1080/01621459.1948.10483284}}
+
+@article{Defect,author={B. {van der Meer} and W. Qi and J. Sprakel and L. Filion and M. Dijkstra},title={Dynamical heterogeneities and defects in two-dimensional soft colloidal crystals},journal={Soft Matter},volume={11},pages={9385--9392},year={2015},doi={10.1039/C5SM01520K}}
+
+@article{Glass,author={D. Chandler and J. P. Garrahan and R. L. Jack and L. Maibaum and A. C. Pan},title={Lengthscale dependence of dynamic four-point susceptibilities in glass formers},journal={Phys. Rev. E},volume={74},pages={051501},year={2006},doi={10.1103/PhysRevE.74.051501}}
+
+@article{Heuer,author={A. Heuer},title={Information content of multitime correlation functions for the interpretation of structural relaxation in glass-forming systems},journal={Phys. Rev. E},volume={56},pages={730},year={1997},doi={10.1103/PhysRevE.56.730}}
+
+@article{Janson,author={S. Janson},title={Normal Convergence by Higher Semiinvariants with Applications to Sums of Dependent Random Variables and Random Graphs},journal={Ann. Probab.},volume={16},pages={305--312},year={1988},doi={10.1214/aop/1176991903}}
+
+@article{Jiang,author={X. Jiang and L.-H. Lim and Y. Yao and Y. Ye},title={Statistical ranking and combinatorial {Hodge} theory},journal={Math. Program.},volume={127},pages={203--244},year={2011},doi={10.1007/s10107-010-0419-x}}
+
+@article{Kovchegov,author={Y. Kovchegov},title={Exclusion processes with multiple interactions},journal={Stochastic Process. Appl.},volume={115},pages={1233--1256},year={2005},doi={10.1016/j.spa.2005.03.003}}
+
+@article{Kron,author={F. D\"orfler and F. Bullo},title={Kron reduction of graphs with applications to electrical networks},journal={IEEE Trans. Circuits Syst. I},volume={60},pages={150--163},year={2013},doi={10.1109/TCSI.2012.2215780}}
+
+@article{LRG,author={P. Villegas and T. Gili and G. Caldarelli and A. Gabrielli},title={Laplacian renormalization group for heterogeneous networks},journal={Nat. Phys.},volume={19},pages={445--450},year={2023},doi={10.1038/s41567-022-01866-8}}
+
+@book{LastPenrose,author={G. Last and M. Penrose},title={Lectures on the {Poisson} Process},publisher={Cambridge University Press},address={Cambridge},year={2017},doi={10.1017/9781316104477}}
+
+@book{LeCam,author={L. {Le Cam} and G. L. Yang},title={Asymptotics in Statistics: Some Basic Concepts},edition={2nd},publisher={Springer},year={2000},doi={10.1007/978-1-4612-1166-2}}
+
+@article{Meer,author={B. {van der Meer} and W. Qi and R. G. Fokkink and J. {van der Gucht} and M. Dijkstra and J. Sprakel},title={Highly cooperative stress relaxation in two-dimensional soft colloidal crystals},journal={Proc. Natl. Acad. Sci. U.S.A.},volume={111},pages={15356--15361},year={2014},doi={10.1073/pnas.1411215111}}
+
+@article{Mori,author={H. Mori},title={Transport, collective motion, and {Brownian} motion},journal={Prog. Theor. Phys.},volume={33},pages={423--455},year={1965},doi={10.1143/PTP.33.423}}
+
+@misc{NetworkX,author={{NetworkX Developers}},title={Graph generators, {NetworkX} 3.6 documentation},year={2025},url={https://networkx.org/documentation/networkx-3.6/reference/generators.html},note={Graph enumeration follows R. C. Read and R. J. Wilson, \emph{An Atlas of Graphs} (Oxford University Press, 1998)}}
+
+@article{RGJona,author={G. Jona-Lasinio},title={Renormalization group and probability theory},journal={Phys. Rep.},volume={352},pages={439--458},year={2001},doi={10.1016/S0370-1573(01)00042-4}}
+
+@article{Whitt,author={W. Whitt},title={Proofs of the martingale {FCLT}},journal={Probab. Surv.},volume={4},pages={268--302},year={2007},doi={10.1214/07-PS122}}
+
+
+areaLetter/Letter.tex L23  Defect Meer
+During relaxation in a soft colloidal crystal a group of particles can move around a closed loop. Such loops have been observed both in cooperative rotations and when a string of displacements closes after defect motion \cite{Meer,Defect}. A final image alone need not tell how the particles got there. What if we could follow a fluctuating density continuously?
+
+areaLetter/Letter.tex L35  Kovchegov
+\sect{The experiment}Use a fully occupied graph of $n$ sites, with independent Poisson clocks for pair exchanges at known rates $W_{ij}=W_{ji}$ \cite{Kovchegov}. On one triangle $f$ remove one unit of rate from each swap and assign one unit to \emph{each} of the two opposite turns. The rate removed fixes the time unit. Only faces with enough rate are eligible. Both motions obey detailed balance. The single-particle generator $-L$, with $L=\mathrm{diag}(W\one)-W$, is unchanged.
+
+areaLetter/Letter.tex L45  Glass Heuer
+Let $F$ count sites belonging to cycles of length at least three in the endpoint permutation. Averaging paints for a given permutation gives $\E(S^2\mid\pi)=2F/3$. Each directed edge in such a cycle contributes $2/3$ and cross terms vanish upon averaging an unshared color. The two directions of a dimer cancel. Denote by $\Delta_f$ the excess expectation of $F$ over the pair-only reference. It is also the excess variance of the number of particles returning to their original sites. Such overlap fluctuations are used to probe correlated relaxation \cite{Glass,Heuer}. Here a change of mechanism preserves every binary statistic and affects that variance.
+
+areaLetter/Letter.tex L63  Alon Berest Jiang
+This unit triangle boundary has zero divergence \cite{Jiang}. Under swaps, the expected action on oriented pairs is $e^{-xA}$. A balanced replacement subtracts $6aa^\T$ from $A$, since the generator change selects the sign representation of the permutations of three sites. The unordered-pair action is unchanged. Its trace counts individually fixed pairs plus exchanged pairs, while the oriented trace subtracts exchanged pairs \cite{Alon,Berest}. This gives
+
+areaLetter/Letter.tex L96  RGJona
+A Gaussian approximation alone would miss possible information in rare tables. Short cycles supply smoothing on the six-dimensional table lattice. The signed determinant has vanishing mass and first moment, so the leading relative likelihood is quadratic, of order $n^{-1}$. A martingale limit for the fixed sites and a conditional local limit for the paint give its central part. A separate bound using independent paints on disjoint cycles controls a moment of the scaled relative difference above order two \cite{AreaSup}. Squaring gives Eq.~\eqref{eq:info}, and summing the log likelihood gives Eq.~\eqref{eq:time}. The single-insertion scaling agrees with the quadratic mode under normalized addition of independent blocks \cite{RGJona}. The proof works on one interacting graph.
+
+areaSM/01_experiment.tex L3  Kovchegov
+There are $n$ sites, each with one occupant. A permutation $\pi$ maps the original occupants to final sites, with permutation matrix $P_\pi e_i=e_{\pi(i)}$. Initially $\pi=\mathrm{id}$. Each event $\sigma$ has an independent, homogeneous Poisson clock of rate $w_\sigma$ and sends $\pi$ to $\sigma\pi$. Simultaneous events have probability zero. This is a permutation dynamics of the type studied in \cite{Kovchegov}. The identity has no effect. In the reference law $\Po$ the only clocks are transpositions $T_{ij}$ at rates $W_{ij}=W_{ji}\ge0$ for $i<j$, with $W_{ii}=0$. A particle is a tracer with positive generator
+
+areaSM/01_experiment.tex L14  Bieri
+Consider first noiseless observation of the occupant colors at all sites throughout an interval. Give the initial binary image full support and include that image in the record. One triangle with both colors present has a unique minority mark. It jumps to each of the other two sites at the diverted rate under either mechanism. This elementary equality extends to the entire graph by addition of generators. It is related to the vanishing of the antisymmetrizer on three factors of a two-state space, familiar also from spin exchange \cite{Bieri}. A single tracer has the same law in either case, including all its transition probabilities.
+
+areaSM/02_area.tex L35  Alon Berest
+This is a low-order instance of cycle recovery by interchange characters \cite{Alon,Berest}. Since $T_s$ and $b=\tr e^{-xL}$ agree under both laws,
+
+areaSM/02_area.tex L85  Jiang
+This is the face contribution to a weighted Hodge Laplacian \cite{Jiang}. It acts on a circulation space. The ambient pair set includes nonedges of $W$. The reference $A$ propagates that space by a lifted tracer semigroup. It need not be the one-form Hodge Laplacian of the physical graph. The coefficient of a boundary can matter even on a complex with no nontrivial first homology. Counting topological holes cannot replace measuring the rates.
+
+areaSM/07_lower.tex L33  Birk
+since both sums are the all-ones table. This is the elementary cubic relation for the three-by-three Birkhoff configuration \cite{Birk}. Substitute $U+(E_i-U)$ or $U+(O_i-U)$. The constant terms cancel and the first-order part is $U^{*2}*\dd$. Therefore the latter is a fixed sum of terms with two or three centered factors. For $k\ge3$ append $k-3$ more $U$'s and use the preceding orthogonality. For $k=1,2$ use direct bounded density. We obtain
+
+areaSM/08_upper.tex L12  LastPenrose
+Mark the finitely many rapid endpoints and the selected face. Consider the simple graph of all bounded swaps that fired, omitting their multiplicity. In a component of at least two edges, $l$ distinct edges cover at most $l+1$ vertices, and there are at least $l-1$ adjacent edge pairs by connectivity of its line graph. Thus the vertex total in such components is at most $3W_*$, where $W_*$ counts pairs of distinct incident bounded edges, with occurrence multiplicity. Lone dimers cannot produce long cycles unless they touch the marked set. At most a fixed number of vertices then need to be added, and this addition is needed only if a bounded event touches the marked set or a turn occurs. Otherwise the marked part contains at most disjoint transpositions. The probability of this extra contribution is $O(x)$. By Poisson factorial moments \cite{LastPenrose}, $\E W_*=O(nx^2)$. In $\E W_*^2$ disjoint pairs of occurrences contribute $O(n^2x^4)$, identical pairs $O(nx^2)$, and pairs sharing one event $O(nx^3)$ by the bounded sum of incident rates. This proves the first two estimates. The conditional fourth moment argument of \cref{th:four} proves the last one.
+
+areaSM/11_lattice.tex L35  LastPenrose Whitt
+has expectation one by the compensated Poisson formula \cite{LastPenrose}. This also follows by conditioning on the next jump and checking the zero drift of the exponential process. Its modulus is bounded by $\exp(C\theta^2)$, since $\sum W_{ij}=O(n)$. The integral equals $-\theta^2 B_x/(2n)+O_\theta(n^{-1/2})$. Concentration proves a centered normal limit with variance $\lim v_*/n$, allowing the degenerate case. This is the small-jump mechanism in martingale central limit theorems \cite{Whitt}.
+
+areaSM/11_lattice.tex L37  Janson
+Conditional on $\pi$, each entry of $D$ is a sum of bounded functions using at most two independent paints. Each summand shares a paint with at most two other summands. In a fixed scalar projection, a mixed cumulant is zero if its dependency graph splits into independent groups. There are $O_p(n)$ connected lists of length $p$ including repetitions, with each cumulant bounded in terms of $p$ alone \cite{Janson}. The conditional centered cumulants of order $p>2$ after normalization by $\sqrt n$ therefore vanish. The normalized conditional covariance converges in probability, since it depends on $f_\pi/n,u_\pi/n$ by the calculation in \cref{lem:cov}. Moment convergence to the normal law proves the conditional characteristic function limit, including zero-variance directions. Its modulus is at most one. Multiplying it by the characteristic factor of the random conditional mean and averaging gives the product limit by bounded convergence in probability. The conditional mean itself has Gaussian fluctuations by the preceding martingale argument. Mark replacement affects at most two entries' contributions, so bounded differences and \eqref{eq:cycles} give convergence of all fixed polynomial moments. The same conclusions hold under the interpolation and individual alternatives by the bounded-edit coupling.
+
+areaSM/13_limit.tex L17  LeCam
+For independent repetitions with $R\In_f\to w\in(0,\infty)$, the sum of the $R$ density increments $\elln$ converges under the reference to $N(0,w)$. The Lyapunov remainder is $O(R n^{-2-\delta})=o(1)$. Their squared sum in the sense $\sum_{i=1}^R\ell_{n,i}^2$ converges in probability to $w$. For example truncate at $|\ell|\le\gamma$, use the bound $\gamma^2 R\E_0\ell^2$ on the variance of the truncated sum and \eqref{eq:ui} for the complement, then let $\gamma\downarrow0$. The probability of \emph{any} increment with $|\ell|>1/2$ is $o(1)$. In particular even a zero alternative likelihood is handled. Taylor expansion on the good event has vanishing total remainder by the same moment bound. Consequently the log likelihood ratio converges to $N(-w/2,w)$. Its exponential has bounded second moment since $(1+\chi^2)^R\to e^w$. Exponential tilting of the limit gives $N(w/2,w)$ under the alternative \cite{LeCam}.
+
+areaSM/13_limit.tex L36  RGJona
+Both operations compose under multiplication of block sizes, with the background updated in the second step. At a centered unit-covariance Gaussian fixed point, a homogeneous polynomial of degree $j$ times the Gaussian transform is multiplied by $b^{-j/2}$ in this insertion rule. Perturbing every input equally has derivative $b\,\mathcal U_{b,\phi}$, giving the familiar exponent $1-j/2$ \cite{RGJona}. One altered face is a single insertion. The loss $n^{-1}$ in relative density corresponds to degree two, hence $n^{-2}$ in information. But independent addition is not an identity for disjoint regions coupled by the dynamics. Equations~\eqref{eq:local} and \eqref{eq:ui} prove the degree-two rule, including the tails required for a decision bound, on the single heterogeneous network in \eqref{eq:class}. Neither independent samples of spatial patches nor a Gaussian model for motion were assumed. No such argument justifies replacing \eqref{eq:noise} by this Gaussian limit at shrinking delays.
+
+areaSM/13_limit.tex L58  Kron LRG Mori
+Successive eliminations give the same answer as one elimination because each is minimization of the same strictly positive quadratic form over the discarded coordinates. The last term is the Laplace transform of a memory kernel with middle factor $e^{-xQ^\transp FQ}$ \cite{Mori,Kron}. The frequency argument has to be kept. On the full space, $G_\tau=(I+\tau F)^{-1}$ satisfies $G_{b\tau}=G_\tau[bI+(1-b)G_\tau]^{-1}$ for any $b>0$. This time map applied after compressing $G_\tau$ generally disagrees with compressing $G_{b\tau}$. Even a one-dimensional retained direction mixing two distinct eigenvectors averages two distinct scalar resolvents. The nonlinear time map fails to commute with that average by strict Jensen for $b\ne1$. This identifies the extra data a spatial flow needs to retain. It does not establish a scale-invariant graph ensemble or require a heat-trace exponent \cite{LRG}.
+
+areaSM/15_algorithms.tex L5  NetworkX
+Use zero-based vertex indices for graph generation. For all 112 connected graphs with at least one triangle on three through six sites in the NetworkX graph atlas \cite{NetworkX}, assign $W_{ij}=1+((3i+5j)\bmod7)/7$, $i<j$ on the edges. Use the last triangle in lexicographic order, with delays $.075,.375,1$. At these sizes the transition matrix on permutations can be exponentiated directly. For any given terminal permutation, average over all $3^n$ colorings. One can reuse the result for each cycle type because the colors are independent and uniform. Independently enumerate all binary states to check the generators. Compare covariance, signs and both sides of the area bounds. The planned tolerance was $2\times10^{-9}$ times the greater of one and the absolute reference value. The implementation applied the stronger absolute tolerance throughout.
+
+areaSM/16_precision.tex L5  Arb
+Use 256-bit ball arithmetic \cite{Arb} for the exponentials of the integer 24-state local generators, multiplying by the exact rational lag. Sum the 81 equally likely colorings at the local level. For the reference and each alternative propagate positive mass separately, with every input rounded down on a grid of unit $1/M$, $M=2^{104}$. Keep the first 82 Poisson weights at the bath stage, also rounded downward. At each step discard fractional units in operations on nonnegative probabilities, including division by the number of unordered pairs in the bath. No renormalization is made. Thus the final masses $\underline p_i,\underline q_i$ in orbit $i$ are lower bounds. The total missing probability includes the series tail, every downward rounding and any discarded zero entries. The test suite compares the integer products and square roots to arbitrary-precision integer arithmetic on 20,064 boundary and random cases with seed 1616113.
+
+areaSM/16_precision.tex L43  Berry
+This uses the independent identically distributed Berry--Esseen inequality with a conservative constant one \cite{Berry}. The continuous normal cdf bounds strict and non-strict tails by the same expression. Enclose expectations of nonnegative quantities by charging the missing mass its largest possible contribution on $|J|\le21$. Verify the rounded threshold with denominator $10^{13}$ from a balanced normal calculation. Increase $R$ in multiples of 100 for O and $10^7$ for the other cells, using doubling then bisection. For $1/64$ use just $\ind_{\{J\ne0\}}$ and binomial tails on a search grid of 50 preparations. The final inequality is checked by interval summation of the lower tail starting at the probability of zero and multiplying successive terms by $(R-j)p/[(j+1)(1-p)]$. The floating-point search only proposes candidates. Thresholds and final bounds are given in \ttt{area_counter.csv}.
+
+areaSM/19_reality.tex L3  Meer
+Van der Meer and coauthors reported closed rearrangements in two-dimensional soft colloidal crystals \cite{Meer}. Their examples include cooperative rotations and closure after defect motion, with typical loop sizes of three to sixteen particles. This observation motivates the distinction between an elementary rotation and closure by a sequence of other events. It does not imply that the experiment realizes a matched pair of Poisson generators. In particular, a vacancy crossing a window violates full occupancy. Restoring the occupancy at the final frame does not by itself repair the microscopic model.
+
+areaSM/19_reality.tex L5  Bowker Glass Heuer
+Our binary equivalence is a statement about the induced process on all binary configurations. In particular it includes arbitrary multipoint, multitime observables of a single binary marking. Multitime probes and fluctuations of overlap are well established ways to study relaxation \cite{Heuer,Glass}. Here a fourth-order signal constructed using two independent paint contrasts can be visible even if the two binary processes match as laws. The excess $\var_f f_\pi-\var_0 f_\pi$ is the excess variance of the number of returned occupants, a measure of correlated persistence. It is independent of the definition of an individual particle's preferred direction. A symmetry test on a contingency table can detect a preferred direction \cite{Bowker}. Here the time-reversed ensemble has the same probabilities. We use the \emph{size of a fluctuation} about a specified background. Testing a nonzero mean circulation would have the wrong target.

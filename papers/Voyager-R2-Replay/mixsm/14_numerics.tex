@@ -1,0 +1,112 @@
+\pstart
+\section{Numerical methods, checks and failures}\label{sec:numerics}
+
+All results in this section are computations for specified mechanisms. The tests labelled T19--T25 are internal prospective checks. Their dated specifications and SHA-256 digests are in \code{protocol/}. Existing computations and motivating examples were known when designing each follow-up. This record does not constitute external registration or independent laboratory replication. We report the individual tests, deviations and failures. Numerical agreement does not establish optimality against all decision rules.
+
+\subsection{Complete distributions before changing the partition (T19)}
+The four free corner counts range from zero to $n$. We encode a tile as a probability array on $\{0,1\}^{2\times2}$ for these four entries. A discrete Fourier transform on a grid of side $n+1$, pointwise multiplication with the known multiplicity of each offset and inversion give the full distribution. No physical wrap-around is possible. Restore the five constrained entries and discard impossible corners when forming observables. We keep the omitted absolute mass as a diagnostic. At $n=48$ there are 750,925 feasible tables. In addition to this calculation, we exponentiated the six-state generator, checked all eight binary images, convolved tile probabilities by direct addition for $n=3,6,9,12$ and computed the nine-site distribution by integer arithmetic in $\mathbb Q(\sqrt3)$ at calibration.
+
+The base grid has $n=3,6,\ldots,48$, $q=.2,1/\sqrt3,.8$ and $g/w=0,.25,.5,.75,1$. The additional grid at $n=6,24,48$ uses $q=0,.1,\ldots,1$ and $.55,.65$, for the two extreme arms, without duplicating existing cases. At $n=12,24,48$ we transferred one or $\floor{\sqrt n}$ triples from offset one to zero for the reference at calibration. The full 312 rows are in \code{results/channels/corner.csv}. The maximum direct convolution discrepancy was $1.81\,10^{-14}$ in absolute sum. Single-row mismatch was at most $5.25\,10^{-15}$, covariance error at most $8.40\,10^{-14}$, and the tie formula differed by less than $4.0\,10^{-14}$. The mass error was below $4\,10^{-13}$. The tolerance was $2\,10^{-9}$ for probabilities and $2\,10^{-8}$ for the covariance. At $n=196608$ the largest relative discrepancy from the tie asymptote across the three $q$ values was $4.34\,10^{-6}$ or less, below the chosen $.001$.
+
+\begin{center}
+\begin{tabular}{@{}rccccc@{}}
+\toprule
+&\multicolumn{3}{c}{Swap TV to uniform}&\multicolumn{2}{c}{At $q_*$}\\
+$n$&$.2$&$q_*$&$.8$&Pure-turn TV to uniform&Error, pure vs swap\\\midrule
+12&.190185&.076528&.397227&.934228&.034414\\
+24&.191424&.046339&.356426&.966334&.017227\\
+48&.193472&.030019&.340098&.982970&.008614\\
+\bottomrule
+\end{tabular}
+\end{center}
+At $n=48$ the dyed-row distance to equilibrium was $.00850$ for both arms. The three partial pulses at each of three $q$ gave nine distances within $.02469$ of Eq.~\eqref{eq:tv}, against the $.045$ target. At $q_*$ the substitution $g/w=1/2$ gives equal-prior error $.400918$. The offset changes increased the reference distance from $.03002$ to $.14599$ and $.71230$ respectively. These changes disturb the uniform tracer mean. They do not disprove the balanced experiment.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{../figures/assays.pdf}
+\caption{\label{fig:assays}Independent controls. (a) Two-release cutoffs for the matched pulse at calibration. Solid cuts are fixed for illustration. Dashed cuts give the slowly converging proof sequence. (b) Studentized power with a full table at $L=512$ or two carriers with $L$ scaled as in S9. Both use $n=192$. Points are offset horizontally. Bars in (a,b) are individual 95\% Wilson intervals. (c) True positive minus false positive probability, with $1.96$ Monte Carlo standard errors, for the limiting rule under thinning, joint input/output confusion, random output transposition and repeated joint confusion. Short bars give predictions. (d) Both shuffles have the stated duration. The first two curves compare complete permutations with uniform. The purple line compares the two mechanisms by their tables.}
+\end{figure}
+
+At $N=9$ we enumerated $9!$ permutations for bath durations $0,.25,1,3,10$ per end. Without shuffling the full swap permutation is $.999405$ from equilibrium and the pure permutation $.999926$ away. Their distance by table is $.695473$ throughout, despite the changing distances of the microscopic laws. We did not impute uniform shuffles from approximate local tracking.
+
+Independently we simulated actual Poisson event counts and event marks at $n=3,12,48,192$ in the three $q$ settings with $g/w=0,1/2,1$. Each arm has 32,768 releases. The 108 dispersion and plane-power comparisons used simultaneous 99\% Bonferroni normal intervals, or absolute tolerance $10^{-10}$ at zero variance. Twelve swap tie frequencies had simultaneous binomial checks, and pure tables had to be circulant. No alarm occurred. In the calibrated detector study we used independent retention $.5,.8$, joint label confusion $(.8I+.2J_3/3)$ on input and $(.9I+.1J_3/3)$ on output, random output transposition with probability $.5,.75$, and two or four successive joint confusions. All 63 mean comparisons passed the simultaneous 99\% check. For $n=192$ the seven separations of the Gaussian decision rule differed from their targets by at most $.00943$ (target $.04$). Retaining $80\%$ at $n=192$ gave power $.86154$ and size $.30444$ against pure arms, hence equal-prior error $.22145$ (simulation standard error $.00159$). A finite classification gap for a specified rule lower bounds TV. It need not equal the optimum.
+
+The sparse simple experiment used $n=12,48,192$ and $k=2,\floor{\sqrt N}$ or independent thinning at $\eta=\floor{\sqrt N}/N$. Set $b^2=(k)_2/(N-1)^2$ for fixed samples or $N\eta^2/(N-1)$ for thinning. For $s=1,4$ take $L$ nearest to $s/b^2$ and 4,096 decisions per arm. The score sums three times the products of cyclic input and output signs over each unordered sampled pair. It is $k\,d(X)$ since $\det(He_a,He_b)=\pm1/\sqrt3$ for distinct indices. Its threshold is the sum of $(k)_2/(N-1)$ over releases, allowing the observed sample size to fluctuate under thinning. At two marks aggregate the exact three score categories instead of simulating each draw. At $n=192$ the largest error discrepancy in six evaluations was $.00574$ or smaller (target $.025$), with Monte Carlo standard errors below $.00478$. The total release count in the sparse summary represents repeated trials in grouped draws, not independent physical apparatus runs.
+
+\subsection{An additional four-group recapture check}
+Here a distinct four-group array tests sensitivity to merging. Sites are indexed $0,1,2,3$ on a tile. Apply independent switches of $(1,2),(1,3),(1,0)$ with probabilities $1/2,1/3,1/4$, in that order. Randomize $(0,2,3)$ by a uniform permutation or a uniform cyclic shift, then switch $(1,3)$ with probability $1/2$. The two central operations agree on all binary inputs, as is checked at all 16 patterns. Each of four source groups has size $n$. There are $3n/4$ active four-site tiles and $n/16$ passive sites in each source-by-intermediate intersection. Shuffle within intermediate cells and read back in the original groups. The new-by-old fraction matrix is $O=3I_4/4+J_4/16$.
+
+For a merge indicator matrix $Y$ (one column per resulting group), set $W=Y(Y^\top Y)^{-1/2}$ and $P=WW^\top-J_4/4$. Let $T$ be the final table divided by $n$. The centered second exterior trace is
+$\mathcal A_P(T)=\{(\tr PTP)^2-\tr[(PTP)^2]\}/2$. Before return the mean is uniform, by summing the 24 outcomes with their switch probabilities. Conditional assignment adds zero signed mean area by the symmetric input covariance argument of S10. Independent tiles contribute their single-tile signed areas scaled by $(3n/4)/n^2$ and $O$ contributes $(3/4)^2$. For $d$ groups, divide by $(d-1)/(4n-1)$. Direct enumeration gives
+\begin{center}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Merge pattern&Tile difference&Limit after return&Estimate at $n=256$\\\midrule
+$0123$ & $1/6$ & $3/32$ & $.08741$\\
+$0122$ & $-1/12$ & $-9/128$ & $-.07748$\\
+$0121$ & $1/6$ & $9/64$ & $.13489$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The exact finite prediction is the third column times $(4n-1)/(4n)$. We recorded all 15 merge patterns algebraically. All nine designated 95\% simultaneous normal intervals from 32,768 releases per arm at $n=16,64,256$ covered and excluded zero in the predicted direction. Before returning, the Gaussian interaction covariance differs from unit by two eigenvalues $+1/2$, two $-1/2$ and zeros otherwise, obtained by summing centered outer products of the 24 matrices. The same two-plane likelihood rule at $\rho=1/2$ has asymptotic separation $9/32$. At $n=256$ we measured $.27585$ with standard error $.00370$. This example does not use the balanced three-cell threshold of S10.
+
+\subsection{Time-dependent matrix checks (T21)}
+For $N=4,5,6,7,8,9,10,12$ we generated six schedules each with three noncommuting stages. The first has a weighted ring and $N$ extra directed three-cycles, the second disjoint pairs or a final triple, the third $N$ random directed three- or four-cycles. Durations are $.7,1.2,.9$. We propagated the site action, unsigned pairs and triples, alternating pairs, and the second matrix moment by finite matrix exponentials. We also checked eight static overlapping-triangle programs at $g=.75$ with unit reference on each triangle edge summed over triangles, and 20 switching cases on even rings from 6 to 12 sites with alternating matchings. Each separate matching has centered norm one. Across periods the norm was below one. The largest residual in the 48 directed calculations was $1.32\,10^{-14}$ or smaller and the largest static discrepancy $1.06\,10^{-14}$ or smaller (tolerances $10^{-9},2\,10^{-9}$). A computed partition sum is a lower bound on $\mathcal D$, without optimizing partitions.
+
+For $N=12,48,192,768$ two independently drawn four-sweep schedules used random disjoint groups of lengths $3,4,3,4$ in sequence. One froze the last quarter of sites. Forward event means were drawn log-uniformly on $[.1,5]$ once per group and reverse means were $.1$. We used a centered unit sine contrast on output and the normalized three-group contrast $(1,-1,0)$ on input. At each size and architecture 16,384 launches were compared to the exactly propagated first and second moments. All 16 Bonferroni 99\% normal intervals covered. The six complex characteristic functions at frequencies $.5,1,2$ for $N=768$ differed from the predictions with the actual variances by at most $.00869$ (target $.06$). The simultaneous Hoeffding half-width on each real or imaginary coordinate across all sizes was $.03346$. This is a finite approximation check, not an estimate of a convergence exponent.
+
+\subsection{Repeatability and nuisance schedules (T23)}
+Equation~\eqref{eq:sweep} was checked for 49 sizes $m=1,\ldots,7$ and $M=m,\ldots,m+6$. An exact two-sweep clean-pivot probability at $(m,M)=(3,5)$ was $450755361/1073741824$. The conservative donor reserve of S7 fit none of 96 random bulk routes at $n=30,90,300,900$. Six larger symmetric targets fit. A post hoc variant replacing the reserve by an explicit binomial failure budget of $.01$ and allowing the pivot group to rotate fit $0,0,24,24$ of the 24 targets at each size. The variant does not replace the original outcome.
+
+In 60 two-release settings at $n=12,48,192,768$ there were 16,384 independent trials each. We compared fixed cuts $(.25,.0005)$, the shrinking sequence of S7, and the lattice event $V=0$, $U\ge.25$. At $n=768$ all three pure-pulse power estimates under the fixed cuts were within $.01205$ of $\exp[-.25/(4A)]$, meeting the $.025$ criterion. The calibrated power was $.93304$ (individual 95\% Wilson interval $[.92911,.93677]$), matched swap false alarm $.000549$ ($[.000289,.001044]$). The largest in-model false alarm across sizes was $.05389$ for fixed and lattice cuts and $.22260$ for shrinking cuts. The proof sequence is a poor finite design.
+
+For 128 releases we used 64 disjoint pairs in \eqref{eq:evalue} with $\tau_0=1.25$, $f=.5$ and threshold 20. We compared \eqref{eq:student} at normal cutoff 1.6448536. The 120 settings have 4,096 trials each with zero or $.15$ Gaussian noise SD per interaction component, except the two deliberately unequal noise maps which use unit SD in one plane. The 60 admissible nulls include balanced and single-offset swap pulses, the uniform law, targeted pivot schedules, a single switch, no moves and four separate swap streams. A random target held fixed inside an experiment remains a mixture of admissible repeated calendars. The finite rule raised zero alarms in these settings. The largest studentized rejection under a null was $.0625$. A new hidden pulse duration per release in an unbalanced preparation, or noise in the rotation plane alone, gave false positives in every trial at $n=192$ with the studentized rule. These examples violate the repeatability or noise assumption. The finite guarantee does not apply to them either.
+
+\begin{center}
+\begin{tabular}{@{}rccccc@{}}
+\toprule
+$g/w$ at $n=192$, SD $.15$&$.25$&$.5$&$.9$&$.95$&1\\\midrule
+Finite rule&0&0&.9583&1&1\\
+Studentized rule&.7903&1&1&1&1\\
+\bottomrule
+\end{tabular}
+\end{center}
+For 4,096 trials all successful or all unsuccessful the individual 95\% Wilson interval extends by $.000937$ toward the interior. Both strong alternatives passed the $.8$ power target for the finite rule. Failure of that rule at $.5$ despite successful studentization demonstrates the cost of this particular protection.
+
+At $L=32,128,512$ and $n=12,48,192$, use $\rho=j/\sqrt L$, $0\le j\le3$ integer. The four rejection probabilities at the largest setting were $.05200,.40796,.88989,.99536$ versus $.05000,.40880,.88171,.99531$, all within $.00819$ (target $.045$). The two-mark boundary comparison used $L$ nearest to $j^2(N-1)^2/2$, $j=1,2,3$ and 2,048 independent experiments. Maximum error was below $.01648$. A separate likelihood comparison at $n=12$ used an independent 32,768-trial null pilot to set the empirical 95th percentile and strict rejection above it. This discrete cut does not force exact 5\% rejection. All likelihood ties, power estimates and false-alarm counts are retained in \code{results/repeats/known.csv}.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{../figures/readout.pdf}
+\caption{\label{fig:readout}What the last detector preserves. Top, three overlap matrices $M$ with ranks given on the centered plane. Marks give the first nonidentical law per release. Release costs assume full terminal counts, fixed nonzero contrast and fixed target error. (a) Keeping one cell and splitting two evenly. For half substitution the curve at small sizes lies well above the limit. (b) For a uniform crossing after pure turns, the one- and two-step curves approach the same scaled distance. Dashed lines are analytical limits. The vertical variables differ.}
+\end{figure}
+
+\subsection{Changing cells (T20, T22, T24, T25)}
+For T20 at $n=18,54,162$ we compared 32,768 releases per arm per setting. Four overlaps were $M_t=tI/3+(1-t/3)J_3/3$ for $t=0,1,2,3$. The other four were $H_*, G_*, H_*G_*,G_*H_*$, with
+\[
+ H_*=\tfrac13\begin{pmatrix}1&2&0\\2&1&0\\0&0&3\end{pmatrix},\qquad
+ G_*=\tfrac13\begin{pmatrix}2&1&0\\0&2&1\\1&0&2\end{pmatrix}.
+\]
+Products denote successive independently shuffled stages, rightmost first. All 24 simultaneous 99\% Bonferroni intervals covered the predicted mean half-area contrast, largest absolute standardized residual $3.269$ or less, threshold $3.5293$. At $n=162$ the $H_*$ value was $-.33458$ versus $-1/3$. The three prespecified practical separation errors at $t=1,2,3$ were $.00060,.00240,.00556$ or smaller. The equal determinant of two products does not imply equality of full probability laws.
+
+For flat overlap we used integer convolutions in $\mathbb Q(\sqrt3)$ at $n=3,6$ through four stages, with an independently evaluated Fourier kernel at $n=3,6,9,12,15,18,21,24,27,36,45$ through two stages, and other checks through three or four stages at small sizes. We propagated a signed difference divided at each step by $\ell_n$, avoiding subtraction of nearly equal final probabilities. The maximum absolute mass discrepancy was $3.56\,10^{-15}$, rescaled signed mass residual $1.42\,10^{-8}$, and spurious negative mass $1.01\,10^{-15}$ or smaller. The largest quartic relative discrepancy was $7.04\,10^{-6}$ or less (target $.001$). The direct comparison on the scaled law had largest absolute sum discrepancy $1.01\,10^{-10}$ or less. At $n=45$ the pure-turn distances divided by $\ell_n^h$ were $.461164$ and $.460921$ for $h=1,2$, within $.00015$ of $.461069$, against tolerance $.06$. Half replacement was also checked through $n=24$. An early diagnostic improperly compared an off-calibration setting with the calibrated target. We retained the diagnostic in \code{logs/restore_debug.log}, corrected the comparator to Eq.~\eqref{eq:dstart} and separately rechecked both off-time cases. No calibrated decision used the erroneous comparison.
+
+For T22, exact integer algebra checked $D_0$ and all binary constraints at $n=3,6$. The numerical nullities are 21 and 231. The largest competing eigenvalues in modulus are $-1/9$ and the tied $\pm1/225$, respectively twice and half the magnitude of $\ell_n$.
+
+We certified the latter statement separately in rational arithmetic. For the flat crossing all nonzero eigenvectors on signed masses are invariant under output-row permutations, since one step already makes them invariant. Take one representative per row orbit (10 and 73 orbits). Form the matrix of binary probabilities up to common combinatorial denominators. Its columns are the coefficients of $\prod_{ij}(1+x_i y_j)^{K_{ij}}$ aggregated over equal unordered output margins. Dividing by orbit size of those margins recovers each equal probability coefficient. It is enough to keep subsets of at most $N/2$ sites by complementation. The rational null spaces have dimensions two and 37. Sum the exact transition probabilities over destination orbits. With $U$ any rational null basis, solve $P^\top_{\rm orb}U=UQ$ and verify this equality in every row. The factors of the characteristic polynomial of $Q$ are stored in \code{spectrum_check.json}. For $n=6$ the two signs of $1/225$ have multiplicities six (positive) and eight (negative). For $k=1,\ldots,6$, $h=1,2$ and $n=3,6,9,12,18,24,36,45$, all 48 blind laws were zero in exact arithmetic. The 24 direct checks at $n=3,6$ agreed. The six values of
+$\|A_k g_h\|_2^2/B_k$ at $n=45$, $k=4,5,6$ were between $3.04596$ and $3.04598$, within $.75$ of 3. This diagnostic uses the equilibrium denominator, not an estimate of a likelihood from tiny floating-point tails. At four sampled carriers the distance after one crossing was $1.76\,10^{-8}$ at this size.
+
+For T24 we enumerated all integer overlaps for $n=3,6$ with pure replacement. Of 55 at $n=3$, 19 were singular, one with positive $\kappa_n$ and 18 negative. Of 406 at $n=6$, 82 were singular, 19 positive and 63 negative. Every case and 13 further partial-replacement checks passed the exact area, squared-area and first-visible-order predictions. We constructed each kernel via \eqref{eq:alloc} with integer factorial ratios and compared signs in $\mathbb Q(\sqrt3)$ by squaring only after checking the signs of the two coefficients. The smallest four-mark distance among singular $n=6$ examples was $9.36\,10^{-6}$.
+
+For T25, $M=\diag(1,J_2/2)$, $n=6,12,\ldots,60$, $g/w=.5,1$. Condition on the unchanged first row. Sum over all possibilities for the second row, which fixes the third. Each remaining row supplies a draw of size $n/2$ without replacement. Convolve these two two-dimensional hypergeometric masses on grids of side $n+1$, weighting by the full initial law. We used input permutation symmetry, with multiplicities 1, 3 or 6 for the sorted first row. A direct independent $n=6$ count over all permutations of the input colors checked the reduction. The maximum absolute-sum discrepancy for that check was below $5.05\,10^{-16}$. Across 20 settings the input mass diagnostic was below $4.25\,10^{-13}$ and the largest squared-area relative error below $1.55\,10^{-11}$ (tolerance $10^{-5}$). At $n=60$ we summed over 1,788,886 possible tables and obtained
+\begin{center}
+\begin{tabular}{@{}rcccc@{}}
+\toprule
+$g/w$ & TV & $n\,\mathrm{TV}$ & Limit for $n\,\mathrm{TV}$ & $n\,\mathrm{TV}/\rho^2$\\\midrule
+$.5$ & $.00055146$ & $.0330874$ & $.0308857$ & $.246968$\\
+$1$ & $.00390418$ & $.2342510$ & $.2305343$ & $.234251$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The normalized deviations $.01644$ or less and $.00372$ or less met the preset $.02$ test. The normalized values at $n=6$ were $.4340$ and $.3095$. The limiting formula is a poor approximation at small sizes, especially for the weaker pulse. We used analytic limits as fixed predictions throughout. No fitted slope or empirical prefactor enters these comparisons.
+

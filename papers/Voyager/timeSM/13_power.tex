@@ -1,0 +1,88 @@
+\clearpage
+\section{Finite power for exchange on four sites}\label{sec:power}
+\subsection{A measured variable and a solvable reference}
+Use a complete four-site network with uniform swap rate $w$. Cells are $01|2|3$. The alternative diverts $gw$ on face $023$. The normalized feature is the determinant on $x=(1,1,-1,-1)/2$ and $y=(0,0,1,-1)/\sqrt2$. At full occupancy this is a function of the terminal cells of the two marked occupants. The centered single-particle generator is $4wI$ and $|\langle x\wedge y,u_{023}\rangle|^2=2/3$. Hence
+\begin{equation}
+ A_0(s)=\frac{s}{s+8w},\quad
+ Y(s)=\frac23\left(\frac{s}{s+(8-6g)w}-\frac{s}{s+8w}\right).
+\end{equation}
+Differentiation locates the maximum at the geometric mean of the two rates in the denominators. Place it at $d$ with height $\eps$ using
+\[
+ g=\tfrac43\left[1-\left(\frac{1-1.5\eps}{1+1.5\eps}\right)^2\right],\qquad
+ w=d/\sqrt{8(8-6g)} .
+\]
+The matched reference uses the same $w$. The resulting profile is broad, so neither the worst-case search complexity nor asymptotic minimax constants can be estimated by this experiment.
+
+\block{Simulator}
+For the 12 ordered two-site states build the row generator from the elementary permutations. Expand each of seven endpoint probabilities as a sum $\sum_j b_j e^{-\nu_j t}$ after grouping repeated eigenvalues. For anonymous release replace the exponentials by $s/(s+\nu_j)$. For logged observations draw the age, then sample the categories from their fixed-time probabilities. For deterministic thresholds use the joint survival integrals in \cref{sec:pair}. Independent construction on all 24 permutations at times $0,.1,.7,3$ and rates $1,2,8$ and a check of the integrated feature gave maximum error below $1.15\,10^{-15}$. An eigenvalue grouping index was corrected before any random trials (\texttt{tp\_issues.md}).
+
+\subsection{A finite menu of age comparisons}
+For completeness we give an implementable version of \cref{eq:anchored} that uses a finite public list. Suppose $g(t)=\int e^{-rt}\,\dt\mu(r)$, $r\ge0$, $\|\mu\|_{\mathrm{TV}}\le1$. Here and below $\dt\mu$ denotes integration against a measure. This holds for a diagonal matrix element of a symmetric contraction semigroup. Define
+\[
+ W(v)=\E_1[F(\one_{T\le v}-\one_{1\le v})].
+\]
+For $\lambda=u-1\ge0$ the correction to $e^{-\lambda}A(1)$ for estimating $f(u)$ is the integral of $\lambda e^{-\lambda v}W(v)$. On panels $[a,2a]$ from $2^{-k}$ to $2^{\lceil\log_2 k\rceil}$, apply the $k$-point Gauss--Legendre rule. Separate branches at 1. Below 1 the analytic branch averages $(1-e^{-(1+r)v})/(1+r)$, and above 1 it averages $-e^{-(1+r)v}/(1+r)$. On $|v-1.5a|\le a$ these are bounded by $|v|$ and $e^{-\Re v}$ respectively. The integrand is uniformly bounded there since $\Re v\ge a/2$. The Taylor remainder on the panel through degree $2k-1$ is $O(4^{-k})$. Positivity, exactness and the two missing tails give total bias at most
+\[
+ C(k4^{-k}+2^{-k}+e^{-k}).
+\]
+The early tail bound uses $|W(v)|\le v$ and the late tail uses $|W(v)|\le e^{-v}$. Thus $k=C'\log(1/\eps)$ suffices for bias $o(\eps)$ in $f$ using $O(k^2)$ distinct thresholds.
+
+For nodes $v_i$, positive weights $w_i$ and the density $q$ from \cref{eq:anchored}, allocate $\lceil n w_i q(v_i)\rceil$ releases to each node and $n$ to the anchor. Total size is $O(n+k^2)$ by summing over dyadic panels. For the stochastic error of the derivative in $\lambda$ the variance bound is
+\[
+ \frac Cn\sum_i w_i(1+\lambda v_i)^2e^{-2\lambda v_i}v_i^{3/2}e^{-v_i/2}
+ \le\frac{C'}{n(1+\lambda)^{5/2}}.
+\]
+The inequality follows by summing $a^{5/2}(1+2a\lambda)^2 e^{-2\lambda a-a/2}$ over the dyadic left endpoints. Apply \cref{eq:derivative} on the half-line. The anchor and the integral can also reuse observations by bounding their errors separately. In the finite test we use a fixed 72-node version with six nodes on each dyadic panel from $2^{-9}$ to 8, cumulative rounding and reuse. No node was empty. The maximum population bias on the eight test nodes was $3.81\,10^{-6}$ rounded up.
+
+\subsection{Experimental design}
+The target nodes are $u_j=1.5-.5\cos(\pi j/7)$, $j=0,\ldots,7$. Denote the monitoring budget by $n=C/\eps^2$, $C\in\{2,8,32,128\}$, $\eps=.025,.05$. Scores use the largest signed excess over these nodes, except for the adaptive method. The eight rows of \cref{tab:powers} use the following observations.
+\begin{enumerate}[leftmargin=*]
+\item Separate anonymous groups with equal allocation.
+\item Anonymous halving. Use one quarter of the budget in each of the rounds $8,4,2,1$. Retain the best half using just the current round and report the last, fresh confirmation score. Potential observations for unused arms are ignored.
+\item Full ages $T\sim\mathrm{Exp}(1)$ and weight $u e^{-(u-1)T}$.
+\item The random threshold in \cref{eq:anchored} applied to the same releases.
+\item Finite programmed comparisons just described, with new releases.
+\item Matched steps in \cref{eq:invert} with three quarters at rate $.5$ and the remainder at rate 2. The slow releases stratify the inverse distribution function of $\lambda$, namely $.75/(1.5-x)$ for $x$ uniform on consecutive subintervals of the unit interval.
+\item The preceding bits with 2\% known, independently corrected flips.
+\item Full ages on the same two-rate sample, reweighted by $u e^{-(u-.5)T}/(.375+.5e^{-1.5T})$, the ratio of the target density to the design mixture.
+\end{enumerate}
+The two-rate design costs $1.625n$ in expected serial waiting compared with $n$ for rate one and about $.712n$ for the eight-node anonymous schedule. Adaptive waits are charged on the rates used. No acquisition overhead is included.
+
+\block{Reference calibration}
+With known $L$ subtract $A_0$. With hidden $L$ use another independent $n/2$ anonymous tables from the same mechanism at rates $s=1,2,4,8,16$, with allocation proportional to $1/s$. Use $z=x,y,(x+y)/\sqrt2,(x-y)/\sqrt2$ and estimate each relaxation spectrum by nonnegative least squares on $\{0,2^{j/8},\infty:-48\le j\le56\}$. Fit the means of $z^\top P(T)z$ to $s/(s+r)$, using square roots of sample fractions as row weights and a total-mass row of twos targeting two. Normalize to unit mass. All fits succeeded. For the signed cross spectrum take half the difference of the last two fits. Use the double sum of $u/(u+r+r')$ against the two diagonal spectra minus its sum against two copies of the cross spectrum. This follows by expanding the determinant of the mean transfer at each fixed age and integrating. The limited support and five pilot rates are practical approximations. They do not implement the full theoretical uniform guarantee.
+
+\block{Calibration and evaluation were separated}
+At each $(C,\eps)$ and reference convention use 192 null trials per training center $d=1,\sqrt2,2$ and 256 trials per mechanism per evaluation center $d=1.15,1.85$. For each method reject for a score strictly above the empirical 95th percentile of its 576 training null scores, rounding the percentile index upward. Also evaluate the fixed cutoff $\eps/2$. The two evaluation centers are pooled equally for the principal table. Store both centers separately and Wilson 95\% intervals. The protocol's descriptive qualification requires pooled false-alarm fraction at most $.08$ and power at least $.80$. A stricter column requires confidence endpoints to meet both cutoffs. Intervals are descriptive conditional on the training draw. Center-specific probabilities may differ and reusing data between rules induces dependence.
+\begin{table}[ht]
+\centering\small
+\caption{Four-site exchange at $C=8$. False-alarm fraction (FA), power and its Wilson interval with the supplied graph. The last column uses the additional pilot with an unknown graph. Each fraction uses 512 evaluation trials.}\label{tab:powers}
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+&$\eps$&FA&Power&Interval&Pilot power\\\midrule
+Separate &.025&.068&.609&$[.566,.651]$&.469\\
+Halving  &.025&.023&.551&$[.507,.593]$&.504\\
+Full log &.025&.064&.979&$[.962,.988]$&.691\\
+Random comparator&.025&.092&.934&$[.909,.952]$&.664\\
+Finite menu&.025&.051&.896&$[.867,.920]$&.613\\
+Two steps&.025&.047&.699&$[.658,.737]$&.520\\
+Two steps, errors&.025&.043&.680&$[.638,.719]$&.492\\
+Two rates, full log&.025&.045&.928&$[.902,.947]$&.631\\\midrule
+Separate &.050&.057&.711&$[.670,.749]$&.527\\
+Halving  &.050&.051&.594&$[.551,.635]$&.455\\
+Full log &.050&.043&.945&$[.922,.962]$&.699\\
+Random comparator&.050&.051&.857&$[.824,.885]$&.568\\
+Finite menu&.050&.061&.877&$[.846,.903]$&.572\\
+Two steps&.050&.068&.770&$[.731,.804]$&.543\\
+Two steps, errors&.050&.066&.775&$[.737,.809]$&.559\\
+Two rates, full log&.050&.059&.943&$[.920,.960]$&.627\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\block{Failures count}
+At $C=8$ the finite menu and the two full logs met the point criteria at both heights with the known reference. The random comparator missed the false-alarm criterion at the smaller height. Both two-stage versions missed the power target at both heights. No hidden-reference rule met both criteria there. The mean maximum pilot error over the eight target nodes was $.00810$ and $.01619$ for the smaller and larger height. At $C=32$ all hidden-reference rules except the single-rate full log at $\eps=.025$ met the point criteria for the first time. That remaining row first met both criteria at $C=128$. Some rows never passed the stricter test at any budget. With the fixed cutoff $\eps/2$ at $C=8$, false-alarm fractions ranged from $.062$ to $.914$ with a known reference and from $.264$ to $.934$ with the pilot. A raw power comparison without those fractions would be misleading. All results, including the paired contrasts, are in the \texttt{tp\_*} files. This simulation shows a price for calibration and noisy timing in specific designs. It supplies no lower bound on unrelated designs.
+\begin{figure}[ht]
+\centering
+\includegraphics[width=\linewidth]{../figures/timer_power}
+\caption{Two limitations of a worst-case search law. Left, pooled power and 95\% Wilson intervals at $\eps=.025$ and $C=8$, using trained cutoffs. Circles use the known reference, squares the estimated one. False-alarm fractions must be checked separately. Right, attainable logarithmic heights for the single-octave construction of \cref{sec:weak}. These are model values obtained without subtracting nearly equal probabilities.}\label{fig:pow}
+\end{figure}

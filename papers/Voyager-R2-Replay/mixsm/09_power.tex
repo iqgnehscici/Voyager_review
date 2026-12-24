@@ -1,0 +1,79 @@
+\pstart
+\section{The cost of resolving a weak substitution}\label{sec:power}
+We give the likelihood proof since a variance calculation for one estimator cannot exclude better rules.
+
+\begin{thm}[Local power at the column readout]\label{thm:weak}
+Take $N=3n\to\infty$, $3\mid n$, $L\to\infty$, $q=q_*$, $2\le k\le N$, and noiseless carrier-paired sampling. Put
+\[
+ b_k=\frac{\sqrt{k(k-1)}}{N-1},\qquad
+ \sqrt L\,\rho b_k\longrightarrow u\in[0,\infty).
+\]
+Against the specified pulse family the maximal limiting power at asymptotic level $0<a<1/2$ over the composite swap null is $\Phi(\sqrt2 u-z_{1-a})$. The statistic \eqref{eq:student} attains it. For the simple pair with the matched swap reference the optimal equal-prior error tends to $\Phi(-u/\sqrt2)$. The same bounds apply with microscopic identities if both outer shuffles are included. When $\sqrt L\,\rho b_k\to\infty$, the studentized test has power tending to one.
+\end{thm}
+
+A $k$-carrier record can be regarded as a word of length $k$ on nine letters. The table of the word is sufficient since all orderings are equivalent. With uniform outer shuffles, conditional on paired cells, actual site IDs in each cell form independent uniform distinct lists, common to both laws. Without those shuffles a microscopic observation can carry more information. In particular two particles may be recognized as coming from the same pulse tile. We always sample uniformly and independently of the move history. Choosing locations to maximize sensitivity defines a different experiment.
+
+\subsection{Product likelihoods}
+We use a fact about triangular sequences $P,Q$ with $Q\ll P$ and $L$ independent copies. Set $\xi=2(\sqrt{dQ/dP}-1)$ and use the convention $H^2(P,Q)=1-\int\sqrt{dP\,dQ}=\E_P\xi^2/8$. If
+\begin{equation}
+ L\E_P\xi^2\to I,\qquad L\E_P[\xi^2\ind_{\{|\xi|>\epsilon\}}]\to0\quad(\epsilon>0),
+ \label{eq:lan}
+\end{equation}
+the log likelihood ratio under $P^{\otimes L}$ tends to $\mathcal N(-I/2,I)$. Indeed $\E_P\xi=-\E_P\xi^2/4$. Lindeberg's condition gives a normal sum of centered terms, the sum of squares tends in probability to $I$ by truncation, and $\max|\xi_l|\to0$ in probability. Use $2\log(1+\xi_l/2)=\xi_l-\xi_l^2/4+o(\xi_l^2)$ on this event. The limiting exponential has expectation one. Convergence in distribution and convergence of the expectations imply uniform integrability, giving the exponentially tilted limit $\mathcal N(I/2,I)$ under $Q^{\otimes L}$. The Neyman--Pearson bound is therefore $\Phi(\sqrt I-z_{1-a})$ for power and $\Phi(-\sqrt I/2)$ for Bayes error. At $I=0$ one can also use the product Hellinger bound. These arguments allow zeros under $Q$ as long as \eqref{eq:lan} holds. Below $P$ is the matched swap pulse, itself a limit of admissible schedules for every $N$. Finite-time approximations to the ideal shuffles can always have error $o(1/L)$ per release. Hence a simple-pair upper bound applies to the composite problem.
+
+\subsection{A nonzero sampled fraction}
+First take $k=N$, so $u<\infty$ implies $\rho\to0$. Parameterize the probabilities of a tile by $\rho$, holding $q$ fixed. On $0\le\rho\le1/2$ all six probabilities are bounded below and the mean of each tile is independent of $\rho$. By Lemma~\ref{lem:tilt}, on $\|Z\|\le C\sqrt{\log n}$ the mass and its derivatives up to second order have the expansion of the Gaussian mass with covariance $I+\rho\mathcal R$, with relative corrections smooth in the parameter and $O(n^{-1/2}\operatorname{poly}(\|Z\|))$ in the multiplicative factor and its derivatives. In particular the score at zero is $d(Z)+o_{L^2}(1)$ because the Gaussian derivative is $\frac12 Z^\top\mathcal RZ$. The score has uniformly bounded fourth moment and the relative second derivative has bounded second moment, uniformly on this parameter interval. On the central window this follows from the polynomial bounds and subgaussian moments. Outside it, conditional averaging of the complete-tile likelihood derivatives bounds the score by $O(n)$ and the relative second derivative by $O(n^2)$. Increase $C$ to absorb these bounds. Consequently the second $\rho$ derivative of the vector of square roots of probabilities has bounded Euclidean norm. Taylor expansion gives
+\begin{equation}
+ 2(\sqrt{p_\rho}-\sqrt{p_0})=\rho\sqrt{p_0}\,d(Z)+o_{2}(\rho)
+ \label{eq:rootfull}
+\end{equation}
+in counting-measure norm. The information is $\lim \E_0 d(Z)^2=2$. Uniform fourth moments and the little-oh bound give \eqref{eq:lan} when $\sqrt L\rho$ stays bounded.
+
+Next take $k/N\to\eta\in(0,1)$. Independently mark with probability $k/N$ and condition on exactly $k$ marks. This conditioning is at the mean and its probability is parameter independent. The unconditioned marked tiles have full lattice span in nine coordinates. A zero-vector observation or any specified singleton is possible. Conditional local probabilities in the eight free coordinates therefore follow by Lemma~\ref{lem:tilt} and division by the binomial central mass. In table coordinates scaled by $3/\sqrt{k}$ the conditional limiting covariance on the four margin modes is $(1-\eta)I$, with zero cross covariance to the four interaction modes $X$. On the latter it is $I+\eta\rho\mathcal R$. This follows by adding the independent marking covariance $(1-\eta)I$ to the transmitted full-table covariance, then removing the independent total mode by conditioning. The score at zero is $(k/N)d(X)+o_{L^2}(1)$, with information tending to $2\eta^2$. The same central and tail bounds apply on compact subintervals of $(0,1)$. For $k/N\to1$ information cannot exceed the full record's, since uniform subsampling is a fixed stochastic channel. The upper bound from $k=N$ then agrees with the power and error attained below. This avoids a singular limit of the margins.
+
+\subsection{Vanishing fractions, including two marks}
+Now suppose $k=o(N)$, with $k$ possibly bounded and $\rho$ allowed to approach either endpoint. Let $q_0$ in this subsection denote iid uniform letters, and write $f_\rho=p_\rho/q_0$. We show
+\begin{equation}
+ \left\|f_\rho-f_0-\frac{\rho k}{N-1}d(X)\right\|_{L^2(q_0)}^2
+ \le C\rho^2(k/N)^3,\qquad
+ \|f_\rho-1\|_{L^2(q_0)}=O(k/N).
+ \label{eq:sparse}
+\end{equation}
+Use an orthonormal letter basis consisting of the constant, four row and column contrasts and the four entries of $\psi$. The latter have identity covariance under $q_0$. Expand the word density in the product basis. Level one is zero by the common uniform mean. At level two marginal totals are fixed in the whole population. Any coefficient involving a margin contrast has no signed difference, since summing over distinct draws subtracts only a single-letter term in addition to the whole sums. For interaction contrasts $u,v$ the difference equals $\rho\mathcal R_{uv}/(N-1)$, using \eqref{eq:cov}. Summing over unordered letter positions gives the stated determinant because $\psi^\top\mathcal R\psi=0$.
+
+Here are explicit controls of all remaining levels. For any centered unit letter function $f$, let $l_i$ be the full population of letters at a release. Consider
+\[
+ B(t)=\E_\rho\prod_{i=1}^N(1+t f(l_i)).
+\]
+The coefficient of $t^d$ divided by $\binom Nd$ is the expectation on $d$ distinct positions. This polynomial factors over independent triples. Each factor is $1+\alpha_jt+O(t^2)$ with $\alpha_j$ independent of $\rho$ and $\sum_j\alpha_j=0$. The factors are bounded away from zero on a fixed small complex disk. Expanding their logarithms gives
+\[
+ |B(t)|\le e^{C N|t|^2},\qquad
+ |\partial_\rho B(t)|\le C N|t|^2e^{C N|t|^2}.
+\]
+These estimates apply even to the one-sided derivative at $\rho=1$. Cauchy's coefficient bound at $|t|=c\sqrt{d/N}$, with $\binom Nd\ge(N/d)^d$, gives $(C\sqrt{d/N})^d$ for the expectation and its derivative. Polarizing a symmetric $d$-linear form costs at most $d^d/d!\le e^d$ by the signed polarization identity, absorbed into $C$. This controls mixed basis terms. All radii are valid eventually since $d\le k=o(N)$. Parseval and the count $\binom kd 8^d$ bound the squared remainder from level three by $\rho^2\sum_{d\ge3}(C'k/N)^d$. The ratio is below $1/2$ eventually. The same argument from level two for the undifferenced density proves \eqref{eq:sparse}.
+
+Passing to square roots requires care when $\rho$ is small. Let $\delta=k/N$, $R=\log(1/\delta)$ and restrict to the window
+$\mathcal A=\{\|c-k\one_9/9\|\le C\sqrt{kR}\}$ of the observed partial table $c$. On this window $f_0\ge1-o(1)$ uniformly. To see this, restrict the population to $\|K-N\one_9/9\|\le C\sqrt{N R}$, an event of probability $1-o(1)$ in the reference. For a given word its conditional density relative to iid is
+\[
+ 9^k\frac{\prod_{i=1}^9(K_i)_{c_i}}{(N)_k}.
+\]
+All $K_i$ and $K_i-c_i$ are bounded below by a fixed fraction of $N$ eventually. At the equal entries, Stirling's formula on the large factorials gives a log ratio $O(\delta+1/N)$, since the extensive terms cancel. Extend factorials by gamma for this Taylor calculation. The first variation vanishes by fixed totals. Uniformly on the entire segment to the actual counts, the second derivatives in the $K_i$ directions are $O(k/N^2)$ by subtracting the two trigamma values, and the cross and $c_i$ second derivatives are $O(1/N)$. Taylor's integral remainder after the linear term therefore bounds the entire change by $O(\delta R+\sqrt\delta R)$, also vanishing. Integrating just the typical population proves the lower bound.
+
+Inside $\mathcal A$, divide the signed expansion in \eqref{eq:sparse} by $\sqrt{f_\rho}+\sqrt{f_0}$. Its reciprocal is bounded and converges to $1/2$ in $q_0$ probability. Under $q_0$,
+\[
+ \E d(X)=0,\qquad \E d(X)^2=2(1-1/k),\qquad
+ \sup_k\E|d(X)|^4<\infty .
+\]
+For the second identity the $\binom k2$ cross terms in $k\,d(X)$ are orthogonal with squared norm $\tr(\mathcal R^2)=4$. Bounded-letter concentration proves the last bound. It follows that on $\mathcal A$
+\begin{equation}
+ 2(\sqrt{p_\rho}-\sqrt{p_0})
+ =\rho b_k\sqrt{q_0}\frac{d(X)}{\sqrt{1-1/k}}+o_2(\rho b_k).
+ \label{eq:sparseroot}
+\end{equation}
+Outside $\mathcal A$ the probability under either pulse is $O(\delta^{M_0})$ for arbitrarily prescribed $M_0$ by taking $C$ large. This follows from bounded independent triples and the without-replacement exposure bound of S8. For $\rho>1/2$ this controls the square-root difference directly. For $\rho\le1/2$ integrate $\partial_s\sqrt{p_s}$ over $[0,\rho]$. The partial score is the conditional expectation of the full score, so Jensen and the full fourth-moment bound give a squared tail cost $O(\rho^2\delta^{M_0/2})$ by Cauchy--Schwarz. This is $o(\rho^2 b_k^2)$ even for arbitrarily small positive $\rho$. Thus the expansion holds globally. It never divides by the pure-turn likelihood. For $k\le n$ every word is possible even under pure turns, since the maxima needed on the three cyclic diagonals sum to at most $k$ and can be increased to sum to $n$. For larger samples support may be strictly smaller, but it is always contained in the matched swap support.
+
+From \eqref{eq:sparseroot}, $L\E_0\xi^2\to2u^2$. On $\mathcal A$ dividing by $\sqrt{p_0}$ makes the leading random term proportional to $\rho b_k\,d(X)/\sqrt{f_0}$. Its fourth moment under $p_0$ is bounded by $C(\rho b_k)^4\E_{q_0}[\ind_{\mathcal A}d(X)^4/f_0]$ with $f_0\ge 1-o(1)$ there. Multiplication by $L$ gives $o(1)$, sufficient for Lindeberg. The squared remainder times $L$ vanishes, including on the complement. Thus \eqref{eq:lan} applies for all sparse sequences. Fixed $k$ is included.
+
+\subsection{Attainment and interpretation}
+Under the balanced pulse $\mu=0$. The influence variance in \eqref{eq:infl} satisfies $\sigma^2=2(1-1/k)+o(1)$ when $u$ is finite. For sparse sequences use \eqref{eq:sparse} and the bounded fourth determinant moment. At positive fractions use the joint Gaussian limit as $\rho\to0$, and at fraction tending to one compare with the full table by the conditional sampling variance. All moment passages are justified by the bounds of S4 and S8. Since $\theta=2\rho(k-1)/(N-1)$, the resulting standardized mean tends to $\sqrt2 u$. Proposition~\ref{prop:student} and the ordinary triangular independent central limit theorem therefore give the stated power. The simple test uses the midpoint of the two limiting normal means and attains the error bound. If the signal parameter diverges, the numerator's mean dominates its bounded fluctuations and the denominator is bounded in probability, giving consistency. If $k/N$ oscillates, take a convergent subsubsequence of fractions from any subsequence. The same limit holds in each case, completing the proof of Theorem~\ref{thm:weak}. For one carrier the law is exactly uninformative for this comparison. For fixed $k\ge2$ the required independent releases grow on the scale $N^2/[\rho^2 k(k-1)]$. A one-release claim at $k=N$ does not follow from this local theorem.
+

@@ -1,0 +1,16 @@
+# Independent first reading by GPT
+
+20 December 2026, Shanghai. Blind to the other review. Both texts are complete first drafts evaluated as drafts. Scores reflect editorial potential of the text at hand and are unrelated to acceptance frequencies.
+
+| Manuscript | Question | Rigor | Quantitative evidence | Falsifiability | Clarity and consequence | Sum |
+|---|---:|---:|---:|---:|---:|---:|
+| GPT I | 1.59 | 1.47 | 1.04 | 1.45 | 1.53 | 7.08 |
+| Neon I | 1.54 | 1.35 | 1.78 | 1.52 | 1.14 | 7.33 |
+
+**Self.** The dye experiment and the minority particle show immediately why the observation is physical. The autonomous proof is tantalizing but it needs the actual projected amplitude bound. I did not explain why an O(1) prefactor on a mode controls fluctuation-sized correlations when N possible labels grow. Include the split in two and uniform covariance bound. Define the two planes on the page, give one explicit example of each at three sites, and give at least one repeated experiment with power under incomplete replacement and one with a failed assumption. Call the decision consistent against the specified pulse. The title oversells certification of full microscopic mixing. The secondary reference label is too compressed. Avoid a whole additional proof agenda in the abstract.
+
+**Neon.** More useful data about the adversaries, calibration, partial turns and unresolved tasks. I would keep the threshold failures in the main quantitative comparison. The rates per triple need the independent common baths. “No asymptotic power” should be “no power beyond size”. A 1-cochain on pairs is mapped to a 2-cochain on triples, not itself a 2-cochain. At N=3 pure turns preserve the sign, whereas ordinary swaps change it. Spell out q, α, ρ, U and V. Trace equality is sufficient for the Gaussian readout model, not full noise symmetry. 0/60 is ambiguous given 4096 replicates per setting. Remove lab frequency claims unsupported by [1]. Use the correct W. J. Martin and B. E. Sagan citation and reconcile reference counts. Do not imply a sole fourth-order mode at all n. Delete internal protocol labels, sweep counts and methodological asides from the Letter. Put them in SM. The current paragraphs list results without a derivation a physicist could reproduce.
+
+**Strongest joint objection.** A reader can dismiss the construction as a permutation-design curiosity. The real point is the boundary between concentration and orientation as sufficient observables, made operational by autonomous closure versus driven erasure and repeatability. Address the prior art of alternating-group blindness explicitly. One can be microscopically wrong by a global parity bit even at exact binary equilibrium. What is new here is the order-one or nearly complete *macroscopic* discrepancy with local, fixed, finite-arity moves and the criterion excluding it in the steady model. This is a claim about an experiment one could design. An archive of a different fluid cannot validate it. The quartic result is compelling when posed as what happens if the experimenter tries to read the dye in its original cells. Use that literal measurement. Give the direct answer with the terminal repetition cost and one finite distance. An independently checked matched physical intervention would still add decisive value.
+
+----GPT

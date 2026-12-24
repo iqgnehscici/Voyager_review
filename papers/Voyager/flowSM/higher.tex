@@ -1,0 +1,144 @@
+\section{Which powers survive a change of observation scale?}\label{sec:higher}
+The regular and gamma examples leave a natural question. When $\kappa<0$, the leading correction at an exact zero in \eqref{eq:negative} points toward the positive side. Does that clock become safe faster than a regular one? The following classification concerns $V_d$, including a difference of two nested apertures. It will matter that the populations of the two merged cells can be quite unequal.
+
+\subsection{An algorithm based on moments}
+Continue to use unit mean. If $T$ has moments of every order, expand from the right to each finite order,
+\begin{equation}
+ b(x)\ \sim\ \frac1x+a-x\sum_{i\ge0}c_i(-x)^i,\qquad
+ a=m_2/2-1,\quad c_0=-\kappa. \label{eq:hankb}
+\end{equation}
+For example, $-c_i$ is coefficient $i+2$ of the reciprocal of $\sum_{j\ge0} m_{j+1}x^j/(j+1)!$. This follows by series division, including the minus sign in the argument of the Laplace transform. An expansion through $c_m$ only uses moments through $m+3$. Define $H_l=(c_{i+j})_{0\le i,j\le l}$ in this section. The subscript distinguishes these small Hankel matrices from the particle generator $H$.
+
+\begin{enumerate}
+\item Stop at the first $l$ at which $\det H_l\le0$. Up to there, $H_{l-1}$ is positive definite by Sylvester's test. Match $c_0,\ldots,c_{2l-1}$ by the $l$ real nodes $t_j$ and positive weights $w_j$ of Gaussian quadrature. Write $\bar c_i=\sum_j w_j t_j^i$. At $l=0$ use the empty sum.
+\item Let $m\ge2l$ be the first index where $c_m\ne\bar c_m$. This includes mismatches after a long string of equalities. If there is no stop or no mismatch, call the test \emph{flat}.
+\end{enumerate}
+The quadrature is valid even if the next Hankel matrix is indefinite. Give polynomials of degree below $l$ inner product $\langle x^i,x^j\rangle=c_{i+j}$ and define the self-adjoint $J$ by $\langle x^i,J x^j\rangle=c_{i+j+1}$. The vectors $1,J1,\ldots,J^{l-1}1$ are the monomials. The cyclic vector $1$ gives $l$ distinct real eigenvalues and positive spectral weights reproducing the moments through $2l-1$. This is the usual quadrature construction \cite{GW}. The next discrepancy is the Schur complement
+\[
+       c_{2l}-\bar c_{2l}=\det H_l/\det H_{l-1},
+\]
+where $\det H_{-1}=1$. In particular the discrepancy is negative if $m=2l$. If $m>2l$ the quadratic form of $H_l$ has a zero on a monic polynomial $Q$ of degree $l$ orthogonal to lower degrees. A positive semidefinite extension of every order would force $\langle Q,x^j\rangle=0$ for every $j$, determining the rest of the sequence by recurrence. Thus in the flat case \emph{all} finite Hankel matrices are positive semidefinite and conversely.
+
+\begin{theorem}[Orders of the worst sign violation]\label{th:higher}
+Let $T$ be outside the class in \cref{thm:lags}, with all integer moments finite. If the test finds $m$, then uniformly for sufficiently small $p>0$ and $d\ge2$,
+\begin{equation}
+ V_d(p)\asymp_T p\min\{1,(pd)^{m+1}\}. \label{eq:higher}
+\end{equation}
+It suffices here to have moments through $m+3$ and the indicated finite failure. A nonmixture with some finite positive exponential moment always has such an $m$. If the test is flat, $V_d(p)>0$ at every $p>0$ and $d>0$ but $V_d(p)=O_{J,T}(p(pd)^J)$ for each fixed positive $J$ at sufficiently small $pd$ and $p$. Both possibilities occur, and so does every integer $m\ge0$.
+\end{theorem}
+
+\begin{proof}
+\block{Analyticity and the sign test}
+For an exponential moment the regular part of \eqref{eq:hankb} is analytic near zero. If the test is flat, the negative divided difference of $b$ is positive semidefinite on a small positive interval. Indeed its kernel is
+\[
+ \frac1{xy}+\sum_{i,j\ge0} c_{i+j}(-x)^i(-y)^j
+\]
+there, an absolutely convergent limit of positive kernels. The same holds for $f=b/(1+b)$ by multiplying on both sides by $(1+b)^{-1}$. This extends to all positive arguments by the disk proof in \cref{th:regular}, now including the zeroth Taylor row. This contradicts the assumed law. Relations between local derivative matrices and matrix monotonicity are classical \cite{OH,Fast}. We next show how the failure order transfers to integer spatial measurements.
+
+\block{Upper estimate}
+Set
+\[
+ b_0(y)=1/y+a-y\sum_{j=1}^l w_j/(1+t_j y),
+ \qquad f_{p,0}(x)=1-\big[1+p b_0(px)\big]^{-1}.
+\]
+The nodes can be negative. Restrict $4pd$ to a small interval on which every denominator is positive. There $b_0$ is operator decreasing, since $Y(I+tY)^{-1}$ is operator increasing by inversion, also for $t<0$. At $t=0$ it is the identity map. Thus $f_{p,0}$ preserves the desired ordering, with continuous value $1$ at $0$. It need not be a physical transform outside this interval. For small $p$ both inverse denominators are bounded by $2$, and uniform scalar approximation gives
+\[
+       \sup_{0\le x\le4d}|f_p(x)-f_{p,0}(x)|\le C_T p(pd)^{m+1}.
+\]
+Apply this estimate separately to the two spectra. In the flat case match to arbitrary finite order, using a finite section of the positive definite sequence if there is no stop. The constants may then depend on the order. For larger $pd$ use \cref{th:rg}. Strict positivity of $V_d$ for every nonmixture follows directly from \cref{prop:class,th:regular}, with $\lambda$ chosen below $d$.
+
+\block{Realizing the negative direction on sites}
+Fix a small positive $\eta_0$ and take
+\[
+ k=\min\{d/2,\eta_0/p\}\ge1,\qquad \xi=pk.
+\]
+The construction below works uniformly at sufficiently small $\xi$ and $p\le\xi$. It uses a core of $M=m-l+6$ sites, plus possibly isolated sites. Write $e_i$ for a site vector and let $x,y,C_1,C_2$ be four distinct sites in the core. Take
+\[
+ w=(e_{C_1}-e_{C_2})/\sqrt2,\qquad
+ u_0=(2e_x-e_{C_1}-e_{C_2})/\sqrt6.
+\]
+The only active triangle has unit oriented vector $w\wedge u_0$ up to sign. Take $Lw=kw$. On the orthogonal complement of $w$ and the core constant, use eigenvalues $k(x_i-1)$ with $|x_i-2|\le 1/(2M)$ and arbitrary orthogonal eigenvectors. This perturbs the complete reference by at most $k/(2M)$ in operator norm. Every core swap has weight at least $k/(2M)$ and degrees are at most $2k$. Divert $g=k\gamma/6$ for a sufficiently small fixed $\gamma>0$.
+
+Partition the sites into a large cell of size $n$ containing $x$ and the padding, and three singletons $y,C_1,C_2$. Merge the first cell with $y$. The two lost centered modes have opposite parity under $C_1,C_2$ interchange. The even one is inert. The odd one is
+\[
+       w\wedge v,\qquad v=\sqrt{\frac n{n+1}}\left(e_y-\frac{\one_{\rm large}}n\right),
+ \qquad \beta=u_0^\top v=\frac{-\sqrt{2/3}}{\sqrt{n(n+1)}}.
+\]
+The component of $v$ outside the centered core is inert in this product. Its projection $v_c$ on the centered core has norm bounded below, since the difference of the two coordinates at $x,y$ has magnitude at least one. On the active sector and in units $k$ the two operators are exactly
+\[
+         X=\diag(x_i),\qquad Y=X-\gamma u_0 u_0^\top,
+\]
+where we reuse $u_0$ for its coordinates in this eigenbasis. We may give the products $u_{0i}v_{ci}$ any sufficiently small prescribed values $d_i$ summing to $\beta$ on $m-l+2$ coordinates. Take coordinates $\sqrt{|d_i|}$ and $\sgn(d_i)\sqrt{|d_i|}$ respectively, then use the two spare coordinates separately to restore both norms. The Gram matrix agrees with the given pair of vectors, so an orthogonal basis realizing these coordinates exists.
+
+\block{Exact cancellations}
+Fix the first $m-l+2$ nodes $x_i$ distinct once and for all. Put
+$P(x)=\prod_j(1+t_j\xi x)$. Choose $y_i$ through the invertible moment system
+\[
+ \mu_s=\sum_i x_i^s y_i,\quad -1\le s\le m-l,\qquad
+ \mu_{-1}=\cdots=\mu_{l-1}=0 .
+\]
+Take $\mu_l$ small and nonzero. For $m>2l$ put all intermediate moments equal to zero and take
+$\mu_{m-l}=-\sgn[(-1)^m(c_m-\bar c_m)]\mu_l$.
+Set $D_F^0=I+p b_0(\xi F)$ and prescribe
+\[
+ d_i=(D_X^0)_{ii}P(x_i)y_i .
+\]
+Summing these products gives $B\mu_l$ with
+\[
+ B=\xi^l\left[(1+pa)\prod_j t_j-p\sum_j w_j\prod_{r\ne j}t_r\right].
+\]
+For $l=0$, $B=1+pa$. For positive $l$, $|B|\asymp\xi^l$ unless a node vanishes. In that case there can only be one zero node, and $|B|\asymp p\xi^l$. Choose the integer $n\ge M-3$ so that $|\beta/B|$ lies between a sufficiently small constant and half that constant. This is possible because adjacent values of $|\beta|$ differ by a factor below two, and $|B|$ is bounded. Set $\mu_l=\beta/B$ exactly. All products are now sufficiently small, uniformly in the indicated parameters.
+
+For $z=(D_X^0)^{-1}v_c$ the cancellations are
+\[
+   u_0^\top X^{-1}z=0,\qquad
+   u_0^\top(I+t_j\xi X)^{-1}z=0\quad(1\le j\le l).
+\]
+Indeed $P(x)/x$ and $P(x)/(1+t_j\xi x)$ use only the zero moments, including when $t_j=0$. Rank-one inversion therefore gives $(D_Y^0-D_X^0)z=0$. In particular the \emph{same} $z$ works for both operators, and their approximate transforms agree on $v_c$.
+
+\block{First surviving coefficient}
+Uniform scalar expansion around $b_0$ and the inverse identity give the projected raw difference
+\begin{equation}
+ p\xi^{m+1}(-1)^{m+1}(c_m-\bar c_m)
+       z^\top(Y^{m+1}-X^{m+1})z+o(p\xi^{m+1}). \label{eq:survive}
+\end{equation}
+Here the error quadratic in the inverse perturbation is $O((p\xi^{m+1})^2)$. Expand the finite polynomial to first order in $\gamma$. Its quadratic form equals
+$-\gamma\sum_{i+j=m}h_i h_j+O(\gamma^2)$ with $h_i=u_0^\top X^i z=\mu_i+O(\xi)$, extending the bounded moments beyond the specified ones by the same $y_i$. The sum at $\xi=0$ is $\mu_l^2$ for $m=2l$ and $2\mu_l\mu_{m-l}$ otherwise, using the current values of the moments. Thus the coefficient is negative with a uniform margin. First make $\gamma$ small, then choose $\eta_0$ and the upper bound on $p$ small. The normalization costs a factor two. Strict inequalities persist after arbitrarily weak positive connections to the padding. This proves \eqref{eq:higher} because $p\xi^{m+1}$ is comparable to its right hand side.
+\end{proof}
+\subsection{Attaining all powers and hiding a violation beyond all orders}
+For each $m\ge0$, put $r=m+3$ and use the density
+\[
+       e^{-t}+\eta e^{-2t} L_r(2t),\qquad t\ge0,\quad 0<\eta<1,
+\]
+where $L_r$ is the ordinary Laguerre polynomial. The inequality $e^{-x/2}|L_r(x)|\le1$ for $x\ge0$ \cite{Lag} proves positivity. Integration of the finite binomial expansion gives Laplace perturbation $\eta x^r/(x+2)^{r+1}$. The mass and mean are unchanged and the first nonzero $c_m=(-1)^{m+1}\eta/2^{r+1}$. The algorithm stops at $l=0$, including $m=0$ because then $c_0<0$.
+
+For an example beyond every power, let $r_0$ be the density of $\Theta=e^Z$ with $Z$ standard normal. Before scaling to unit mean, use
+\[
+        h_0(t)=\E[\Theta^{-1}e^{-t/\Theta}],\qquad
+        h_1(t)=h_0(t)+\tfrac1{32}r_0(t)\sin(32\pi\log t).
+\]
+This adapts the classical moment ambiguity of the lognormal law \cite{Heyde}. For $t\ge2$, integrate over $t/2\le\Theta\le t$. Since $r_0$ decreases there, $h_0(t)\ge e^{-2}(\log 2) r_0(t)$. For $0<t\le2$, the event $1\le\Theta\le2$ has probability greater than $1/4$. Thus $h_0$ is at least $e^{-1}/8$ for $t\le1$ and at least $e^{-2}/8$ for $1\le t\le2$. Compare with $r_0(t)/32$ using $\sup r_0=e^{1/2}/\sqrt{2\pi}$ and $\sup_{t\ge1}r_0=1/\sqrt{2\pi}$. The perturbation has zero integer moments, including order zero, because
+$\Im\exp[(j+32\pi i)^2/2]=0$ for integer $j$. Finally $|h'_0(1)|\le4e^{-2}$, whereas the derivative of the added term there is $\pi/\sqrt{2\pi}$. Consequently $h_1$ increases near one, excluding every exponential scale mixture. Scaling both variables by $e^{-1/2}$ preserves the equality of all moments and the sign-class distinction. Since the first law is a mixture, its test is flat (a finite failure would construct a negative response). The second law inherits flatness but has strictly positive $V_d$ at every finite depth. No finite list of delay moments diagnoses all clocks.
+
+\subsection{Verification and the scale of the constructed devices}\label{sec:orderchecks}
+The program \ttt{clock_orders.py} computes normalized moments analytically from the densities or point masses, independently expands the Laplace transforms through order 12, and uses rational arithmetic for the decisions. The $14$ cases in \ttt{rg_moments.csv} include two controls (unit exponential and an equal mixture of scales $1/2,3/2$), deterministic gaps, the two-gap law of \cref{sec:imbalance}, seven Laguerre laws above with $\eta=1/4$, and three further checks.
+\begin{itemize}
+\item Add $e^{-2t} L_r(2t)/32$ to the two-scale density for $r=5,6$. Positivity follows from the slower tail $e^{-2t/3}/3$ and the same polynomial bound. The unperturbed $b_0$ has one extra node $t_1=3/4$ of weight $3/16$. The mismatch is $-1/2048$ at order two or $1/4096$ at order three, respectively.
+\item Use $r=3$ and $\eta=-1/4$ on the exponential. Then $(c_0,c_1,c_2)=(1/64,0,-33/4096)$. This tests the extra $1/p$ size penalty of a zero node.
+\end{itemize}
+For the flat example a separate quadrature integrates in the logarithmic variable after completing the square for powers 0 through 6. We use 30 Gauss--Legendre nodes per subinterval of length $1/16$, between $-18$ and $18$ centered standard deviations. Relative to the full unperturbed moments the computed changes are below $2\,10^{-74}$, with an independent upper bound $2\Phi(-18)$ on omitted relative tail mass ($\Phi$ is the standard normal distribution function). These small residuals reflect cancellation and finite arithmetic. Only the analytic argument establishes equality.
+
+\block{Physical realization check}
+For $r_0'=m-l+2$ nonfiller modes on $M=r_0'+4$ core sites, use the equally spaced $x_i$ from $2-1/(2M)$ to $2+1/(2M)$. Take both fillers at 2 and $\gamma=10^{-6}$. Solve for $y_i^*$ with $\mu_l=1$, and set $a_*=(64\sum_i|y_i^*|)^{-1}$. Choose
+$n=\max(M-3,\lceil\sqrt{2/3}/|Ba_*|\rceil)$ and then $\mu_l=\beta/B$. Two successive orthogonal reflections after fixing the constant and $w$ realize the Gram constraints. For the finite-$\gamma$ leading prediction keep $u_0$ at the current device and the actual rounded $\mu_l$. Evaluate \eqref{eq:survive} with products $u_{0i}z_i$ replaced by $y_i=\mu_l y_i^*$, i.e., drop only $P(x_i)-1=O(\xi)$ in these products. The polynomial coefficient uses the recurrence
+\[
+ \widetilde h_j=h_j-\gamma\sum_{i=0}^{j-1}(u_0^\top X^{j-1-i}u_0)\widetilde h_i,
+ \qquad h_i=\mu_i,\quad
+ z^\top(Y^{m+1}-X^{m+1})z=-\gamma\sum_{i=0}^m\widetilde h_i h_{m-i}.
+\]
+The actual response uses direct symmetric diagonalization. Thus neither a fitted power nor an extrapolated coefficient is used.
+
+\block{Failures retained}
+The file \ttt{rg_higher.csv} includes these 12 designs and both small-system designs of \cref{sec:imbalance}, each with $k=1$ and $k=p^{-1/2}$. At $p=2^{-j}$ take $j=2,4,8,12,16,20,24,32,40$. Only 16 of the 28 designs give a negative sign at $j=2$. All do from $j=24$ on this grid. At $j=40$ the two growing-rate cases $m=5,6$ miss the locked $0.001$ relative tolerance with errors $0.001034$ and $0.002974$. The specified extension to $j=48,56,64$ for every design gives maximum relative errors $1.86\,10^{-4}$, $1.17\,10^{-5}$ and $7.27\,10^{-7}$, respectively (rounded up). The endpoint repeat with 330 in place of 265 digits changes these responses by at most $2\,10^{-54}$ in relative value. The core reduction is essential. For instance the fixed-rate zero-node case at $j=64$ represents about $8.92\,10^{44}$ sites algebraically. No such grid was allocated.
+
+As a check outside the fitted eigenbases, take four sites with pair rates $(5,1,2,1,1,1)$ in lexicographic order starting at 0, $g_{012}=1/2$, and merge just $0,3$ from singleton resolution. Direct evaluation of the three rational transforms at $p=1/4$ ($r=3,7,9$) using rational matrix arithmetic agrees with independent diagonalization to absolute error below $3\,10^{-181}$ (\ttt{rg_rational.csv}). In the eight-site tests below, the full oriented-pair calculation constructs the generator directly from permutation matrices.

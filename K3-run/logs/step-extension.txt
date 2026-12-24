@@ -1,0 +1,10 @@
+Traceback (most recent call last):
+  File "D:\hx\K3-run\src\step_extension.py", line 92, in <module>
+    if __name__=='__main__':main(int(sys.argv[1]))
+                            ~~~~^^^^^^^^^^^^^^^^^^
+  File "D:\hx\K3-run\src\step_extension.py", line 58, in main
+    ref=read('results/g6-contract-on-digests.csv')
+  File "D:\hx\K3-run\src\cross_audit.py", line 9, in read
+    with p.open(encoding='utf8') as f:return list(csv.DictReader(f))
+         ^^^^^^
+AttributeError: 'str' object has no attribute 'open'

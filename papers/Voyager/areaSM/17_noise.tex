@@ -1,0 +1,71 @@
+\section{Read errors in both images}\label{sec:noiseexp}
+The protocol \ttt{AREA_NOISE.md} was hashed after the error-free outcomes and before the new error calculations. The calculations reuse a known synthetic host. Each reported error is per site per image. The two reads have independent errors even at a site that does not move.
+
+\subsection{Full laws at three to five sites}
+For $n=3,5$ use complete graphs with the modular weights of test A at $x=.25,.125$, respectively, and the first triangle. For $n=4$ use type II with $r=2,x=.25$. Exponentiate both permutation processes, paint and propagate each table atom by multiplying one degree-one read polynomial per entry. Compare the difference with \eqref{eq:area2} coefficient by coefficient. The quotient of the clean difference by $\det Z$ was computed numerically by solving for the coefficients in the monomial basis, verifying reconstruction and mass. This is a numerical polynomial division. In a subsequent exact check, for each of the $6+24+120=150$ underlying permutations, sum the signed insertion over all $3^n$ paints before normalizing. Long division in lexicographic order over the integers leaves zero remainder in all cases. This latter calculation checks divisibility on the whole permutation basis, independent of the exponential coefficients.
+
+The ten primary channel pairs were identity, an odd renaming of the last frame, an asymmetric pair, a rank-two first or last channel, and identical symmetric channels at $e=.005,.125,.5,2/3,1$. The asymmetric pair and degenerate channel were
+\[
+ \begin{pmatrix}.4&.5&.1\\.1&.25&.65\\.3&.4&.3\end{pmatrix},\qquad
+ \begin{pmatrix}.86&.04&.10\\.08&.64&.28\\.2&.2&.6\end{pmatrix},\qquad
+ \begin{pmatrix}.7&.1&.2\\.2&.5&.3\\.45&.30&.25\end{pmatrix}.
+\]
+Use $e=.1$ on the other frame for a degenerate first channel, identity for a degenerate last one. The maximum absolute discrepancy was $9.1\times10^{-17}$ or less for coefficients and $3.6\times10^{-15}$ or less for the change in $\E\hatS^2$, against a $2\times10^{-9}$ limit. Simultaneously renaming both frames leaves both laws invariant, also checked separately. An additional full-law sweep at $r=1,4,16,64,256,1024,4096$ on I--III gives $\chi_e^2/\chi_0^2=.96629$--$.96688$ for $e=.005$ and $.61654$--$.61744$ for $e=1/16$ at $x=.25$. These checks at fixed small size cannot test a large-$n$ exponent.
+
+At $n=4$ the reference distribution $P_\lambda$ has full support near $\lambda=0$. Let $D_\lambda$ be the signed right side of \eqref{eq:dsix} with $\lambda^4$ removed. It is nonzero at zero. Thus $\chi^2/\lambda^8=\sum_z D_\lambda(z)^2/P_\lambda(z)$ tends to $.00276080947516$ in this example. Calculating the signed factor directly at $\lambda=2^{-j}$, $1\le j\le14$, avoids subtraction of nearly equal laws. Both final ratios relative to the coefficient differed from one by less than $10^{-14}$ in floating point, within the planned $.01$ tolerance. At $\lambda=0$ the two laws are exactly equal.
+
+\subsection{Propagating a noisy one-bit counter at 64 sites}
+Store joint integer histograms of $|J|$ and the true off-diagonal count $M$. Include $x=1/16$ in addition to the two old delays. Recomputing the two old histograms reproduces every prior projected integer mass and affinity sum. For $J\ge0$ the numbers of $0,+1,-1$ increments are $n-M,(M+3J)/2,(M-3J)/2$. Reversing $J$ reflects the output, which preserves all statistics here. With $h=q/2=e-3e^2/4$, the conditional generating function of $n+\hatS$ is
+\begin{align*}
+ &\big[h+(1-2h)z+hz^2\big]^{n-M}
+ \big[h+hz+(1-2h)z^2\big]^{(M+3J)/2}\\
+ &\hspace{25mm}\times\big[1-2h+hz+hz^2\big]^{(M-3J)/2}.
+\end{align*}
+For rational $e$, clear denominators to multiply integer polynomials. Add the probability deficit to upper bounds on each bin. As a consistency check the total mass with $\hatS=0\bmod3$ is $(1+2\lambda^{2n})/3$, obtained by evaluating at cube roots of unity. The nonzero constraint in \eqref{eq:alarm} is essential. The residue alone carries no information. Use \eqref{eq:collinear} and interval arithmetic for all locations. In 672 comparisons of $\E\hatS^2$ with the exterior trace change, zero belonged to every discrepancy interval.
+
+\begin{table}[htbp]\centering
+\caption{Known error, unknown location. Sufficient budgets at $x=1/64$ from a fixed search. Count at least $k$ alarms among $R$. The last column shows why reusing the clean thresholds $279/10\,850$ on the filtered bit fails. F and M refer to excessive false alarms and misses.}
+\small
+\begin{tabular}{lrrrr}\toprule
+$e$ & Filtered $R$ & $k$ & Unfiltered $R$ & Old threshold\\\midrule
+$0$&10,887&280&10,887&Pass\\
+$1/10000$&11,032&280&16,173&M\\
+$1/1024$&12,448&286&64,954&M\\
+$1/1000$&12,613&289&66,296&M\\
+$3/1000$&17,645&364&187,941&M\\
+$1/256$&21,754&457&247,659&M\\
+$1/200$&28,987&653&323,590&M\\
+$1/100$&118,628&4,774&730,303&F\\
+$1/64$&413,412&28,553&1,340,608&F\\
+$1/50$&856,736&77,968&1,971,714&F\\
+$1/20$&14,712,350&2,587,416&13,469,261&F\\
+$1/16$&31,473,677&6,044,655&24,607,998&F\\
+$2/3$&\multicolumn{3}{c}{Identical laws}&F\\
+$1$&\multicolumn{3}{c}{Neither certified on the grid}&F\\\bottomrule
+\end{tabular}\label{tab:bits}
+\end{table}
+
+For each bit use the upper reference probability $p_0$ and the smallest lower alternative probability $p_1$. Start with
+\[
+ R_0=\left\lceil\crit^2
+ \frac{(\sqrt{p_0(1-p_0)}+\sqrt{p_1(1-p_1)})^2}{(p_1-p_0)^2}\right\rceil .
+\]
+Search at intervals of $1\%$ of $R_0$ to $2R_0$ then double, capped at $10^8$. At each candidate inspect seven successive integer thresholds centered on the nearest balanced normal threshold. Use directed regularized incomplete beta evaluations of both binomial tails to accept a candidate. This grid differs from the clean search of Section~\ref{sec:precision}, so its sufficient clean value is slightly larger. A failure to find a value cannot establish impossibility. In contrast, an additional reverse interval calculation bounds the errors of the \emph{old} threshold from below. Even at $e=.0001$ the worst miss lies in $(.14033038,.14033039)$, above the limit. The lower endpoint can be verified on II, face 123. Every tested positive error breaks that fixed prescription. At $e=.0001$, grouping the same noisy histograms by whether $J$ was originally zero gives, on II face $123$, a loss of $.0003513351$ in old alarm probability and a gain of only $.0000017358$ from new alarms, rounded to ten decimal places. The ratio exceeds $202$. Under the reference the ratio exceeds $172$. The immediate failure is caused by attenuation of genuine alarms. The cubic term controls a different limit.
+
+The filtered bit records $\hatS\ne0$ and $3\mid\hatS$, the unfiltered bit just $\hatS\ne0$. The planned improvement in sufficient numbers was twofold at $1/1024$ and $1/256$. The ratios were $5.218$ and $11.385$ to rounding. At $.05$ and $.0625$ the ordering of the two grid budgets reverses. The ideal full-table lower bound of Section~\ref{sec:precision} applies also with read noise by data processing. Thus the long to short cost ratios at $.005$ and $.01$ exceed $1.16\times10^6$ and $283\,500$, passing the respective $10^6$ and $10^5$ targets. The numerator uses a necessary bound and the denominator a constructive one. The ratio between two sufficient bounds alone would not justify such a conclusion.
+
+\subsection{A second rule at larger errors}
+For the average of $\hatS^2$ we used \eqref{eq:berry}. For the composite comparison take the smallest lower endpoint of the balanced thresholds in \eqref{eq:R4}, with the corresponding moment inputs for each alternative. Recheck all errors after rounding the cut downward to $10^{-45}$. Double $R$ and bisect to within one part in $10^3$. The following are sufficient values, without a lower-bound comparison among the three delays.
+\begin{center}\small
+\begin{tabular}{llrrr}\toprule
+$e$ & Alternative & $1/4$ & $1/16$ & $1/64$\\\midrule
+$1/64$&Ordinary&82,496&21,552&44,480\\
+&Unknown&117,037,858,816&604,672&101,056\\
+$1/16$&Ordinary&226,176&128,896&658,944\\
+&Unknown&338,765,545,472&4,272,128&1,590,272\\\bottomrule
+\end{tabular}
+\end{center}
+In both comparisons the smallest displayed ordinary bound occurs at $1/16$, and the smallest unknown-location bound at $1/64$. The optimal delay was not determined. The complete output includes $e=1$, for which the square still gives a finite guarantee.
+
+\subsection{A size-dependent check without resolving individual events}
+For the cubic coefficient in \eqref{eq:cubicconstant} use $n=2^{6+3j}$, $j=0,\ldots,8$, $\kappa=1,2$, the reference and four designated alternatives. Compute the moments in \eqref{eq:cubicband} from independent four-site cells, \eqref{eq:bathtrace} and \eqref{eq:gap} using 256-bit interval arithmetic. This evaluates a bound for large sizes using small matrices, without generating a billion-particle trajectory. At $n=2^{30}$ the ten enclosures for $(p_e-p)/(\nu^3/3)$ lie in $[.98508,1.00004]$, inside the target $[.90,1.10]$. The corresponding union at $n=64$ extends from about $-1.82$ to $3.18$. It cannot resolve the prefactor. At $2^{30}$ the computed $n\E J^2$ is about $1.7710$ under the reference, $2.2154$ for O and $2.0406$ for each designated rapid face. The leading excesses approach $4/9$ and $(4/9)e^{-1/2}$, respectively. Indeed $x=1/n$ makes the bounded local rates negligible in $K_f(x)$, with $2rx\to1/2$ acting on the entire rapid face vector. The bounds \eqref{eq:area} then coincide to leading order. These comparisons check the coefficient separately from the optimality proof.

@@ -1,0 +1,59 @@
+\section{A sharp fixed-lag law on heterogeneous networks}\label{sec:sharp}
+Here we return to ideal reads. The graph can be connected or disconnected and need not be built from cells. The visible process is the sum of contributions to $D$ from all sites on one network. The following limit does not assume independent regions. It also does not cover the shrinking lag in \eqref{eq:short} or diverging weighted degrees.
+
+\subsection{Six linear coordinates}
+Write $\psi_i=\psi(C_i)$ with \eqref{eq:psi}. Define the paint total $U$ and contrast matrix $Z_*$ from the table,
+\[
+ U=\sum_i\psi_i,\qquad Z_*=\sum_i\psi_i\psi_{\pi^{-1}(i)}^\transp
+       =\sum_{a,b}D_{ab}\psi(a)\psi(b)^\transp
+       =\begin{pmatrix}a&b'\\c'&d\end{pmatrix}.
+\]
+The prime on $b',c'$ distinguishes entries from the expected fixed count and the bath parameter. The constant function and the two contrasts form a basis on three colors. In this basis the two margins agree, and the total count is known. Hence the two components of $U$ and four of $Z_*$ are invertible coordinates on the balanced fixed-total table space. Define
+\begin{equation}
+ Y=\left(
+ \frac{a+d-2b}{\sqrt2},\
+ \frac{a-d}{\sqrt2}-\frac{bU_1}{n},\
+ \frac{b'+c'}{\sqrt2}+\frac{bU_2}{n},\
+ \frac{b'-c'}{\sqrt2}
+ \right)^\transp .
+ \label{eq:Y}
+\end{equation}
+The last entry is $\sqrt{3/2}\,S=\sqrt{27/2}\,J$. Put $v_*=\var_0 f_\pi$, and set
+\begin{equation}
+ V_0=n-b+u_2+2v_*,\qquad V_t=n-b+u_2+b(1-b/n),\qquad V_a=n-b-u_2.
+ \label{eq:V}
+\end{equation}
+We use the lists $V=(V_0,V_t,V_t,V_a)$ and $\sig=(1,-1,-1,1)$.
+
+\begin{lemma}[Exact covariance direction]\label{lem:cov}
+At any size $U$ and $Y$ are centered, mutually uncorrelated, with $\cov U=nI_2$ and
+\begin{equation}
+      \cov_0 Y=\diag V,\qquad
+      \cov_f Y=\diag(V+\Delta_f\sig).
+      \label{eq:covlaw}
+\end{equation}
+\end{lemma}
+\begin{proof}
+Condition on $\pi$. For every fixed site the trace component before centering is $\sqrt2$ and the traceless symmetric coordinates are $\psi_{i1},-\psi_{i2}$. Its antisymmetric part is zero. For a nonfixed directed pair the two paints are independent. In the covariance of the matrix entries the only contributing pairs of terms are the identical and reversed edges. The latter arise just on dimers. As an operator on matrices the nonfixed part contributes $(n-f_\pi)I+u_\pi\transp$, where the second summand means $X\mapsto u_\pi X^\transp$. Mixed covariances with the fixed part or with $U$ vanish for the nonfixed edges by centering an unshared endpoint. Averaging adds $2\var f_\pi$ to the trace variance. The traceless coordinates receive $b$ each from the fixed sites and have cross-covariances $b,-b$ with the corresponding totals. Removing the linear regressions subtracts $b^2/n$. This gives \eqref{eq:V}, and \eqref{eq:gap} gives the alternative.
+\end{proof}
+
+\subsection{Sharp theorem}
+Fix constants $0<l<L_*<\infty$, $K_*<\infty$ and $h>0$. Consider arbitrary sequences with one eligible unit diversion and
+\begin{equation}
+    l\le x\le L_*,\qquad d_i\le K_*\quad\text{for all sites},\qquad H\ge h n .
+    \label{eq:class}
+\end{equation}
+Weighted degree is bounded even if the number of neighbors is not. The activity hypothesis is essential to this proof. A single triangle and many isolated dimers can have $\sum d_i^2$ of order $n$ while $V_a=O(1)$.
+
+\begin{theorem}[One leading statistical direction]\label{th:sharp}
+Under \eqref{eq:class}, writing $P_n,Q_{n,f}$ for the anonymous table laws and $\crit=\Phi^{-1}(.9)$ with $\Phi$ the standard normal cumulative distribution,
+\begin{align}
+ \chi^2(Q_{n,f}\|P_n)&\sim\In_f
+       =\frac{\Delta_f^2}{2}\left(\frac{1}{V_0^2}+\frac{2}{V_t^2}+\frac{1}{V_a^2}\right),
+        \label{eq:info}\\
+ R_f^*(x)&\sim4\crit^2/\In_f .
+ \label{eq:Rsharp}
+\end{align}
+Both equivalents are uniform over the stated class. For any nonempty specified candidate set of unknown locations replace $\Delta_f$ by its minimum over the set in the timing formula. If two locations have the same $\Delta_f$, after $O(n^2)$ releases their laws have vanishing total variation distance. A rule using only the average of $J^2$ attains the corresponding upper bound with $\In_{J,f}=\Delta_f^2/(2V_a^2)\ge\In_f/4$.
+\end{theorem}
+Here and below $\Phi^{-1}$ uses the usual left quantile convention. The statement concerns deterministic repetition counts. At finite $n$ the quadratic score need not be efficient. Sections~\ref{sec:lattice}--\ref{sec:limit} prove the theorem. Equation~\eqref{eq:covlaw} by itself cannot supply the impossibility part.

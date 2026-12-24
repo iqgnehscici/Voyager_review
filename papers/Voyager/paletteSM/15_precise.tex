@@ -1,0 +1,44 @@
+\section{Exact identification versus finite records}\label{p:precise}
+The hypotheses and negative controls in this section are recorded in \ttt{protocol/PALETTE_EXACT.md}. This test precedes the finite price experiments. We report the failed criterion without replacing its threshold by one chosen from those experiments.
+
+\subsection{Population checks}
+For $2\le N\le10$ and every $1\le q\le N$, construct the diagonal polynomials in \eqref{eq:gen} by multiplying one power sum per cycle. Exact rational rank equals the number of diagrams with at most $q$ rows in 54/54 checks. Independently expand the tail functions via the alternating determinant for Schur polynomials. The supports, maximal and summed dimensions in \eqref{eq:shapes} agree in all 45 cases. The parity pairing check for $k=2,\ldots,7$ and the binary activity control are retained in \ttt{palette_parity} and \ttt{palette_events}. The representation results are in \ttt{palette_rank}, \ttt{palette_lags} and \ttt{palette_row_check}.
+
+For $N=3,4,5$ we instantiated \eqref{eq:fourier} at $h=1$ in the standard representation at $N=3$ and its alternating square at $N=4,5$ for the table check. For the scalar check use all terms in \eqref{eq:three}, with the $N=3$ exception. For total dimension $d$ set
+\[
+ y_i=-1+(i-(d+1)/2)/(20d^2),\quad 1\le i\le d .
+\]
+Group the roots $e^{y_i}$ in monic polynomials $F_+,F_-$ according to their coefficient sign, taking all positive for the single-sector check. Choose polynomials $T_\pm$ of lower degree by interpolation such that $T_+F_--F_+T_-=1$. At a root of $F_+$ the value of $T_+$ is $1/F_-$ and at a root of $F_-$ the value of $T_-$ is $-1/F_+$. These conditions prove the identity by degree. With an empty negative group take $F_-=1$, $T_-=0$, $T_+=1$. Change $F_\pm$ to $F_\pm+\epsilon T_\pm$ with $\epsilon$ one tenth the minimum ratio $|F_\pm|/|T_\pm|$ at half-step boundaries in log-root coordinates (denominator floor $10^{-200}$ in the computation). The alternating endpoint signs preserve a real root in each original interval. On reversing the polynomials the cross-product difference has just its degree-$d$ term. This preserves the first $d-1$ signed traces. Compute the new log roots, recover the clock rates by \eqref{eq:fourier} and check positive intensities and determinant recovery at 210 decimal digits.
+
+All six pairs pass these checks. For example at $N=5$ two table laws agree through five lags to trace residual below $6.22\times10^{-200}$, with trace gap $3.75\times10^{-20}$ at lag six. The scalar pair agrees through 14 lags to $2.46\times10^{-189}$, with gap $5.57\times10^{-55}$ at lag 15 and activity difference $1.21\times10^{-49}$. Such differences establish mathematical nonidentification through the specified number of lags, with the exact proof in Sec.~\ref{p:lags}. They confer no practical precision. See \ttt{palette_alias}.
+
+\block{Driven controls}
+At each of those three $N$ apply a directed $012$ pulse of integrated rate $.094$, path swaps $(i,i+1)$ at integrated rates $(11+9i)/183$, $i=0,\ldots,N-2$, and a final pulse of size $.067$ on the reverse turn or on the swap $(0,N-1)$. The two orders of the noncommuting segments change the propagator. The integrated activity is additive. In all six cases \ttt{palette_drive} compares integrated participation with determinants, concatenation, table traces, and scalar rational reconstruction, with discrepancies below $2\times10^{-205}$. These are high-precision numerical checks. A directed triangle at rate $2\pi/\sqrt3$ gives the nontrivial eigenvalue $-\exp(-\sqrt3\pi)$ on the contrast plane. Then the series in \eqref{eq:short} need not converge. At order 5,000 its estimate exceeds $7.9\times10^7$ for a target near $3.63$. Two-direction controls of total rates $.3,3$ have positive eigenvalues and show the difference between divergence and slow convergence (\ttt{palette_badseries}).
+
+\subsection{Exposure expansion}
+Test independent triangles at $N=12,120,1200$ and overlapping triples $i,i+1,i+2$ on rings at $N=12,24,48$. For load $b=.02,.05,.10,.20,.40,1$ give each triangle weight $b/2$ in the independent case and $b/6$ on the ring, also using a second ring with modifier $.6+.4\cos^2(\pi i/5)$. Each face contributes the specified weight to all three swaps, diverting fraction $\alpha=0,.5,1$ in the changed mechanism. Hence the tracer is identical at all three fractions. In the independent case $\mathcal J_{f_3}/N=b\alpha$ and the probability that a given group is a net three-cycle at lag $m$ is
+\[
+ p_m=(1-2e^{-1.5bm}+e^{-3bm(1-\alpha)})/3.
+\]
+Use the pair generators for the two rings. Evaluate truncations $l=1,\dots,6$. All 720 eligible cases among the 1,080 rows in \ttt{palette_expansion} satisfy the conditional truncation bound within $5\times10^{-11}$. Rows without a valid smallness condition remain in the table.
+
+\subsection{Registered decision at finite sample size}
+For independent triangles at $b=.10$ and $q=3,4,6$ take 65,536 fresh releases for each $N$, fraction and lag, including a fourth setting with only the first triangle fully diverted. Use PCG64 seed 161265. The simulation samples nonzero contributions jointly by group, combining each net turn probability with the rainbow probability. Conditional on such a contribution it samples the uniformly distributed color triple and its orientation by multinomial counts and computes $U_q/(p_q N)$. For each lag the exact mean and second moment follow from \eqref{eq:qvar} by averaging over $F=3$ times the number of net turns. Across the settings the largest discrepancies in standard-error units were 2.64 and 2.74 respectively, below the review threshold of six. Divide into 64 batches of 1,024 per lag. At each order form the linear combination in \eqref{eq:short} from independent lag estimates. Predicted variance is the sum of their variances times squared coefficients. Orders using the same lower lags are correlated.
+
+At $N=1200$ with three colors, the primary target required at least 60 correct batches in each of the three homogeneous classes at $l=3$, with decision boundaries $.025,.075$. The coefficient vector is $(3,-3/2,1/3)$. For the single substituted group compare with the reference at threshold $.15/N$.
+\begin{center}
+\begin{tabular}{lrr}
+\toprule
+Truth and comparison & Correct out of 64 & One-sided 95\% lower limit\\\midrule
+No change, homogeneous &64&.9543\\
+Half diversion, homogeneous &64&.9543\\
+Full diversion, homogeneous &58&.8233\\
+No change, single-group check &25&.2881\\
+One change, single-group check &31&.3761\\
+\bottomrule
+\end{tabular}
+\end{center}
+The lower endpoint is the $.05$ quantile of $\mathrm{Beta}(k,65-k)$ for $k>0$ successes, zero at $k=0$. The primary criterion failed. For full diversion the bias was only about $-.00007065$ but the predicted standard deviation was $.01755$ and the observed value $.01723$. Even exact cancellation of the bias would not remove this variability. Retain \ttt{palette_moments}, \ttt{palette_noise}, \ttt{palette_stream} and \ttt{palette_test}. The failure motivated changing the exposure contract in the separately planned experiments.
+
+\block{Memory control}
+A latent variable selects idling or a triangle with both turns at $.10$ each, equiprobably. Redraw it independently every period or hold it through all periods. Both have one-period contrast $a=(1+e^{-.3})/2$. At two periods the respective contrasts $a^2$ and $(1+e^{-.6})/2$ yield endpoint participation fractions $.161592$ and $.150396$. Their projected activities $-2\log(a_m)/(3m)$ are $.092528$ and $.085220$ against the underlying average $.10$. The first protocol has independent period increments but random rates within a period, so a determinant of its averaged law need not recover the mean of its latent activities. In the second protocol even composition of mean propagators fails. See \ttt{palette_memory}.

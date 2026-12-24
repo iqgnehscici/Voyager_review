@@ -1,0 +1,37 @@
+\section{Numerical checks on the reservoir arguments}\label{sec:experiment}
+The two model checks use separate designs. We fixed the first in \ttt{protocol/CLOCKS.md} and the follow-up in \ttt{protocol/PORTGRAPH.md}. Both are internal commitments. They use synthetic data throughout.
+
+\subsection{A known capacity family}
+Take $q=1/2,\theta=4,\ell=r=1/4$. We compared reduced correlations against propagation on the full $2M$ states for every word of lengths 1 through 10 at $M=2,4,8,16$. Maximum discrepancy over $4(2046)$ comparisons was $3.9\times10^{-16}$. At length 16 and $n=16$, enumerating every movie for alternating gates gave optimal risk .496994 versus .498737 by the slope rule. These short movies have very little information.
+
+For a fixed word with independent starts the probability of a change is $(1-c)/2$ for correlation $c$. At $q=1/2$ its count across trials is sufficient. We evaluated equal-prior binomial tails on either side of the likelihood crossing. For $n=128$ versus 129, an error of .1 required approximately $4.161\times10^9$ pulses of the one-$K$ design, $4.603\times10^9$ of one-$H$, and $4.406\times10^{11}$ if each fresh pair used $(KH)^{n^2}$. A factor $1\pm10^{-4}$ in each number of independent trials brackets the target numerically. Longer words can substantially increase information per fresh start while reducing information earned per pulse.
+
+For the film with $\ell=1/4$, write the port bits in cycle $i$ as $(f_i,g_i,f_{i+1})$ before and after stirring and after contact. We regressed $(4g_i-f_i)/3$ on $\sum_{j<i}(f_{j+1}-g_j)$ with an intercept and used the nearer reciprocal capacity. Feedback drained, then filled, declaring a stall after $6(n+1)$ failed stirring attempts. It stopped at a total cap $\lceil 50(n+1)\log(n+1)\rceil$. Undecidable counts and timeouts received fair guesses. At $n=32$ the prespecified runs, with $256n^2$ cycles in the passive case, gave zero errors in $4096$ films and mean error .01831 in $8192$ feedback trials. The larger of the two one-sided arm-wise 95\% binomial upper bounds was .00147 or less and .02930 or less, respectively. A second implementation simulated individual pulses in place of geometric waits. Across the overlap the largest difference in error was $1.97$ pooled standard errors or less. With a single uncorrected vote per pulse, the error in the second implementation was .0112, .2427 and .5059 at read error 0, .001 and .01. Using five votes of the same held bit at .01 reduced mean error to .0151. The four numbers use $2048$ simulated trials each. The five-vote variant increases reading cost and its behavior at a single size gives no uniform order. See \ttt{clocks_pairs}, \ttt{clocks_short}, \ttt{clocks_filmaudit} and \ttt{clocks_risk} in \ttt{results/}, with suffix \ttt{.csv}.
+
+\subsection{A comparison of paid controls}
+Switch to product equilibrium, complete stirring with retention .25 and port refresh probability .75 at $q=1/2$. Use independent $\eta=.01$ errors. The passive rule estimates an equilibrium fraction on the nearest capacity grid after $64n^2$ stirring steps. The held rule tests the wrong bit and confirms corrections with threshold
+$L=\lceil\log[1000(T+1)]/\log\rho\rceil$,
+where $T=\lceil8(n+1)\log(n+1)\rceil$ per sweep. Individual tests were truncated after $\lceil4L/[(1-2\eta)\sigma]\rceil$ votes. This is twice the coefficient sufficient in the proof. The final cap for both feedback sweeps was $\lfloor200(n+1)\log(n+1)\rfloor$ including every vote. At $n=32$ we have $T=924$, $L=3$, a maximum of 13 votes per test, and no observed aborts. The per-arm 95\% upper bounds in the table are exact binomial limits rounded upward.
+\begin{center}\small
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Method & True $M$ & Errors / 2048 & Upper risk & Mean pulses plus reads\\\midrule
+Passive &32&14&.01067&131073\\
+Passive &33&6&.00578&131073\\
+Feedback&32&3&.00379&4188.86\\
+Feedback&33&0&.00147&4204.11\\\bottomrule
+\end{tabular}
+\end{center}
+Each implementation passed the fixed target .1 on both arms. Reducing the passive horizon to $16n^2$ gave 265 and 252 errors. The full 176 rows including the other error rates and sizes are in \ttt{pump.csv}. This finite difference in costs does not estimate the ratio of the two mathematical optima.
+
+\subsection{Stirring on heterogeneous graphs}
+\block{Testing the constructions}
+The satellite check used $n=8,32,128$ with $p=1/2,1,3/2,2,4$ and $\tau=2$. For selected small beta and satellite instances we recomputed the killed return by direct propagation and renewal on 24,552 words. The largest error was $6.93\times10^{-16}$ or less. None exceeded the fourfold perturbation bound.
+
+One attempted beta realization \emph{failed}. At $k=8$ with the aggressive $n=4^{k+1}$ sequence, the $262145$-site candidate had minimum relative edge rate $-0.001193$ even on recomputation with 72 decimal digits. A matrix with negative edge rate does not define this network. The sequence was outside the sufficient growth regime. We retained it as a failed design, excluded that instance from physical claims, and separately checked $n=8^{2k}$ for $k=1,\ldots,8$. The rate tests for both candidate sizes passed at every conservative size. In the largest cases the adjacent signal is smaller than machine roundoff. The high precision calculation uses the small orbit matrices, subtracts the two returns at 72-digit working precision and compares the result with the incomplete beta formula. The low-precision relative discrepancy by itself can be enormous. See \ttt{port_beta}, \ttt{port_beta_hp}, \ttt{port_sat} and \ttt{port_words}.
+
+\block{Testing coverage}
+For all connected unlabeled graphs of two through six vertices we tested every port, first with unit rates and then with log-uniform rates from .1 to 10. There were 1618 graph, rate and port choices. Over seven horizons from 0 to 32 the largest discrepancy in mean current between the full binary chain and the renewal calculation was below $1.67\times10^{-13}$. The spectral and missing-mass bounds held, and the saturation inequalities held to $6\times10^{-16}$. On the additional larger graphs, five ordinary-precision checks on the bottleneck family missed the $10^{-8}$ tolerance. The 65-digit renewal and killed-chain comparison recovered agreement within $3.38\times10^{-62}$. For two halves of 64 sites each, the probability of complete filling by epoch 4096 was .938515 in the collective model. The common tracer return gave a pair-exchange upper bound .227530 to six decimals. Here the failure of a tracer prediction is a property of the model. See \ttt{port_atlas}, \ttt{port_networks}, \ttt{port_precision} and \ttt{port_halves}.
+
+\block{Interpretation}
+Equal one-particle diffusion can fix a mean and still miss a large effect on a tail probability. This example uses collective permutations of whole halves. Equal-rate triangle substitutions alone preserve the entire binary movie, including the response to a common port policy based on that movie. Confusing the two cases would contradict the main paper.

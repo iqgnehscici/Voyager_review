@@ -1,0 +1,65 @@
+\section{A continuous-space test of the jump interpretation}\label{p:brown}
+\subsection{Confinement and the definition of a displacement}
+This section reports simulations. No elementary simultaneous exchanges are imposed. The particles have longitudinal positions $x_i$ on a circle of length three and transverse positions $y_i$ on a line. With shortest periodic differences $\Delta x_{ij}$, let
+\begin{equation}
+ V_{\rm tot}=\sum_i\left[\frac V2(1-\cos(2\pi x_i))+\frac{C}{2}y_i^2\right]
+ +A\sum_{i<j}\exp\left[-\frac{\Delta x_{ij}^2+(y_i-y_j)^2}{2\sigma^2}\right].
+\end{equation}
+Here $i=0,1,2$. In units of mobility and temperature one, Euler updates add $-\nabla V_{\rm tot}\,\Delta t+\sqrt{2\Delta t}\,Z$ to the coordinates with fresh independent standard normals. Start at $(i,0)$ and discard 20 time units. The chosen smooth repulsion allows overtaking. A core visit requires the three $x_i$ to be within radius $.38$ of three distinct wells. The reference counts a change between successive visits at every integration step, registering an odd relative permutation as a swap and a nonidentity even one as a cycle. This is an operational count. It can merge rapid moves between visits. The two-frame measurement instead assigns the three particles to distinct wells by minimizing the longitudinal squared distances over all permutations, without any core selection.
+
+\block{Calibration}
+The first screen used $V=1.5,2.25,3$, $A=10,18$, $\sigma=.36,.48$ and $C=6,15,40,120,320$ in Cartesian order, seed $7926000+j$ starting at $j=0$, 800 time units at $\Delta t=1/4000$. No pair met all preferences. The extension used $V=3,3.5,4$, $A=12,16,18,22$, $\sigma=.36,.44$ and $C=22,27,32,120$, seeds $7927000+j$, for 2400 units. Require occupancy at least $.85$, at least 20 core transitions per arm, and a difference of at least $.5$ in the cyclic fraction with $C=120$ as the tighter arm. Maximize the smaller event count, breaking ties first by larger difference then by earlier grid position. This selected $V=3,A=12,\sigma=.36$ with $C=22,120$, respectively 290 and 9 swaps, 111 and 59 cycles. None of these trajectories enters the independent comparisons.
+
+\subsection{Can endpoint probabilities be read as jump rates?}
+Generate 96 trajectories of length 1600 per arm at each of $\Delta t=1/4000,1/8000$, using seeds $7929000+1000i+100j+l$ with step index $i$, arm index $j$ and trajectory $l$ all starting at zero. Save a one-to-one assignment every $.25$ time units. At lag $t$ use successive nonoverlapping intervals from zero. Primary lag two, check four, diagnostics $.25,.5,1,8,16$. Estimate the fraction $d$ of displaced sites and the probability $u$ of a net cycle. With fresh digital paint (PCG64 7929998) replace $d$ by the mismatch fraction divided by $2/3$ and $u$ by alarm frequency divided by $2/9$. No particle dynamics depend on paint.
+
+If a permutation process has equal rates for the three swaps and equal rates for the two turns, the total swap and turn rates $\Gamma_2,\Gamma_3$ give
+\[
+ a=1-3d/2=e^{-t(\Gamma_2+3\Gamma_3/2)},\qquad
+ b=1-3(d-u)=e^{-2t\Gamma_2}.
+\]
+The first identity follows by diagonalizing the tracer on its contrast plane. The second follows from parity, since $d-u$ is two thirds of the swap probability. We therefore tested
+\[
+ \est\Gamma_2=-\log b/(2t),\qquad
+ \est\Gamma_3=(\log b-2\log a)/(3t)
+\]
+and their implied share $\est\Gamma_3/(\est\Gamma_2+\est\Gamma_3)$. Retain negative values where produced. Use 9,999 bootstrap resamples of whole trajectories (PCG64 1616789) paired across measurements and independent across arms. Report marginal 95\% percentile intervals. More than 1\% invalid replicates from unavailable logarithms would preclude a pass. All components of a composite criterion must pass.
+
+\begin{center}
+\begin{tabular}{lcc}
+\toprule
+Primary quantity & Loose ($C=22$)& Tight ($C=120$)\\\midrule
+Core occupancy & .86975 & .96846\\
+Core cycle share & .27020 & .86001\\
+$a(2)$ from positions & .64404 & .92163\\
+$b(2)$ from positions & .55745 & .98396\\
+$a(4)-a(2)^2$ & .01964 & .00213\\
+$b(4)-b(2)^2$ & .01967 & .00026\\
+Relative swap discrepancy & .13074 & .00022\\
+Relative cycle discrepancy & .02001 & $-.01002$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Rate discrepancies use the total core transition rate as denominator. The core share difference was $.58981$ with interval $[.57836,.60106]$. Full-assignment and digital share differences were $.60621$ and $.67329$, lower limits $.59285,.60177$, all above the $.35$ criterion. Changes of share from halving the step and from changing core radius to $.33$ had intervals inside $\pm .05$. The doubling residuals met $\pm .03$ and the position modes at two and four exceeded $.2$. Paired digital-to-position rate discrepancies met $\pm .15$.
+
+The stronger kinetic interpretation failed. For loose confinement the swap discrepancy interval $[.11952,.14193]$ excludes the required $\pm .10$ range. At lag four the fractions of apparent cycles on intervals with at least two registered swaps and no registered cycle were $.23714$ and $.00059$. The integration-step counters are differenced just before the right-end core update and do not require that either endpoint itself be in a core. This is a diagnostic of hidden order, not a partition of all paths by physical mechanism. A post hoc slope between lags two and four reduces the loose swap discrepancy to $.04037$ with interval $[.00760,.07417]$. It cannot replace the original test.
+
+\subsection{A new comparison at matched tracer contrast}
+After these results a second protocol used the above trajectories only for calibration. Log interpolation of the tight contrast between eight and 16 matched the loose contrast at lag two at a predicted lag of 10.953, rounded to 11. The nonzero-bit predictions from $(2/9)[2(1-a)/3-(1-b)/2]$ were $.01995$ and $.04342$. Classify a trajectory as tight from at least 16 alarms in 512 successive increments. A separate full-position comparator needs at least 18 net turns among the first 128 increments. The decision receives the coded observations alone. The elapsed durations would reveal the arm if supplied.
+
+Use 256 new trajectories per arm at the primary step and 64 per arm at half step, seeds $7935000+1000j+l$ with offset 4000 for half step. Digital colors use PCG64 162622 and bootstrap resampling PCG64 162623, 9,999 whole-trajectory resamples. There is no assumption that a trajectory's increments are independent. The primary interval for the tight minus loose one-tracer contrast must lie within $\pm .025$, each alarm-probability residual interval within $\pm .005$, and each trajectory error must have a two-sided exact 95\% binomial upper endpoint below $.15$.
+\begin{center}
+\begin{tabular}{lcc}
+\toprule
+Primary observation & Loose & Tight\\\midrule
+One-tracer contrast & .64519 & .64765\\
+Alarm frequency & .01935 & .04687\\
+95\% interval & $[.01864,.02005]$ & $[.04567,.04805]$\\
+Lag-one alarm correlation & .00201 & $-.00147$\\
+Alarm-rule errors & $13/256$ & $7/256$\\
+95\% upper endpoint & .08527 & .05552\\
+Position comparator errors & $9/256$ & $2/256$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The contrast difference $.00246$ has interval $[-.00218,.00700]$ rounded outward. All primary gates pass. In the tight arm the central forecast falls outside the observed interval, despite meeting the allowed residual. The half-step alarm errors $3/64,6/64$ have upper limits $.13094,.19297$. The second does not resolve the specified accuracy at the finer step. Matching one tracer mode at different lags therefore supports a limited comparison of observables. It does not show identical tracer paths, an exact Markov generator, or the many-region preparation law in continuous matter. The full screens, core, per-trajectory and inference tables have prefixes \ttt{brownian_} and \ttt{match_}. The four design files have prefix \ttt{BROWNIAN_}.

@@ -1,0 +1,48 @@
+\section{How long must a detector observe?}\label{sec:time}
+Fix a finite connected graph with fixed calibrated positive reference weights on its support. All constants in this section may depend on it, the color counts and the instrument. Use a prescribed error $\epsilon\in(0,1/2)$ and allow any test $\phi$ of a single stationary movie. For a nonempty set of eligible positive triangles and the simplex of all mixtures on them, put
+\begin{equation}
+ \mathcal E(T,h,r)=\inf_\phi \tfrac12\left[\Prb_0(\phi=1)+
+       \sup_{\lambda}\Prb_{r,\lambda}(\phi=0)\right],\qquad
+ T_*=\inf\{T:\mathcal E(T,h,r)\le\epsilon\}.
+ \label{eq:risk}
+\end{equation}
+The camera observes every $h$ units through $T$. All directions are feasible at small $r$. Times are expressed in a fixed unit, e.g.\ the inverse maximum reference exit rate of one site. Order constants below carry the units when this convention is undone.
+
+\begin{theorem}[Observation time under spatial merging]\label{thm:time}
+Let a cell return its counts of all colors. A triangle is \emph{crossing} if its three vertices occupy three different cells, and \emph{repeated} otherwise. For $0<h\le h_0<\infty$ and $r\downarrow0$,
+\begin{equation}
+ T_*\asymp
+ \begin{cases}
+ \infty &\text{some eligible triangle is invisible at every order},\\
+ r^{-2} &\text{all are visible and at least one is repeated},\\
+ r^{-1}+hr^{-2}&\text{all are crossing}.
+ \end{cases}\label{eq:trich}
+\end{equation}
+In the first line the error equals $1/2$ exactly. In the continuous observation limit the last line becomes $r^{-1}$, while the other two stay unchanged.
+\end{theorem}
+
+\subsection{A regular upper bound from finitely many words}
+The first line follows by concentrating the alternative on the invisible direction. Otherwise for each direction some word has a nonzero first variation by \cref{thm:depth}. At any fixed $h>0$ this variation is continuous in $\lambda$ and $h$. By compactness, finitely many word probabilities separate the alternatives from the reference by at least $c r$ in maximum norm for small $r$, uniformly on compact positive frame intervals. For $h$ below half a fixed interval, retain every $k$th reading so $kh$ lies between that interval and twice it. The retained word spans are bounded in physical units. Average copies at nonoverlapping offsets of fixed positive separation. Their variance is $O(1/T)$ by conditioning at intervening times and using the uniform small-$r$ spectral gap. A maximum deviation test gives the second-line upper bound, as well as the last-line one for $h$ bounded below.
+
+\subsection{An exceptional transition for crossing triangles}
+A flag is an observed change in exactly three cells consistent with a cyclic exchange of three distinct colors. No single swap can produce it. In a word from which a given crossing triple is rainbow, either rotation produces it. Let $p>0$ be the equilibrium probability of distinct colors on three specified sites. For a ternary sector,
+\begin{equation}
+ p=\frac{6n_0n_1n_2}{N(N-1)(N-2)}.
+\end{equation}
+On one interval the conditional flag probability is $O(h^2+rh)$ and the stationary excess is $prh+O(rh^2)$ by expanding the finite generator, uniformly in direction. We count all such changes, regardless of which paths could have produced them. Subtract the exact stationary reference mean. The sum over gaps decomposes into martingale differences of total variance $O[T(h+r)]$ and a predictable term of variance $O[T(h+r)^2]$. For the latter use the squared supremum bound $O(h^2(h+r)^2)$ on each conditional mean and sum the covariances bounded by a constant times $e^{-c jh}$ at separation $j$. Taking $T$ a sufficiently large multiple of $(h+r)/r^2$ separates the two hypotheses.
+
+A coupling keeping all common clocks shows that $\TV\le C rT$ on the continuous record, giving the $1/r$ obstruction. When $h\gtrsim r$, even a sequence of \emph{net labeled permutations} per gap under one fixed direction has one-gap squared Hellinger distance at most $C r^2$. For small $h$ let $m$ be the minimal number of supported swaps giving a specified permutation. Its null probability is bounded below by $c h^m$. Each rotation can be written as two supported swaps. Under $r\le C h$, a rate derivative inserts a rotation or swap, giving $O(h^{m-1})$ for $m\ge2$, by the absolutely convergent path series. Indeed a path with $j\ge1$ rotations and $s$ swaps obeys $2j+s\ge m$, so differentiating $(rh)^jh^s$ gives $O(r^{j-1}h^{s+j})=O(h^{m-1})$. Derivatives on residual swaps or the holding factor cost no more. For $m=0,1$ the derivative is $O(h)$. Summing the squared probability differences divided by the null probabilities gives the claim. For gaps bounded below all probabilities are uniformly positive on the finite group. Tensorization over $T/h$ independent increments and data processing imply $T\gtrsim h/r^2$.
+
+\subsection{Why the repeated case stays regular at infinite frame rate}\label{sec:mecke}
+We give the lower bound even after augmenting the continuous coarse record with the labeled permutations at all unit cuts. Restrict to a repeated triangle $i,j,k$ with $i,j$ in one cell. Increase its gross rate $z$ from zero to $r$, keeping each affected swap rate $v_e\ge w_e/2$. Consider one unit interval conditional on its initial word. Return the continuous cell counts and the net permutation. We bound the derivative of its law on every bounded function $F$ of this output by realizing it as $\E[F U_z]$, where $\E U_z=0$ and $\sup_z\E U_z^2<\infty$ on the underlying clocks.
+
+Differentiating an independent Poisson clock inserts an event at $s$ and subtracts the unchanged path, integrated in $\dt s$. This follows by differentiating the Poisson series. The three negative swap derivatives have scores $-(N_e/v_e-1)/2$ with $N_e$ their counts. The delicate part is the derivative inserting a rotation even when its rate is zero.
+
+For a given path and $s$, use the open gap $(l,u)$ around $s$ with no clock touching $i,j,k$. Include unit-interval endpoints when needed. Let $d=u-l$. Replace an inserted rotation at $s$ by a swap of $i,j$ at a time $v$ uniform in that entire gap and a swap involving $k$ at $s$. If $v<s$, choose the latter edge to make the ordered product equal the prescribed rotation. If $v>s$, choose the other incident edge. In the first case the extra change before $s$ is within the same cell. In the second case the configuration between $s$ and $v$ differs from the desired one only by a within-cell swap. The net permutation and the entire observed path agree. Disjoint events commute.
+
+The two-point Mecke identity \cite{LastPenrose}, or enumeration of two marked points in the Poisson series, converts the double integral to an expectation over actual ordered pairs of the two required swap types. Each qualifying pair must be consecutive in the stream touching this triangle. Its weight before the rate factor $1/2$ is $1/(v_{ij}v_f d)$, with $f$ the other edge. Here $d$ is measured \emph{after both events are removed}. Subtract one for the unchanged term in each orientation. Conditional on $m\ge2$ touching events, their types and order, this restored length spans three adjacent spacings among $m+1$ uniform spacings. For $m=2$ it is one. Otherwise the beta law gives $\E[d^{-2}\mid m]=m(m-1)/2$. Thus even bounding the number of terms by $O(m^2)$ gives a finite uniform second moment, since $m$ has bounded Poisson mean. A construction allowing only one time ordering need not control this second moment.
+
+Pad the record to an integer number of intervals. Each conditional score has zero conditional mean given the past. The joint derivative therefore has an $L^2$ representation with squared norm at most $C\lceil T\rceil$. Apply Cauchy--Schwarz to the indicator of each event and integrate over $z$ to obtain $\TV\le C' r\sqrt{\lceil T\rceil}$. This proof also covers the endpoint $z=0$. The required duration is at least order $r^{-2}$, completing \cref{thm:time}.
+
+\block{Interpretation}
+If all three sites are resolved, a direct rotation can produce a change that needs two swaps in the reference. Faster frames suppress these accidental pairs. Merging two sites makes one of the swaps unobservable, and its unknown time can lie on either side of the recorded change. This is why increasing the frame rate alone cannot generally restore the event-limited cost. The slow scale in the next sections is a conditional memory within the repeated-cell case.

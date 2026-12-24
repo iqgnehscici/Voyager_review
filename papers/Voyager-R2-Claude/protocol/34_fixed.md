@@ -1,0 +1,8 @@
+# T34. Roundoff control for the pre-existing T33 comparison
+
+20 December 2026 UTC. Computational verification of a previously seen effect, not a fresh predictive test. The old floating estimate for n=57, m=1 was H²≈3.77×10^(−13) for the complete aligned table A. The two-mark table B has H²≈2.33×10^(−10). Keep the pure turns versus swaps, equal priors, independent repetitions, 10^10 releases and error target .1 from T33. Use integer outward math to decide if the affinity inequalities alone certify opposite sides of the target. An insufficient numerical enclosure is inconclusive. The safeguard in T33 using a hypothetical L¹ budget must still be reported separately.
+
+Recalculate A from scratch. Convolve tile probabilities rounded down at 54 bits on the partial integer-count grid with sums rounded down at 70 bits, symmetrize over the exact symmetries of the observation, and keep nonnegative symmetrized mass at 60 bits. Charge all missing mass once by positivity. Use fixed-point evaluation of the conditional characteristic function, with integer intervals for all roots and a proved error budget, followed by four normalized finite transforms with Euclidean error controlled by Parseval. Work only on the feasible table support in the final error budget and use the Hellinger triangle inequality after clamping negative entries. Check exact n=6 small tables for both arms by a separate integer routing implementation before the n=57 calculation. Check conjugacy, table count, mass, and compare with floating values after certification. Report conservative bounds and details even if the bracket fails.
+
+----GPT
+

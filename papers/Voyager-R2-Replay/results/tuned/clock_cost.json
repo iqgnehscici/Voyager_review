@@ -1,0 +1,9 @@
+{
+  "worst_low": 0.15917144087143242,
+  "worst_high": 0.15917623811401427,
+  "both": 0.16319710621610284,
+  "average_pass": true,
+  "individual_pass": true,
+  "stages": 1,
+  "label": "Worst-case risk for the prespecified linear score, not the optimum."
+}

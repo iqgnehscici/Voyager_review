@@ -1,0 +1,53 @@
+\documentclass[11pt,a4paper]{article}
+\input{Style}
+\DeclareMathOperator{\TV}{TV}
+\DeclareMathOperator{\op}{op}
+\DeclareMathOperator{\ran}{ran}
+\DeclareMathOperator{\sgn}{sgn}
+\DeclareMathOperator{\rank}{rank}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\cD}{\mathcal{D}}
+\newcommand{\sfrac}[2]{\tfrac{#1}{#2}}
+\newcommand{\pp}{\mathsf P}
+\newcommand{\xx}{\mathsf X}
+\newcommand{\T}{^{\mathsf{T}}}
+\newcommand{\id}{\mathsf{I}}
+\newcommand{\dTV}{d_{\mathrm{TV}}}
+\newcommand{\floor}[1]{\lfloor #1\rfloor}
+\newcommand{\ceil}[1]{\lceil #1\rceil}
+\newcommand{\avg}{\mathrm{av}}
+\newcommand{\calA}{\mathcal A}
+\newtheorem{lem}{Lemma}
+\newtheorem{cor}{Corollary}
+\begin{document}
+{\sffamily\color{sea}\large SUPPLEMENTAL MATERIAL\par}
+{\sffamily\bfseries\color{ink}\LARGE Collective Memory in a Mixer That\\[3pt] Equilibrates Every Binary Dye\par}
+\smallskip
+\callout{\textbf{The observable.} Paint particles by their place of origin and count them by destination. A rotation and a reflection have very different effects on two independent color contrasts. One contrast cannot measure their oriented area. Which questions survive this loss of information?}
+\begingroup
+\setlength{\parskip}{0pt}
+\tableofcontents
+\endgroup
+\medskip
+\lead{Reading paths}Sections S1--S3 give the experiment and its exact likelihood. S4--S6 prove a uniform fluctuation theorem for heterogeneous systems. S7--S9 give the cost of operating without a known program. S10--S13 explain why a change of detector can move the first accessible correlation to fourth order. S14--S16 give the checks, scope and sources.
+
+\lead{Evidence}All mathematical results are derivations for the stated model. Numerical tests are controlled calculations, exact finite enumerations or simulations. We have no measured intervention meeting the specifications. The draft has undergone computational and AI checks only. Independent human verification remains necessary.
+\input{01_readout}
+\input{02_pulse}
+\input{03_lattice}
+\input{04_uniform}
+\input{05_signed}
+\input{06_steady}
+\input{07_restart}
+\input{08_tests}
+\input{09_power}
+\input{10_partition}
+\input{11_exact}
+\input{12_depth}
+\input{13_restriction}
+\input{14_numerics}
+\input{15_limits}
+\input{16_sources}
+\end{document}

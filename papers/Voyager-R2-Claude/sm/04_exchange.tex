@@ -1,0 +1,44 @@
+\pstart
+\section{What independent two-particle exchanges predict}\label{sec:exchange}
+\subsection{A signed transfer identity}
+Consider a finite set of sites, one carrier per site. Invisible carriers may stand for vacancies. Let $M(t)$ be the random permutation matrix taking initial columns to destination rows under independent Poisson clocks on unordered pairs, with deterministic nonnegative locally integrable rates $\lambda_e(t)$. The underlying graph can be arbitrary. Write $P_e$ for a transposition, $A_e=P_e-\mathrm{Id}$ and $T(t)=\E M(t)$. For a linear map $T$, write $\wedge^2 T$ for the map sending $u\wedge v$ to $(Tu)\wedge(Tv)$ and $A^{[2]}$ for the additive action $(Au)\wedge v+u\wedge(Av)$. These are the ordinary exterior square and its infinitesimal action \cite{compound}. For related spectra in the interchange process see Ref.~\cite{hook}. We give the operator calculation for the present time-dependent rates. The identity
+\[
+ \wedge^2 P_e=\mathrm{Id}+A_e^{[2]}
+\]
+holds because $A_e$ has rank one and $(A_e u)\wedge(A_e v)=0$. Independent increments give
+\[
+ \dot T=\sum_e\lambda_e A_e T,\qquad
+ \frac{d}{dt}\E\wedge^2 M=\left(\sum_e\lambda_e A_e^{[2]}\right)\E\wedge^2 M.
+\]
+Differentiating the two factors in $\wedge^2 T$ gives the second equation with the same initial condition. Uniqueness gives $\E\wedge^2 M=\wedge^2\E M$. Time ordering causes no issue. No assumption on the spectrum or stationarity was used. A simultaneous cycle may have rank greater than one in its increment and this proof then fails.
+
+For $k$ marked homes let $Z_{ij}=1$ if carrier $j$ ends in target $i$ and zero otherwise. Missing a target is allowed. Given the permutation, suppose the mean response factors as $B M A$ with $A$ selecting marked columns and allowing deterministic per-column loss factors, and $B$ a common destination response. Suppose also that emissions for distinct retained carriers are conditionally independent. Each two-column minor is bilinear in its columns, hence
+\begin{equation}
+ \E\wedge^2 Z=\wedge^2 \E Z,\qquad
+ \Cov(h_i,h_j)=\Cov(Z_{ij},Z_{ji}),\quad i\ne j,\quad h_i=Z_{ii}.
+ \label{eq:exchange}
+\end{equation}
+This follows by composing the two deterministic exterior maps with the previous identity. It does not cover arbitrary carrier-specific localization kernels, correlated position errors, or assigning each carrier by solving a joint matching problem. A species-only test uses the corresponding restricted submatrix. Window geometry alone permits computing $Z$ in a continuous liquid. It does not establish this stochastic representation.
+
+\subsection{Charge for reciprocal arrivals}
+Let $c_b=\sum_{i<j,\ i,j\in b}Z_{ij}Z_{ji}$ and $c$ denote the count over all homes. When each carrier hits at most one window, $R+2c\le k$. Different carriers may hit the same window. Assume Eq.~\eqref{eq:exchange} conditionally on a variable $U$ specifying a launch environment, and write $p_i=\E(h_i\mid U)$. Dropping products of nonnegative mean transfers gives
+\begin{equation}
+ \Var(Y_b\mid U)\le \sum_{i\in b}p_i(1-p_i)+2\E(c_b\mid U).
+ \label{eq:budget}
+\end{equation}
+This variance allowance itself suffices in the order and rank tests. Directly assuming it is weaker than postulating a conditional exchange process. Conditioning on the measured relaxation time itself need not preserve independent increments.
+
+For a fixed environment at one start let $Q=\E R/k$, $\chi=\Var(R)/k$, $i_0=\sum_i\Var(h_i)/k$ and $b_0=2\E c/k$. In this notation the tables' columns I and B are $i_0,b_0$. Equation~\eqref{eq:exchange} gives
+\begin{align}
+ G&=\chi-i_0-b_0=-\frac1k\sum_{i\ne j}\E Z_{ij}\E Z_{ji}\le0,\notag\\
+ \chi&\le i_0+b_0\le Q(1-Q)+b_0\le 1-Q^2 .
+ \label{eq:fixed}
+\end{align}
+The signed version with the two distinct-particle covariances subtracted from each other has expectation zero. For a random environment with conditional budget, total variance and concavity imply $\chi-Q(1-Q)-b_0\le(k-1)\Var(\E[R/k\mid U])$. A fluctuating clock alone can therefore violate the fixed budget. This is a reason for testing the stronger physical question with regional counts.
+
+\lead{Restricted pairs}For nonnegative weights $K_{ij}$ the inequality on each covariance gives the same summed inequality with $K_{ij}$ on ordered distinct pairs. If the initial home distance is at least $r$ and the window radius is $a$, a reciprocal hit forces a displacement of at least $r-a$ by the metric triangle inequality. One carrier contributes to at most one such outgoing event. This controls the reciprocal allowance by a displacement tail. Positive parts of \emph{population} covariances also obey this bound. Taking positive parts of noisy sample covariances does not estimate that quantity without bias. We use signed sums.
+
+\subsection{Relation to the controlled tracer problem}
+The same rank-one identity underlies the separate study of calibrated exchanges. For example, on three sites consider unit rates on each transposition. Compare with a unit rate on each of the two orientations of a three-cycle. Each marked carrier jumps to either other site at rate one in either process. Any fixed binary coloring evolves identically as a path law, since following the minority color is following one carrier. Yet for the sign of the three-site permutation the expectation decays as $e^{-6t}$ for transpositions and stays at one for the cycles. A single-color pattern or a tagged path cannot recover that sign. Using two different launch conditions to predict such a sign needs additional controls. Equation~\eqref{eq:fixed} instead gives a necessary inequality for one measurement protocol. Its failure in a liquid leaves the microscopic cause open.
+
+\lead{A closed-system check}For a full permutation set $N$ equal to the number of sites and $q(t)=\tr T(t)/N$. Let $l$ count carriers in endpoint cycles of length at least three. Then $\tr(M^2)=N-l$. For homogeneous swaps $T(t)^2=T(2t)$. Taking the trace of the exterior-square identity and using $2\tr\wedge^2 M=(\tr M)^2-\tr M^2$ gives $\Var(\tr M)/N+\E l/N=1-q(2t)$. Destination loss, a restricted set or time-dependent rates invalidate this simplification in general. We do not use it for the liquid records.

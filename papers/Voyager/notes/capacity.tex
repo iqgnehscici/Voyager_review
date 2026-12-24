@@ -1,0 +1,82 @@
+\section{The three budgets for a known contact}\label{sec:capacity}
+Here the two gates are the exact known contact family of Sec.~\ref{sec:contact}. All parameters other than $M$ are held fixed. Independent equilibrium restarts are available as specified there. We first use perfect boundary readings.
+\begin{theorem}\label{th:known}
+For adjacent capacities $n,n+1$, the respective minimum orders in total pulses are
+\[
+ \begin{array}{c|c|c}
+ \text{Fresh endpoint pairs}&\text{Passive movies}&\text{Feedback}\\\hline
+ n^4& n^2& n\log n
+ \end{array}
+\]
+for every fixed finite $\theta>0$ and for the specified product limit. No lower bound on either beta shape parameter other than strict positivity is imposed in the finite case.
+\end{theorem}
+
+\subsection{Two endpoints and the price of waiting}
+Expand a pulse into retaining the state or performing the exact conditional redraw. For fixed endpoints this gives a mixture over active subwords, with weights independent of the size. In the centered plane of $f-q$ and $J/M-q$, the two redraw operators are projections onto the directions $J/M-q$ and $D_k-q$. The normalized squared projections of $f-q$ and the cosine between these lines are
+\begin{equation}\label{eq:contactcos}
+ w_K=\frac{M+\theta}{M(1+\theta)},\quad
+ w_H=\frac{M-1}{(M-1+\theta)(1+\theta)},\quad
+ \rho=\sqrt{1-\frac{\theta}{M(M-1+\theta)}} .
+\end{equation}
+These follow by conditioning on the beta probability and using the Gram equality in Sec.~N7. A nonempty active subword beginning at gate $i$ and ending at gate $j$ with $m$ changes of gate has correlation $\sqrt{w_i w_j}\rho^m$. For fixed $\theta$, adjacent changes in $w_i$ are $O(n^{-2})$ and in $\rho$ are $O(n^{-3})$. Thus the change in the conditional probability of the final bit given the initial bit is bounded by
+\[
+ C(n^{-2}+m n^{-3}e^{-c m/n^2}).
+\]
+Each conditional Bernoulli parameter of a nonempty active subword stays in a compact subinterval of $(0,1)$ for large $n$ since $w_K$ stays below one. The empty word has identical law under both sizes. The Kullback--Leibler divergence for a prescribed word of length $t\ge1$ is at most $Ct/n^4$ by convexity of divergence and $m e^{-2cm/n^2}\le Cn^2$. For product equilibrium, a subword starting or ending with $H$ has zero correlation. If it starts and ends in $K$, its correlation is $M^{-1}(1-M^{-1})^j$ where $j$ is the number of interior $H$ runs. This follows by projecting the centered port bit onto the mean and deleting just the port component at an active $H$. The adjacent difference is bounded by $C/n^2$ for all $j$.
+
+Summing by the chain rule permits adaptive designs between trials and dependence on the initial bit. A fixed error below $1/2$ requires total variation at least $1-2\varepsilon$ and hence a constant divergence by Pinsker's inequality. For the reverse bound use $O(n^4)$ single-$K$ trials. The separation in active $w_K$ is $\theta/[(1+\theta)n(n+1)]$ for finite $\theta$, and $1/[n(n+1)]$ in the product limit. The fixed retention and $q$ contribute only constants.
+
+\block{A different resource}
+If only the number of fresh preparations is charged, at finite $\theta$ one needs order $n^2$ rather than $n^4$ by using length of order $n^2$ per preparation. The bound on adjacent separation is uniformly $O(1/n)$. Conversely in $(KH)^{\lceil n^2\rceil}$ a positive fraction of adjacent pairs activate both pulses with probability tending to one. The number of changes is then between fixed multiples of $n^2$. In that range the difference between the cosine powers is bounded below by $c/n$ and has one sign. The endpoint weight correction is $O(n^{-2})$. The required preparation count follows from the binary endpoint law. At product equilibrium this improvement is unavailable. This distinction concerns a change of cost function.
+
+\subsection{The passive upper bound}
+Keep $K$ on for a single stationary preparation. Conditional on $J$ the bit is a two-state chain of mean $X=J/M$ and nonconstant eigenvalue $\ell$. Its time mean over $T$ steps has conditional variance at most $(1+\ell)/[4(1-\ell)T]$. With arbitrarily high fixed probability $X$ lies in $[\delta,1-\delta]$ for some fixed $\delta>0$ and large $n$, by beta mixing or ordinary binomial concentration. For such an $X$ the distance to the other grid of fractions is at least $\delta/(n+1)$. Indeed multiplying $j/n$ by $n+1$ adds $j/n$ to an integer, and multiplying $j/(n+1)$ by $n$ subtracts $j/(n+1)$ from one. The nearest-grid rule works with $T=C_\varepsilon n^2$. This simpler protocol was found after the registered alternating regression exercise. Known symmetric independent read errors with probability $\eta<1/2$ attenuate the mean contrast by $1-2\eta$. Correcting the known offset and scale preserves the order.
+
+\subsection{A restart-safe comparison for finite concentration}
+This lower bound needs care because a beta mixture may often start near empty or full. Put $i=f,k=J-f$. Along a common observed history $k$ is unchanged by $H$ and changes by $-\Delta f$ on $K$. We compare histories with one of two fixed offsets of the spectator count. Let $w_m(i,k)$ denote the equilibrium mass at size $m$. Augment the two experiments by a label $(i,k,e)$ with $0\le k\le n-1$ and $e=0$ or 1. The actual spectator counts are $k$ and $k+e$. Choose a nondecreasing $\lambda$ on $[0,1]$, zero up to $1/3$, one from $2/3$, with Lipschitz square root, and put $\lambda_k=\lambda(k/n)$. Use the following joint masses.
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+&Size $n$&Size $n+1$\\\midrule
+$e=0$&$w_n(i,k)(1-\lambda_k)$&$w_{n+1}(i,k)(1-\lambda_k)$\\
+$e=1$&$w_n(i,k)\lambda_k$&$w_{n+1}(i,k+1)\lambda_{k+1}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The shifted columns give the correct marginals including the endpoints. The respective larger-to-smaller ratios of the $w$ factors are
+\[
+ \frac{n}{n-k}\frac{n-k-i+\theta(1-q)}{n+\theta},
+ \qquad
+ \frac{n}{k+1}\frac{k+i+\theta q}{n+\theta}.
+\]
+Each is $1+O(1/n)$ on its active support. Further,
+$(\lambda_{k+1}-\lambda_k)^2/\lambda_{k+1}\le4(\sqrt{\lambda_{k+1}}-\sqrt{\lambda_k})^2$
+with the zero case understood by continuity. Summing gives $\chi^2$ from the smaller to the larger law of order at most $n^{-2}$. This applies conditionally on $i$ because its law is shared and both probabilities are positive. We may charge the augmentation only at the first paid pulse of a new trial. The observer never uses it.
+
+For $e=0$ track the initially distant boundary coordinate $j=n-1-k$, and for $e=1$ take $j=k$ and complement the bit. For the former, active probabilities of one on $K$ are $(k+i)/n$ and $(k+i)/(n+1)$, and on $H$ they are $(k+\theta q)/(n-1+\theta)$ and $(k+\theta q)/(n+\theta)$. Their differences are bounded by a constant times the larger-model probability divided by $n$. The larger-model probability of zero is at least $c(j+1)/n$. The conditional divergence of a step is at most
+\begin{equation}\label{eq:klsafe}
+ C/[n(j+1)]
+\end{equation}
+by the Bernoulli chi-square bound and convexity under retention. Common zero probabilities cause no problem. Up to exit, $j$ is a known function of the extra label and common observations.
+
+\block{Passive schedules}
+Stop the comparison on first reaching $j\le n/6$. It starts at least $n/3-2$. For any preset schedule of $t$ steps the chance of exit under the smaller model is at most $Ct/n^2$. To prove this write $X=J/n$, $\xi=f-X$ and $Z_l=J_l-c_l\xi_l$, where $c_t=0$. Compute backwards
+\[
+ c_l=
+ \begin{cases}
+ \ell c_{l+1},&K,\\
+ c_{l+1}+[1-(1-1/n)c_{l+1}](1-r)(1+1/(n-1+\theta)),&H .
+ \end{cases}
+\]
+The interval $[0,n/(n-1)]$ is invariant. On $K$ the conditional drift of $Z$ is zero. On $H$ use
+\[
+ \E[\Delta f\mid f,J]=(1-r)\left[-(1+1/(n-1+\theta))\xi
+                 +\theta(q-X)/(n-1+\theta)\right].
+\]
+The drift of $Z$ is then $O(1/n)$ and each increment bounded. For $t\le c n^2$ and sufficiently small $c$, reaching the boundary requires a martingale excursion of order $n$ since $Z-J$ is bounded. The squared maximal inequality gives the stated estimate. For longer trials enlarge the constant. Across adaptive restarts the exit probabilities sum to at most $CT/n^2$ for total budget $T$. The stopped transcript has divergence at most $CT/n^2$ by \eqref{eq:klsafe} and the label cost. Its TV bounds the change in exit probability under the other law. Restoring post-exit observations therefore still gives arbitrarily small TV at $T\le c n^2$ with small enough $c$.
+
+\block{Feedback}
+The far coordinate can decrease only on $K$, with probability at most $j/n$. During any trial it dominates the number of unchosen coupons among $\lfloor n/4\rfloor$ specified labels after the same number of uniform draws from $n$. A monotone coupling uses the death probability at equality of the counts, and a gap of one cannot be crossed in one step. Up to $T=c n\log n$ draws, dominate the number of attempts by a Poisson variable of mean $2T$, except on an exponentially small event. The survivor count is then binomial with mean of order $n^{1-2c}$. With $c<1/4$, falling below $\sqrt n$ has probability exponentially small in a positive power of $n$. A union bound covers all paid restarts. Stop at this level, use \eqref{eq:klsafe}, and obtain divergence $O(T/n^{3/2}+T/n^2)=o(1)$. This rules out fixed advantage at that horizon.
+
+\subsection{Attaining feedback cost}
+Drain first. At a one repeat $H$ until zero. At a zero repeat $K$ until one. Each successful contact lowers $J$ by one. In the second sweep reverse the targets and count increases at the reservoir only. A $K$ stall of length $C_\varepsilon n$ declares the appropriate extreme. At distance $j>0$ from that extreme, a false declaration has probability at most $e^{-c C_\varepsilon j}$, summable with arbitrarily small total. Waiting for a successful stir has mean $M/[(1-\ell)j]$. At total $J$, a required downward contact succeeds with probability $(1-r)(M-J+\theta(1-q))/(M-1+\theta)$ and an upward one with $(1-r)(J+\theta q)/(M-1+\theta)$. The corresponding harmonic sums are $O(M\log M)$. For product equilibrium the two contact probabilities are fixed positive constants. The two legitimate stalls cost $O(n)$. Couple to the scheme with no false declarations and cap the total by a sufficiently large multiple of $n\log n$. The fill count equals $M$ on success. The product lower bounds allowing arbitrary restarts follow from the complete mixing argument of Sec.~\ref{sec:lower} with $\gamma=-\log\ell$ fixed.

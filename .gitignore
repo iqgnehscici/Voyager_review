@@ -1,0 +1,26 @@
+# Download directory and extracted data, tracked separately in snapshot/files.tsv
+/release-assets/
+**/__pycache__/
+*.pyc
+/K3-run/data/HS/
+/K3-run/data/age/
+/K3-run/data/confined/
+/K3-run/data/features/
+/K3-run/data/G*/**/*.npz
+/K3-run/data/HSpub/*.npy
+/K3-run/data/HSpub/*.npz
+/K3-run/data/*.zip
+/K3-run/models/**/within-pairdata/
+/K3-run/results/GB/**/*.json
+/K3-run/results/GB/**/*.npz
+/K3-run/results/*/test/*.npz
+/K3-run/results/*/val/*.npz
+/K3-run/results/*/val512/*.npz
+/K3-run/results/smoke*/**/*.npz
+/K3-run/post/*.png
+/K3-run/post/*.pdf
+/K3-run/post/*.log
+/K3-run/post/*.aux
+/K3-run/post/*.out
+/K3-run/env/*/
+/K3-run/deliverables/

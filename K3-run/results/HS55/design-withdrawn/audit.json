@@ -1,0 +1,158 @@
+{
+ "base-40": {
+  "clipping": {
+   "raw": {
+    "positive_clips": 0,
+    "upper_clips": 0
+   },
+   "group": {
+    "positive_clips": 0,
+    "upper_clips": 0
+   }
+  },
+  "seconds": 4.057011800003238
+ },
+ "signal-40": {
+  "clipping": {
+   "raw": {
+    "positive_clips": 0,
+    "upper_clips": 0
+   },
+   "group": {
+    "positive_clips": 0,
+    "upper_clips": 0
+   }
+  },
+  "seconds": 3.421845500008203
+ },
+ "dispersion-40": {
+  "clipping": {
+   "raw": {
+    "positive_clips": 0,
+    "upper_clips": 0
+   },
+   "group": {
+    "positive_clips": 0,
+    "upper_clips": 0
+   }
+  },
+  "seconds": 3.327436499996111
+ },
+ "base-80": {
+  "clipping": {
+   "raw": {
+    "positive_clips": 0,
+    "upper_clips": 0
+   },
+   "group": {
+    "positive_clips": 0,
+    "upper_clips": 0
+   }
+  },
+  "seconds": 4.553389300010167
+ },
+ "signal-80": {
+  "clipping": {
+   "raw": {
+    "positive_clips": 0,
+    "upper_clips": 0
+   },
+   "group": {
+    "positive_clips": 0,
+    "upper_clips": 0
+   }
+  },
+  "seconds": 4.549318099976517
+ },
+ "dispersion-80": {
+  "clipping": {
+   "raw": {
+    "positive_clips": 0,
+    "upper_clips": 0
+   },
+   "group": {
+    "positive_clips": 0,
+    "upper_clips": 0
+   }
+  },
+  "seconds": 4.504848700016737
+ },
+ "base-120": {
+  "clipping": {
+   "raw": {
+    "positive_clips": 0,
+    "upper_clips": 0
+   },
+   "group": {
+    "positive_clips": 0,
+    "upper_clips": 0
+   }
+  },
+  "seconds": 6.079300100042019
+ },
+ "signal-120": {
+  "clipping": {
+   "raw": {
+    "positive_clips": 0,
+    "upper_clips": 0
+   },
+   "group": {
+    "positive_clips": 0,
+    "upper_clips": 0
+   }
+  },
+  "seconds": 6.084682000044268
+ },
+ "dispersion-120": {
+  "clipping": {
+   "raw": {
+    "positive_clips": 0,
+    "upper_clips": 0
+   },
+   "group": {
+    "positive_clips": 0,
+    "upper_clips": 0
+   }
+  },
+  "seconds": 6.008753600006457
+ },
+ "base-160": {
+  "clipping": {
+   "raw": {
+    "positive_clips": 0,
+    "upper_clips": 0
+   },
+   "group": {
+    "positive_clips": 0,
+    "upper_clips": 0
+   }
+  },
+  "seconds": 7.152423199964687
+ },
+ "signal-160": {
+  "clipping": {
+   "raw": {
+    "positive_clips": 0,
+    "upper_clips": 0
+   },
+   "group": {
+    "positive_clips": 0,
+    "upper_clips": 0
+   }
+  },
+  "seconds": 7.165582199988421
+ },
+ "dispersion-160": {
+  "clipping": {
+   "raw": {
+    "positive_clips": 0,
+    "upper_clips": 0
+   },
+   "group": {
+    "positive_clips": 0,
+    "upper_clips": 0
+   }
+  },
+  "seconds": 6.942876799963415
+ }
+}

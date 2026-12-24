@@ -1,0 +1,64 @@
+\subsection{A fixed-budget test with no supplied read error}\label{sec:finitecal}
+This is a follow-up to the failure of the original threshold under even small read errors. The host and the grid of known errors had already been seen. Before computing the new risks we specified a continuum of errors, a count $R=33\,600$ and a prescription for the decision in \ttt{AREA_INTERNAL.md}. We then stored the full integer rule for $K=0,\ldots,R$ and hashed it before the uniform audit. The proposition proved by calculation is deterministic and local to these inputs.
+
+\begin{theorem}[A finite comparison under unknown calibration]\label{th:finitecal}
+Suppose $n=64$, $m=r=13$, $c=1/2$, $x=1/64$, the location can be any of the $64$ eligible faces, and $0\le e\le .005$ is unknown and stationary.
+\begin{enumerate}
+\item From the filtered alarm alone, repeated at this lag, no number of preparations suffices for both errors below $1/2$ uniformly over the interval.
+\item With the three possible outputs in \eqref{eq:conditional}, the fixed rule below has false-alarm probability below $.09608$ and worst miss below $.08935$ in $33\,600$ releases, including calibration.
+\end{enumerate}
+\end{theorem}
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=.98\linewidth]{../figures/area_internal.pdf}
+\caption{A failed bit and a successful three-output test on the same 64-site mechanism. (a) A false alarm under swaps at one error rate is as likely as an alarm under diversion II at another. The two circles have the same vertical coordinate. (b) Error bounds at mesh nodes for a single test at unknown error rate. At most $.000969$ must be added to each mesh maximum to cover the continuum. Clipping the estimated rate at the upper limit matters near the right edge.}
+\label{fig:internal}
+\end{figure}
+
+\block{Reduction to two probability curves}
+Put $q=2e-3e^2/2$, $Q=797/80000$, so $0\le q\le Q$. Write $b_i(q)$ for the filtered alarm probability under law $i$, and
+\[
+             m(q)=(1+2(1-3q/2)^{64})/3 .
+\]
+Here $m(q)$ denotes the probability $m_e$, distinct from the cell count $m$. Conditional on exactly $j$ changed signed entries, the $j$ sites are uniform without replacement and their two new values at each site are equiprobable. Thus
+\[
+       b_i(q)=\sum_{j=0}^{64} b_{ij}\binom{64}{j}q^j(1-q)^{64-j}.
+\]
+Compute $b_{ij}$ using the conditional polynomial in S17.2. At each site give the unchanged choice weight one, the other choices a formal weight $t$ each. Add coefficients of nonzero signed multiples of three, and divide the coefficient of $t^j$ by $\binom{64}{j}2^j$. In the implementation $t=2^{108}$ packs the coefficients without carries since $3^{64}<2^{108}$. Each clean histogram has downward-rounded masses. Add its entire missing mass to each upper coefficient. For other faces within a cell the difference from the reference is scaled by the exact local contrast ratio of S16, enclosed using ball arithmetic. This works after any common bath and read channel.
+
+To compare with face $123$ of II, restrict the Bernstein coefficients of each probability difference to $[0,Q]$ by repeated linear interpolation. Explicitly the successive leftmost elements of the rows built by $d_j\gets(1-Q)d_j+Qd_{j+1}$ give the new coefficients. For all fifteen other distinct cell and face choices these coefficients are above $2.23\times10^{-5}$. The other ordinary cells give identical choices by symmetry. Nonnegativity of the basis therefore makes II, face $123$ the hardest alarm alternative for every allowed $e$. Given any zero-residue count $k$, increasing the alarm probability $b_i/m$ increases the conditional binomial count in stochastic order at the same threshold. The law of $k$ is common. Call the hardest arm 1 and the reference arm 0. This is a statement about the bit at the short delay.
+
+At $e=.003$ the alternative alarm probability is in $(.02201519,.02201520)$. The reference at $.00064$ is above this interval, and at $.00065$ is below it. A root lies near $.0006439473$. Since both readouts are Bernoulli, all their products agree at a pair of nuisance values. For any decision, the supremum of its two errors over the two composite classes is at least $1/2$. This proves the first assertion. The conclusion is restricted to the specified bit at the given lag. Randomly multiplexing different bits or delays is a different experiment.
+
+\block{One integer rule for all errors}
+Given $K=k$ in \eqref{eq:conditional}, project $k/R$ onto $[m(Q),1]$, call the result $\widehat m$ and invert $m(\widehat q)=\widehat m$. Decide for a diversion if
+\begin{equation}
+ A\ge c(k)=1+\left\lfloor
+              \frac{k\,[b_0(\widehat q)+b_1(\widehat q)]}{2\widehat m}
+                    \right\rfloor .
+ \label{eq:cut}
+\end{equation}
+For example $c(20000)=748$, $c(24000)=694$, $c(33600)=865$. This rule is not monotone in $k$. The implementation converts the coefficients to powers of $q/Q$, retaining degree 24 for the threshold only and adding the sum of absolute values of the remaining coefficients as a two-sided error. Every floor is unique. The rule uses known reference kinetics, the upper error limit and the alternative set. It does not use the actual error probability or location.
+
+\block{The finite sum}
+For either arm set $h=b_i(q)/m(q)$. Average the conditional binomial error at threshold $c(k)$ with probabilities $\Pr(K=k)$ in \eqref{eq:conditional}. Use 192-bit ball arithmetic. At $q=0$ take $K=R$ exactly. Otherwise sum from the nearest integer to $Rm(q)$ minus 550 to that integer plus 550, truncated to the admissible range. Lower-bound both success and failure by the retained sums. Subtracting the lower success bound from one gives a valid upper error including the entire unsummed probability.
+
+For computational efficiency the outer mass is updated by the adjacent binomial ratio. In the inner sum let $F_k(j)=\Pr(\operatorname{Bin}(k,h)\le j)$ and $p_k(j)=F_k(j)-F_k(j-1)$. Use
+\[
+  F_{k+1}(j)=F_k(j)-h p_k(j),\qquad
+  p_{k+1}(j)=p_k(j)\,(1-h)\frac{k+1}{k+1-j}.
+\]
+Then move $j$ up or down by adjacent mass ratios until it equals $c(k+1)-1$. Seed $F$ by the regularized incomplete beta function and check the recurrence against direct evaluations at the center and last index. No independent validation sample is presumed when the same $K$ chooses the threshold.
+
+\block{A rigorous enclosure between mesh points}
+Let $z=\sqrt{q/Q}$, $p=(1-m,b_i,m-b_i)$ and $g(z)$ be the error of the fixed integer rule. Dots denote derivatives with respect to $z$. At $0<z\le1$ the three probabilities are positive. Put $I=\sum_j\dot p_j^2/p_j$. In the second derivative of the iid product, the terms with both derivatives on one release have total absolute mass at most $R\sum_j|\ddot p_j|$. The remaining density is
+$\sum_{k\ne l} s_k s_l$ with iid scores $s_k=\dot p_{X_k}/p_{X_k}$ of zero mean and variance $I$. Only identical and reversed pairs survive in its second moment $2R(R-1)I^2$. The derivative has zero mass, so subtract $1/2$ from the error indicator and apply Cauchy--Schwarz to obtain
+\begin{equation}
+          |g''(z)|\le (R/2)\big(\sqrt 2\,I+\|\ddot p\|_1\big).
+\end{equation}
+Since $m=(1+2(1-\alpha z^2)^{64})/3$, $\alpha=3Q/2$, we have $|\dot m|,|\ddot m|\le128Q$ and $\dot m^2/(1-m)\le256Q$. For the last bound use $1-(1-y)^{64}\ge64 y(1-y)^{63}$. For the second derivative use $|1-127\alpha z^2|\le1$. Bound $b_i$ and its first two derivatives by Horner interval evaluation on 128 equal subintervals of $z$ using all coefficients. This gives $|g''|<178\,476$ on both arms. Although a score need not exist at the zero endpoint, $g$ itself is polynomial in $z$, so the derivative bound extends to zero.
+
+At 4,801 equidistant points including the endpoints, the maximum enclosed upper errors are below $.095109840$ (reference, index 4800) and $.088379369$ (II, index 4750). The interpolation remainder is at most $178476/(8\cdot4800^2)<.000969$. This proves the second assertion. A separate floating check used the 129th roots of unity to compute the signed histogram by Fourier inversion and summed the untruncated conditional probabilities at 65 selected points. The excess outside any corresponding enclosure was below $3.2\times10^{-13}$. This check is independent of the recurrence and interpolation formulas, while sharing their original clean histograms.
+
+At the long delay the necessary noiseless budget at the known II location is still a lower bound. Dividing by $33\,600$ gives a factor above $1\,001\,250$. Both parts refer to fixed budgets. Requiring uniform accuracy under unmodeled calibration drift would be a different problem.

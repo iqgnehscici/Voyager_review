@@ -1,0 +1,130 @@
+{
+  "flow_twins": {
+    "value": true,
+    "reproduced": true
+  },
+  "rg_joint": {
+    "value": true,
+    "reproduced": true
+  },
+  "slot_signs": {
+    "value": true,
+    "reproduced": true
+  },
+  "rg_controls": {
+    "value": true,
+    "reproduced": true
+  },
+  "two_views": {
+    "value": [
+      -0.00015173463836805503,
+      0.005553075779347447
+    ],
+    "reproduced": true
+  },
+  "composition_max_abs": {
+    "value": 7.438494264988549e-15,
+    "reproduced": true
+  },
+  "trace_max_abs": {
+    "value": 1.525859993911638e-11,
+    "reproduced": true
+  },
+  "original_order_test": {
+    "value": [
+      [
+        "cross",
+        "18",
+        "all",
+        "constant",
+        -1.283581657143724e-10
+      ],
+      [
+        "cross",
+        "18",
+        "all",
+        "exp",
+        -1.3682392855846661e-10
+      ],
+      [
+        "cross",
+        "18",
+        "all",
+        "gamma.5",
+        -1.361769619972074e-10
+      ],
+      [
+        "cross",
+        "18",
+        "all",
+        "gamma2",
+        -1.3725297373346324e-10
+      ],
+      [
+        "cross",
+        "18",
+        "all",
+        "gamma4",
+        -1.3531244462660905e-10
+      ],
+      [
+        "cross",
+        "18",
+        "all",
+        "uniform",
+        -1.337627884575455e-10
+      ]
+    ],
+    "reproduced": false
+  },
+  "previously_reported_terminal_misses": {
+    "value": [
+      8,
+      140
+    ],
+    "reproduced": true
+  },
+  "later_grid_max": {
+    "value": 9.753550759090643e-07,
+    "reproduced": true
+  },
+  "rg_equal_j24": {
+    "value": 0.99999811644844,
+    "reproduced": true
+  },
+  "rg_sparse_j24": {
+    "value": 0.999997862113926,
+    "reproduced": true
+  },
+  "paired_size_power": {
+    "value": {
+      "0": 0.0089111328125,
+      "1": 0.997314453125
+    },
+    "reproduced": true
+  },
+  "measured_opposite_with_margin": {
+    "value": [
+      [
+        "A",
+        120
+      ],
+      [
+        "B",
+        60
+      ]
+    ],
+    "reproduced": true
+  },
+  "rotation_max_abs": {
+    "value": 0.0005250327342156969,
+    "reproduced": true
+  },
+  "previously_reported_control_miss": {
+    "value": [
+      0.9209357313588586,
+      0.8798105891402302
+    ],
+    "reproduced": true
+  }
+}

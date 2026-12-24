@@ -1,0 +1,68 @@
+\pstart
+\section{At one expected overlap scale}\label{sec:const}
+
+Set $x=z/\sqrt n$ with $z$ in any fixed compact subinterval of $(0,\infty)$. Thus $a=z^2$, $m=z\sqrt n$. Let $N_i^\pm$ be six independent Poisson variables of mean $\lambda=2a/3$. In the integer coordinates of the $v_0,v_1$ plane use $v_0=(1,0)$, $v_1=(0,1)$ and $v_2=(-1,-1)$, writing the same symbol for the actual centered-plane vector when computing Euclidean lengths. Define
+\begin{equation}\label{eq:defstar}
+ R_*=\sum_{i=0}^2(N_i^+-N_i^-) v_i,\quad
+ N_+=\sum_i N_i^+,\quad
+ p(r)=\Prob(R_*=r),\quad
+ h(r)=\sum_i p(r-v_i)/p(r)-3 .
+\end{equation}
+All atoms are positive. The elementary Poisson identity $k\Prob(N=k)=\lambda\Prob(N=k-1)$ gives
+\begin{equation}\label{eq:h}
+ \lambda h(r)=\E[N_+\mid R_*=r]-3\lambda .
+\end{equation}
+
+\subsection{The contribution of a contact}
+
+Let the Fourier variables of $F,r$ be $t/\sqrt m,\phi$. The first coefficient of \eqref{eq:log} gives two independent Poisson coordinates of mean $m$ in $F$. At zero clean frequency the second coefficient gives the log characteristic function of \eqref{eq:defstar}. We require one more term. When $u$ changes, equal mass $a u^2/2$ is moved from two-site to one-site overlaps in the positive defect steps, since the change in the one-site ordered mass is $a u^2/2$ and half its multiplier two contributes positive steps. This is shared equally among the three choices of $+v_i$. A two-site positive step has $D=2$ and no net circulation. The corresponding one-site step has $D=5$ and differs by one full turn with a fair sense. For a given negative step both mechanisms have $D=4$ and zero net circulation, fixing all coordinates. Changes at zero defect must cancel any overall shift of the first moment. Therefore the term linear in the clean frequency in the log difference is
+\begin{equation}
+ \frac{i(t_++t_-)}{\sqrt m}\frac{a u^2}{12}
+ \sum_{j=0}^2(e^{i\phi\cdot v_j}-1).\label{eq:symbol}
+\end{equation}
+The error is $O((1+\|t\|^2)/m)$ on bounded sets, since $nx^3=O(1/m)$ and the second coefficient has bounded support. The same computation explains why the signed diagonal statistic alone sees no order-one change.
+
+With $y=(k-m\one)/\sqrt m$ and $g$ the standard bivariate normal density, Fourier inversion yields, uniformly on fixed boxes,
+\begin{align}
+ m P_0(k,r)&=g(y)p(r)+o(1),\\
+ m^{3/2}(P_u-P_0)(k,r)&=g(y)p(r)S_u(y,r)+o(1),\label{eq:split}\\
+ S_u(y,r)&=(y_++y_-)\frac{a u^2}{12} h(r).
+\end{align}
+Indeed the modulus of the leading clean factor on $[-\pi\sqrt m,\pi\sqrt m]^2$ is at most $e^{-c\|t\|^2}$. The remaining exponent is bounded. The difference of the two remaining exponentials is at most $C(1+\|t\|)/\sqrt m$ on this whole range by cancellation at zero clean frequency in order two. Dominated convergence applies with the bounded defect frequency box. Fourier inversion of $it_j$ against the Gaussian gives $y_jg(y)$.
+
+\subsection{Removing the compact box}
+
+The assertion concerns square roots of lattice masses, which can be extremely small. From Section~\ref{sec:smooth} on the present range we have the stronger bound
+\[
+ \|G_u\|_{4,P_u}\le C/\sqrt m,\qquad \|E_u\|_1=o(1/m).
+\]
+In fact one can keep five coefficients only, with discarded mass $O(mx^5)=O(m^{-4})$. For the second use one clean difference and only boundedly many forward defect shifts, now with means bounded above and away from zero. All fixed-shift fourth norms needed there are bounded by the binomial estimates. The remaining coefficients begin at $O(m^{-1})$ in norm. All boundary losses are exponentially small. This argument is valid even when $a$ is a fixed number less than one.
+
+On any tail set of probability at most $\eps$ uniformly along the path, H\"older bounds the restricted second norm by $C\eps^{1/4}/\sqrt m$. Applying the nonnegative path correction before taking square roots shows that the contribution of this set to $mH^2$ is at most $C\sqrt\eps+o(1)$. Uniform tightness of $y,r$ follows from \eqref{eq:log}. On a compact box the leading masses are bounded away from zero after multiplication by $m$. Square-root expansion via \eqref{eq:split}, followed by summation and then enlarging the box, gives
+\[
+ mH^2(P_0,P_u)\to\frac18\E S_u(Y,R_*)^2,\quad Y\sim\mathcal N(0,I_2)
+\]
+with $Y$ independent of $R_*$. Thus $C(z)=z^3\E h(R_*)^2/576$. This equals \eqref{eq:constant} by \eqref{eq:h}. The convergence here and in \eqref{eq:constant} allows a varying $z$ in the displayed compact range, with the target evaluated at that $z$. Continuity follows by finite-box approximation and moment bounds on the Poisson counts.
+
+\subsection{What the covariance comparison costs}
+
+In the centered Euclidean plane $\|v_i\|^2=2/3$ and $\sum_i v_iv_i\T$ is its identity. With $A_*=3\|R_*\|^2$,
+\[
+ \E A_*=8a,\qquad \Var A_*=16a+64a^2,\qquad \Cov(A_*,h)=6 .
+\]
+The first two formulas follow by expanding the covariance $2\lambda I_2$ and the fourth cumulant $\sum_i 2\lambda v_i^{\otimes4}$ of $R_*$. The third is $\sum_i\E[A_*(R_*+v_i)-A_*(R_*)]$, from \eqref{eq:defstar}. Projecting $h$ onto the centered quadratic statistic therefore gives
+\[
+ 0<C_A(z)=\frac{z}{256(1+4z^2)}\le C(z).
+\]
+The maximum of $C_A$ is $1/1024$ at $z=1/2$. The projected score uses $(D-\E D)(A-\E A)$, since $D=3(F_++F_-)+O(\|r\|)$ with bounded coefficients. Relative to this projection the full result recovers the non-Gaussian defect information. It is not the finite performance of a likelihood learned from the calibration sample.
+
+\subsection{Repeated releases}
+
+For completeness, fix a symmetric box in $y$ and a finite box in $r$ and truncate $S_u$ to their product. Center the truncated statistic by its $P_0$ mean, obtaining $S_{u,L}$. The centering tends to zero by symmetry of the limiting $Y$. Exponentially tilt $P_0$ by $S_{u,L}/\sqrt m$ with the usual normalization. For any fixed box this is a bounded tilt. The contribution of the box to $mH^2$ between the tilted law and $P_u$ tends to zero by \eqref{eq:split}. Outside, the tilted density ratio is $1+o(m^{-1/2})$ and the tail estimate above applies. Thus
+\[
+ \lim_{L\to\infty}\limsup_{n\to\infty} mH^2(P_{u,L}^{\rm tilt},P_u)=0.
+\]
+For $B=O(m)$ the product error can be made arbitrarily small, since product squared distances are at most $B$ times one-shot squared distance and total variation is at most $\sqrt2 H$.
+
+For a fixed box the log likelihood of the product tilt under the reference law is a centered sum minus $B\Var_0(S_{u,L})/(2m)+o(1)$ by Taylor's theorem. Its limiting variance is $t/z$ times the limiting variance of the truncated score. The ordinary triangular-array central limit follows from boundedness. Under the tilted law the same expansion gives the opposite mean. Equivalently, take the expectation under the null of half the smaller of one and the likelihood. Letting the box grow gives variance $8tu^4 C(z)$ and means $\mp 4tu^4C(z)$, proving \eqref{eq:error}. At $t=0$ both products coalesce. Repetition always refers to independent new initializations, not successive frames from the same trajectory.
+

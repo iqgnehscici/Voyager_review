@@ -1,0 +1,141 @@
+\section{Lower bounds with the same calibrated graph}\label{sec:commonhost}
+We set $a=1$ by scaling and construct the full seven-outcome table for two singleton cells and one large cell. The challenge is to pack many response locations while leaving the entire one-particle operator, and hence all calibration information, unchanged. Below $C,c$ are numerical constants. The statement does not require the experimentalist to build the particular hard graphs.
+
+\subsection{Input, auxiliary and output pairs}
+Take a power of two $M\asymp c_*m$, with $c_*$ small. Use $P\asymp M\ellb$ centers $z_l\in[1,2]$ at each dyadic scale $d$ as in \cref{sec:pulse}, counting all scales together. The alternative index is $i=(d,l)$. The transfer used to make a single narrow signal is
+\begin{equation}
+ G_i(x)=\frac{x}{(x+4)(x+5)}R_{z_l,M}(x)
+       =\sum_j\frac{c_{ij}}{x+a_j}.
+ \label{eq:poles}
+\end{equation}
+Here $R_{z,n}$ denotes the function $R_z$ in the proof of \cref{lem:pulse} with $n$ poles. For multiscale tests replace $R_{z_l,M}$ by the average of $R_{z_l,n}$ over the $K$ dyadic $n$ in $[\sqrt M,M]$. These grids have nested pole sets, so there are at most $M+2$ poles per center. Use zero-weight leaves as needed. The total variation $R_i^c=\sum_j|c_{ij}|\le\exp(CM)$ by the same polynomial and factorial argument, and $G_i(z_l)=z_l/[(z_l+4)(z_l+5)]$. We use a distinct network construction for the logged lower below.
+
+Partition $N=O(M^2\ellb)$ sites into pairs. Reserve pairs $I,J$ for the input and a fast neighbor. Other pairs consist of one output $O_i$ per alternative and a private auxiliary pair $U_{ij}$ per pole per output. For pair $U$ write $a_U=(e_{U+}-e_{U-})/\sqrt2$. The two singletons are $I+,I-$ and all other sites constitute the remaining cell. Start with the complete graph of weight $b_0=1/N$ and add weight $D/4$ to each of the six edges among $I,J$, with $D=16B$. On the odd basis $a_U$ give auxiliary $U_{ij}$ diagonal rate $d a_j-1$ by increasing its internal bond by $(d a_j-2)/2\ge0$. Add the following symmetric matrix entries to the odd sector of $L$,
+\[
+ L_{I,U_{ij}}^{\rm odd}=b_0 c_{ij}/R_i^c,\qquad
+ L_{O_i,U_{ij}}^{\rm odd}=b_0 .
+\]
+An off-diagonal coupling $\gamma$ between $a_U,a_V$ adds $\pm\gamma/2$ to each of four entries in site coordinates. Its row sums vanish and no physical edge is adjusted by more than $1/(2N)$ in this way. All edge weights remain at least $1/(2N)$. The centered single-particle gap is at least $1/2$. On even centered vectors the generator is the identity plus $D$ times the projection onto the unit contrast between $I$ and $J$. The initial cell plane has orthonormal basis $a_I$ and the centered unit contrast $b$ of $I$ versus its complement. Use $z=b\wedge a_I$. Alternative $i$ diverts a rate $g_i\le1/(4N)$ on just the face $\{I+,O_i+,O_i-\}$ to each rotation. Its two-leg change is along $u_i$, the unit face boundary.
+
+\subsection{A resolvent calculation}
+Write $R_A(s)=(s+A_2)^{-1}$. The rank-one inverse identity gives
+\begin{equation}
+ Y_i(s)=\frac{6g_i s\, h_i(s)^2}
+ {1-6g_i\langle u_i,R_A(s)u_i\rangle},\quad
+ h_i(s)=\langle u_i,R_A(s)z\rangle .
+ \label{eq:rankone}
+\end{equation}
+The denominator is at least $1/2$ for our sizes since $A_2\ge I$ on $\wedge^2 V$. Eliminate all auxiliary odd coordinates in $(s+1+L_{\rm odd})$. The output pivot and last input pivot are
+\begin{align}
+ P_i(s)&=s+2-\sum_j b_0^2/(s+d a_j),&
+ \omega_i(s)&=\frac{b_0^2G_i(s/d)}{d R_i^c},\nonumber\\
+ P_I(s)&=s+2+D-\sum_{ij}\frac{b_0^2(c_{ij}/R_i^c)^2}{s+d_i a_j}
+                        -\sum_i\frac{\omega_i(s)^2}{P_i(s)} .
+\end{align}
+Here $d_i$ is the scale of output $i$. Pair $J$ decouples on odd vectors. The off-diagonal of the reduced matrix is $-\omega_i$. Accordingly the input-to-output inverse entry is $f_i(s)=\omega_i(s)/[P_i(s)P_I(s)]$. For $s\ge0$ the pivots obey
+$P_i\asymp1+s$, $P_I\asymp D+s$ by summing the displayed squares. Their reciprocals are diagonal entries of resolvents of positive principal matrices, so their relative derivatives in log rate have magnitude at most one.
+
+The even leg gives two shifts,
+\begin{equation}
+ h_i(s)=\pm\frac12\sqrt{\frac{N}{3(N-2)}}[f_i(s)+f_i(s+D)] .
+ \label{eq:twoh}
+\end{equation}
+Indeed $b$ takes the same value on each pair. The difference between its values on a site in $I$ and one in $O_i$ evolves by the factor $e^{-t}(1+e^{-Dt})/2$ because half of that difference lies on the fast even contrast. Contracting with the face gives $(b_{I+}-b_{O_i+})\sqrt{2/3}=\sqrt{N/[3(N-2)]}$ up to sign. The other leg is the odd propagation from $I$ to $O_i$. Laplace transformation gives \cref{eq:twoh}.
+
+At $s_i=d z_l$ the magnitude of $f_i(s_i)$ is at least $c b_0^2/(d^2 D\exp(CM))$. The translated term is smaller by $O(M^{-1/2})$ as shown below. At $g_i=1/(4N)$ the attainable $Y_i(s_i)$ is at least
+\[
+ c N^{-5}d^{-3}D^{-2}\exp(-C'M).
+\]
+Since $d\le B$, $D=16B$, $B\le\eps^{-1/10}$, and $N$ is at most polynomial in $m$, choosing $c_*$ small makes this exceed $\eps$ for small $\eps$. The expression in \cref{eq:rankone} increases continuously from zero, so choose $g_i$ to hit $\eps$ exactly. Neither the supplied $L$ nor the partition varies among these alternatives.
+
+\subsection{Controlling overlaps at every exposure rate}\label{sec:shift}
+For $x=s/d$ set
+\[
+ U_{n,z}(x)=\frac{1}{(1+x)(1+n|x-z|)}
+       +\frac1n\left(\frac{d}{s+D}\right)^2.
+\]
+Normalize the contribution from a single order $n$ in the numerator of \cref{eq:twoh} by $|f_i(s_i)|$, holding the pivots and residue mass fixed at those of the chosen construction. Its absolute value plus $1/n$ times the magnitude of its log derivative is bounded by $C U_{n,z_l}(x)$. To verify this, the unshifted term after normalization is bounded by a constant times
+\[
+ \frac{x}{(x+4)(x+5)}
+ \frac{1+d}{1+s}\frac{D+d}{D+s}
+ \frac{1+\sqrt x}{1+n|x-z_l|}.
+\]
+For $x\le1$, $x(1+d)/(1+s)$ is bounded and for $x\ge1$ the full expression has at least the displayed decay. The log derivative estimate follows from the derivative bounds on the phase and the pivots. At $(s+D)/d\ge16$ use the large-argument bound. This proves the estimate on the translated term, also at $s_i$. The denominator correction in \cref{eq:rankone} has bounded relative log derivative by spectral calculus. Thus in the single-width construction,
+\begin{align}
+ Y_i(s)&\le C\eps x U_{M,z_l}(x)^2,\nonumber\\
+ \sum_i Y_i(s)&\le C\eps P(s),\quad
+ P(s)=\min\{s,1,(D/s)^2\}. \label{eq:tableoverlap}
+\end{align}
+For $s<1/2$ the last bound improves to $C\eps s/M$. In detail, summation over the $M$ centers of the first squared term times $x$ costs at most $C$ for $1/2\le x\le4$, $Cx/M$ below and $C/(Mx^3)$ above. The shifted terms cost at most $Csd^3/[M(s+D)^4]$. Sum over dyadic $d$. In particular $P(s)/s$ is nonincreasing, useful when a bit shifts a frequency upward.
+
+\block{Null denominators for all six changing categories}
+At fixed age $0<t\le1$ each has probability at least $c\min(1,(Dt)^2)$. Suppress all events connected to the four-site fast clique except the added fast swaps, at probability bounded below because only a bounded background rate touches the four sites. On the clique, any required pair of cells is attained by at most two swaps. For $Dt\le1$ take those jumps, and for $Dt\ge1$ use positivity and mixing on the fixed complete four-site system. For $t\ge1$ the lower bound is $c/N^2$. To see this, the background contains the complete transposition process with edge weights $1/(2N)$. Its group generator is central and can be placed last over a unit time without affecting the law. From arbitrary positions at most two prescribed transpositions of the two tags suffice, with no other moves of the tags in that interval. Their total hazard is bounded by a constant. Integration over $t\sim1/s$ at $s\ge1$ or $t\in[1/2,1]$ at $s<1$ proves an anonymous lower bound $cP(s)$.
+
+Together with \cref{lem:six,eq:tableoverlap}, these facts give $D_1,D_2\le C\eps^2$ for the blind experiment. The likelihood ratios lie within $1/2$ of one. At a fixed positive bit error $e$, both categories have probability at least $ceP(s)$ and the shifted contributions have sum at most $C\eps P(s)$ for one step, $C\eps P(s)/\miss$ for two. For two steps we use this only when $\beta\gtrsim1/m$. Thus the desired bounds for the read-error terms follow. With one step and $e<1/m$ its floor contribution is already covered by the noiseless lower below. With two steps and $\beta\le 1/m$ the full log lower suffices. Otherwise the indicated inverse small parameters grow at most polynomially in $m$, so relative changes remain small whenever the corresponding floor term is used.
+
+\block{The lower limit on timer speed}
+It suffices by data processing to handle a perfect readout. Put $h=\lambda/s$. For one or two steps, survival has category probability at least $cP(s+\lambda)/(1+h)$ by the first waiting time. The shifted sums cost at most a constant times this factor times $\eps$ or $\eps/\miss$, since $P(u)/u$ is nonincreasing. At $s\ge1$, completion has probability at least $cP(s)\min(1,h^j)$ for $j=1,2$ steps by taking $t\sim1/s$. At $s<1$ the two intervals $t\sim1$ and $t\sim1/s$ give together
+\begin{equation}
+ p_{0,\rm complete}\ \ge\
+ c\max\{s\min(1,\lambda^j),N^{-2}\min(1,h^j)\}.
+\end{equation}
+For one step this is at least $c\slo s^2$. With two steps, if $s+2\lambda\ge1/2$, it is at least $c\slo^2 s$ (separate $s\ge1/4$ and $s<1/4$). If $s+2\lambda<1/2$, the sum of absolute completion shifts is at most $C\eps s/(M\miss)$ by the improved low-frequency envelope. After standardization the remaining factor
+\[
+ \frac{s}{M\sqrt{\max(s^3,N^{-2})}}\le\frac{N^{1/3}}M
+\]
+is bounded since $N=O(M^2\ellb)=O(M^3)$. This proves $D_1,D_2\le C\eps^2/\slo$ for one step and $C\eps^2/(\miss\slo)^2$ for two steps whenever those terms are needed. If the floor matters then the inverses of the relevant parameters are at most polynomial in $m$. For $s<1$ the $N^{-2}$ term also bounds the relative change. For counts use the larger of the lower bounds from noise and minimum speed, which gives their sum up to a factor of two.
+
+\subsection{The rare one-step case on a common graph}
+We spell out the extra estimate for the multiscale transfer in \cref{eq:poles}. The square in \cref{eq:rankone} applies to a sum of transfers. No independence between widths is assumed. For $x=s/d$ and $s'=(1+h)s$, $0<h\le1$, define
+\[
+ W_n(x)=\frac{x}{1+x} U_{n,z_l}(x).
+\]
+After removing the common factor $\eps/K$, an upper envelope for each width's contribution to the absolute difference $|Y_i(s)-Y_i(s')/(1+h)|$ is
+\begin{equation}
+ C\min(1,nh)[W_n(x)+W_n(x(1+h))].
+ \label{eq:mixedterms}
+\end{equation}
+Indeed each normalized amplitude in \cref{eq:twoh} is bounded by $C/(1+x)$, uniformly in $n$. Factor the difference of squares and estimate one factor by this bound. Estimate the difference in the remaining factor by the sum of its endpoint bounds or by the integrated log derivative when $nh<1$. The correction to the denominator in \cref{eq:rankone} has bounded relative log derivative and is handled by the same envelope. The corresponding unshifted amplitude bound uses just $C W_n(x)$. All these bounds are on the absolute sum, so squaring the average of several signed transfers is allowed.
+
+At a fixed $d$, the norms over centers of $W_n$ are at most
+\[
+ C\min(x,x^{-2})\times
+ \begin{cases}
+ (M/n)\log(2M),&\ell^1,\\
+ \sqrt{M/n},&\ell^2 .
+ \end{cases}
+\]
+For $x\in[1/2,4]$ use summation of the first power or the square of $(1+n|x-z_l|)^{-1}$. Below and above this range each coordinate is bounded by $C\min(x,x^{-2})/n$, including the translated term. Summing over dyadic $d$ replaces the prefactor by $C P(s)$. Completion has probability bounded below by $c\min(h,1)P(s)^2$ at all frequencies, improved to $c\min(h,1)P(s)$ for $s\ge1$. Survival is the anonymous observation at $s'$ weighted by $1/(1+h)$. For $h>1$ use the bound on each of the two absolute shifts because $P(s')/(1+h)\le P(s)$. Repeat the geometric sum in \cref{sec:nested}. We obtain
+\begin{equation}
+ D_2\le C\eps^2 M/K^2,\qquad
+ D_1\le C\eps^2 M^{3/2}\log^2(2M)/K^2 .
+\end{equation}
+This still admits any fixed $\alpha<1/2$ in \cref{lem:test}. Likelihood ratios remain close to one for arbitrarily small $h$. For completion retain the factor $\min(1,Mh)$ in \cref{eq:mixedterms} and use the additional denominator $c\min(h,1)N^{-2}$ at $s<1$. Relative changes are bounded by $\eps$ times a polynomial in $M,N$ and tend to zero. For serial time fix the bandwidth of the construction at two. The stronger high-frequency bound supplies at least one extra factor $1/s$ in $D_1,D_2$ for all of these arguments. Taking a system with its peak in the first octave is sufficient to give a lower bound for a broader required band.
+\subsection{The lower bound with every time recorded}
+The preceding construction uses cancellation over age. For the logged experiment we need a different family. Use one center $s_i=d$ per dyadic $d\in[\max(1,\sqrt{B}/2),B/2]$. There are $\asymp\ellb$ centers, using $d=1$ for bounded $B$ if necessary. Set $G(x)=x/[(x+2)(x+3)]$, with two auxiliary pairs per output. In \cref{eq:twoh} both transfer terms are positive for $s>0$. Now $N=O(1+\log B)$ and
+$|h_i(d)|\ge c N^{-2}/(d^2 D)$.
+As before we can tune to $Y_i(d)=\eps$ with the allowed rates. Denote the fixed-age excess by $y_i(t)$ and its Laplace transform by $F_i(s)=Y_i(s)/s$.
+
+For $|\arg s|\le3\pi/4$ and $r\ge0$ we have $|s+r|\ge c(|s|+r)$. Each inverse pivot is a diagonal matrix element of a resolvent, so its spectral weights are nonnegative. Hence $|P_j(s)^{-1}|\le c^{-1}P_j(|s|)^{-1}$ for $j=i,I$. Applying the real-axis pivot estimates yields
+$|P_i(s)^{-1}|\le C/(1+|s|)$ and
+$|P_I(s)^{-1}|\le C/(D+|s|)$. The factor $D$ here comes from the input Schur complement on the positive axis. A bound using only the smallest eigenvalue would lose it.
+The reciprocal of the rank-one denominator in \cref{eq:rankone} equals $1+6g_i\langle u_i,(s+H_2)^{-1}u_i\rangle$, bounded since $H_2\ge I/2$ on the centered sector. For the two terms of the transfer use \cref{eq:twoh} to get
+\begin{align}
+ \frac{|h_i(s)|}{|h_i(d)|}
+ &\le C\left[\frac{d}{1+|s|}
+          \frac{|s|/d}{(1+|s|/d)^2}
+          +\frac{d^2}{(|s|+D)^2}\right]
+ \le \frac{C'}{(1+|s|/d)^2},\nonumber\\
+ |F_i(s)|&\le \frac{C\eps}{d}(1+|s|/d)^{-4}.
+ \label{eq:complex}
+\end{align}
+Invert on the two rays at arguments $\pm3\pi/4$. This is ordinary residue inversion of finite matrix resolvents with negative poles. At infinity the closing arc in the left sector vanishes by rational decay, and the origin is regular. Integrating $e^{-c|s|t}$ times the envelope yields $C\eps\min(1,1/(dt))$. Both $y_i(0)$ and $y_i'(0)$ vanish since the active face meets only two cells and its projected boundary is orthogonal to $z$. Hence one can also subtract $1+st$ from $e^{st}$ inside the integral, by dominated differentiation at zero using \cref{eq:complex}. The remainder is bounded by $|st|^2/2$ in the left half-plane. Thus
+\begin{equation}
+ |y_i(t)|\le C\eps\min((dt)^2,1/(dt)).
+\end{equation}
+
+Write $p_{\min}(t)$ for the least of the six affected null probabilities at deterministic age $t$. By the preceding fixed-time lower bounds,
+\[
+ \sum_i |y_i(t)|/\sqrt{p_{\min}(t)}\le C\eps.
+\]
+For $t\le1/D$ sum the short-time bounds and divide by $Dt$. For $1/D<t\le1$ use the dyadic sum directly. For $t\ge1$ use $N/\sqrt B=O(1)$. Individual relative changes are small uniformly, using $O(\eps N^2)$ in the last range and the quadratic short-time bound in the first. Integrating over the recorded age gives $D_1,D_2\le C\eps^2$. This proves the count lower bound even when exact ages are supplied. For serial time set $B=2$ in this construction, so that $d,D,N$ are absolute constants. The squared standardized shift at fixed age is then at most $C\eps^2\min(t^2,1)\le C\eps^2 t$. Integrating and applying \cref{lem:test} proves the missing waiting bound. This completes all necessity claims of \cref{thm:matched}.

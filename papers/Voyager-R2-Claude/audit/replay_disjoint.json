@@ -1,0 +1,27 @@
+{
+  "python": "3.11.15 | packaged by conda-forge | (main, Mar  5 2026, 16:59:26) [Clang 19.1.7 ]",
+  "tasks": [
+    {
+      "task": "disjoint/disjoint",
+      "seconds": 7.0
+    }
+  ],
+  "inputs": [
+    "results/crosspairs/decision.json",
+    "results/crosspairs/decomposition.csv",
+    "results/crosspairs/paired.csv",
+    "results/ranks/T04685.npz",
+    "results/ranks/T056.npz"
+  ],
+  "comparison": {
+    "identical": [
+      "results/disjoint/panel.csv",
+      "results/disjoint/parity.csv",
+      "results/disjoint/small.csv",
+      "results/disjoint/species.csv",
+      "results/disjoint/summary.json"
+    ],
+    "different": [],
+    "new": []
+  }
+}

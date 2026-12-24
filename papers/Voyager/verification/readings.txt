@@ -1,0 +1,21 @@
+F03 restricted binary nullities 1,4,10,20 and restricted ternary nullities all zero
+F06 F07 F29 12 excesses and 4 ceilings agree with the path intervals
+F08 paired versus sign detections [8170, 112]/8192, null alarms [73, 78]/8192
+F10 two views have a zero bare reading and positive frequency-resolved response
+F15 fixed bonds, family-specific central loss -3.6764583E-18
+F16 split P suppression 0.000151734638 <= tracer bound 0.035690186
+F18 43 equal and 3,786 unequal external-rate hosts, 34,461 comparisons with no mismatch
+F19 8 negative among 1,020 constrained hosts, 4 with a positive mate
+F20 outer box signs persist after the larger tail allowance
+F21 F22 nominal 3,594/4,096, weak 1/4,096, unmatched means -0.03516 and 0.01299
+F23 closed tracer, positive fraction and negative raw-count excess on the same graph
+F24 largest relative pole error 0.0233302% under the stated restrictions
+F25 F26 F27 A120 and B60, disjoint counts 2 and 23, ray margins 92.09% and 87.98%, max error 0.00052503
+F31 F32 locked failures 0 and 6/912, separate scaled diagnostic max discrepancy 2.63413e-15
+A04 336 cases, largest algebra discrepancy 1.749711e-13
+A05 A06 original forecasts 0/12, second study old and recalibrated budgets 0/12 and 12/12
+A09 A10 64 positions, clean 279/10,850, reconstructed miss using tabulated noisy p1 at e=0.0001 is 0.140330382
+A12 A13 short-rule risk ceilings <0.09608 and <0.08935, long-delay lower budget 33,642,231,304
+E01 E02 E03 E04 three disjoint windows, minimum tail 0.125, arrivals 19–137 vs 52, spread median 0.72838, drift ratio 2.00109
+E05 E06 E07 pure shifts 34/47 and 2/6, largest bit discrepancies 2.69902% and 0.80371%, four zero anonymous distances
+34 register entries with selected numbers checked. Analytical arguments require separate review.

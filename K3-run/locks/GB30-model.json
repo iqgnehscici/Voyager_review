@@ -1,0 +1,23 @@
+{
+ "utc": "2026-12-23T11:15:27+00:00",
+ "hashes": {
+  "models\\GB30\\fit.json": "0b3237787c005b2deb15fcb8a14613424b61216e5f1686dc40153e4ceb5f4c17",
+  "models\\GB30\\dependence.json": "aa21d202dec77f332317b0d77658eda58c3ef2ec30f1f8090436f04ebf4b8726",
+  "models\\GB30\\seed0.pt": "e8550988938359c793a12296e6fda61b0856e7fd9361685c24f94901f0bc02a3",
+  "data\\GB\\30\\manifest.csv": "ef6e1a35d6523b1127832a4bdb9a73629d719330ee4fba8f09a7c8b6abda8451",
+  "results\\GB30\\val\\screens.json": "9acc57e2f909ca9836035634c445547264e5984de35c4575881268814ce11be1",
+  "src\\assess.py": "f5c4e689e53aca86b0e6e5ef97f7ef82348dc9ade11c3e59d416dd1cf9d8cf09",
+  "src\\copula.py": "5d1de184d8084e65fda61dd8690900018f2fc933cdb882a8d0648e4956159b5d",
+  "src\\train.py": "ab3de2a5e70897c62995ac2dfd096300279cf48f453af727de2640132f9f061d",
+  "src\\flow.py": "072c02d6d8286f360391c3b684a8ffd3c195dd7dc8f8c49ac08d32cac3c52316",
+  "src\\graph.py": "94e18a81f3c0fc1f02166859ebf98db8d99c3ffd3899683d3903028f9e1cca4f",
+  "src\\measure.py": "9837ccd89f6464b6acefb26bd25502bebd4d4a1275d9240dc62f8b9031a26c88",
+  "src\\decisions.py": "a67f86723c2c2f97eaf8d0ad7db00cad2c405770387cd9d6ef943b4af26641c3"
+ },
+ "test": [
+  1501,
+  3000
+ ],
+ "observed_archive": true,
+ "use": "Descriptive comparison using the same 2D starts as the archive check. No tuning on the latter."
+}

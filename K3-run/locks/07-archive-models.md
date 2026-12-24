@@ -1,0 +1,7 @@
+# Archive-only model evaluation
+
+The public 2D test is independent of the training split only to the extent supported by the public records. Even when labels, initial coordinates, states and early displacement fingerprints are consistent, the independence of random streams and preparation histories is unverified. All 2D tests are descriptive. Inspecting these results cannot spend the future hard-sphere test.
+
+Use the frozen GlassBench splits and six-neighbor filter from lock 01. Evaluate 2D trained models at tc40 for .23, with the analogous tc05 demonstration at .30 if feasible. Keep 4 by 4 as the primary grid and 6 by 6 secondary. These descriptive analyses use the same architecture, fit-selection rule and copula recipes as the hard-sphere study, omitting 3D hard-core cage features. Use 20- rather than 24-candidate panels for pairing, with the same number of generated launches. Report the result of the earlier archive checks, success or failure, separately. No optimization on the official test outcomes. Use normalized type indices internally while retaining the original order and the type 1 versus combined types 2 and 3 contrast.
+
+The HSpub single-frame pilot has one starting structure and no independent training set. All wave fits for that record are within-record diagnostics. A learned model trained at N = 2000 cannot be directly evaluated at N = 100000 with the current dense covariance implementation. In addition, its physical lag is different. Do not represent the large public box as validation at matched delay.

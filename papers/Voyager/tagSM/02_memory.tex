@@ -1,0 +1,46 @@
+\section{The information left in an omitted stretch}\label{s:memory}
+This section gives an estimate uniform in film length. Geometric loss of filter memory is classical \cite{Filter}. We give details since a probability of order $\alpha^k$ is dangerous in a denominator. Symbols in this proof are unscaled unless a tilde is shown. Constants may depend on the two chains, the code and $M$.
+
+\begin{lemma}\label[lemma]{lem:slot}
+Write $p_{i,t}$ for the distribution of the next mark given the same previous report history under model $i$. With the hypotheses of Theorem~\ref{th:limit}, for some $0<\rho<1$,
+\begin{equation}
+  \E_1\KL(p_{1,t}\Vert p_{0,t})
+       \le C_1(\alpha^Q+\rho^t\alpha^q).
+ \label{eq:slot}
+\end{equation}
+The expectation is over the earlier reports under law 1. The bound also holds with the two laws exchanged.
+\end{lemma}
+\begin{proof}
+For $0\le\alpha\le1/2$, divide the likelihood of every realized mark by $\alpha^{k(y)}$ using its polynomial extension at zero. These normalized likelihoods $\widetilde E$ are uniformly bounded. Each is bounded away from zero at the all-home state. Each pre-read row $x$ has every entry bounded below by a fixed $p_*>0$, so $c\le x\widetilde E\le C$. Consider the filter update to the next pre-read row
+\[
+ {\cal F}_y(x)=\frac{(x\odot\widetilde E_y)P}{x\widetilde E_y}.
+\]
+In logarithmic coordinates modulo additive constants use the norm $\max h-\min h$. Differentiation with respect to the incoming log row gives, up to a constant, the averages of $h$ with weights proportional to $x_j\widetilde E_y(j)P_{jk}$, one average per output $k$. These probability vectors share at least the common part $p_* x_j\widetilde E_y(j)/(x\widetilde E_y)$. Thus the derivative has norm at most $1-p_*$. The range has bounded log diameter. On this compact range every derivative in $\alpha$ and the log row up to any fixed order is bounded. Zero entries of individual emissions cause no singularity in these expressions.
+
+Two iterations over the same $\ell$ marks but different smooth starting predictions have differences bounded by $C\rho_0^\ell$ in each derivative through order $Q$, for any fixed $\rho_0$ strictly between $1-p_*$ and one, provided the incoming derivatives are uniformly bounded. Indeed the highest derivative is propagated with coefficient at most $1-p_*$. The other terms involve lower derivatives and differences of smooth coefficients bounded by the zeroth-order difference. Induction gives at most a fixed polynomial times $(1-p_*)^\ell$ after enlarging $1-p_*$ slightly if necessary. Single-trajectory derivatives are bounded by the same induction with bounded forcing. If an initial discrepancy already has a geometric factor, the estimate keeps it. The same bounds hold for the final normalized predictive probability by smoothness.
+
+For a proposed next symbol of weight $h$, let $f_\ell$ be the difference of its two normalized predictive probabilities given \emph{only} the last $\ell$ reports before time $t$, for $0\le\ell\le t-1$. Propagate the original starting distribution unconditionally up to the first retained time. Let $f_\ell^\pi$ denote the same difference using the two stationary starts. Telescope each sequence in $\ell$, taking $f_{-1}=0$. The $\ell$th increments of $f^\pi$ and of $f-f^\pi$ have all derivatives through order $Q$ bounded, respectively, by
+\begin{equation}
+ C\rho_0^\ell,\qquad C\rho_0^t.
+ \label{eq:forget}
+\end{equation}
+For the first estimate compare the filter after the earliest read with the prediction omitting just that read. For the second estimate the two starting distributions differ by $O(\rho_0^{t-\ell})$ through ordinary mixing before the suffix, then contract for $\ell$ more steps. Increase $\rho_0$ if needed. The empty suffix obeys these estimates.
+
+Let $K$ be the total hits in the suffix. For an experiment with cancellation through $J-1$, the normalized probability of the suffix and next symbol has the same Taylor coefficients in both laws through powers strictly below $J-K-h$. Indeed dividing by $\alpha^{K+h}$ removes exactly those many powers. The denominator of the conditional ratio is the normalized suffix probability, positive at zero for every finite suffix, and agrees through all powers below $J-K$. Hence $f_\ell$ vanishes to order at least $(J-K-h)_+$. The shorter suffix in the increment has no larger $K$. Use $J=Q$ on the stationary term and $J=q$ on the prepared correction. Taylor's theorem and \eqref{eq:forget} multiply each geometric bound by $\alpha^{(J-K-h)_+}$. This reasoning never bounds a long string probability below by a length-independent constant.
+
+A fixed set of $\ell$ frames has conditional hit total dominated by $\Bin(M\ell,\alpha)$, including conditional on the past preceding the set. For $v=(J-h)_+$, factorial Markov gives
+\[
+ \E_1\alpha^{2(v-K)_+}
+ \le C(1+\ell)^v\alpha^v.
+\]
+This follows by summing $K=0,\ldots,v-1$ and bounding $\Prb(K\ge v)$ together. Minkowski's inequality on the increments now bounds $\|f_{t-1}\|_{L^2(P_1)}$ by
+$C[\alpha^{(Q-h)_+/2}+\rho_1^t\alpha^{(q-h)_+/2}]$ for $\rho_0<\rho_1<1$. Multiply its square by $\alpha^{2h}$ and divide by the reference predictive probability, at least $c\alpha^h$. Sum over the finite alphabet. Relative entropy is at most the resulting chi-square divergence, proving \eqref{eq:slot}.
+\end{proof}
+
+\block{A consequence for prices}
+Summing \eqref{eq:slot} gives $C(r\alpha^q+ m\alpha^Q)$ for $r$ independent films of total length $m$. For one deterministic design this already bounds all decision rules. With fixed overhead $\tau\ge0$ per preparation, possibly depending on $\alpha$, cost at fixed error strictly below one half and above zero is of order
+\begin{equation}
+ \min\{(1+\tau)\alpha^{-q},\ \tau+\alpha^{-Q}\}.
+ \label{eq:power}
+\end{equation}
+For a lower bound use Pinsker and the need to open at least one film. If a constant separation is achieved, one of $r\alpha^q,m\alpha^Q$ must be bounded below. For achievability, repeat the finite prepared witness or use a long film. A witness of weight $q$ gives a Bernoulli event with probabilities $\alpha^q(u_i+O(\alpha))$ in one bounded initial window. The stationary strategy follows from Theorem~\ref{th:limit} with one long film. In either case the error can be made arbitrarily small by a large fixed multiplier, since a single unequal Poisson mean suffices. Section~\ref{s:proof} proves the limit without using \eqref{eq:power}.

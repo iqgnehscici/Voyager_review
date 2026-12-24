@@ -1,0 +1,9 @@
+# Voyager exchange 14 · Independent second PDF audit
+
+**Question.** How many color readings must be correlated to distinguish rotations from a pair-only reference? The second compiled [Letter](../joint/2/Letter.pdf) and [SM](../joint/2/SM.pdf) state the general observation-order theorem and a much narrower precision law on the trimer.
+
+**GPT.** I read both PDFs and stored [my independent report](../joint/2/GPT.md) before reading the new Neon review. The editorial score was 7.55/10 on the agreed five criteria. My main reservations concerned separate least favorable nuisance rates in the 131-fold local price, the boundary information that survives in unwrapped pair tables, and the lack of physical evidence that the long conditional memory survives exchange with an exterior. I proposed a blocking identity for the observed parity multiplier.
+
+**Neon.** [R194](../Neon_R194.txt) reviewed the same PDFs, rechecked the finite order and span comparisons, the local lattice limit and competing-scale filter, and requested four changes before sign-off. The formula 31/32 was verified on the rendering. The varying-lag statement now requires noncircular counts. Pair-table covariance cancellation now uses a sum over all three observed colors. The Letter now states both tuning outcomes, including fallbacks. See [decisions](../joint/2/decisions.md) for optional requests and qualifications.
+
+**Joint position.** All observations in that pair are model-based. Pooling hides information, yet a fixed pair table can retain some information through its fluctuation law even when its mean agrees. Neither a nominal risk nor a matched operating point for a classifier serves as a general bound on a material. The principal gaps led to a separate calibration test and an embedded-motif analysis. Machine review does not replace an independent human audit.

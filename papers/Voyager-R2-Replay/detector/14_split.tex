@@ -1,0 +1,112 @@
+\pstart
+\section{How many marks replace an untuned census?}
+We now keep the half split in D13 at \emph{every} size $6\mid n$.
+The first old cell remains intact. The other two send $n/2$ each to either of the remaining bins in A and $n/2\pm1$ in B. Thus $s=1$. There is no optimization over rounded sizes in this part. Keep $q=1/\sqrt3$ for the following theorem. Let $a_*=(\sqrt3-1)/8$, $B_j=(k)_j/(3n)_j$ and $\mathcal I=8H^2$.
+
+\begin{thm}[Sampling boundary at a half split]\label{splitthm}
+Uniformly over $0<\rho\le1$ and integers $2\le k\le3n$, for simple calibrated alternatives,
+\begin{align}
+ \mathcal I_A&\sim n^{-2}\{3\rho^4/4+40a_*^2\rho^2/n\},\\
+ \mathcal I_{B,k}&\sim n^{-2}\{8\rho^2 B_2+3\rho^4 B_4/4\}.
+\end{align}
+For each device the least independent repetitions to reach error $\epsilon\in(0,1/2)$ satisfy $L(\epsilon)\mathcal I\to4[\Phi^{-1}(\epsilon)]^2$. At a fixed positive $\rho$ the least sample size that beats A in repetition cost, divided by $3n$, tends to the unique $f\in(0,1)$ satisfying
+\begin{equation}
+ 8 f^2+3\rho^2 f^4/4=3\rho^2/4 .
+\end{equation}
+Along any sequence $\rho\to0$ the least size is asymptotic to
+\begin{equation}
+ k_* \sim \sqrt{\frac{9n}8\left(\frac{3n\rho^2}4+40a_*^2\right)}.
+ \label{split-cost}
+\end{equation}
+In particular $k_*/\sqrt n\to3\sqrt5\,a_*\simeq0.614$ if $\rho\sqrt n\to0$.
+\end{thm}
+
+\lead{Why an extra power is needed}
+At a fixed contrast, the leading term at A is fourth order and quadratic in $\rho$ at the level of the signed probability. When the contrast is small the fifth-order term, linear in $\rho$, can be larger. The change is missed by inserting a small $\rho$ directly into the fixed-contrast answer in D8. We prove the two-term statement first on full tables and then after sampling. Once the distances and error limits are proved, compare at $1\pm\eta$ times the displayed boundary and use monotonicity under thinning. This avoids assumptions about exact ties at an integer threshold.
+
+\pstart
+\subsection{Exact signed moments before taking a limit}
+For this calculation alone allow general $0<q<1$. Let
+$\delta=\exp[-6(w-g)T]-q^2=(1-q^2)\rho$ and use $\Delta$ for substituted minus ordinary swaps at the same $q$. Let $J_j$ be the polynomials in D7 evaluated on the terminal $Z'$. The half split gives
+\begin{align}
+ \Delta \E d^2&=-\frac{27}{4n}\left(\delta^2+\frac{2q^2\delta}{n-1}\right),\label{sqhalf}\\
+ \frac{n^{3/2}}{\sqrt3}\Delta\E J_1
+ &=\frac{45}2 q^2\delta(1-q)\frac{n-3}{n-1}-\frac{45}4\delta^2,\label{xhalf}\\
+ \frac{n^{3/2}}{\sqrt3}\Delta\E J_2
+ &=\frac{45}2 q^2\delta\,\frac{2n-3-q(n-3)}{(n-1)^2}+\frac{45}4\delta^2.\label{yhalf}
+\end{align}
+The first follows by multiplying S11's initial fourth amplitude by $-1/[2(n-1)]$. We give a finite polynomial certificate for the last two. It arose after inspecting the new T36 coefficients. No prior prediction is claimed for these exact general-$q$ formulas.
+
+\lead{Certificate that can be repeated without fitting}
+For each old cell $i$ and either of the first two colors $a$ introduce a variable $x_{ia}$. For offset $s$ form
+\[
+ G_s=\sum_\sigma p_s(\sigma)\prod_{a=1}^2(1+x_{\sigma(a),a}).
+\]
+Writing $h=q^2+\delta$, the six weights multiplied by six are $1+h+4q$ for the preferred cyclic outcome, $1+h-2q$ for the other two and $1-h$ for each odd outcome. The coefficients of $(G_0G_1G_2)^{n/3}$ are exact expected products of binomial coefficients in the six counts. Truncate at total mark degree five. For output indices $(a,b,r,s)$ in the first two cells and first two colors, sum the old coefficients indexed by $(a,b,u,v,r-u,s-v)$ with weights
+\[
+ \frac{(n/2)_{u+v}}{(n)_{u+v}}\frac{(n/2)_{r+s-u-v}}{(n)_{r+s-u-v}},
+ \qquad 0\le u\le r,\quad0\le v\le s .
+\]
+Multiply by the corresponding forward differences at zero of the tested polynomial. These formulas also specify a direct short calculation of every baseline.
+
+\pstart
+\lead{Why sixteen sizes suffice}
+For free counts $x,y,u,v$ put $i=3x-n$, $b=x+2y-n$, $k=x+2u-n$, $\ell=x+2y+2u+4v-3n$. The test polynomials $n^{3/2}J_j/\sqrt3$ on these counts are
+\[
+ \frac{9(i\ell-3bk)}{32n}
+ \begin{cases}
+ (i^2-3b^2)\ell+6ibk,&j=1,\\
+ (9k^2-\ell^2)\ell,&j=2.
+ \end{cases}
+\]
+For a total of $m\le5$ differences the numerator coefficient has degree at most $5-m$ in $n$. The old moment has degree at most $m$, by the binomial expansion of the three-tile packet about one. Clearing the two allocation fractions by $(n)_5^2$ contributes degree at most ten. Multiplying both sides of \eqref{xhalf} and \eqref{yhalf} by $n(n)_5^2$ therefore yields polynomials of degree at most 15 in $n$. The coefficient arrays in formal $q,h$ agree after substituting $h=q^2+\delta$ and discarding terms of degree zero in $\delta$, for every $n=6,12,\ldots,96$. The 16 identities, checked in rational arithmetic by \code{split_identity.py}, prove the formulas for every admissible $n$.
+
+\lead{Two checks}
+The quadratic terms cancel exactly in $J_1+J_2$. The polynomial $d\Im\{\beta(\alpha^2+\beta^2)\}$ is orthogonal to $\pi D_0$ in the sense that its integral against that signed measure is zero. Indeed cyclically rotating the rows preserves $d$ and $\alpha^2+\beta^2$ but averages $\beta$ to zero. At $q=1/\sqrt3$, \eqref{xhalf}--\eqref{yhalf} give the limits
+\[
+ n^{3/2}\Delta\E (J_1,J_2)
+  \ \longrightarrow\ (40a_*\rho-5\sqrt3\rho^2,\ 5\sqrt3\rho^2).
+\]
+These are the \emph{raw} limits. Only the linear part is needed to recover the previously missing likelihood term. It is essential not to infer an entire fifth-order density coefficient at fixed $\rho$ from these two moments.
+
+\pstart
+\subsection{The missing likelihood term}
+Return to $q=1/\sqrt3$ and $\eps=n^{-1/2}$. Let $P,Q$ be the terminal laws under substitution and swaps. S11 and D8 give the order-$\eps^2$ term. Here is a justification for differentiating one order further. Assign each site of the last two cells independently to the second new cell with its prescribed fraction. Condition on the two totals. The joint lattice has these two coordinates and the four free terminal counts. Changes of destination on a site of omitted color give the two total directions. With both random destinations set to the third cell, changing which color sits in the first gives both of its free counts. Other destination flips give the two remaining directions after subtraction. The three cyclic outcomes alone suffice, including at $\rho=1$. Thus the local expansion has no hidden sublattice. All three cyclic weights have a common positive lower bound. For $\rho\le1/2$ every weight is bounded away from zero.
+
+On a window $\|Z'\|\le R\sqrt{\log n}$ the log of the local relative density at order $\eps^j$ has degree at most $j+2$ in the four output variables, and parity $j$ for a fixed split. This follows from the analytic saddle-point rate function multiplied by $n$ and the log amplitude terms of degree at most $j$ (S3). Conditioning sets the last two centered coordinates to zero. The shift of routing fractions in B is of order $\eps^2$ and does not increase the degree. The leading Gaussian is the same in both mechanisms. The common order-$\eps$ coefficient cancels. At A the order-$\eps^2$ difference is $-\rho^2 D/4$. Hence the derivative at $\rho=0$ of the order-$\eps^3$ term in $(P-Q)/\pi$ is odd of degree at most five. The product of the order-$\eps^2$ term and the reference skewness can have degree seven, but its derivative at zero vanishes. The coefficient estimates with one and two $\rho$ derivatives on $[0,1/2]$ follow by the same tilted integrals, with bounded derivatives of the logarithmic generating function and uniform Fourier decay. Outside the window a first derivative costs at most $Cn$ by the product rule, a second at most $Cn^2$. We choose the fixed $R$ large for each required inverse power of $n$.
+
+\pstart
+\lead{Two-dimensional polynomial check}
+The derivative integrates to zero against all polynomials through degree three by S10. The first-order change in degree four at order $\eps^3$ vanishes by parity. Its leading coefficient is therefore a pure fifth Hermite polynomial. It is unchanged by input color permutations (a color reflection may be paired with exchanging the two old split cells). It is even in the second row $\beta$ of $Z'$. In a homogeneous degree-five symbol, $\beta$ can occur zero, two or four times. The zero case vanishes by the common first row law. In each remaining bidegree a cyclic input permutation allows only complex spins $\pm3$ and reflection retains real parts. For bidegree $(3,2)$ the span consists of
+$\Re(\alpha^3\beta\bar\beta)$ and $\Re(\alpha^2\bar\alpha\beta^2)$, and for $(1,4)$ it consists of $\Re(\alpha\beta^3\bar\beta)$ and $\Re(\bar\alpha\beta^4)$. Contraction with the real direction in both rows is zero by equality of the single-color law. This leaves exactly the lines spanned by $J_1$ and $J_2$. The contraction is on the Hermite transform, so no trace terms remain. By \eqref{xhalf}--\eqref{yhalf} their linear moment coefficients are $40a_*,0$ and their squared norms are $40,120$. This identifies the full derivative.
+
+Consequently on the window the two expansions in $L^2(\pi)$ are
+\begin{align}
+ \frac{P_A-Q_A}{\pi}
+   &=-\frac{\rho^2\eps^2}4 D_0+a_*\rho\eps^3 {:J_1:}
+      +O(\rho^2\eps^3+\rho\eps^4),\label{lrA}\\
+ \frac{P_B-Q_B}{\pi}
+   &=2\rho\eps^2 d-\frac{\rho^2\eps^2}4 D_0+O(\rho\eps^3).\label{lrB}
+\end{align}
+Here the ratios are pointwise and the error is in norm on the specified window. At $\rho\le1/2$ integrate the derivative from zero and use the uniform second derivative bound on the third coefficient. Above $1/2$ the order-$\eps^2$ calculation already suffices. The correction $D_0-D=O_{L^p}(\eps)$ is included in the stated orders. At A the two displayed polynomials have norms tending to $\sqrt{12},\sqrt{40}$ and asymptotically zero inner product. Each remainder is negligible relative to the norm of the combined leading term, even if $\rho\sqrt n$ tends to a nonzero constant.
+
+\pstart
+\subsection{Passing to the sample and the decision}
+Write $A_k$ for conditional expectation from the full table to the $k$ paired marks under $\pi$. In \eqref{lrB}, $d$ has pure depth two and $D_0$ pure depth four. Indeed row and column sums are fixed and reflection reverses the orientation for $d$. D8 gives squared norms asymptotic to $2B_2$ and $12B_4$ when nonzero, with orthogonal images. The omitted term on the window contracts by $O(\sqrt{B_2})$ except for depths zero and one. These two projections before truncation vanish exactly. To see the cost of truncation choose the full-table tail probabilities under $P,Q,\pi$ at most $n^{-K}$ for a sufficiently large fixed $K$, say $K=80$. If $\rho<1/n$, the product likelihood bound on the full tile outcomes gives $|P-Q|\le C n\rho Q$ pointwise after any observation. If $\rho\ge1/n$ use the sum of the two tail probabilities. Against a normalized polynomial of degree at most one, which grows at most as $C\sqrt n$, these and the polynomial tails of the displayed terms give projection norm $O(\rho n^{2-K})$. Thus this part is negligible even at the smallest samples, where $\sqrt{B_2}\asymp1/n$.
+
+\lead{Avoiding a global lower bound on the reference}
+On the sample space retain the points where each of the three subprobabilities obtained by restricting $P,Q,\pi$ to the full-table tail and then sampling has density at most $n^{-K/2}$ relative to the sampled equilibrium $\pi_k$. By Markov's inequality the complement has $\pi_k$ mass at most $3n^{-K/2}$. On the full-table window $Q/\pi=1+o(1)$ uniformly, and $P/\pi$ is bounded there. Hence the complement has mass $O(n^{-K/2})$ under all three sampled laws. On the retained set $Q_k/\pi_k=1+o(1)$ uniformly. The sampled signed tail there has relative density $O(\rho n^{1-K/2})$ by the same two cases. The missing polynomial terms have negligible norm by contraction and the full-table tail. On the rejected set the squared Hellinger contribution is $O(\rho^2 n^{2-K/2})$ by the pointwise bound for small $\rho$ and the mass bound otherwise. Both bounds suffice since the smallest comparison scale in \eqref{lrB} is order $\rho n^{-2}$ in root distance. For A keep the full central window directly.
+
+\pstart
+\lead{Root likelihood}
+Let $b_n^2$ be the asserted equivalent for $8H^2$ and $S_n$ the leading polynomial or its sampled image divided by $b_n$. Its fourth moments are bounded under the corresponding equilibrium by D8. On the retained set, $(P/Q-1)/b_n-S_n$ tends to zero in $L^2(Q)$, with sampled laws understood for B. Put
+\[
+ W_n=\frac{2}{b_n}\left(\sqrt{P/Q}-1\right).
+\]
+Taylor expansion for bounded scores followed by uniform integrability on the retained set, and the preceding Hellinger bound on its complement, give
+$\|W_n-\ind_{\rm retained}S_n\|_{L^2(Q)}=o(1)$.
+Thus $\E_Q W_n^2=8H^2/b_n^2\to1$, the squares are uniformly integrable and $\E_Q W_n=-2H^2/b_n$. The same Lindeberg and truncation argument as in D6 applied to $2\log(1+b_n W_n/2)$ gives limiting log likelihood $N(-t/2,t)$ under $Q$ if $Lb_n^2\to t>0$. The maximum increment is negligible in probability, including the probability of observing a zero alternative likelihood. The equal-prior risk therefore tends to $\Phi(-\sqrt{t}/2)$. At the endpoints use \eqref{aff}. This proves Theorem~\ref{splitthm} along every allowed sequence.
+
+\lead{T36. The exact moment checks}
+The signed fifth moments at 13 sizes $n=6\cdot2^j$, $0\le j\le12$, used the independent four-coordinate transfer in D9. Each differentiated tile needs at least two marks since its one-color marginals vanish. Hence each moment through degree five is at most quadratic in $\rho$. We checked the two coefficients at two extra formal arguments and then repeated the check after projecting out $\pi D_0$. This last subtraction uses exact degree-nine factorial moments under $\pi$. The largest discrepancy among the eight scaled coefficients from their limiting values at the last size was 0.000502 (rounded up), below 0.005. In particular the projected linear coefficients approached $40a_*,0$ and the two projected quadratic coefficients were exactly zero at all sizes checked. The independent certificate above gives the raw formulas, including their finite-size corrections.
+

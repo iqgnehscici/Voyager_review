@@ -1,0 +1,81 @@
+\pstart
+\section{Which claims survived the tests?}\label{sec:tests}
+\begin{table}[!ht]
+\caption{\label{tab:tests}All 19 primary procedures. Values are $\log_{10}e$. R means rejection and U means unresolved at $e\ge380$ ($\log_{10}380=2.580$). The local column gives the original family threshold on $e$. A large $e$ measures evidence against a null. It is neither a probability nor a physical effect size.}
+\centering\small
+\renewcommand{\arraystretch}{1.13}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lllrcr@{}}
+\toprule
+Lock & Input & Null and readout & $\log_{10} e$ & Result & Local\\
+\midrule
+06 & G2 & Fixed exchanges, all particles &128.536 &R &80\\
+ & G2 & Fixed, species A only &116.903 &R &80\\
+ & G2 & Fixed, initial distance $\ge2$ &7.409 &R &80\\
+ & G1 & Fixed, archive at $T=0.44$ $^\dagger$ &857.034 &R &80\\
+\midrule
+07 & G2 & Ordered with exchange budget &4.183 &R &60\\
+ & G2 & Affine rank at most 1 with budget &8.218 &R &60\\
+ & G2 & Affine rank at most 2 with budget &2.74995 &R &60\\
+\midrule
+08 & G4 & Fixed, raw &123.397 &R &80\\
+ & G4 & Ordered with budget, raw &4.732 &R &80\\
+ & G4 & Fixed, minimized &186.650 &R &80\\
+ & G4 & Ordered with budget, minimized &12.832 &R &80\\
+\midrule
+13 & G2 & Ordered with budget, two colors &$-0.544$ &U &80\\
+ & G2 & Ordered with budget, three colors &$-0.247$ &U &80\\
+ & G4 & Ordered with budget, two colors &$-0.433$ &U &80\\
+ & G4 & Ordered with budget, three colors &0.032 &U &80\\
+\midrule
+14 & G2 & Ordered, cap 1, identities &8.704 &R &80\\
+ & G4 & Ordered, cap 1, identities &9.510 &R &80\\
+ & G2 & Ordered, cap 1, three colors &0.891 &U &80\\
+ & G4 & Ordered, cap 1, three colors &1.362 &U &80\\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+{\small $^\dagger$The selection cost covers one member of a fixed time grid per start. An undocumented exclusion of starting structures based on trajectories would compromise this row. It plays no role in the identity limits. Unless specified, G2 and G4 use all particles at $T=0.50$, delay 10.8 and unfiltered positions.}
+
+\lead{Different nulls}Fixed exchanges allow time-dependent rates common to the repeats. The conditional exchange budget allows additional run-to-run variation but restricts residual cell variances using mutual arrivals. The order and affine-rank tests using that budget require both assumptions. The two full identity tests in lock 14 (C6) imply the bounds in Table I of the Letter without any exchange assumption. The color variants test a correlation cap and require reliable target windows. All six fresh-color tests are inconclusive.
+
+\callout{\textbf{Timing and multiplicity.} Locks are local. Some reductions existed on disk before the last locks. The pooled interpretation of C6 was derived after opening the outcomes using exactly the original curves. The minimization continued stalled samples to the original tolerance. The 19-test analysis uses 380. A distinct 28-test check uses 560. All other summaries, including extra color draws, a neighborhood filter and bootstrap ranges, are descriptive. Reuses of launches provide no additional repetitions.}
+
+\pstart
+\subsection{Additional scale checks and numerical thresholds}
+\begin{table}[!ht]
+\caption{\label{tab:scales}Nine G2 tests listed in lock 07, reported separately from the three mixed-scale tests. Entries give $\log_{10} e$. Bold entries exceed $\log_{10}(560)=2.7482$. All nine require the conditional exchange budget.}
+\centering
+\begin{tabular*}{.88\linewidth}{@{\extracolsep{\fill}}lrrr@{}}
+\toprule
+Null & $2^3$ cubes & $4^3$ cubes & $8^3$ cubes\\
+\midrule
+Ordered &\textbf{2.848}&\textbf{4.654}&$-1.657$\\
+Affine rank $\le1$ &\textbf{8.695}&\textbf{6.064}&1.255\\
+Affine rank $\le2$ &\textbf{2.921}&\textbf{2.929}&0.548\\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+The nine checks alone were assigned 180. The cumulative checks at 140 for seven tests, 220 for eleven and 300 for fifteen are also recorded. Each is an alternative accounting of its listed family. For one family-wide statement about all 28 use 560 everywhere. The same 13 of 19 tests reject, plus six of the nine single-scale checks. The aggregate rank-two result is marginal ($e\simeq562.3$). We draw no conclusion about the number of physical clocks. A nonlinear ordered trajectory of conditional means need not lie in a low-dimensional affine subspace. Violation of the exchange budget alone can also cause rejection.
+
+\begin{table}[!ht]
+\caption{\label{tab:exact}Inverting the two identity curves with integer products. At $l$ the exact ratio exceeds the indicated cutoff. At $l+10^{-6}$ it lies below. Evaluations are rounded for display. The last column is $1-1/l$, rounded down in percentage points to two decimals.}
+\centering\small
+\begin{tabular*}{.94\linewidth}{@{\extracolsep{\fill}}lrrrrr@{}}
+\toprule
+Set & Cutoff & $l$ & $e(l)$ & $e(l+10^{-6})$ & Residual share\\
+\midrule
+G2 &80  &1.189064 &80.004661 &79.999040 &15.90\%\\
+G4 &80  &1.212164 &80.001958 &79.996504 &17.50\%\\
+G2 &380 &1.167392 &380.005322&379.977417&14.33\%\\
+G4 &380 &1.189917 &380.006262&379.978994&15.96\%\\
+G2 &560 &1.162137 &560.002128&559.960612&13.95\%\\
+G4 &560 &1.184542 &560.010495&559.969885&15.57\%\\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+\lead{Reading the limits}Write $I$ for the summed unconditional single-particle variances within starts. For an ordered account at a population maximizing resolution, let $V$ be the summed regional variance left after conditioning, and $C$ the part due to distinct-particle covariances inside regions. On the joint confidence event at 380, G2 requires both $C/I>0.167392$ and $C/V>0.14338$. G4 requires $C/I>0.189917$ and $C/V>0.15960$. The ensembles can attain their maxima at different resolutions. The validity argument conditions on the observed starting structures. These are lower limits on properties of their repeated-launch laws. They cannot be averaged into a population percentage for all glasses.
+
+\lead{Boundaries of interpretation}A constant latent variable is admissible. The claim constrains what every ordered explanation must leave in its residuals. It does not exclude a common clock with correlated residuals. The outside record, behavior of the other mixed-scale tests, and any apparent peak in a fitted curve play no role in these two bounds.

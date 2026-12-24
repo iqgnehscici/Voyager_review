@@ -1,0 +1,76 @@
+\pstart
+\section{Finite error protection and adaptive inference}\label{sec:tests}
+
+\subsection{A finite test with unequal correlations allowed}
+We observe the full $Z$ plus independent additive Gaussian noise, identical in law across independent releases and independent of the program. The two noise traces on the $\pm$ planes must be equal. Cross-plane correlations, an unknown common mean, and zero noise are allowed. Use only disjoint pairs of releases for the following guarantee.
+
+For an initial binary subset the generating polynomial of its terminal occupancy is real stable. Indeed the starting monomial is stable. A single Poisson swap mixes a polynomial with its variable transposition by a partial symmetrization, preserving the strongly Rayleigh property \cite{bbl}. Products and limits give the claim for deterministic schedules, using time slicing or the finite-state product formula. Specializing the variables in a final cell to one common indeterminate and the others to one gives a univariate polynomial with nonnegative coefficients and only real nonpositive roots. Normalizing at one shows that the corresponding count has the law of a sum of independent Bernoulli variables, constants allowed. The nine counts need not be independent of one another.
+
+For a centered noisy matrix lifted back as $H^\top(Z-\E Z)H$ including the centered noise, let $v_i$ be the variance of coordinate $i$ among the nine. Write $W_+,W_-$ for the squared lengths of the centered noisy matrix on the two planes, each of mean $\tau$ under swaps. Since the margins are deterministic before adding projected noise, the lifted count coordinates are $\sqrt{3/n}$ times centered counts. The fourth cumulant of a Bernoulli of variance $v$ equals $v(1-6v)\le v$. Independent Gaussian noise has zero fourth cumulant. Hence the fourth moment of coordinate $i$ is at most $3v_i^2+3v_i/n$. By the triangle inequality in $L^2$ then Cauchy--Schwarz,
+\begin{align}
+ \E(W_++W_-)^2
+ &\le\left(\sum_{i=1}^9\sqrt{v_i(3v_i+3/n)}\right)^2\\
+ &\le 12\tau^2+54\tau/n ,
+\end{align}
+using $\sum_i v_i=2\tau$. Subtracting $\E W_+^2\ge\tau^2$ and dropping the nonnegative mixed term gives $\E W_-^2\le11\tau^2+54\tau/n$. Let $X_j,Y_j$ be the two squared lengths of the difference divided by $\sqrt2$ before squaring. If $\Sigma_-$ denotes the covariance on the negative plane, independence gives
+\begin{equation}
+ \E X_j=\E Y_j=\tau,\qquad
+ \E Y_j^2=\tfrac12\E W_-^2+\tfrac12\tau^2+\tr\Sigma_-^2
+ \le 7\tau^2+27\tau/n .
+\end{equation}
+Here $\tr\Sigma_-^2\le\tau^2$.
+
+Fix $\tau_0>0$ and $0\le f\le1$ independently of the test data. For $m$ disjoint independent pairs put $C=7+27/(n\tau_0)$ and
+\begin{equation}
+ E_{\rm hi}=\prod_{j=1}^m(1-f+fX_j/\tau_0),\qquad
+ E_{\rm lo}=\prod_{j=1}^m\frac{(1-Y_j/(C\tau_0))_+^2}{1-1/C}.
+ \label{eq:evalue}
+\end{equation}
+For $\tau\le\tau_0$ the first product has expectation at most one. For $\tau\ge\tau_0$ the squared positive part in the second product is at most $(1-Y_j/(C\tau))^2$, whose expectation is at most $1-1/C$. Thus $\min(E_{\rm hi},E_{\rm lo})$ is nonnegative with expectation at most one for every admissible null. Rejection at $1/a$ has finite-sample size at most $a$ by Markov's inequality. No independence between the two products is required. This result is specific to full tables with the stated noise. Treating a general counting camera as Gaussian requires a separate justification.
+
+\subsection{An alternative when the number of releases is fixed}
+This bound is optional and asymptotic in $N$. For $L\ge2$ independent full observations subtract their sample mean. Let $U,V$ now be the sums of the squared residual lengths in the two planes. Take a fixed $d_0>0$ and $c_0>1$. Under the composite swap null,
+\begin{equation}
+ \limsup_N \sup_{\mathcal N_N}\Prob\{U>d_0,\ U>c_0 V\}
+ \le\left(\frac{4c_0}{(1+c_0)^2}\right)^{(L-1)/2}.
+ \label{eq:fixed}
+\end{equation}
+To see this, pass to a subsequence with a limiting covariance $\Sigma$ and apply Theorem~\ref{thm:CLT} independently. After rotating the release index, the Gaussian residuals give $\nu=L-1$ independent columns. For $\tau>0$, let $A_+$ and $A_-$ sum the positive eigenvalues and the absolute negative eigenvalues of
+$\Sigma^{1/2}\diag(I_2,-c_0I_2)\Sigma^{1/2}$. Then $A_+\le\tau$ by positive-part trace monotonicity and $A_--A_+=(c_0-1)\tau$. Thus $A_-\ge c_0A_+$. If $A_+>0$, the moment generating function of the signed quadratic form at $t>0$, $2tA_+<1$, is at most
+$[(1-2tA_+)(1+2tA_-)]^{-\nu/2}$ by multiplying the eigenvalue factors. Choose $2tA_+=(c_0-1)/(2c_0)$. For the upper limit use the closed region $U\ge d_0$, $U-c_0V\ge0$. When $\tau>0$ the quadratic form has mean $-\nu(c_0-1)\tau<0$ for $L\ge2$ and no atom at zero. If $A_+=0$, it is strictly negative almost surely. At $\tau=0$ the floor $d_0$ excludes the origin. The case $L=1$ is empty. This establishes the subsequence bound. For the balanced partial pulse without the floor, the limiting ratio $U/V$ is $(1+\rho)/(1-\rho)$ times an $F_{2\nu,2\nu}$ variable. This observation does not calibrate finite samples.
+
+\subsection{Uniform samples of carriers and a mean correction}
+Choose $2\le k\le N$ distinct carriers each time, uniformly without replacement. A paired observation of output $a$ and input $i$ contributes $\psi(a,i)=3He_a e_i^\top H^\top$. Let
+\begin{equation}
+ X=k^{-1/2}\sum_{l=1}^k\psi_l,\quad
+ \mu=\E X,\qquad
+ \gamma=\frac{N-k}{k(N-1)} .
+\end{equation}
+At $k=N$, $X=Z$. Each $\psi_l$ has zero determinant. Conditional on the whole table, $\E[X\mid K]=\sqrt{k/N}\,Z$ and $\E[d(X)\mid K]=(k-1)d(Z)/(N-1)$ by the distinct ordered-pair probability. Therefore
+\begin{equation}
+ \theta=\E d(X-\mu)+\gamma d(\mu)
+ =\frac{k-1}{N-1}\{\E d(Z)-d(\E Z)\}.
+ \label{eq:signal}
+\end{equation}
+This vanishes for all swap schedules, even far from uniform means. For the balanced pulse it equals $2A\rho(k-1)/(N-1)$. Ignoring $\gamma$ can turn a deterministic mean into a false positive at partial coverage.
+
+For $L$ repetitions use
+\begin{align}
+ \widehat\theta&=L^{-1}\sum_{l=1}^L d(X_l-\bar X)+\gamma d(\bar X),\\
+ W_l&=d(X_l-\mu)-\E d(X-\mu)+\gamma\mu^\top\mathcal R(X_l-\mu).
+ \label{eq:infl}
+\end{align}
+Direct expansion gives $\widehat\theta-\theta=L^{-1}\sum_l W_l-(1-\gamma)d(\bar X-\mu)$. Compute $\widehat\sigma$ as the empirical standard deviation, divisor $L$, of
+$d(X_l-\bar X)+\gamma\bar X^\top\mathcal R(X_l-\bar X)$. The statistic used in the simulations is
+\begin{equation}
+ T_L=\frac{\sqrt L\,\widehat\theta}{\max(\widehat\sigma,L^{-1/8})}.
+ \label{eq:student}
+\end{equation}
+
+\begin{prop}[Uniform asymptotic level]\label{prop:student}
+For $0<a<1/2$ and $L\to\infty$, the rule $T_L>z_{1-a}$ has limiting upper size at most $a$, uniformly in $N,k$ and the deterministic swap calendar. The conclusion also holds with fixed independent additive centered Gaussian interaction noise of uniformly bounded variance and equal projected traces.
+\end{prop}
+\begin{proof}
+Given the full population, the centered sampling error has bounded moments of every fixed order. For a scalar projection this follows by exposing the first $k$ draws in a random ordering. The Doob martingale for the final sum has changes bounded by twice the bound on a letter divided by $\sqrt k$, since the remaining expected sum partly compensates each draw. Equation~\eqref{eq:linear} and the tail proof in S4 give the same bounds for the centered full table. Moreover $\gamma\|\mu\|=O(k^{-1/2})$. Hence $\E|W_l|^j$ is uniformly bounded for each fixed $j$. Moment expansion with the sample mean gives $\widehat\sigma^2-\sigma^2=O_{\Prob}(L^{-1/2})$ and the quadratic residual in $\widehat\theta$ is $O_{\Prob}(L^{-1})$, where $\sigma^2=\E W_l^2$. These bounds follow also by applying Chebyshev to the first four empirical centered tensors. If $\sigma/L^{-1/8}\to0$, the null statistic tends to zero. On a subsequence where this ratio is bounded below, the uniform third absolute moment gives a central limit error $O(L^{-1/2}\sigma^{-3})=O(L^{-1/8})$ or smaller. The relative variance error tends to zero and flooring only shrinks the statistic toward zero. The positive critical value then proves the assertion by subsequences. Equal projected noise traces preserve the mean signal, while bounded Gaussian moments preserve the estimates.
+\end{proof}
+

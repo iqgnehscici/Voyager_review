@@ -1,0 +1,51 @@
+\pstart
+\section{Fixed structures and independent launches}\label{sec:starts}
+
+\subsection{What is taken from the public archive}
+
+A repeated launch from one initial configuration isolates the variability of dynamics given the initial structure \cite{widmer,berthier}. We use initial coordinates, species and periodic boxes in the public simulation archive associated with Bapst \emph{et al.} \cite{bapst,bapsterr,repository}. The G6 and G7 comparisons use new integrations only. G8 in Sec.~\ref{sec:G8} uses different starting structures and the external simulation trajectories themselves. The resulting evidence is a test on a numerical model. It is not a measurement of molecular trajectories in a real liquid.
+
+We use two sets of starting configurations of the binary Kob--Andersen mixture \cite{ka}. There are 16 per temperature, $T_{\rm c}=.4685$ and $T_{\rm w}=.56$. At both temperatures, use training IDs $19+25j$ for $j=0,\dots,15$. The integer temperature codes in all seed lists are $4685,56$, respectively. The input manifest \code{checks/KA_G6starts.json} lists the objects, sizes and digests. The selected structures are disjoint from earlier cohorts in the project. Distinct source hashes do not imply statistically independent equilibrium draws. Holding this list fixed avoids that assumption.
+
+Every structure contains $k=4096$ equal masses, 3277 A and 819 B. The box sides range from $15.1271$ to $15.6492$ in units of $\sigma_{AA}$. We use the supplied side $L$ of each structure and do not choose a common density or refit it. The primary cells are the $4^3$ equal cubes given by the three integer coordinates $\lfloor4(x\bmod L)/L\rfloor$ at the \emph{start}. Shifting the origin or selecting a resolution after examining outcomes would change the test. The two other partitions, built with 2 and 8 on each side, are descriptive only. They are exactly nested.
+
+\subsection{Velocity law and molecular propagation}
+
+Draw independent standard normal entries of a $k\times3$ array. Subtract the mean row, then scale the projected array to squared norm $3(k-1)T$. Isotropy gives the law in Sec.~\ref{sec:kac}. Draws are independent between launches, starts and states. They are not independent between particles of a single launch. For unit masses and $\epsilon_{AA}=\sigma_{AA}=1$ the pair potential in the periodic nearest image is
+\begin{align}
+ \phi(r)&=4\epsilon\{q^{-12}-q^{-6}-2.5^{-12}+2.5^{-6}\}\ind_{\{q<2.5\}},
+ \qquad q=r/\sigma,\\
+ (\sigma,\epsilon)_{AA,AB,BB}&=((1,1),(.8,1.5),(.88,.5)).
+\end{align}
+The potential is continuous at cutoff. Its derivative jumps. Use the usual Lennard--Jones force inside and zero outside. Every step updates velocities by a half force kick, advances positions at these velocities, recomputes the forces, and completes the second half kick. The neighbor list has extra range $.30$ and is rebuilt at displacement $.15$ from its last build. There is no thermostat. The ensemble is a law of numerical trajectories at fixed initial total energy and zero momentum per start. We assume no agreement with a different implementation of the same physical model at the level of individual paths.
+
+For a time $t$ let $\Delta_i(t)$ be the minimum-image vector from the initial position. The raw score is $\|\Delta_i(t)\|^2$. This is a bounded displacement on the torus, not accumulated path length. For a second prescription subtract the mean $\Delta_j(t)$ of the \emph{other} particles within initial periodic distance $1.64L/16$ of site $i$ before squaring. The list is fixed once per structure. This control removes a specified local translation estimate and itself couples initially independent displacements. It should not be interpreted as a correction that proves the absence of collective drift.
+
+\pstart
+\subsection{What was fixed before the calculations}
+
+\begin{center}
+\begin{tabularx}{\linewidth}{@{}llX@{}}
+\toprule
+UTC, 20 Dec 2026 & Local lock & Decision and data\\
+\midrule
+02:56:23 & 31 (G6) & Five tests of fixed counts, smooth rank sums and the neighborhood control at one grid. The two inherited state--lag pairs differ in both coordinates.\\
+03:13:31 & 32 (G6B) & One additional cold comparison with changes of relative order. Added during integration, before reading any endpoints. Same launches as G6.\\
+06:24:36 & 42 (G7) & Follow-up after inspecting G6 and G6B, retaining their numerical alerts. Same positions, new velocities, matched lags and two step sizes. Eight decisions.\\
+\bottomrule
+\end{tabularx}
+\end{center}
+The locked documents and their checksums are stored under \code{protocol/}. The records are local, not an independently timestamped registration. Earlier fixed-distance overlap experiments were known before designing G6. None of their earlier outcomes is a new rank experiment. G7 reuses the structures, so it can test reproducibility under new velocities, not independent sampling of positions.
+
+\lead{G6 and G6B}
+Use 24 launches per structure. For each launch use NumPy PCG64 with the seed list $[621211,T_{\rm code},{\rm ID},j]$, $0\le j<24$. Use the step $\Delta t=.003$ and take $24400$ steps for the cold state and 550 for the warm one. The lag is thus 73.2 or 1.65. Repeat the first eight launches at IDs 19 and 44 at both temperatures with the same velocity but twice the steps of half the size. These 32 integrations are paired controls. Only the 768 primary launches enter inference. There are 276 unordered pairs per structure but only 12 disjoint pairs in any one matching.
+
+\lead{G7}
+Use PCG64 with $[621421,T_{\rm code},{\rm ID},j]$, $0\le j<12$. Start the coarse and fine step with the same velocity, giving 384 velocity draws and 768 integrations. Use both temperatures out to 73.2. The 13 lags in coarse steps, also read at twice the indices in the fine step, are
+\[
+ 10,\ 30,\ 50,\ 100,\ 200,\ 400,\ 550,\ 1200,\ 2400,\ 3600,\ 7200,\ 14400,\ 24400.
+\]
+The two ends are the early and late times in the tests. Record mean squared displacement, fraction of particles below squared displacement $.09$, and the mean square of the minimum-image difference in position between the two steps for identical velocities. Two answers computed from a pair of integrators on one velocity are never counted as independent repetitions.
+
+\lead{Checks}
+For all 32 starts the smallest separation exceeded $.7525$, every neighbor subtraction used at least ten other particles and an independent direct summation at the first ID per state agreed with the fast forces to relative RMS error below $1.41\,10^{-15}$. The acceptance tolerances were $.60$, one neighbor and $10^{-9}$, respectively. Check finite outputs, maximum monitored absolute energy drift per particle below $.002$ and center-of-mass displacement below $10^{-6}$. Require the input digests, ID lists, launch and paired-control counts, velocity reuse and within-species rank permutations to pass before scoring. No trajectory is rejected for a physical outcome. These checks do not bound the error in a long-time path or establish convergence as $\Delta t$ tends to zero.

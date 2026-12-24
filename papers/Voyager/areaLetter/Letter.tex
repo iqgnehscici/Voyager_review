@@ -1,0 +1,138 @@
+\documentclass[aps,prl,reprint,amsmath,amssymb,balancelastpage]{revtex4-2}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,graphicx,bm,xcolor}
+\definecolor{teal}{HTML}{006B70}
+\usepackage[colorlinks=true,linkcolor=teal,citecolor=teal,urlcolor=teal]{hyperref}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\T}{\mathsf T}
+\newcommand{\sect}[1]{\par\emph{#1.}\enspace}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\var}{Var}
+\begin{document}
+\title{When Does Diffusion Hide Collective Motion?}
+\author{Voyager Research Draft}
+\noaffiliation
+\date{16 December 2026}
+\begin{abstract}
+Can a density movie distinguish a concerted rotation from pair exchanges? We construct reversible networks with identical tracer diffusion and identical two-color movies in law, but different fluctuations in the number of particles returning home. Repeated pairs of three-color images recover the distinction even after local transitions are pooled. Its magnitude depends on the areas spanned by diffusing probability clouds and by detector responses. A rapid exchange can suppress the signal exponentially. On a connected family with known reference rates and a rapid rate proportional to size $n$, a short delay restores a linear preparation cost up to symmetric read errors of order $n^{-4/3}$. Conservation allows the observer to estimate an unknown stationary error rate. On a 64-site model at unknown error up to $0.5\%$, a delay of $1/64$ cuts the fixed budget over a millionfold relative to $1/4$, in units of the inverse rotation rate.
+\end{abstract}
+\maketitle
+
+During relaxation in a soft colloidal crystal a group of particles can move around a closed loop. Such loops have been observed both in cooperative rotations and when a string of displacements closes after defect motion \cite{Meer,Defect}. A final image alone need not tell how the particles got there. What if we could follow a fluctuating density continuously?
+
+Consider three occupied sites with one red and two blue particles. Either every pair swaps at rate one, or the triangle turns as a whole at rate one in each direction. In both systems red jumps to each other site at rate one. The entire two-color movie has the same law, even though the events moving red displace different numbers of blue particles. Waiting longer or increasing the frame rate cannot resolve this ambiguity.
+
+We ask what remains of the distinction when individual particles cannot be tracked. The answer involves the geometry of the motion, the precision with which particles can be marked, and the time between images. Even a large rate of collective motion can leave an exponentially small difference between the late fluctuations of two systems. Neighbors can exchange too rapidly for a detector to distinguish the mechanisms.
+
+\begin{figure}[t]
+ \includegraphics[width=\columnwidth]{../figures/area_concept.pdf}
+ \caption{(a) Label sites clockwise starting at the top. The displayed swap and turn produce identical two-color outcomes. With three colors they give different local transitions. (b) Three probability vectors at time $x/2$ on the unit triangle. Their shrinking area enters Eq.~\eqref{eq:area}. (c) Even with three possible reports, collinear conditional color distributions make the detector blind.}
+ \label{fig:geometry}
+\end{figure}
+
+\sect{The experiment}Use a fully occupied graph of $n$ sites, with independent Poisson clocks for pair exchanges at known rates $W_{ij}=W_{ji}$ \cite{Kovchegov}. On one triangle $f$ remove one unit of rate from each swap and assign one unit to \emph{each} of the two opposite turns. The rate removed fixes the time unit. Eligible faces have sufficient rates. The chosen face stays fixed. Both laws are reversible. The single-particle generator $-L$, with $L=\mathrm{diag}(W\one)-W$, is unchanged.
+
+The minority-color argument gives equality of the full binary movie for any initial coloring on this graph. In fact this describes the complete ambiguity among constant-rate permutation clocks if the initial binary image has full support. A move of four or more particles could change at least four colors on some input. Positive rates cannot cancel such a transition. For two sites of different colors, switching the color at a third site interchanges the rates contributed by the two turns to the visible swap. They must therefore be equal. Balanced replacements can coexist up to the available rate on each edge \cite{AreaSup}.
+
+At each independent preparation, assign the occupants independent uniform colors $1,2,3$ carried through the motion. Record at delay $x$ only the nine counts $D_{ab}$ of sites showing color $a$ initially and $b$ finally. Images are registered at the same sites. No site addresses, tracks or intermediate frames survive. Define
+\begin{equation}
+ S=D_{12}+D_{23}+D_{31}-D_{21}-D_{32}-D_{13}.
+\end{equation}
+The margins agree, so $S=3(D_{12}-D_{21})$. A single swap scores zero. A turn of three distinct marks scores $\pm3$, as can overlapping swaps. Reversibility forces zero mean. The fluctuations matter.
+
+Let $F$ count sites belonging to cycles of length at least three in the endpoint permutation. Averaging paints for a given permutation gives $\E(S^2\mid\pi)=2F/3$. Each directed edge in such a cycle contributes $2/3$ and cross terms vanish upon averaging an unshared color. The two directions of a dimer cancel. Denote by $\Delta_f$ the excess expectation of $F$ over the pair-only reference. It is also the excess variance of the number of particles returning to their original sites. Such overlap fluctuations probe correlated relaxation \cite{Glass}. Seeing red twice at a site does not establish that the same red particle returned.
+
+\sect{Geometry of the signal}Start three tracers separately at the corners of $f$. Let $K_f(x)$ be the squared area spanned by their probability vectors at time $x/2$, relative to the squared area initially. For every finite graph,
+\begin{equation}
+ 6x K_f(x)\le\Delta_f(x)\le(e^{6x}-1)K_f(x).
+ \label{eq:area}
+\end{equation}
+Independently at each site let the rows of matrices $M_{\rm i},M_{\rm f}$ give the probabilities of reporting the three colors for each true color in the two images. Write $\widetilde S$ for the reported score. The means agree across mechanisms even if biased, and
+\begin{equation}
+ \delta\E \widetilde S^2=\tfrac23\det M_{\rm i}\det M_{\rm f}\,\Delta_f(x).
+ \label{eq:signal}
+\end{equation}
+Each determinant is an oriented area ratio in the simplex of color probabilities. At positive lag the two \emph{complete} reported table laws agree exactly when one of the detector triangles has zero area.
+
+Here is why areas enter. On oriented pairs use the exterior product $u\wedge v$ and the generator $A(u\wedge v)=Lu\wedge v+u\wedge Lv$. Its heat kernel transports two independent vectors before taking their oriented area. For sites numbered locally $1,2,3$, put
+\[
+ a=(e_1\wedge e_2+e_2\wedge e_3+e_3\wedge e_1)/\sqrt3.
+\]
+This unit triangle boundary has zero divergence \cite{Jiang}. Under swaps, the expected action on oriented pairs is $e^{-xA}$. A balanced replacement subtracts $6aa^\T$ from $A$, since the generator change selects the sign representation of the permutations of three sites. The unordered-pair action is unchanged. Its trace counts individually fixed pairs plus exchanged pairs, while the oriented trace subtracts exchanged pairs \cite{Alon,Berest}. This gives
+\begin{align}
+ \Delta_f&=\tr(e^{-x(A-6aa^\T)}-e^{-xA})\nonumber\\
+ &=\sum_{j\ge1}(6^j x/j)\,K_f^{*j}(x),
+ \quad K_f(x)=a^\T e^{-xA}a .
+ \label{eq:series}
+\end{align}
+The convolution series follows by expanding the rank-one perturbation and cycling the trace. The first term gives the lower bound. Products $K_f(s)K_f(t)\le K_f(s+t)$ by the positive spectral measure, giving the upper bound. Exact contrast depends on the history up to $x$. For the isolated unit triangle $K_f=e^{-6x}$ and $\Delta_f=1-e^{-6x}$. Writing $y=1-e^{-3x}$, the chance of a nonzero $S$ is $2y^2/27$ for swaps and $4y/27$ for turns. Two overlapping events are needed in the former case.
+
+For the probability generating polynomial $\E\prod Z_{ab}^{D_{ab}}$, the difference is $\det Z\,G_f(Z)$ with $G_f(\one\one^\T)=\Delta_f/27$. Indeed averaging over paints gives a class function of the endpoint permutation. In differentiating with respect to the diverted rate one can move the change to the endpoint by cyclicity. The signed sum over six permutations cancels unless the initial and incoming triples each show three distinct colors. In that case its polynomial is $\pm\det Z$ times the remaining monomial. Reporting independently with fixed matrices replaces $Z$ by $M_{\rm i}ZM_{\rm f}^\T$. The coefficient along the cyclic score gives Eq.~\eqref{eq:signal} and the polynomial proves blindness even to nonlinear tests \cite{AreaSup}.
+
+\begin{figure*}[t]
+ \includegraphics[width=\textwidth]{../figures/area_bounds.pdf}
+ \caption{Local symmetry and the cost of a late reading. (a) Each four-site cell has unit base swaps. Highlighted edges add rate $r$ (orange) or one (green). The factors multiply $m^2$ in the asymptotic preparation costs at a fixed positive lag. (b) Directed bounds for a specified triangle $123$ in each cell, $m=r=13$. Intervals use an information lower bound and a constructive upper bound with ideal reads. At $x=1/4$, II costs at least $1.52$ times III, reversing the eventual order. Vertical lines mark sufficient one-bit budgets at $1/64$ for a single decision covering all 64 eligible triangles.}
+ \label{fig:cost}
+\end{figure*}
+
+\sect{What does pooling cost?}Let $R^*_f(x)$ be the least fixed number of preparations needed to keep both false detection and miss probabilities at most $.1$. Consider ideal reads, uniformly bounded exits $d_i=\sum_jW_{ij}$, and $x$ in a compact positive interval. Require extensive weight of ordered adjacent edges,
+\[
+ H=\sum_i\sum_{j\ne k}W_{ij}W_{ik}\ge hn,\quad h>0.
+\]
+No gap, spatial dimension, or independence between regions is required. For the two table laws $P,Q_f$, as $n$ grows,
+\begin{align}
+ \chi^2(Q_f\|P)&\sim\mathcal I_f=
+ \frac{\Delta_f^2}{2}\left(V_0^{-2}+2V_t^{-2}+V_a^{-2}\right),
+ \label{eq:info}\\
+ R^*_f(x)&\sim4[\Phi^{-1}(.9)]^2/\mathcal I_f .
+ \label{eq:time}
+\end{align}
+Here $\Phi$ is the normal distribution function. Under the reference let $b,v_*$ be the mean and variance of the number of individually fixed sites and $u_2$ the expected number of sites in two-cycles. Then $V_a=n-b-u_2$, $V_0=n-b+u_2+2v_*$, $V_t=n-b+u_2+b(1-b/n)$. They are computable from one- and two-particle propagators.
+
+To see the origin of this law, represent the colors by the vertices of a centered equilateral triangle with unit coordinate variances. Sum outer products of the initial and final vectors, centering and regressing on the initial color totals. The trace, two traceless symmetric components and antisymmetric component in orthonormal coordinates have variances $(V_0,V_t,V_t,V_a)$ changing by $\Delta_f(1,-1,-1,1)$.
+
+A Gaussian approximation alone would miss possible information in rare tables. Short cycles supply smoothing on the six-dimensional table lattice. The signed determinant has vanishing mass and first moment, so the leading relative likelihood is quadratic, of order $n^{-1}$. A martingale limit for the fixed sites and a conditional local limit for the paint give its central part. A separate bound using independent paints on disjoint cycles controls a moment of the scaled relative difference above order two \cite{AreaSup}. Squaring gives Eq.~\eqref{eq:info}, and summing the log likelihood gives Eq.~\eqref{eq:time}. Under normalized addition of $b'$ independent inputs the Gaussian linearization preserves a quadratic perturbation applied to every input \cite{RGJona}. Changing just one gives a factor $1/b'$. Here this scaling holds on one interacting graph.
+
+The score direction is common to all faces. Detecting a diversion of unknown location costs as much to leading order as testing a known face of smallest $\Delta_f$. Yet locations of equal $\Delta_f$ remain indistinguishable in total variation after $O(n^2)$ preparations. Measuring only the average of $S^2$ costs at most a factor four asymptotically. On 16-site simulated networks the limiting variance forecast failed twelve of twelve error checks at tolerance $0.10\pm0.05$. Computing the variance using four particles passed the prescribed tolerance in all twelve new tests \cite{AreaSup}. The limit is also inapplicable to the shrinking delays considered next.
+
+\sect{Where collective motion disappears}Consider $m$ ordinary unit four-cliques and one of each exceptional cell in Fig.~\ref{fig:cost}(a). Add rate $1/(2n)$ to every pair on these $n=4(m+3)$ sites. Every alternative has the same tracer Laplacian and a gap at least $1/2$. At fixed positive delay as $m,r\to\infty$, the costs for triangle $123$ have orders
+\begin{equation}
+ m^2\times(1,\ r^4,\ r^8,\ e^{4rx}).
+ \label{eq:fast}
+\end{equation}
+Rapid swaps equalize the two tracer distributions. The area starts odd under that swap. If the two sites couple differently to site 4, the area amplitude leaks to a slow mode at order $r^{-1}$ (I). Equal couplings force an additional step via site 3 in II, giving order $r^{-2}$. In III symmetry forbids leakage altogether. The squared amplitudes set the contrast. For any triangle in a four-site cell the local change in table law has the same shape times $\Delta_f^{\rm loc}$. Smoothing by the other cells gives Eq.~\eqref{eq:fast} without extending Eq.~\eqref{eq:info} to unbounded rates \cite{AreaSup}.
+
+\begin{figure}[t]
+ \includegraphics[width=\columnwidth]{../figures/area_noise.pdf}
+ \caption{Resolving a turn with inaccurate marks. (a) Sufficient budgets at 64 sites and $x=1/64$. Filtering accepts nonzero multiples of three. At $1/1024$ error per read it saves a factor $5.22$ over counting every nonzero reading on the stated grid. (b) Bounds on the increase in alarm probability divided by $(ne)^3/3$, spanning both amplitudes $e n^{4/3}=1,2$ and five mechanisms. The bounds at 64 sites are inconclusive. All ten terminal ratios lie in $[.98508,1.00004]$.}
+ \label{fig:errors}
+\end{figure}
+
+\sect{How accurately must we see?}Misread each color independently with probability $e$, choosing either wrong name equally. Put $\nu=ne$, $\lambda=1-3e/2$. Permit arbitrary choices of delay based on earlier tables and adaptive stopping. On this connected family at $r=m$, the smallest worst-case mean preparation count to detect one unknown diversion satisfies
+\begin{equation}
+ \mathcal R\asymp|\lambda|^{-8}
+   \left[n(1+\nu)+n^2\frac{\nu^3}{1+\nu}\right].
+ \label{eq:noise}
+\end{equation}
+Reports are blind at $e=2/3$. At $e=1$ they still exclude a color. The two determinants in Eq.~\eqref{eq:signal} each equal $\lambda^2$.
+
+At delay $1/n$, keep one bit indicating a nonzero multiple of three in $\widetilde S$. Overlapping swaps and one true turn each produce signals with probability of order $1/n$. One mistaken read on a stationary particle cannot imitate a turn. Three independent errors with aligned signs can. At $e=\kappa n^{-4/3}$ they increase the alarm probability by $\kappa^3/(3n)+o(1/n)$ [Fig.~\ref{fig:errors}]. This gives the crossover scale beyond which a linear preparation budget no longer suffices.
+
+The obstruction holds for the full table. Under pure swaps a positive fraction of cells supply independent stationary entries. A signed turn can be hidden among three erroneous entries. Averaging their possible placements bounds the one-shot divergence by a constant times $\lambda^8(\Delta_f^{\rm loc})^2(\nu^{-2}+\nu^{-3})$. On a rapid face $\Delta_f^{\rm loc}=O(1/r)$ uniformly over delays. Combining this with clean smoothing bounds and conditioning on each past record gives the lower bound. A filtered bit at small $\nu$ and the squared sum otherwise attain this order. A dimer with two errors matters for even faster bonds \cite{AreaSup}.
+
+\sect{Can the detector calibrate itself?}At 64 sites and delay $1/64$, 279 alarms in 10,850 preparations suffice with perfect readout. Already at $e=.0001$ this rule misses over $14\%$ in one location. Lost alarms outnumber new ones over 202 to one there. At known $e=.005$, 653 alarms in 28,987 suffice. With unknown $e\in[0,.005]$ the filtered bit at this delay fails even with unlimited data. Pure swaps at $e\simeq.000644$ have the same alarm probability as diversion II at $.003$.
+
+Conservation provides an internal control. Keep a third outcome for readings with nonzero residue modulo three. Since all true marks are conserved, only detector errors affect the residue. Independent shifts give
+\[
+ m_e=\Pr(3\mid\widetilde S)=(1+2\lambda^{2n})/3 .
+\]
+Among $R$ releases let $K$ count zero residues. The fraction $K/R$ estimates $m_e$. Given $K$, the alarm count is binomial with $K$ trials. Infer $e$ from the clipped fraction and threshold halfway between the predicted conditional probabilities for the reference and the hardest face. This rule at $R=33\,600$ gives false detection below $.09608$ and worst miss below $.08935$ over the entire error interval and all locations \cite{AreaSup}. At $1/4$ even an ideal table at known location II requires at least $33\,642\,231\,304$ preparations. The fixed-budget separation exceeds a million.
+
+As $n$ grows, a sequential rule attains the order in Eq.~\eqref{eq:noise} at every unknown stationary $e\ne2/3$, with unspecified constants. It also reads the full color totals. Their squared difference estimates the surviving amplitude. The mean budget includes both pilots and the decision. At the blind point the pilot may run forever \cite{AreaSup}.
+
+These results require known reference kinetics, independent preparations and stable symmetric reporting. A material test would have to check vacancy motion, marking and renewal of events independently. The comparison concerns placement of the second frame. A full movie can always discard later frames. Elapsed time also depends on the reset cost.
+
+\bibliography{../shared/references}
+\end{document}

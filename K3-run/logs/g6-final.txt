@@ -1,0 +1,36 @@
+{'utc': '2026-12-23T10:55:44+00:00', 'start': 'HS58/dev/003', 'saved': 39500, 'regenerated': 40000, 'position_hash': 'fa04592753591f836527e60d56c421bdba41cb13ecc404c39647e4287db2747c', 'velocity_hash': '3bbb4ced241c3c850f22a9c1074515a168c460a213389e0a1b695235c67388bb', 'both_bitwise_equal': True, 'old_digest': 'efd1b8030db4186ba88128c6962d1127cac350fb0a36df93db8d1a24cff6e958', 'new_digest': '660025ee6053d5407eaa55f6c165e7b31107f55189d10dd14ee70bc327eb5f13', 'same_physical_statistics': True}
+contract-on 800 raw 0 platform-normalized 800
+output 800 raw 0 platform-normalized 0
+G6 04685 8 2.11
+G6 04685 16 4.13
+G6 04685 starts 16 raw/cage/group Xi [('raw', 4.0313), ('cage', 4.1236), ('group', 1.0936), ('private_raw', 0.6291), ('private_cage', 0.7024), ('private_group', 0.5715), ('unpaired_cage', 2.9997), ('paired_raw', 4.2517), ('paired_cage', 4.4348), ('half_raw', 3.9514), ('half_cage', 4.1795)]
+MD/private [('raw', 6.408, 6.21), ('cage', 5.871, 5.679), ('group', 1.914, 1.878)]
+G6 056 8 2.09
+G6 056 16 4.02
+G6 056 starts 16 raw/cage/group Xi [('raw', 1.8476), ('cage', 1.6389), ('group', 0.7681), ('private_raw', 0.6382), ('private_cage', 0.6917), ('private_group', 0.6353), ('unpaired_cage', 1.3364), ('paired_raw', 1.8706), ('paired_cage', 1.5956), ('half_raw', 1.8715), ('half_cage', 1.5962)]
+MD/private [('raw', 2.895, 2.818), ('cage', 2.369, 2.318), ('group', 1.209, 1.187)]
+G6 04685 raw differences 0 0 W,D,Xi pct on 2x8 -8.167 -1.188 -7.064
+G6 04685 cage differences 0 0 W,D,Xi pct on 2x8 -6.507 -0.798 -5.755
+G6 056 raw differences 0 0 W,D,Xi pct on 2x8 0.042 -0.004 0.046
+G6 056 cage differences 0 0 W,D,Xi pct on 2x8 0.031 -0.006 0.038
+G6off 04685 raw differences 1571733 623630 W,D,Xi pct on 2x8 -3.913 -0.323 -3.602
+G6off 04685 cage differences 1571733 623630 W,D,Xi pct on 2x8 -5.054 -1.116 -3.983
+G6off 056 raw differences 0 0 W,D,Xi pct on 2x8 0.042 -0.004 0.046
+G6off 056 cage differences 0 0 W,D,Xi pct on 2x8 0.031 -0.006 0.038
+G6 04685 1
+G6 04685 9
+G6 04685 E arm, view, Xi, power ratio [('E2', 'raw', 0.825, 0.99), ('E2', 'cage', 0.69, 0.99), ('E2', 'group', 0.573, 0.99), ('E4', 'raw', 1.081, 1.01), ('E4', 'cage', 0.672, 1.01), ('E4', 'group', 0.557, 1.01), ('half', 'raw', 6.762, 20.45), ('half', 'cage', 0.622, 20.45), ('half', 'group', 0.498, 20.45)]
+G6 056 1
+G6 056 9
+G6 056 E arm, view, Xi, power ratio [('E2', 'raw', 0.776, 1.0), ('E2', 'cage', 0.678, 1.0), ('E2', 'group', 0.631, 1.0), ('E4', 'raw', 0.983, 0.98), ('E4', 'cage', 0.662, 0.98), ('E4', 'group', 0.623, 0.98), ('half', 'raw', 4.255, 20.08), ('half', 'cage', 0.611, 20.08), ('half', 'group', 0.578, 20.08)]
+G6 04685 1 0.9 spectral error 0.05584538065314925
+G6 04685 9 8.1 spectral error 0.06556709992210487
+G6 04685 [('raw', 0.9284548888635299, 0.062296015389407496), ('cage', 0.7365934157589871, 0.062296015389407496), ('group', 0.5674833865787632, 0.062296015389407496)]
+G6 056 1 0.9 spectral error 0.043007784101726614
+G6 056 9 7.9 spectral error 0.043251188000097376
+G6 056 [('raw', 0.9230433078834139, 0.040126173101820276), ('cage', 0.6654676097130049, 0.040126173101820276), ('group', 0.631561137300464, 0.040126173101820276)]
+2026-12-23T10:57:02+00:00 G6 04685 1
+G6 04685 Xi [('intact', 'raw', 3.19999), ('intact', 'cage', 3.99702), ('intact', 'group', 1.08383), ('shuffled', 'raw', 1.16863), ('shuffled', 'cage', 0.70853), ('shuffled', 'group', 0.57602)] err 1.0924817122486697e-15
+2026-12-23T10:57:09+00:00 G6 056 1
+G6 056 Xi [('intact', 'raw', 1.60914), ('intact', 'cage', 1.58189), ('intact', 'group', 0.76903), ('shuffled', 'raw', 1.03245), ('shuffled', 'cage', 0.67601), ('shuffled', 'group', 0.62466)] err 1.4786577505371414e-15
+Panels 13 separate protocols

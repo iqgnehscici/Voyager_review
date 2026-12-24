@@ -1,0 +1,59 @@
+\section{A minimal menu with no calibration run}\label{sec:minimal}
+The following tests ask what happens when the detector has no pilot and only $\lceil\log_2 N\rceil$ settings. The point of fixing the threshold before simulating paths is to expose finite biases, including ones that make a long movie \emph{less} useful for this rule.
+
+\subsection{Membership tests and collision controls}
+For every $N=3,\ldots,257$ we generated both the equal-size binary and the equal-size interval constructions and checked the distinct rows and column masses. For $3\le N\le7$ we exhausted unordered families of distinct masks of mass $\lfloor N/2\rfloor$ up through each predicted minimum, once unrestricted and once restricted to intervals. These give 8797 enumeration cases, including overlaps between the two lists. In 1426 the address was injective. No shorter family worked. The equivalence of injectivity and the existence of two distinguishing columns for each triple held in every case. The count of successes is a check of the implementation, with no implied prior over mask families.
+
+For a negative control we copied site 0's entire address onto site 1, relaxing the mass constraint in this control. On a complete unit-weight reference, face $012$ at $r=1/16$, enumerate all $N!$ labeled configurations, identifying the two exchanged orderings of the first pair. After multiplying rates by 32, every integer off-diagonal row summed over quotient classes agrees exactly under both generators for both lifts at $3\le N\le7$. All allowed readings agree as well. This verifies an equality of laws, a stronger statement than a poor simulated success rate.
+
+\subsection{Hosts and fixed decision}
+The following host series is distinct from A--C. Occupancies are balanced across colors, assigning extra particles to the first colors. Address integers in site order are listed below. Each bit position specifies one mask. All edge rates not specified are zero.
+\begin{description}[leftmargin=2em]
+ \item[$N=4$.] Addresses $0,3,1,2$. Unit triangle $012$, with all three edges to 3 of weight $.2$. All activity on $012$.
+ \item[$N=5$.] Addresses $0,1,6,2,5$. The cycle $012340$ has successive weights $1.3,.56,.98,.45,.6$ and the chord $02$ has weight $.82$. All activity on $012$.
+ \item[$N=6$.] Addresses $0,7,1,6,2,5$. Unit triangle $012$ and edges $34:.9,35:.65,45:.45$. Each of $0,1,2$ has an edge of weight $.15$ to 3. Activity splits $30:70$ on $012,345$.
+\end{description}
+At each slot draw two distinct settings uniformly in order. Use the two-speed estimate \cref{eq:two-speed} and declare activity above $t_*=e_*r/2$. Calculate $e_*$ from the menu and color totals over \emph{every} triple before using the graph. This lower sensitivity can be quite conservative. The data-generating clock and the active-triangle weights are unavailable to the detector. Four controls are (i) a return delayed eight interrogation steps, (ii) return after a fixed $J_0$ comparisons, (iii) return after just one comparison, and (iv) two slots of the same speed $s$, averaging their normalized scores. The two fixed rules use $Y/(js)$ at fixed bin $j$, without conditioning on intermediate observations, and the same two-speed extrapolation. Only the first-change searches use the harmonic normalization. All decisions use the same threshold.
+
+\subsection{Finite expectations before path sampling}
+For exact population calculations up to floating-point evaluation, let $P=P_s$, $P'=P_{\lambda s}$ be the full color transition matrices, $I$ the words giving a particular inner histogram $g$, and $H=P_{II}$. For $i\in I$, $o$ with inner histogram different from $g$, compute
+\[
+ F^{(a)}_{io}=\sum_{l,t} P_{il} P'_{ot}\,
+ \det\!\left(C_c(t)-C_c(l), C_b(o)-g\right)^{2a},\qquad a=1,2 ,
+\]
+where $C_b$ gives the two counts. Weight these entries by $(H^{j-1}P_{I,:})_{io}$, sum over all $i,o,g$ and divide by the number of color words. Average over the ordered mask choices. The first and second moments of the slot score follow by weighting with $1/(js)$ and $1/(js)^2$ since the bins are disjoint. For a fixed comparison use $(P^j)_{io}$ instead. A literal four-state sum on $N=4$ for $s=1/256,1/32$, $z=0,1/32$, $j=1,2,10$ checks the trigger calculation. An extra eigenvector sum was detected before simulation and removed, as recorded in \ttt{checks/coding_fix.md}. The 12 corrected discrepancies divided by $s$ are below $1.13\times10^{-15}$.
+
+The grid used $r=2^{-k}$, $k=4,5,6,7,8,10,12,16,20$, $s=r/8$ and $J_0=1,4,16,64,\lfloor r^{-1/2}\rfloor$. There are 675 rows across five policies and the three hosts. The threshold was strictly between stationary means for 93 of 135 next-step two-speed designs and for none of 135 single-speed designs. Repeated instances of the short programmed control share its one-bin statistic. For growing $J_0$ at $k=20$, absolute errors of each mean from its leading target divided by $e_*r$ were below $.019,.076,.126$, respectively, meeting the $.15$ check. At fixed $r=1/32$, $J_0=4$ and $s=2^{-16}$ the largest absolute two-speed bias over all hosts and hypotheses was below $7.1\times10^{-8}$, compared with single-speed biases of at least $1.30\times10^{-4}$. Nearby asymptotic means do not imply that a feasible number of windows suffices. At $k=20$ the independent-window planning sizes in the growing series exceed $10^{13}$ pairs in every host.
+
+\begin{table}[htb]\centering\small
+\begin{tabular}{@{}rrrrrr@{}}
+\toprule
+$N$&$e_*r/2$&Pure mean&Active mean&Target $a_*$&Threshold between means\\\midrule
+4&.0078125&.002278&.017828&.015625&yes\\
+5&.0020833&.002578&.010863&.008333&no\\
+6&.0020833&.004308&.012605&.008333&no\\\bottomrule
+\end{tabular}
+\caption{Calculated before simulation at $s=1/256$, $r=1/32$, $J_0=4$, fast return in one active step. A first-change indicator does not exclude several exchanges within a frame.}\label{tab:pred}
+\end{table}
+
+\subsection{Fixed paths and rejection criteria}
+For stationary means on opposite sides of $t_*$ we took the ceiling of
+\[
+ \max\left\{\frac{1.28156^2 V_0}{(t_*-\mu_0)^2},
+ \frac{.84163^2 V_1}{(\mu_1-t_*)^2}\right\}.
+\]
+Here $V_i$ uses the independent-slot approximation $4V_{i,s}+V_{i,2s}$ with $V_{i,s}$ for a single normalized score. The $N=4$ estimate was 836\,815, so we used $2^{20}$ pairs throughout, retaining both failures predicted by \cref{tab:pred}. One pair occupies $104/256$ time units and at most six changes. Each slot lasts $52/256$ including padding. These allow the eight-step delay even at $J_0=16$ and the slower active spacing. All comparisons have identical frame availability. The total duration is $425\,984$, with at most $6\,291\,456$ changes. A policy that never receives a trigger still has to wait out the slot.
+
+Each of 512 independent specimens per class and host was simulated on a single Poisson trajectory. Controls use the same path and mask pairs. The controller observes just the readings it requests. For efficiency a simulator can skip scoring a slot with no rotations and at most one swap, since every score there is zero. This is a path generation shortcut only. A literal scorer checked the optimized implementation. The largest absolute standardized discrepancy of measured from stationary means was $2.65$, below the $4.5$ alarm. For empirical pass criteria we required a false-positive proportion $\le.15$ and power $\ge.70$. These apply to point estimates. We give marginal Wilson intervals and unadjusted paired normal intervals in the tables supplied with the calculation. All interval summaries use independent trajectories as units.
+
+\begin{table}[htb]\centering\small
+\begin{tabular}{@{}lrrrrrrr@{}}\toprule
+$N$&FP&Power&Error (SE)&Late&Fixed 4&Fixed 1&Single\\\midrule
+4&.0703&.9902&.0400 (.0061)&.3965&.1875&.1465&.5000\\
+5&.5605&.9648&.2979 (.0117)&.4756&.4043&.3057&.5000\\
+6&.6641&.9609&.3516 (.0113)&.4961&.4404&.3652&.5000\\\bottomrule
+\end{tabular}
+\caption{Minimal equal-size settings at $J_0=4$. First three performance columns are for the two-speed first-change decision. The remaining numbers are equal-prior errors of specific controls. A single-speed decision called all samples active.}\label{tab:anchors}
+\end{table}
+Only the four-site one-step return passed both criteria. Its paired error reduction against the fixed four-bin comparison was $.14746$ with a 95\% interval $[.12642,.16851]$, above the specified $.04$. The one-bin four-site control had FP $.1484$, on the empirical boundary with its interval spanning $.15$. For the longer $J_0=16$ first-change searches, false positives were $.4316,.9883,1$. All failed. Power alone would make this biased detector appear extremely good.
+\input{10_pace}

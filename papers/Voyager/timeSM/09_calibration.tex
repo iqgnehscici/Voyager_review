@@ -1,0 +1,110 @@
+\section{No calibration of the one-particle operator}\label{sec:nocalib}
+We establish the remaining upper bounds of \cref{thm:matched}. The table permits all single-leg entries for all wedges to be measured simultaneously. The cost here is the number of independent preparations. The fitting problem may be expensive, and the argument does not guarantee accurate reconstruction of $L$.
+
+\subsection{Spectral measures as nuisance parameters}
+For any unit contrasts $x,y$ used in \cref{sec:exchange}, the conditional expectation of $x^\top P y$ at time $t$ is $x^\top e^{-tL}y$. This has the form
+\[
+ F_\mu(t)=\int e^{-\alpha t}\,\dt\mu(\alpha),\qquad
+ A_\mu(u)=\int\frac{u}{u+\alpha}\,\dt\mu(\alpha).
+\]
+The measure $\mu$ on $[0,\infty)$ is signed, with total variation at most one by Cauchy--Schwarz on the orthogonal spectral projectors. The notation $\dt\mu$ denotes integration against the measure. At a fixed age the pure reference for $\E\det V_z$ is the determinant of the matrix of these conditional means: $\exp(-tA_2)=\wedge^2(\exp(-tL))$ on the centered sector. At random age each product in this determinant gives the bilinear form
+\begin{align}
+ B_s(\mu,\nu)&=\iint\frac{s}{s+\alpha+\xi}\,\dt\mu(\alpha)\,\dt\nu(\xi)\nonumber\\
+ &=\int\frac{s}{s+\xi}A_\mu(s+\xi)\,\dt\nu(\xi)
+  =\int_0^\infty s e^{-st}F_\mu(t)F_\nu(t)\,\dt t .
+ \label{eq:bilinear}
+\end{align}
+One can therefore evaluate this reference without estimating a product at a shared unobserved age from two independent experiments at different ages.
+
+On a target octave $[1,2]$, for any two fitted measures with total variation at most one,
+\begin{equation}
+ |B_s(\mu,\nu)-B_s(\hat\mu,\hat\nu)|
+ \le \sum_{\zeta=\mu,\nu}\sup_{u\ge1}
+       \min(1,2/u)|A_\zeta(u)-A_{\hat\zeta}(u)|.
+ \label{eq:weighted}
+\end{equation}
+Split the difference by linearity and apply the first single integral in \cref{eq:bilinear}. A pole at infinity has zero response and is dropped. Fits are made separately by minimizing weighted supremum discrepancies on finitely many prescribed frequencies over signed measures of total variation at most one. This is a finite moment-vector problem. The admissible vectors form the convex hull of the origin and the two signs of a compact continuous curve after adding the point at infinity. A minimizing vector exists, and a finite atomic representative follows by removing one atom at a time from any affinely dependent finite representation. Alternatively use a countable rational approximation, choosing the first fit within a prescribed tolerance of the infimum to make a measurable rule. The true measures are feasible.
+
+\subsection{Preset designs and weighted uniform fitting}\label{sec:uniformfit}
+Work separately on each target octave. Additional higher octaves cover $u\ge1$ in rescaled units. At local octave $j\ge0$ with $u\in[2^j,2^{j+1}]$, the weight in \cref{eq:weighted} is at most $w_j=\min(1,2^{1-j})$. Drop the tail when $2w_j<c\eps$. Use $O(m)$ cosine nodes per included octave, enough for absolute interpolation tolerance $c\eps$ since all fitted functions are analytic with the bounds of \cref{sec:bands}. At measured nodes the weighted fit error is at most twice the maximum weighted observation error plus the fitting tolerance. The grid inequality applied to the difference then gives \cref{eq:weighted} at all frequencies up to constants, without a bound on the microscopic rates. For the raw determinant itself use just the target octave grid.
+
+We detail the budget to control the dimension. Set the basic accuracy on band $j$ to $c\eps w_j^{-1/2}$, and error multiplier $1+u_*$, $u_*\ge0$. For each feature and target octave require a tail at most $C(2\ellb)^{-3}e^{-c' u_*}$ for exceeding this enlarged basic error anywhere on that local octave. A weaker integrable power tail with the same front factor is sufficient. The resulting maximum over target octaves has expected error $O(\eps w_j^{-1/2})$, and summing with weights $w_j$ costs $O(\eps)$. Below we give the allocations for this condition. No simultaneous event over all wedge features is required. Instead, by linearity the expected average of their maximum errors is bounded by the same estimate. Markov's inequality gives arbitrary fixed success probability by reducing the target constant. This step avoids a $\log N$ price.
+
+\begin{itemize}
+\item For blind or one-step samples, on each auxiliary octave apply the corresponding preset node estimates with $\eps^{-2}$ replaced by $w_j\eps^{-2}$, retaining the original grid size. Use $C\log(2m\ellb)$ groups and take pointwise medians. For errors enlarged by $1+u_*$ the per-group Chebyshev failure falls as $c/(1+u_*)^2$. The union over nodes after the median gives the desired integrable tail. The number of trials per octave is bounded by a constant times $w_j$ times the one-octave portion of the preset budget, up to rounding.
+\item For a full log, comparator or equal two-step clock, use \cref{eq:derivative} or the suffix formula in \cref{eq:invert}. Since each group controls a whole octave, $C\log(2\ellb)$ groups suffice. The same integrated tail follows from Markov in each group with the median.
+\item For unequal clocks use $C w_j\eps^{-2}\log(2\ellb)$ base trials for the shared anchor construction. For the per-node fresh terms take $O(1+w_j\eps^{-2}b_*^2)$ trials per median group, with $C\log(2m\ellb)$ groups. Here $b_*=\miss$ for \cref{sec:bounded} or $\miss H_*$ for \cref{sec:rare}. For the matched approximation $\miss<c\eps$, take no fresh terms. Its uniform bias is below the target including at higher frequencies by rescaling. The anchor tail at this allocation follows from the maximal proof in \cref{lem:anchors}, since $w_j\gtrsim\eps$ and $m^{15/8}\sqrt\eps\to0$. Beyond the quadratic range the linear Bernstein exponent is still sufficient for an integrable tail. In \cref{sec:bounded} the rounded increments cost $O(1/\eps)$ per octave.
+\end{itemize}
+Summing costs uses $\sum w_j=O(1)$. Even $O(m^2\log(2m\ellb)+m/\eps)$ additional queries per target for ceilings are absorbed. All settings are chosen before inspecting any responses, including random auxiliary observations in \cref{eq:cascade}: only the geometric design determines their settings. This proves the preset bounds. The unbounded bandwidth version for waiting uses separate repetitions with geometrically decreasing error, as in \cref{sec:bands}.
+
+\subsection{A gain for products of small transform errors}\label{sec:gain}
+An adaptive algorithm cannot generally pay the preset logarithm within one octave. We first obtain rough fits, then correct their first-order errors by querying new rates. The following bound makes the remaining quadratic term small enough even when contrast errors are summed over a logarithmic tree.
+\begin{lemma}[Weighted transfer to a quadratic functional]\label[lemma]{lem:gain}
+Let $\Delta$ be a signed measure of total variation at most two. Suppose
+\[
+ |A_\Delta(u)|\le \gamma\max(1,u^{-1},u^{1/8}),\qquad u>0,\quad
+ 0<\gamma<1/4 .
+\]
+For $s\in[1,2]$,
+\begin{equation}
+ B_s(\Delta,\Delta)\le
+ C\gamma[\log(1/\gamma)]^{-3/4} .
+ \label{eq:gain}
+\end{equation}
+\end{lemma}
+\begin{proof}
+Rescale the measure by $s$ so that the target is one, increasing the hypothesized bound by at most an absolute factor. With Jordan decomposition $\Delta=\Delta_+-\Delta_-$, both $A_\pm(z)=A_{\Delta_\pm}(z)$ have nonnegative imaginary part in the upper half-plane since $\Im[z/(z+x)]=x\Im z/|z+x|^2\ge0$. The function
+\[
+ G(z)=\frac{z}{(z+i)^{9/8}}\,
+ \frac{A_\Delta(z)}{(i+A_+(z))(i+A_-(z))}
+\]
+is analytic and bounded by two there. Indeed the second fraction is a difference of two reciprocals of modulus at most one, and $|z+i|\ge\max(1,|z|)$. The branch is defined by the logarithm in the upper half-plane. On the positive ray $|G|\le C\gamma$. Applying the three-lines bound to $G(e^w)$ on $0<\Im w<\pi$ gives
+$|G(z)|\le C\gamma^{1-\arg(z)/\pi}$.
+One can apply it first with upper boundary at $\pi-\eta$ and let $\eta$ decrease to zero. Thus no assumption of a boundary value at a negative pole is needed.
+
+On $z=1/2+i\omega$, $\omega\ge0$, the two $A_\pm$ have magnitude at most two by $\Re z>0$, and $1-2\arg(z)/\pi\ge c/(1+\omega)$. Thus
+\[
+ |A_\Delta(z)|^2\le C(1+\omega)^{1/4}
+                   \gamma^{1+c/(1+\omega)}.
+\]
+The Fourier transform of $\one_{t\ge0} e^{-t/2}F_\Delta(t)$ is $A_\Delta(z)/z$. Plancherel, conjugation symmetry and the substitution $v=\log(1/\gamma)/(1+\omega)$ give
+\begin{align*}
+ B_1(\Delta,\Delta)&\le
+ C\gamma\int_0^\infty\frac{\exp[-c\log(1/\gamma)/(1+\omega)]}{(1+\omega)^{7/4}}\,\dt\omega\\
+ &\le C'\gamma [\log(1/\gamma)]^{-3/4}.
+\end{align*}
+\end{proof}
+Cross terms obey the geometric mean bound by Cauchy--Schwarz. The same proof with a positive exponent less than $1/2$ in place of $1/8$ gives log power twice that exponent minus one. We use the extra margin below $1/4$ for the one-step test.
+
+\subsection{Adaptive pilot and fresh queries}\label{sec:adaptivecal}
+On one target octave set $\gamma=c\eps\sqrt m$. Fit each feature on local octaves $2^j[1,2]$ with weights $w_j=2^j$ for $j<0$ and $2^{-j/8}$ for $j\ge0$. Include all with $w_j\ge c'\gamma$. Use the weighted fit of \cref{sec:uniformfit} with the stricter requirement of failure at most $O(\eps^2)$ per wedge and absolute tolerance $c''\gamma/w_j$ on the $j$th grid. Use a fixed $O(m)$ nodes per grid and $O(m)$ grids. The proof of \cref{lem:gain} then applies with a constant multiple of $\gamma$ outside the exceptional event.
+
+The fit includes upper octaves as far as order $\gamma^{-8}$ times the target rate and lower octaves down to order $\gamma$ times that rate. In physical units the pilot may therefore access order $b\eps^{-8}$ as a conservative outer bound. This is a permissive design. The theorem imposes no hardware rate ceiling, including for fresh queries. For clarity the cost per auxiliary octave is bounded as follows, with an additive $O(m^8)$ padding allowance for rounding and concentration:
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+\toprule
+Channel& Pilot allocation, up to a constant\\\midrule
+Blind & $w_j^2\eps^{-2}m$\\
+One step & $w_j^2\eps^{-2}(k^2+mv)$\\
+Two steps & $w_j^2\eps^{-2}(1+m\beta^2)$\\
+Full times or comparator & $w_j^2\eps^{-2}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+To see this, repeat each constant-confidence construction at tolerance $c''\gamma/w_j$ for $O(\log(1/\eps))=O(m)$ groups and take medians. This cancels the factor $m$ in $\gamma^2$. The anchors can be learned directly with $C w_j^2/\eps^2$ base samples and the padding. Even at the smallest weights, the anchor tail with $n\ge m^8$ at tolerance $c''\gamma/w_j$ has exponent at least order $m$: for the linear term in the Bernstein bound use $b_*\gtrsim 1/m$ and $\gamma/w_j\gtrsim \sqrt{m/n}$ up to a constant after padding. In the simple bounded-ratio recursion round its $O(1/\miss)$ insertions once per auxiliary octave, with $\miss\gtrsim\eps$ when it is used. For the matched approximation choose $c$ small enough for the deterministic bias. For counts and for waiting the sums of $w_j^2$ and $2^{-j}w_j^2$ are finite. The extra time of padded trials is $O(m^8/\gamma)$ on the low side, and the extra time from the simple recursion is $O(1/(\eps\gamma))$. Both are $O(\eps^{-2})$. Rates used here are within fixed factors of the respective auxiliary octave.
+
+Replace $B_s(\mu,\nu)$ by
+\begin{equation}
+ B_s(\mu,\hat\nu)+B_s(\hat\mu,\nu)-B_s(\hat\mu,\hat\nu).
+ \label{eq:linearize}
+\end{equation}
+The remaining term is exactly $B_s(\mu-\hat\mu,\nu-\hat\nu)$. On a successful feature the uniform bound is $O(\eps m^{-1/4})$, which is $o(\eps/k)$, by \cref{eq:gain}. On a failed one use the deterministic bound four. The expected average of the exceptional contributions is $O(\eps^2)$. Thus with high constant probability the average residual over all wedges is below any specified constant times $\eps/k$ at every point. This permits the following fresh estimates conditional on all pilot values.
+\begin{enumerate}
+\item For blind queries the mixed term in \cref{eq:linearize} can be sampled by drawing $\xi$ from $|\hat\nu|$ normalized to a probability measure, querying $A_\mu(s+\xi)$ and multiplying by its signed mass factor and $s/(s+\xi)$. If the fitted mass is zero the answer is zero. For the other mixed term exchange the two measures. A bounded number of releases therefore estimates the corrected excess with bounded variance. Choose the wedge uniformly or average the raw determinant. Known fitted terms can be summed exactly. Use finite adaptive selection.
+\item For one step, the mixed term divided by $s$ is $\int f_\mu(s+\xi)\,\dt\hat\nu(\xi)$. At a tree edge $s<s'$ sample $\xi$ as above and estimate the difference between $s+\xi$ and $s'+\xi$ using \cref{eq:onestep}. For an impermissibly short interval move both estimates to the common upper point $s'+\xi+2\slo(s'+\xi)$. Because $s+\xi\ge1$ the variance is still at most $C(s'-s+v)$. The same bound holds for the second moment of the random contribution, so sampling the wedge and pole does not introduce a constant variance term. Use the true known offsets deterministically. Under the null, the pilot can leave residual edge means at most twice its uniform error. Set a floor $c_4\eps/k$ on the thresholds of \cref{sec:onestep}, including the fine levels. With $c_4$ sufficiently small, this increases their total by at most $c_0\eps/8$ and only decreases query costs. The coarse grid of thresholds there already has minimum at least a constant times $\eps/k$. Require the pilot error below one sixteenth of the smallest threshold. Test between all means below one quarter of the level threshold in absolute value and the presence of a mean at least the threshold. This follows from the same selection proof with smaller internal tolerance. A true discrepancy survives this perturbation by reducing all target constants at the start. The resulting test keeps the one-step budget without assuming an exactly calibrated zero at every edge.
+\item For the comparator, full age or matched stochastic clock, a constant-confidence preset algorithm on an octave already suffices for adaptive search across octaves. It can use \cref{sec:uniformfit} directly without linearization.
+\item For unequal steps it is essential to randomize only small residuals. Use the stored anchor plus fresh-term representation from \cref{sec:two} for $A_\mu(s+\xi)$ on each higher octave. For $s+\xi>C/\eps$ discard the term, losing at most $2\eps/C$ in the mixed integral. Estimate fresh anchor sets on the retained auxiliary octaves with base size $C' w_j^2/\eps^2$ plus the stated padding (or reuse compatible pilot anchors). Their expected maximal errors per feature are at most $C''\eps/w_j$ with $C''$ arbitrarily small. The expected average over wedges of the sum of these errors times $\min(1,2^{1-j})$ is $O(C''\eps)$, by the summability of $2^{-j}/w_j$. This controls \emph{every} fitted measure simultaneously at a wedge by its variation bound. With high constant probability their total impact is below the required fraction of $\eps$.
+
+For each requested target node integrate the stored part exactly against each fitted finite measure, including the known factor $s/(s+\xi)$ and the local-octave rescaling of $f$. Sum these offsets over the finite wedge basis. Only for the random remainders draw a wedge and a pole. By \cref{eq:cascade} the second moment of each such contribution is at most $C\miss^2 H_*^2$ in the rare design, and $C\miss^2$ in the bounded design. The same operation handles the raw determinant. Thus the conditional residual queries have the required small variance for the inner selection. Randomizing the large offsets as well could invalidate this conclusion. All fresh query rates are bounded below by a constant in local units.
+\end{enumerate}
+The pilot, supplemental anchors and finite search on one target octave have constant success, amplified and composed by \cref{sec:bands}. The upper constructions access only measured tables, their timing tags and independent releases. This completes \cref{thm:matched}. The proof uses arbitrarily fine numerical weights and a preparation cost that does not grow with $N$. An actual experiment must charge separately for calibration, preparation and the number of settings.

@@ -1,0 +1,38 @@
+\section{Spatial merging, two-particle transport and memory}\label{a:merge}
+
+\subsection{Two orders of comparison}
+A nested sequence of partitions gives deterministic color maps, applied also to the starting pattern. Map each partial basis word to the coarser one, leaving wildcards fixed. The map sends $x_q$ to its new value and commutes with each permutation. Thus both $q_f$ and $j_{q,f}$ at a \emph{fixed} $q$ are nondecreasing along any nested sequence. Once $q_f$ changes, comparing $j_{q_f,f}$ before and after that change uses different columns of the array. The two separate monotonicities give no such inequality. Also, a coarse trace need not be determined by a fine trace. Merging requires specific off-diagonal counts. The proof uses the structure of the preparation and dynamics.
+
+A face with three distinct starting labels is called direct. A visible face with repetitions is called indirect. On a direct face $q_f=2$ and $j_{2,f}=0$. Indeed two marked sites break the transposition symmetry, with the last site a wildcard. A single color moment can never distinguish the models. Indirect faces require at least one preparatory exchange. They can appear at order two or above.
+
+\subsection{The part of order two determined by the tracer Laplacian}
+Write $p_U$ for the orthogonal projection onto the space $U$ of centered cell-constant site vectors. Let $\Pi=\wedge^2 p_U$ and work in the exterior square of the centered site space, embedded in $\wedge^2\R^N$ with orthonormal pair coordinates. Set
+\begin{equation}
+ A(u\wedge v)=Lu\wedge v+u\wedge Lv,\qquad
+ a_f=\frac{(e_i-e_j)\wedge(e_j-e_k)}{\sqrt3},\quad f=(i,j,k).
+\end{equation}
+The three nonzero coordinates of $a_f$ give the oriented triangle boundary normalized by $\sqrt3$. The ambient space includes a coordinate for every pair even on sparse hosts.
+
+\begin{proposition}\label{a:exterior}
+One has $j_{2,f}=\min\{j:\Pi A^j a_f\ne0\}$. Order two is visible iff at some time the three projected tracer profiles of $i,j,k$ are not collinear.
+\end{proposition}
+\begin{proof}
+The sector in which two specified symbols agree transforms as unordered pairs. Its local signed sum vanishes. For distinct symbols the coordinates are indexed by ordered pairs of sites. The symmetric part again gives zero. In the antisymmetric part the initial vectors are proportional to wedges of distinct cell indicators. A single site swap has matrix $\Id-b_{ij}b_{ij}^{\mathsf T}$. The term in which both legs of a wedge pick up the rank-one correction is zero. Summing the other changes gives exactly $A$. The sign projection on a triangle is $a_fa_f^{\mathsf T}$ since antisymmetry requires both legs in the two-dimensional centered plane of that face. The sector containing a constant site vector stays orthogonal to this sign subspace under all powers. The remaining initial wedges span $\wedge^2 U$, which proves the criterion by symmetry. Finally $e^{-tA}=\wedge^2(e^{-tL})$. Applying $\Pi$ measures the oriented area of two differences of the three projected profiles. This vanishes identically iff all coefficients of its analytic series vanish.
+\end{proof}
+
+Here is an explicit link to combinatorial Hodge theory~\cite{Jiang}. Assemble the columns $a_f$ in $B$. The correction on the exterior square is $6B\diag(g_f)B^{\mathsf T}$. Every column has zero divergence. The reference operator $A$ is the additive action of a site generator and generally differs from a Hodge Laplacian. No homology change is needed to suppress a response. Sections~\ref{a:ladder} and \ref{a:cat} give networks where even complete order-two information misses the change.
+
+\subsection{Which mixing tests suffice?}
+Suppose rates from any site of a cell to each other cell have the same sum. This is equitability for $L$. Then $U$ reduces $L$, so $\Pi$ reduces $A$. Indirect faces are invisible at order two. On a complete positively weighted graph with all triangles admissible and at least three cells, the converse also holds. If sites $x,y$ of one cell have unequal total rates to a second cell, take $z$ in a third. In $\Pi A[(e_x-e_y)\wedge(e_y-e_z)]$ the second summand vanishes. The first survives because the projected $L(e_x-e_y)$ has a nonzero component on the second cell and $e_y-e_z$ does not.
+
+For the \emph{full} criterion on this class, absence of indirect visibility is equivalent to constancy of each between-cell block of $w$ entry by entry. If $w_{xu}\ne w_{yu}$ with $x,y$ in one cell and $u$ in a second, again take $z$ in a third. In one swap put the initial color of $x,y$ on exterior site $u$ and three distinct colors on $x,y,z$. In the signed projection for that exterior word only $(xu)$ and $(yu)$ contribute, with opposite signs. Thus $j_{N,xyz}=1$. Conversely constant cross rates make the table Markov under swaps. The number of candidate pairs of given colors between two cells is a product of table entries. A triangle with two sites in one cell and the other in another gives exactly the same two table changes by its rotations as by its two cross swaps, in any current coloring. Its same-cell swap leaves the table fixed. A one-cell face has no table effect. Transferring rates on repeated-cell faces therefore preserves even the table movie. These equivalences require the stated support. For missing bonds use the finite tests.
+
+\subsection{What is renormalized}
+At a fixed order let $P$ project orthogonally onto functions of the detector output, using normalized fiber indicators. Write $Q=\Id-P$. For $M=\Aa_q$ or $\Hh_q$, the exact coarse response is
+\begin{equation}\label{a:schur}
+ P(s+M)^{-1}P=
+ \big[sP+PMP-PMQ(sQ+QMQ)^{-1}QMP\big]^{-1}_{P}.
+\end{equation}
+The inner inverse is on the discarded space. Solving the two block rows of the resolvent equation proves the formula. Eliminating nested spaces in stages or at once gives the same response by uniqueness of the solve. The analogous property for graph Laplacians appears in Kron reduction~\cite{Kron}. Dependence on $s$ encodes the retarded term $PMQ e^{-tQMQ} QMP$ in a retained evolution equation, as in projection methods~\cite{Mori}. For an initial vector $x$ with a discarded component the retained source also changes, to $Px-PMQ(sQ+QMQ)^{-1}Qx$.
+
+Identifying \emph{color names} on the word space is equivariant under site permutations, so the associated function subspace actually reduces the generators. For this projection the coupling in \eqref{a:schur} is zero. In contrast, projection onto a count table or onto cell-constant tracer profiles generally does not commute and can require full frequency dependence. The integer hierarchy concerns discarding tests. Memory arises from eliminating dynamical degrees of freedom. Both are finite operations. No spatial dilation, spectral dimension, flow to a fixed point or new universal dynamical exponent is assumed. Spectral renormalization using global diffusion time~\cite{LRG} asks a complementary question.

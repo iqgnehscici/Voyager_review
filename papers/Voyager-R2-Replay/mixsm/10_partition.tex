@@ -1,0 +1,60 @@
+\pstart
+\section{Moving the detector and the first visible particle order}\label{sec:partition}
+An additional stage starts with a uniform shuffle inside each old cell. A new cell $i$ shares $n M_{ij}$ sites with old cell $j$. Thus $M$ is nonnegative and doubly stochastic, with $nM$ integral. We retain only the terminal counts. For identity observations we shuffle once within the final cells as well. This operation defines a new experiment. Rebinning one stored high-resolution image, retaining earlier counts or recording the realized random shuffle would give extra information.
+
+\subsection{Finite kernel and Gaussian transformation}
+Given a row $r=K_{j\cdot}$, the part contributed by cell $j$ to the next table is a random nonnegative integer matrix $B^{(j)}$ with column totals $r$ and row totals $s_i=nM_{ij}$. Its conditional mass is
+\begin{equation}
+ \Prob(B^{(j)}=b\mid K)=
+ \frac{\prod_a r_a!\prod_i s_i!}{n!\prod_{ia}b_{ia}!}.
+ \label{eq:alloc}
+\end{equation}
+The three draws are independent and $K'=\sum_j B^{(j)}$. Hence the exact kernels compose by matrix multiplication on tables. The mean maps compose by multiplication of the $M$ matrices. The latter does not, in general, encode the full finite law.
+
+Set $u_j=He_j$, $m_j=M e_j$, $B=M_c=HMH^\top$, $C_j=H[\diag m_j-m_jm_j^\top]H^\top$ and $x_j=Z^\top u_j$. Give each carrier $l$ of input color $a$ the vector $t_l=\sqrt{3/n}\,u_a$, so the vectors in old cell $j$ sum to $x_j$. In that cell the assigned output vectors $v_l$ are a random ordering of the $u_i$ with proportions $m_j$. Conditional on $K$, the new matrix is $\sum_l v_l t_l^\top$. Its mean is $BZ$. Within a cell distinct $v_l$ have cross covariance $-C_j/(n-1)$, since their sum is fixed. In output-by-input tensor order this gives
+\begin{equation}
+ \Cov(Z'\mid K)=\frac n{n-1}\sum_j C_j\otimes
+ \left(\sum_{l\in j} t_l t_l^\top-\frac{x_j x_j^\top}{n}\right).
+ \label{eq:covM}
+\end{equation}
+Each term factors through a symmetric input tensor and contributes zero to the conditional expected determinant of the centered noise. Consequently
+\begin{equation}
+ \E[d(Z')\mid K]=\det B\,d(Z),\qquad
+ \sum_j C_j=I_2-BB^\top.
+ \label{eq:conditionalarea}
+\end{equation}
+
+For fixed $M$ as $n\to\infty$, a tight $Z$ implies the parentheses in Eq.~\eqref{eq:covM} tend to $I_2$ in probability for every $j$. The random assignment in each old cell obeys the joint central limit estimate in S4 since it is the uniform limit of swap programs. For the conditional fluctuation, center the input contrasts within that cell. They have bounded rescaled coordinates. Projections of the assigned outputs have the same property, even at zero overlap. The error bound in S4 does not depend on the input table. It follows by conditional characteristic functions that the limiting transformation in distribution is
+\begin{equation}
+ Z'=BZ+(I_2-BB^\top)^{1/2}G_0,\qquad G_0\ \text{independent iid standard normal entries}.
+ \label{eq:channel}
+\end{equation}
+At calibration the covariance family $I+\rho\mathcal R$ is preserved with $\rho'=\rho\det B$. Indeed $B\varepsilon B^\top=(\det B)\varepsilon$ for the two-dimensional alternating tensor $\varepsilon$, and $\mathcal R$ is its action on the output and input indices together. The transmission of area in Eq.~\eqref{eq:conditionalarea} is exact at finite $n$. The Gaussian channel is a limit. A nontrivial signal invisible in that limit can remain in higher moments.
+
+\subsection{What is meant by binary invisibility}
+Lift a signed measure $\mu$ on tables to signed uniform mass within each table's class of permutations. We call it invisible to binary observations if for every subset $S$ and target subset $T$ of equal size its signed mass on $\{P S=T\}$ vanishes. For $S=\varnothing$ this implies zero total mass. Transposition interchanges images and preimages. Thus the signed law of any single column and of any single row is zero, by painting an input or an output cell. Invisibility is preserved by composition with independent random permutations on either side. It is preserved also by Eq.~\eqref{eq:alloc} because the additional within-cell shuffles and the change of cells are such operations. The difference between the two pulse laws has this property, even though the input preparation used to observe it is ternary.
+
+Two cancellation facts will be useful. First, if $z_1+z_2+z_3=0$ are centered row vectors, any polynomial of degree at most three symmetric in these rows is a sum of constants and single-row polynomials. For a sum over distinct indices replace each distinctness constraint by one minus equality and expand. Every partition of degree at most three into at least two nonempty factors has a singleton after distributing the coordinate monomials, unless all indices coincide. The sum of a singleton vanishes. This proves the assertion, and it applies to columns as well. Second, signed second moments on a centered $2\times2$ table can differ only along $\mathcal R$. For every vector $b$, the quadratic form $\Delta\E[(u_j^\top Z b)^2]$ vanishes for each $j$ by the row identity. The three matrices $u_j u_j^\top$ span the symmetric $2\times2$ matrices. Polarization therefore kills the symmetric-output, symmetric-input tensor component. A quadratic form invariant under joint index exchange has only the alternating-output, alternating-input component left. That component is one-dimensional and measured by $\Delta\E d(Z)$.
+
+\subsection{Two or four particles}
+\begin{thm}[Exact threshold for one crossing]\label{thm:four}
+Suppose $n\ge3$, $3\mid n$, $0<q<1$ and $0<g\le w$. After one additional crossing with any realizable $M$, the smallest number of uniformly sampled distinct carriers whose paired cell law differs from that under swaps is
+\begin{equation}
+ k_{\rm first}=\begin{cases}
+  2,&\det M_c\ne0,\\
+  4,&\det M_c=0.
+ \end{cases}
+ \label{eq:first}
+\end{equation}
+This states nonidentity of probability laws. It does not specify high power in a single release.
+\end{thm}
+\begin{proof}
+The paired word of $k$ colors and destinations with count array $c$ has conditional probability $\prod_{ai}(K'_{ai})_{c_{ai}}/(N)_k$. These probabilities span all factorial moments through degree $k$ by marginalization, equivalently all polynomials of degree at most $k$. One mark agrees by uniform means. For two marks, Eqs.~\eqref{eq:cov} and \eqref{eq:conditionalarea} give the determinant contrast $2A\rho\det M_c$. If zero, the preceding second-moment argument gives equality of all two-mark observations.
+
+Here the three-mark conclusion requires more than zero second moments. Uniform final shuffles allow us to fix any three distinct output sites. Let $f(a,b,c)$ be the difference in probabilities of their ordered preimage colors. It is invariant under simultaneous cyclic shifts of the colors. Indeed the pulse laws average equal numbers of the three offsets. Right cyclic relabeling permutes the offset types and preserves the reflection probabilities. The crossing acts only on destinations. Pair marginals of $f$ vanish, since within-cell shuffling and fixed margins convert cell factorial moments to the probabilities at any specified sites.
+
+Every unordered composition of three preimage colors has equal probability. Paint any three prescribed \emph{sites} red and sum the disjoint events of their landing in the specified three-site set over all red triples of the chosen composition. The equality follows from binary invisibility. Thus $f(a,a,a)=0$. For a pattern with majority $a$ and singleton $b$, vanishing pair marginals with the two majority slots held fixed and cyclic invariance give values $x_j\epsilon_{ab}$, with $j$ the singleton position and $\epsilon_{a,a+1}=1,\epsilon_{a,a-1}=-1$ cyclically. The composition equality gives $x_1+x_2+x_3=0$. For three distinct colors in cyclic order, evaluating $f$ by each of its three zero pair sums gives $x_1-x_2=x_2-x_3=x_3-x_1$. Hence all $x_j$ vanish and so does $f$. The same conclusion holds for the reversed order. This proof needs the freedom to paint individual sites at the binary comparison stage.
+
+Finally S11 proves $\Delta\E d(Z')^2\ne0$ at every singular realizable $M$. The factorial-moment characterization then gives four-mark visibility. The arguments for one through three marks also apply after any succession of crossings when the mean area contrast has become exactly zero, since cyclic input symmetry and binary invisibility persist. A claim of four-mark visibility for arbitrary products with intervening nonsingular steps would need further analysis.
+\end{proof}
+

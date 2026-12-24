@@ -1,0 +1,15 @@
+HSpub 0 seconds 5.85
+HSpub 4 seconds 25.56
+HSpub 8 seconds 44.96
+HSpub 12 seconds 63.96
+HSpub 16 seconds 82.83
+HSpub 20 seconds 102.07
+HSpub 24 seconds 121.69
+HSpub 28 seconds 140.87
+HSpub 32 seconds 160.04
+HSpub raw new assignments 32 0.02312 0.0 0.08 loss/W 0.00027
+HSpub cage new assignments 32 0.99062 0.94 1.0 loss/W 0.09333
+HSpub copy new assignments 32 0.02375 0.0 0.08 loss/W 0.00019
+G8 raw new assignments 8 0.03208 0.02667 0.0375 loss/W -0.00066
+G8 cage new assignments 8 0.21469 0.20583 0.23333 loss/W 0.09745
+G8 copy new assignments 8 0.03302 0.02833 0.0375 loss/W -0.0

@@ -1,0 +1,12 @@
+{
+ "formal": false,
+ "screen_PSL": false,
+ "screen_waves": false,
+ "raw": true,
+ "group": true,
+ "wave_margin": true,
+ "wave_supported": false,
+ "L_totals": false,
+ "L_transfer": null,
+ "all_scientific_criteria": false
+}

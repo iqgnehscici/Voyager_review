@@ -1,0 +1,67 @@
+\section{What is observed and what is calibrated}\label{a:model}
+
+\subsection{A pair of physically distinct transport mechanisms}
+Fix a connected undirected graph on $V=\{0,\ldots,N-1\}$, $N\ge3$. Each site contains a particle. Exchange rates $w_{ij}=w_{ji}\ge0$ are supplied. A zero rate denotes a missing bond. Each elementary permutation acts on the particles currently present. Independent constant-rate Poisson clocks run throughout one trial. There are no velocities, vacancies, creation events, feedback on the motion, or correlations between clocks.
+
+In the reference, a transposition $(ij)$ has rate $w_{ij}$. Choose any subset $\face$ of triangles supported on positive bonds as possible locations of cyclic exchange. With both orientations distinct, let
+\begin{equation}\label{a:constr}
+ (ijk),(ikj)\ \text{each have rate }g_f,\qquad
+ (ij)\ \text{has rate }w_{ij}-\sum_{f\supset\{i,j\}}g_f,\quad
+ g_f\ge0,\quad\sum_{f\supset\{i,j\}}g_f\le w_{ij}.
+\end{equation}
+The total rate spent on rotations of $f$ is $2g_f$. Every tracer initially at $i$ has rate $w_{ij}$ to $j$ for \emph{every} admissible $\bg$. With $e_i$ the unit site vectors and $b_{ij}=e_i-e_j$ the positive one-particle generator and the propagator are
+\begin{equation}
+ L=\sum_{i<j}w_{ij}b_{ij}b_{ij}^{\mathsf T},\qquad P(t)=\exp(-tL).
+\end{equation}
+Even a complete tracer experiment at every lag cannot choose between these models. The supplied $w$ could in principle be obtained from the derivative of the tracer propagator at zero. We do not account for uncertainty in that derivative.
+
+This is a constrained alternative to random interchange~\cite{Aldous}, in the broader setting of permutation processes~\cite{Kovchegov}. We give the binary reduction explicitly. For a permutation $p$, write $U(p)$ for its orthogonal action on configurations, with the column convention $U(p)e_x=e_{px}$. The operator
+\begin{equation}
+ \Alt_f=\frac16\sum_{p\in S_f}\sgn(p)U(p)
+\end{equation}
+is an orthogonal projection. This follows directly by composing signed permutations and by pairing each with its inverse. The positive generators of the reference and alternative on this space obey
+\begin{equation}\label{a:rank}
+ \Aa=\sum_{i<j} w_{ij}(\Id-U(ij)),\qquad
+ \Hh=\Aa-C,\qquad C=6\sum_{f\in\face}g_f\Alt_f\succeq0.
+\end{equation}
+Both generators are symmetric positive semidefinite since each permutation and its inverse have the same rate. On any coloring with fewer than three distinct symbols on a triangle, one transposition fixes the word, so the signed average annihilates its basis vector. With only two colors, $\Hh=\Aa$ identically for the \emph{entire} spatial movie. A related two-flavor reduction occurs in spin exchange~\cite{Bieri}. This algebra alone gives no quantitative price for a coarse measurement with three or more colors.
+
+\subsection{Measurement, cost and target}
+Partition the sites into cells $\cell=(C_1,\ldots,C_d)$ of positive size. Initially label each particle with its cell. The starting word $z$ lists those labels in site order. The random word $W(t)$ is the list at time $t$, with repeated colors left indistinguishable. Its initial state vector is $e_z$. The clean table and its scalar overlap are
+\begin{equation}
+ D_{ab}(t)=\#\{i\in C_a:W_i(t)=b\},\qquad
+ Z(t)=\tr D(t)=\sum_i\one_{\{W_i(t)=z_i\}} .
+\end{equation}
+Rows are destinations, columns are origins. The table has fixed margins. Return means ending in the starting cell and permits any intervening excursions. It also permits a different particle of the same origin to occupy the starting site.
+
+Choose the end time $T$ of the trial independently of the motion, exponentially distributed with rate $s$. In units set by a calibration clock, the reference band is $1\le s\le2$. A measurement across this band means a choice of one rate per preparation. A cap $2\le\sigma\le\infty$ permits any $0<s\le\sigma$ outside that band as well. The recorded value is
+\begin{equation}\label{a:obs}
+ K=\sum_i I_i,\qquad
+ K\mid Z\ \sim\ \Bin(Z,\alpha)+\Bin(N-Z,b),\quad
+ 0\le b<\alpha\le1,\quad b\le b_{\max}<1 .
+\end{equation}
+The summands are independent given the word. A detected return has probability $\alpha$ on a true return and $b$ on a nonreturn. Both parameters are known. A total provides no readout of which site fired. Some protocols also keep $T$. The trial cost is $T+\tau$ for reset and readout tax $\tau\ge0$, in the same units as $T$. Count and elapsed time are separate resources. Trials are sequential and the new initial state is exactly the original one. Choices of rate may use all completed trials. Outcomes are unavailable during the waiting period.
+
+The clean table is a \emph{target}, even if no experiment records it. Write
+\begin{equation}\label{a:distance}
+ d(\bg)=\max_{1\le s\le2}\TV\bigl(\mathcal L_{\bg,s}(D(T)),\mathcal L_{0,s}(D(T))\bigr).
+\end{equation}
+Here the age is integrated out before computing total variation. We test $d(\bg)=0$ versus $d(\bg)\ge\eps$ with either error at most a fixed $0<\delta_0<1/2$. A mechanism leaving every table unchanged belongs to the null at this resolution. For a fixed face visible both before and after a merge we can instead test $g_f=0$ versus $g_f\ge\eps$ with all other diversions zero. Constants change with the chosen face and resolution. A claim about a single mechanism must specify which target is held fixed.
+
+\begin{table}[ht]
+\centering\small
+\begin{tabularx}{\linewidth}{@{}lX@{}}
+\toprule
+Symbol & Meaning\\\midrule
+$N,d,s,\sigma$ & Number of sites, number of cells, stopping rate, rate cap\\
+$w_{ij},g_f$ & Calibrated tracer rate, transfer per orientation of a triangle\\
+$\Aa_q,\Hh_q$ & Positive generators acting on partially specified words\\
+$J_q$ & Fraction of $q$-subsets back in their original cells\\
+$q_f,j_{q,f}$ & First visible factorial order, first contact depth at a specified order\\
+$q_*$ & Largest finite first visible order of any candidate triangle\\
+$\kdet=(\alpha-b)^2/\alpha$ & Readout factor for one detected unit of moment order\\
+$\eps,\delta_0,\tau$ & Clean separation, target error, cost per preparation excluding waiting\\
+\bottomrule
+\end{tabularx}
+\caption{Calibration and inferential notation. The symbol $d(\bg)$ always denotes a distance and has an argument.}
+\end{table}

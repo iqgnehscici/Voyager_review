@@ -1,0 +1,45 @@
+\section{A background of genuine turns and readout errors}\label{p:floor}
+Return to independent triangles. Under the reference, a fraction $\gamma\in[0,1-c]$ of each unit triangle is already converted from swaps to turns as in \eqref{eq:main}. On each of $k$ affected triangles the fraction becomes $\alpha\in[\gamma+c,1]$ for a fixed $c>0$. After the exposure overwrite the entire net permutation independently on each triangle by a uniform permutation with known probability $\delta\in[0,1/2]$. This is a specific error channel. Misreading individual colors, errors correlated across sites and molecule-specific blinking would require separate calculations. The reference probabilities are supplied. Use one of each color or independent uniform RGB.
+
+\begin{theorem}[Two distinct resource costs]\label{th:floor}
+At $0<x\le1$ write $F_x=x+\gamma+\delta/x$. The count at a single delay has order
+\begin{equation}
+ R(x)\asymp_c \max\left(1,\frac{1}{kx},\frac{M F_x}{k^2 x},
+                                     \frac{M^2 F_x^2}{k^2}\right).
+ \label{eq:Fprice}
+\end{equation}
+With arbitrary adaptive delays the optimal orders of count and total delay, respectively, are
+\begin{align}
+ R_0&=1+M(1+M K^2)/k^2,\qquad K=\gamma+\sqrt\delta, \nonumber\\
+ T_0&=1/k+M K(1+M\delta)/k^2+M\delta/k .
+ \label{eq:both}
+\end{align}
+Both orders are attained by the same fixed delay. Comparability constants can depend on $c$ and the painting convention.
+\end{theorem}
+\begin{proof}
+The tracer contrast eigenvalue after the exposure is $e^{-3x}$ before overwrite. Expected parity is $e^{-6x(1-\gamma)}$ under the reference. The net rotation probability after overwrite is
+\[
+ p=\frac{\delta}{3}+\frac{1-\delta}{3}
+       (1-2e^{-3x}+e^{-6x(1-\gamma)})\asymp r=x^2+\gamma x+\delta .
+\]
+Indeed separate the square $(1-e^{-3x})^2$ and the increment $e^{-6x}(e^{6\gamma x}-1)$. Changing the fraction increases this probability by order $x$ by the mean value theorem. Each swap has probability of order $\delta+x$ by $1-\gamma\ge c$. The identity has a fixed positive lower bound. The full table difference is the alternating sum in \eqref{eq:laws} with a coefficient of order $x$ for either painting convention. The pooled skew's second moment increases by order $kx$, with fourth moment $O(q+q^2)$, $q=Mr+kx$. Its sample second moment gives \eqref{eq:Fprice} as an upper order.
+
+To bound one replacement among $m$ reference groups, the histogram argument gives $\chi^2\le C x^2/(mr)$. If $mr\ge1$, each centered permutation atom has second moment $O(1/r)$. The argument of \eqref{eq:center} gives the sharper bound $C x^2[(mr)^{-2}+(mr)^{-3}]$ for $m\ge3$. For $m=1,2$ with $mr\ge1$ the histogram bound already suffices up to constants. Changing clocks only on affected groups gives $\TV\le Ckx$. For $k\le M/2$ chaining these estimates proves the lower bound. For more changes and $\delta\ge x$ both laws put mass at least a constant times $r$ on each rainbow atom. Chain in reverse from the alternative in the latter half, as in Theorem~\ref{th:sum}. If $\delta<x$ then $r=O(x)$, so for $k>M/2$ the last two terms in \eqref{eq:Fprice} are controlled by the first two. This avoids imposing positivity of every changed outcome when $\alpha=1$.
+
+For optimization, $F_x\ge x$, $F_x\ge K$ and $xF_x\ge\delta$. The right side of \eqref{eq:Fprice} dominates $R_0$ up to constants. After multiplication by $x$ it dominates $1/k$, $MK/k^2$ and $M^2\delta K/k^2$. It also dominates $M\delta/k$, by taking the geometric mean of $x$ and $M^2\delta^2/(k^2x)$. In particular the last quadratic contribution to waiting uses
+\[
+ xF_x^2\ge\delta K.
+\]
+Replacing $\delta K$ by $\sqrt\delta K^2$ would be false. At $x=\delta/\gamma$ with $\gamma\gg\sqrt\delta>0$, $x F_x^2$ is only of order $\delta\gamma$. This counterexample corrects the initial exploratory waiting-time estimate.
+
+Each count lower bound just proved came from an upper bound on the conditional squared Hellinger distance. Thus it is at most a constant times both $1/R_0$ and $x/T_0$. For $x\ge1$ the reference has uniformly positive masses on the six rainbow atoms by $1-\gamma\ge c$. The same cubic argument for $k\le M/2$ gives squared distance $O(k^2/M^2)$, enough for both bounds. For larger $k$ both costs in \eqref{eq:both} are bounded. The stopping argument in Sec.~\ref{p:contract} applies.
+
+Conversely $T_0\lesssim R_0$. Termwise comparison gives
+\[
+ T_0/R_0\lesssim k/M+K,\qquad
+ \delta R_0/T_0\lesssim k/M+K.
+\]
+For the first inequality bound $1/k$ using $M/k^2$, the middle term using $M(1+MK^2)/k^2$, and the last term using $M^2K^2/k^2$ if $K>0$. For the second compare $\delta$ with $M\delta/k$, $M\delta/k^2$ with $MK/k^2$, and $M^2\delta K^2/k^2$ with $M^2\delta K/k^2$. Drop zero numerators. At $x=\min(1,T_0/R_0)$ this gives $F_x\lesssim k/M+K$. Hence $MF_x/k^2\lesssim T_0$, $M^2 F_x^2/k^2\lesssim R_0$ and $1/(kx)\lesssim R_0$. Substitution proves the joint upper orders.
+\end{proof}
+
+With a single substitution, a linear count survives if $\gamma=O(M^{-1/2})$ and $\delta=O(M^{-1})$. Bounded total delay requires the stronger $\gamma=O(M^{-1})$ and $\delta=O(M^{-2})$. A fixed positive level of either interference can restore a quadratic count despite free choice of delay. This is one reason for keeping the ideal and error-prone instruments separate.

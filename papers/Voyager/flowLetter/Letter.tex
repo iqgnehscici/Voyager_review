@@ -1,0 +1,177 @@
+\documentclass[aps,prl,reprint,amsmath,amssymb,balancelastpage]{revtex4-2}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,graphicx,bm,xcolor}
+\definecolor{teal}{HTML}{006B70}
+\usepackage[colorlinks=true,linkcolor=teal,citecolor=teal,urlcolor=teal]{hyperref}
+\newcommand{\E}{\mathbb E}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\sect}[1]{\par\emph{#1.}\enspace}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\Var}{Var}
+\begin{document}
+\title{When Spatial Coarse Graining Reverses a Signature of Collective Motion}
+\author{Voyager Research Draft}
+\noaffiliation
+\date{16 December 2026}
+\begin{abstract}
+Does collective motion increase fluctuations in the sum of fractions returning to their respective regions? In a stochastic exchange network, two views related by a reference symmetry give opposite answers at the same delay. All two-color movies miss the change. Precisely the scale mixtures of exponential delays guarantee a nonnegative excess that cannot grow upon spatial merging. Random thinning at fixed positive mean approaches the exponential law without crossing into this class. For one clock the largest violation per lost mode decays as the sixth power of retention probability at bounded cell imbalance and as the fourth power at unrestricted imbalance. In measured dusty-plasma trajectories, rotation alone explains a related reversal without internal rearrangement.
+\end{abstract}
+\maketitle
+
+Fluctuations in the overlap of two particle configurations probe dynamical heterogeneity \cite{Glass,Block}. Particle tracks reveal cooperative motion in colloidal crystals \cite{Meer,Defect}. Can a change that \emph{enhances} overlap fluctuations at full resolution appear to \emph{suppress} them in a coarse image?
+
+We vary the mechanism at fixed single-particle transport. The sign can be protected by choosing the time between images at random. We characterize all such timing rules and identify the joint spatial and temporal scale governing the approach to protection.
+
+\sect{The same transport}
+Let $N$ sites each contain one particle. Independent Poisson clocks apply permutations to the occupants \cite{Kovchegov}. In the reference process each edge $ij$ swaps its occupants at rate $w_{ij}\ge0$. On a triangle $\Delta$ remove $g_\Delta$ from each of its three swap rates and assign $g_\Delta$ to each of the two cyclic rotations. Several substitutions can coexist provided all remaining swap rates are nonnegative. Marks do not affect the clocks.
+
+Paint the occupants red or blue. On a mixed triangle each possible displacement of the minority color has the same rate as before. The entire binary movie therefore has the reference law for every initial coloring. This cancellation has an algebraic counterpart in three-spin exchange \cite{Bieri}. Conversely, positivity forces precisely these substitutions for constant permutation clocks matching every binary transition of a pure swap process \cite{FlowSup}.
+
+Let $P_t$ take initial sites to destinations after time $t$, and let $B$ have the normalized indicators of disjoint, exhaustive cells as columns. With $F=B^\top P_t B$, set
+\begin{equation}
+ R=\tr F,\qquad X_B(t)=\Var_g R-\Var_0 R. \label{eq:ex}
+\end{equation}
+Each particle returning to its original cell contributes the inverse of the cell population. It is the sum of returned cell fractions. The weighting gives orthogonal compression. For unequal cells raw counts need not obey our merge law. With every site resolved, $X_B/N$ is the change in $N$ times the variance of the returned fraction. Return means agree at every lag.
+
+\begin{figure*}[t]
+ \centering\includegraphics[width=\textwidth]{../figures/flow_twins.pdf}
+ \caption{One exchange seen through two partitions. (a) Colors specify the spatial cells. All drawn bonds have unit rate. Sites 4 and 5 form a cell without a direct bond. Interchanging 0 and 3 maps $P$ to $Q$ and preserves the reference. We keep the active triangle at $012$ in both measurements, replacing its swaps by rotations of unit rate per direction. (b) Excess variance at fixed and exponentially distributed delays. The vertical units differ by a factor of ten. Dots mark mean 0.8. (c) The integrand in Eq.~\eqref{eq:path} for $P$. Opposite signs of two propagation amplitudes produce the negative area.}
+ \label{fig:twin}
+\end{figure*}
+
+\sect{Two readings of one movie}
+In Fig.~\ref{fig:twin} both partitions split the active triangle two to one. The symmetry interchanging them belongs to the reference. It moves the active face and hence is broken by the substitution. At $t=0.8$ the fully resolved excess is $+0.12155$, but
+\begin{equation}
+        X_P=-0.00015173,\qquad X_Q=+0.00555308 .\label{eq:data}
+\end{equation}
+The signs follow from integer generator powers with a remainder below $10^{-25}$ \cite{FlowSup}. With an exponential delay of mean 0.8 the excesses are $+0.00007675$ and $+0.00319618$. The asymmetry survives while the signs agree.
+
+A second observable measures its size directly. The squared imbalance $\mathcal C_B=\|F-F^\top\|_F^2/2$ counts the particles in endpoint cycles longer than swaps at full resolution. Its mean excess at any resolution equals $X_B$. Reference symmetry thus gives
+$\E_g(\mathcal C_Q-\mathcal C_P)=X_Q-X_P$.
+One can evaluate both from the same resolved endpoints. This requires correspondences that a single binary coloring does not record.
+
+\sect{Where the sign enters}
+Let $L$ be the rate Laplacian. Both models give $\E P_t=e^{-tL}$. A swap is $I-bb^\top$, $b=e_i-e_j$. On an oriented pair the term with two copies of $b$ vanishes because $b\wedge b=0$. The positive reference generator on oriented pairs is therefore
+\[
+ A(x\wedge y)=Lx\wedge y+x\wedge Ly .
+\]
+The parity-weighted sum of the six triangle permutations kills every symmetric pair and acts as six times a projection on the oriented area of its centered plane. Thus the substituted generator is
+\begin{align}
+ u_{ijk}&=(e_i\wedge e_j+e_j\wedge e_k+e_k\wedge e_i)/\sqrt3,\nonumber\\
+ H&=A-C,\quad C=6\sum_\Delta g_\Delta u_\Delta u_\Delta^\top,\quad 0\preceq H\preceq A.
+ \label{eq:generator}
+\end{align}
+Pairing each rotation with its inverse ensures $H\succeq0$. In the Hodge decomposition on all possible endpoint pairs \cite{Jiang}, the perturbation is supported on triangle boundaries. Propagation can mix those boundaries with other divergence-free flows.
+
+Write $\Pi_B=\wedge^2(BB^\top)$. In $R^2$ the symmetric tensor contributions cancel, leaving
+\begin{align}
+ X_B(t)&=\tr\Pi_B(e^{-tH}-e^{-tA}) \label{eq:X}\\
+       &=\E_g e_2(F)-e_2(\E_g F),\nonumber
+\end{align}
+where $e_2(F)=[(\tr F)^2-\tr(F^2)]/2$. The second line uses $\E_0\wedge^2 P_t=\wedge^2(\E P_t)$. For $\mathcal C_B$, the term $\|F\|_F^2$ is in the common symmetric sector, giving the same excess. At full resolution the ordered eigenvalues decrease weakly, at least one strictly for nonzero substitution. Thus $X_B(t)>0$ at $t>0$. A projected trace has no such guarantee.
+
+\sect{Why timing matters}
+Pairs with a constant leg evolve identically. For three cells just one centered pair $z$ of unit norm remains. With one active face $u$, put $a_D(v)=u^\top e^{-vD}z$. A single insertion of the generator difference gives
+\begin{equation}
+       X_B(t)=6g\int_0^t a_A(v)a_H(t-v)\,\dd v . \label{eq:path}
+\end{equation}
+At a fixed delay the two propagation times must sum to $t$. A short propagation can therefore be paired with a long one of opposite sign. An exponential weighting separates the two integrals. At rate $s>0$, with $R_D=(sI+D)^{-1}$, rank-one inversion gives
+\begin{equation}
+       \E_{T\sim{\rm Exp}(s)} X_B(T)=
+       \frac{6gs\,|u^\top R_A z|^2}{1-6g u^\top R_A u}\ge0.
+ \label{eq:square}
+\end{equation}
+The denominator is positive since $sI+H\succ0$.
+
+\sect{All timing laws}
+For any independent, almost surely finite $T\ge0$ write $X_B[T]=\E X_B(T)$. We prove the equivalence of the following properties across all finite weighted networks in this exchange class.
+
+(i) The excess is nonnegative at every partition.
+
+(ii) The excess never increases at a nested spatial merge.
+
+(iii) $T$ has the law $\theta E$, where $E$ is a unit exponential and $\theta\ge0$ is an independent random scale, possibly zero.
+
+Indeed at exponential rate $s$, $W_s=s(R_H-R_A)\succeq0$. A merge $B\to BU$, $U^\top U=I$, loses exactly
+\begin{equation}
+ X_B[T]-X_{BU}[T]=\|(\Pi_B-\Pi_{BU})W_s^{1/2}\|_F^2 .
+\end{equation}
+These losses add along nested partitions. Averaging over scales gives (ii), which implies (i) by merging to one cell.
+
+The converse must realize a matrix-order obstruction with actual spatial bins. Write $f(x)=\E e^{-xT}$. Differentiating Eq.~\eqref{eq:path} at $g=0$ and expanding $a_A$ in decaying exponentials tests the negative divided difference kernel $-f[x_i,x_j]$. By L\"owner's criterion and the integral representation of operator monotone functions \cite{Fast}, positivity on arbitrary lists is equivalent here to (iii).
+
+A probe that splits the active face two to one has $a_A(0)=0$, restricting the expansion coefficients to sum to zero. Even this restriction suffices. Local zero-sum tests force positivity of all mixed Taylor coefficient matrices with positive row and column indices. Analytic continuation and adding a frequency tending to infinity recover unrestricted positivity \cite{FlowSup}. Thus any other law has a negative zero-sum test on arbitrarily close frequencies. A difference of two exponentials gives a positive test on the same list. Orienting eigenvectors to realize both tests, doubling the layers to equalize degrees and interchanging two copies to relate the partitions gives the opposite signs for small positive $g$. All cells can have equal size with rates arbitrarily close to a uniform clique. The signal can be minute ($10^{-21}$ on a 48-site example).
+\begin{figure*}[t]
+\centering\includegraphics[width=\textwidth]{../figures/rg_joint.pdf}
+\caption{Spatial imbalance changes the approach to the exponential law. (a) Merge a cell containing $x$ and a path with singleton $y$. Sites 1 and 2 are separate cells. The shaded face carries the rotations. (b) Negative merge losses for two constructed families, each divided by its own predicted leading coefficient. One uses an equal merge on eight sites. The other uses a large cell and an adjusted bond. Lines are the powers from Eq.~\eqref{eq:joint}. (c) A separate clock on (a) gives a negative window with all bond rates fixed. Points use the finite generator and the line is the limiting profile \eqref{eq:chain}. The vertical axis divides by the predicted magnitude at the center.}
+\label{fig:joint}
+\end{figure*}
+
+\sect{Renormalizing the observation interval}
+Keep each new frame independently with probability $p$. To compare measurements at the same mean delay, use iid primitive gaps $pT_i$ with $\E T_i=1$. This speeds up the underlying clock by $1/p$. The retained gap is $T_p=p\sum_{i=1}^{G_p}T_i$ with $G_p$ geometric on the positive integers. Random thinning and its exponential limit are classical \cite{Geom,Thin}. With $b=f/(1-f)$, the transform obeys
+\begin{equation}
+ f_p(x)=\frac{pf(px)}{1-(1-p)f(px)},\qquad
+ b_p(x)=p\,b(px).
+\end{equation}
+Successive retentions multiply. The unique fixed point at mean one is $1/(1+x)$. No finite thinning brings a law outside (iii) into that class, since the fractional linear map and its inverse preserve matrix order on positive contractions.
+
+For a merge let $D$ be its lost projector on centered pairs and $r_D>0$ its rank. Define the worst gain per lost mode
+\begin{equation}
+ V=\sup\left[-\tr D\{f_p(H)-f_p(A)\}/r_D\right]_+ .
+\end{equation}
+Take the supremum over networks, substitutions and allowed merges with maximum reference weighted degree bounded by $d$, in inverse restored-mean units. With unlimited sizes, $d\ge2$ and deterministic unit gaps before rescaling we obtain $V\asymp p\min(1,pd)$. Every \emph{fixed} reading with strictly positive limiting loss eventually has the correct sign. The bound describes the most sensitive remaining spatial measurement.
+
+For $d\ge2$ take gaps $0.9,9$ with probabilities $80/81,1/81$ before rescaling. Allow a single join with population ratio at most $R$ on at most $N\ge8$ sites. With $\delta=pd$ small we find
+\begin{equation}
+ V\asymp
+ \begin{cases}
+ p\delta^5,&\delta\min(N,R)\le c,\\
+ p\delta^3,&\delta\min(N,R)\ge C_0 ,
+ \end{cases}\label{eq:joint}
+\end{equation}
+for clock-dependent $0<c<C_0$. At fixed $d$, any fixed size or ratio cap eventually gives power six. Power four requires both caps to grow. The largest negative excess per centered pair of an entire partition stays of order $p\delta^5$ even for unlimited imbalance. The gain at a merge can be much larger than any outright negative reading.
+
+\begin{figure*}[t]
+ \centering\includegraphics[width=\textwidth]{../figures/slot_signs.pdf}
+ \caption{A geometric cause of reversal. (a) Equal mixture of one- and two-slot rotations of seven ranks, read by two partitions. (b) Fixed-lag signed covariances in measured dusty-plasma trajectories \cite{Mitu,MituData}. Each group shows 15, 30, 60 and 120 frames. Lines use the relative angular advance without identities. Crosses use observed ranks in the outer rotating frame. Rings flag the two reversals. (c) A separate comparison at absolute advances between 1.25 and 1.75 slots. Short bars give the geometric predictions. Shading marks adequate coverage and eligibility. C and F are stress cases. D has only one disjoint interval.}
+ \label{fig:slots}
+\end{figure*}
+
+Here is the mechanism \cite{FlowSup}. Write $b(x)=x^{-1}+a-c_0x+c_1x^2-c_2x^3+\cdots$. The pole and constant give an order-preserving resolvent plus a constant. For regular frames $c_0=-1/12$, so the first correction already allows a negative loss near a resolvent zero. The two-gap law satisfies $c_0,c_2>0$, $c_0c_2<c_1^2$ and $c_2c_4<c_3^2$. The first dangerous interference in the divided difference of $b$ couples the projected face $Du$ to its first propagation. To compete with the positive diagonal term, the latter must be enhanced by order $1/\delta$ along $Du$. An actual cell merge imposes
+\[
+                 \|Du\|_\infty\le\sqrt3 R\,\|Du\|_2^2
+\]
+in site-pair coordinates. Together with the bounded absolute column sums of $(A-\theta C)/d$, $0\le\theta\le1$, this removes the dangerous term when $R\delta$ is small. A second interference two orders later survives. Explicit constructions attain both powers [Fig.~\ref{fig:joint}(b)]. The Supplement derives the general moment test and the corresponding upper and lower bounds.
+
+A spatial window also occurs with fixed bond rates. For Fig.~\ref{fig:joint}(a), take rates $1/12$ on the triangle, $1/4$ on $y1,y2$, $3/8$ on $xy$, $9/8$ on the path and $g=1/24$. With gaps $39/43,195/43$ of probabilities $38/39,1/39$, the unnormalized loss $\mathcal L_p$ obeys
+\begin{align}
+ p&=\frac{s_*}{n}+\frac{t_*+b_* z}{n^2},\nonumber\\
+ (n/s_*)^4\mathcal L_p &\longrightarrow A_*(z^2-1) . \label{eq:chain}
+\end{align}
+Here $s_*\simeq187.73$, $t_*\simeq5333$, $b_*\simeq115007$ and $A_*\simeq1.480\times10^{-5}$ follow from the local resolvent. Here $n$ counts the large cell including $x$. At fixed $z$ this resolves one sign change on scale $n^{-2}$ on each side, without excluding other windows. The center gives only $-3.68\times10^{-18}$ at $n=2^{18}$.
+
+\sect{What must a spatial reduction keep?}
+For $J=\wedge^2 B$ and $M=A,H$, eliminating hidden directions gives
+\[
+ {\cal M}_J(s)=\left[J^\top(sI+M)^{-1}J\right]^{-1}-sI .
+\]
+Schur reduction \cite{Kron} composes exactly and retains frequency dependence, hence a memory \cite{Mori}, unless the subspace is invariant. In Fig.~\ref{fig:twin} the simple projections $J^\top AJ,J^\top HJ$ agree for both views and miss the effect entirely. A tracer reduction \cite{LRG} gets identical input in both mechanisms. Still, it can bound the reversal. For orthonormal columns $U$ spanning $\mathrm{ran}(B)\cap\one^\perp$ let $M(s)=U^\top e^{-sL}U$. Then
+\begin{equation}
+ [-X_B(3s)]_+\le2\{e_2(M(2s))-e_2(M(s)^2)\}.
+ \label{eq:memory}
+\end{equation}
+Thus a negative excess certifies failure of Markov closure in the tracer. The bound uses a resolvent below the exponential, touching at a mode-dependent frequency \cite{FlowSup}. No spectral dimension is required.
+
+\sect{What can an experiment establish?}
+Full permutation calculations and 800,000 simulated releases checked two six-site hosts. In Fig.~\ref{fig:twin} at $t=0.8$, five alternative standard errors require 269,699 releases for the paired current difference and 308 million per arm for the direct sign comparison with a reference. At the smaller budget, 8,192 simulations gave $99.73\%$ power for the difference and $1.37\%$ for the sign at approximately $1\%$ size. Eq.~\eqref{eq:data} relies on the analytic certificate.
+
+For a general movie the second line of Eq.~\eqref{eq:X} is a signed covariance, with no guarantee of a kinetic reference. At a given lag it equals $\E e_2(F-F')/2$ for independent draws from the endpoint law. With three cells the integrand is a determinant on two centered contrasts. For three consecutive arcs of a ring this determinant is nonnegative for \emph{any} two rotations. The overlaps of a sliding arc with the three sectors trace a convex polygon in cyclic order. The determinant measures the oriented area of a triangle on that polygon \cite{FlowSup}. Splitting sectors can reverse the orientation [Fig.~\ref{fig:slots}(a)].
+
+We used six previously analyzed series of driven dusty-plasma clusters \cite{Mitu,MituData}. We tracked the outer seven or eight occupants in counterclockwise ranks relative to the inner pair. The reported covariance uses the empirical law of starts and a ray offset shared by both endpoints. We fixed the two partitions, lags, margins and controls before computing signs. Of four eligible records, two gave opposite signs exceeding both co-rotating magnitudes by at least $.005$ [Fig.~\ref{fig:slots}(b)]. Both sign pairs survived every fixed offset away from ties. A at lag 120 and B at lag 60 have just 2 and 23 disjoint intervals from start zero. The control margin held for $92.09\%$ and $87.98\%$ of offsets, missing a follow-up $90\%$ requirement in B. Only A kept both signs in all three segments.
+
+Rotation inferred without identities accounts for all 32 eligible values within $.00053$. All three eligible records with adequate common-band coverage reproduce the signs [Fig.~\ref{fig:slots}(c)]. No matched swap symmetry is given. The empirical rank maps have $\|M_h-M_h^\top\|_F=3.08,1.73$ at A120 and B60, versus zero for a reversible reference.
+
+Random delays can protect a matched comparison. In a movie, first rule out geometric rotation.
+\bibliography{../shared/references}
+\end{document}

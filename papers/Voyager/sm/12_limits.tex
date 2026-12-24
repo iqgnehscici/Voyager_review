@@ -1,0 +1,41 @@
+\section{False positives, reproducibility and scope}\label{sec:limits}
+\subsection{Can an exact signature be fooled?}
+
+\block{A singular volume need not imply a blind measurement}
+On four sites take weights $(1,1,4,2,1,4)$ in the order $01,02,03,12,13,23$. Film site 0 at $h=1/4$ with the substitution on 013 at rate $g$ per direction. The rank of $[b,Lb,L^2 b]$ for the centered port is three. With $T_0=M(h)$ and $U=e^{-hH}$, take coordinates $01,02,12$ of
+\[
+    [b\wedge T_0b,\ b\wedge T_0^2b,\ U(b\wedge T_0b)] .
+\]
+These coordinates determine a divergence-free array on four vertices. At $g=0,1$ the two signed determinants are respectively $4.2623\,10^{-8}$ and $-5.9830\,10^{-9}$. The rational check in \ttt{exception.py} uses order 76 at both endpoints. The spectral norm error of each exponential is at most $E=6^{77}/77!$, by the Taylor remainder on nonnegative eigenvalues and an absolute row-sum bound 24 on both generators. The three column errors are at most $E,3E,3E$ and the exact column norms at most 1, so multilinearity bounds determinant error by $12E<6.9\,10^{-53}$. The root lies in $(0,1)$, numerically near $.94341$. Its existence follows from continuity, not from finding a very small singular value. A population rank change itself excludes the null. It does not give a stable estimate of $r$.
+
+\block{Independent readout errors}
+On the trimer take an independent erasure of probability $f_0$ and otherwise reset the reported color to a uniform random color with probability $p_0'$. Give an erasure the zero centered contrast. The conditional mean of a centered reading is multiplied by $\nu=(1-f_0)(1-p_0')$. For distinct times each return is multiplied by $\nu^2$, each four-time correlator by $\nu^4$ and its determinant prediction by $\nu^4$. Thus the ratio survives at nonzero $\nu$ and nonzero denominator. Power generally declines, and the filter recursion would need the observation channel. We checked all combinations of $f_0=0,.05,.25$ and $p_0'=0,.1,.4$ on three rate choices, two activities and two gap pairs by summing the full joint word distribution. This cancellation does not cover four factors involving a shared corrupted observation, temporal persistence of an error, or selective loss of a moving particle.
+
+\block{Specimen mixing}
+An equally weighted population of two pure-pair specimens with edge triples $(1.7,.3,.5)$ and $(17,3,5)$ has pooled $9C=.004623$ and pooled determinant prediction $.002651$ in the same units at all three gaps $.3$. Inserting this into the trimer ratio would give $r=.61785$, although $r=0$ in each specimen. The value even violates the simple positivity ceiling for the first triple. At gap $.1$ the excess changes sign. The mechanism is the quadratic dependence of the predicted determinant on the pooled returns. A correct within-specimen null test and an across-specimen pooled null test are different. The full set of 36 combinations is retained. Test several lags, stratify records before estimating products, and verify that the same weight process is plausible for each. These checks can reject the model and cannot by themselves certify it.
+
+\block{Identical endpoints}
+Two time-ordered allowed transpositions, for instance $(01)$ followed by $(12)$, yield a three-cycle. A nonzero endpoint circulation in a trajectory therefore does not establish that a direct rotation took place. The laws derived here rely on independent clocks with constant rates, resolution and mark persistence. Histories with rate modulation, coordinated double swaps, holes, flow, label-dependent forces, or exchange trajectories resolved inside an event are outside that class. The single-site result also presumes a stationary permutation sector. The real tracked records in the companion have neither preparation nor an independently labeled list of microscopic events satisfying these assumptions.
+
+\subsection{Locating a calculation}
+\begin{center}\small
+\begin{tabularx}{\linewidth}{@{}p{.28\linewidth}p{.16\linewidth}X@{}}\toprule
+Statement & Derivation & Checks in \ttt{code/}, with tables in \ttt{results/}\\\midrule
+Binary ambiguity, third color & S1 & \ttt{small.py}, \ttt{independent.py}, \ttt{core.py}\\
+First order and recording duration & S2--S3 & \ttt{depth.py}, \ttt{cert.py}, \ttt{stairs.py}. Time bounds are analytic.\\
+One-site closure, rate, singularities & S4--S5 & \ttt{port.py}, \ttt{volume.py}, \ttt{volume_sensitivity.py}, \ttt{exception.py}, \ttt{interval.py}, \ttt{controls.py}\\
+Parity recursion and calibration & S5--S6 & \ttt{frame.py}, \ttt{frame_scores.py}, \ttt{frame_trials.py}, \ttt{stride.py}, \ttt{long_frames.py}\\
+Order law and two limiting curves & S7--S8 & \ttt{order.py}, \ttt{order_projection.py}, \ttt{order_limit.py}, \ttt{prefix.py}. Simulations alone do not establish the curves.\\
+Sharper inequalities, stored tables & S8, S11 & \ttt{sharper.py}, \ttt{interval_prices.py}, \ttt{word_prices.py}, \ttt{tables.py}\\
+Span and two calibration grids & S8, S11 & \ttt{span.py}, \ttt{lag_cov.py}, \ttt{tune.py}, \ttt{tuning_summary.py}, \ttt{revisit.py}\\
+Finite imbalance in full movie & S9 & \ttt{skip.py}, \ttt{osc.py}. Includes finite-step misses.\\
+Continuous events & S10 & \ttt{weak.py}, \ttt{jump_trials.py}\\
+Direct time-scale estimate & S13 & \ttt{small_clock.py}\\
+Escape and entrance selection & S14--S15 & \ttt{visits.py}, \ttt{visit_movie.py}, \ttt{dwell.py}\\
+Local readouts without a topology fit & S16 & \ttt{flash.py}, \ttt{gridsign.py}, \ttt{sign_precision.py}, \ttt{graph_trials.py}, \ttt{graph_analysis.py}\\
+Scope and numerical errors & S11--S12 & \ttt{protocol/} and \ttt{results/}. Raw measured tracks are not required.\\\bottomrule
+\end{tabularx}
+\end{center}
+
+\block{Interpretation}
+The graph-exact order result is for the first joint law that changes. The fixed-rate time result optimizes over the whole movie. On the trimer the order curve gives the optimal local efficiency of bounded-order estimating functions. For pooled tables with fixed maximum lag it bounds every test, including nonlinear ones. Taking weak activity and weak imbalance first is essential. The finite-imbalance calculation concerns a different asymptotic for total information. Extending the gamma law to a general detector, determining the exact value of $\kappa$, bounding nonlinear uses of a growing collection of empirical moments, and testing the mechanism with an independently verified physical clock remain open. In particular a failure to reject the pure-pair hypothesis on a short movie is not evidence that concerted microscopic motion is absent.

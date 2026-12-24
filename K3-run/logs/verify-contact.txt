@@ -1,0 +1,18 @@
+HS58 validated aggregate and per-structure bounds on 384 configurations.
+HS58 checked all pairs on 24 validation predictions and MD for 0
+HS58 checked all pairs on 24 validation predictions and MD for 1
+HS58 checked all pairs on 24 validation predictions and MD for 2
+HS58 checked all pairs on 24 validation predictions and MD for 3
+HS58 checked all pairs on 24 validation predictions and MD for 4
+HS58 checked all pairs on 24 validation predictions and MD for 5
+HS58 checked all pairs on 24 validation predictions and MD for 6
+HS58 checked all pairs on 24 validation predictions and MD for 7
+HS55 validated aggregate and per-structure bounds on 384 configurations.
+HS55 checked all pairs on 24 validation predictions and MD for 0
+HS55 checked all pairs on 24 validation predictions and MD for 1
+HS55 checked all pairs on 24 validation predictions and MD for 2
+HS55 checked all pairs on 24 validation predictions and MD for 3
+HS55 checked all pairs on 24 validation predictions and MD for 4
+HS55 checked all pairs on 24 validation predictions and MD for 5
+HS55 checked all pairs on 24 validation predictions and MD for 6
+HS55 checked all pairs on 24 validation predictions and MD for 7

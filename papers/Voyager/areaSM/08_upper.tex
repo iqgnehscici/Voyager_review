@@ -1,0 +1,68 @@
+\section{An attainable experiment, including unknown location}\label{sec:upper}
+The upper bounds in this section work on a larger class than the lower-bound construction. Allow an arbitrary symmetric reference with uniformly bounded weighted exits, augmented by a bounded number of disjoint rapid pairs, each of extra rate at most $r$. A selected unit diversion is assumed feasible. In decomposing the common process, remove the diverted edge rates from the bounded part first and, if needed, from the rapid part. The remaining rapid edges are still disjoint. The underlying graph need not have any particular metric structure.
+
+\subsection{Control of ordinary motion}
+For $x\le1$ we claim, under either mechanism,
+\begin{equation}
+   \E F\le C(nx^2+x),\qquad
+   \E F^2\le C(1+nx^2)^2,\qquad
+   \E S^4\le C(1+nx^2)^2 .
+   \label{eq:fourth}
+\end{equation}
+Mark the finitely many rapid endpoints and the selected face. Consider the simple graph of all bounded swaps that fired, omitting their multiplicity. In a component of at least two edges, $l$ distinct edges cover at most $l+1$ vertices, and there are at least $l-1$ adjacent edge pairs by connectivity of its line graph. Thus the vertex total in such components is at most $3W_*$, where $W_*$ counts pairs of distinct incident bounded edges, with occurrence multiplicity. Lone dimers cannot produce long cycles unless they touch the marked set. At most a fixed number of vertices then need to be added, and this addition is needed only if a bounded event touches the marked set or a turn occurs. Otherwise the marked part contains at most disjoint transpositions. The probability of this extra contribution is $O(x)$. By Poisson factorial moments \cite{LastPenrose}, $\E W_*=O(nx^2)$. In $\E W_*^2$ disjoint pairs of occurrences contribute $O(n^2x^4)$, identical pairs $O(nx^2)$, and pairs sharing one event $O(nx^3)$ by the bounded sum of incident rates. This proves the first two estimates. The conditional fourth moment argument of \cref{th:four} proves the last one.
+
+For the measured score,
+\[
+     \hatS=\lambda^2 S+\xi,\qquad
+     \E[\xi\mid D]=0,\quad
+     \E[\xi^4\mid D]\le C(\nu+\nu^2).
+\]
+The matrix of the oriented increment has zero row and column sums, giving the conditional mean. Independent centered site contributions each have variance and fourth moment bounded by $Ce$ since a report differs from the original with probability $O(e)$. Expanding the fourth power gives the bound. Consequently
+\begin{equation}
+ \var(\hatS^2)\le C(1+nx^2+\nu)^2 .
+ \label{eq:noisevar}
+\end{equation}
+
+\subsection{A common threshold when fluctuations are appreciable}
+Set
+\begin{equation}
+     x=c_0\min\left\{\sqrt{\frac{1+\nu}{n}},\frac{1}{1+r}\right\}
+     \label{eq:xopt}
+\end{equation}
+with a sufficiently small fixed $c_0>0$. Every eligible face has $K_f(x)\ge c_1$ because the maximum exit times the lag is bounded. Equations~\eqref{eq:area} and \eqref{eq:Slambda} then give a positive change of at least $c_2|\lambda|^4x$ in the mean of $\hatS^2$. Use the lower gap in a single threshold calibrated against the known reference. Its cost by \eqref{eq:noisevar} is bounded by
+\[
+ C|\lambda|^{-8}\big[n(1+\nu)+(1+r)^2(1+\nu)^2\big].
+\]
+This is the claimed order upper bound if $\nu$ is bounded below by any fixed positive constant or $r\le\sqrt n$. For a specified ordinary cell on the connected witness, always take $x=c_0\sqrt{(1+\nu)/n}$. Equation~\eqref{eq:bath} gives the required gap independently of $r$ and \eqref{eq:noisevar} is unchanged. This proves its upper bound even at vanishing error.
+
+\subsection{Rejecting false circulations with one bit}
+It remains to treat $r>\sqrt n$ and $\nu\le\nu_0$ for a sufficiently small positive constant $\nu_0$. Set $x=c_0/(1+r)$. Keep
+\begin{equation}
+           B=\ind\{\hatS\ne0,\ \hatS\equiv0\pmod3\}.
+           \label{eq:alarm}
+\end{equation}
+This is a single bit from two \emph{three-color} images. The clean equality $S=3J$ motivates both conditions. We will prove that, uniformly over the possible faces, the alarm probability rises by at least $c_3x$.
+
+First consider perfect reads. Couple all common events, and run the three reference-only unit swaps and the two alternative-only unit turns independently. There is exactly one differing turn and no other differing event with probability $2x e^{-5x}$. Conditional on this, require no other event to touch the chosen face or its rapid partners, and require no long cycle elsewhere. The first condition fails with probability at most $C(x+rx)$ by a union bound. The second costs at most $C(nx^2+x)$ by the bounded-swap component estimate. All these costs can be made small uniformly since $rx\le c_0$ and $nx^2\le c_0^2$. Given these events, three independent paints are distinct with probability $2/9$. They produce a positive difference in the alarm probabilities.
+
+A negative difference requires an alarm in the reference and at least one differing event. Two or more such events have probability $O(x^2)$. Given exactly one differing event, an alarm under the reference requires some further interaction. If the differing event is a swap, a bounded hit at its endpoints or rapid partners, a competing rapid event there, or a long cycle elsewhere is necessary. If it is a turn, the reference has no such event and still needs a long cycle. The same bounds show that the total negative contribution is at most $Cx(x+rx+nx^2)$. Choose $c_0$ small once. Using common random numbers for read errors loses at most $C x\nu$ in this contrast, since changing the comparison requires both a differing event and at least one misread. Then choose $\nu_0$ sufficiently small. This proves the uniform positive gap, including for faces touching just one rapid endpoint.
+
+Let $p_0,p_f$ denote the alarm probabilities. A single incorrectly reported entry changes $S$ by at most two. Starting from clean $S=0$, two changed entries both from diagonal sites also change $S$ by at most two. The expected number of sites with different true colors across frames is bounded by $C(nx+1)$, by counting the endpoints of bounded events and adding the rapid sites. A union bound over at least three erroneous entries, or a pair including an off-diagonal one, gives
+\begin{equation}
+      p_0\le C\big[nx^2+x+\nu^3+\nu^2(x+1/n)\big],\qquad
+      c_3x\le p_f-p_0\le 5x.
+ \label{eq:pbound}
+\end{equation}
+The upper gap follows from the same coupling. Use the binomial variance bound $\var B\le\E B$. The necessary number for this construction is at most a constant times
+\[
+       n+1/x+(\nu^3+\nu^2/n)/x^2
+\]
+as $\nu\le\nu_0$. The threshold uses one reference mean and the uniform gap, regardless of location. This completes the upper bound in \cref{th:noise}.
+
+\subsection{Why the explicit lag $1/n$ works on the witness}
+The preceding existence proof uses a small constant. At $r=m$ and $x=1/n$ we can avoid a smallness choice. Discard the three rapid clocks for the moment and condition on the number $j$ of remaining events, of bounded Poisson mean. Their combined rate before multiplication by $x$ is of order $n$. Call an event exceptional if it is a turn, hits a marked site, or intersects an earlier nonrapid event. Given $j$ and all previous bounded event marks, its probability of being exceptional is at most $C(1+j)/n$. With at most one such event the only nondimer component has at most four sites, regardless of the rapid parities. A swap can join two dimers. A turn can meet at most one rapid dimer, since the changed face lies within one cell and all its vertices were marked in advance. No previous unmarked dimer has touched it. All subsequent nonexceptional events are disjoint. Thus $|J|\le1$. Two exceptions have conditional probability bounded by $C(1+j)^4/n^2$, and $|J|\le6+3j$. Summing the Poisson moments yields
+\begin{equation}
+        \pr(J\ne0)=\E J^2+O(n^{-2}) .
+        \label{eq:short}
+\end{equation}
+This probability is $O(n^{-1})$. Its gap under every eligible alternative is at least a positive constant times $1/n$ by \eqref{eq:area}, \eqref{eq:J} and $x\max d_i=O(1)$. In particular a single common bit threshold has order $n$ cost. At zero error the total waiting can be bounded by a constant without knowing the location.

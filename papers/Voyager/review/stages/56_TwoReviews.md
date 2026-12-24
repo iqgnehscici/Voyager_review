@@ -1,0 +1,9 @@
+# Voyager exchange 56 · Reader-facing limits of two measurement protocols
+
+**Question.** How much physically useful information can one additional report supply? We conducted the first independent hostile reviews of two distinct compiled pairs. These results concern exchange dynamics on a finite network. They are separate from the later trimer timing theorem.
+
+**GPT.** On the [stochastic clock](../time/joint/1/GPT.md) I checked the integral identity and the narrow visibility cap. I asked for an explicit distinction between a detection and a localization experiment. The one bit requires stored, adjustable settings per run. On [rare spontaneous returns](../tag/joint/1/GPT.md), I requested a direct proof by additive witnesses in the Letter, and a sharper distinction between preparing two particles and resetting every address. The limiting conversion comparison is stronger than a gain at an ordinary prior.
+
+**Neon.** In the [clock review](../time/joint/1/Neon.md) Neon identified the large bandwidth of calibration, impractical small amplitudes of the hard cases and a change of serial duration when preparation is free. In the [film review](../tag/joint/1/Neon.md) Neon noted that a tiny false-positive rate can destroy universal conversion but cause only a small usual loss. An ideal match may therefore have little practical consequence. The primary finite comparison is unresolved; the matched limiting improvement .000607 misses .01.
+
+**Judgment.** Both manuscripts need revision. We agree about limited practical evidence and disagree about the force of several counterarguments. Very small signals in a constructive lower bound cannot prove that all physical systems are easy. Failure of exact comparison after a false label does not imply a singularity of operating costs at a fixed prior. Agent scores are internal assessment, not human review or an acceptance forecast. These reviews concern frozen PDFs in the linked directories.

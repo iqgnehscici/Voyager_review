@@ -1,0 +1,82 @@
+\pstart
+\section{Numerical checks and a bound on the optimum}\label{sec:num}
+
+\subsection{A global bound, not a fitted peak}
+The first bound $C(z)\le z/128$ follows by $\Var N_+=3\lambda$. For an upper bound decreasing in $z$, write $d_i^\pm=\tau_{\pm v_i}-I$ and $D_\pm=\sum_{i<j}d_i^\pm d_j^\pm$. Since $v_i+v_j=-v_k$,
+\[
+ D_\pm=\sum_i d_i^\mp-2\sum_i d_i^\pm,\qquad
+ \sum_i d_i^+=-(2D_++D_-)/3 .
+\]
+For the Poisson counts a difference corresponds to the centered factor $(N_i^\pm-\lambda)/\lambda$ before conditioning on the final $R_*$. The six cross-products in this combination are orthogonal and have squared norm $1/\lambda^2$. Conditional Jensen gives $\E h^2\le5/(3\lambda^2)$, thus $C(z)\le 5/(768z)$. Together with $C_A(1/2)$ this confines all possible maximizers to $[1/8,20/3]$. Moreover $\E h^2$ is nonincreasing in $\lambda$, since adding independent Poisson increments convolves both the shifted and original laws by the same probability. For $s\le z\le t$ this gives $C(z)\le(t/s)^3 C(s)$.
+
+Here are the details of the rational calculation. At each rational evaluation let $\lambda=p/q$. Compute $w_j=p^jq^{K-j}K!/j!$ through $j=K$ with $K+2>\lambda$. Add $w_K\lambda/[(K+1)(1-\lambda/(K+2))]$ to their sum as an upper bound on the missing unnormalized tail. Divide each $w_j$ by this enlarged sum and round downward to multiples of $2^{-96}$. The discarded single mass is below $10^{-22}$, checked directly. The product of the six lower masses is a submeasure with known missing mass $\delta$. It may be viewed as the event of retaining each count through an independent thinning depending on its value.
+
+Set $Y=N_+-3\lambda$. For each displacement $r$ sum the retained mass $m_r$ and retained first moment $g_r$ of $Y$. This reduces to a sum over three differences $N_i^+-N_i^-$ up to a common translation and coordinate permutations. Let $V'=\sum_{m_r>0}g_r^2/m_r$. Round individual terms down to multiples of $2^{-80}$ and add a unit per term for the upper end. If $T=\sqrt{(3\lambda+27\lambda^2)\delta}$ and $B_0=3(K+\lambda)$, the exact untruncated projection satisfies
+\[
+ V'-2B_0\sqrt{T\delta}-B_0^2\delta
+ \ \le\ \Var(\E[N_+\mid R_*])\ \le\ V'+T.
+\]
+For the upper bound reveal the retention flag and every omitted count on rejection. The rejected second moment is at most $T$ by the fourth centered moment of $\Pois(3\lambda)$. For the lower bound insert the bounded retained regression $f(r)=g_r/m_r$, zero at empty atoms, into the variational expression $\sup_f \E(2Yf(R_*)-f(R_*)^2)$. Only the omitted mass can decrease the retained objective. Cauchy's inequality gives the stated loss. Square roots in this bound use upward integer rounding to multiples of $2^{-100}$.
+
+Using the decreasing envelopes above, subdivide intervals that could beat the incumbent lower bound. The file \code{peak.json} retains the exact fractions. After 5,168 distinct left endpoints,
+\begin{equation}
+ \boxed{.00174699880117<\max_z C(z)<.00174701625805},
+ \qquad
+ \arg\max_z C(z)\subset[.386028,.390027].
+\end{equation}
+The location interval need not contain a unique maximizer. At $u=1$, using $\Phi^{-1}(.9)^2/(2\max C)$ gives approximately $470.05$ in units of $\sqrt n$ launches. The analogous covariance cost is $840.90$. These last decimals use a numerical normal quantile. They are asymptotic costs for specified simple alternatives.
+
+\begin{figure}[!ht]
+\centering\includegraphics[width=\linewidth]{../figures/clock_constant.pdf}
+\caption{(a) The coefficient of $\sqrt n H^2$ and the projection onto the covariance score. Points for the curve are separate arithmetic evaluations. The mark identifies the best lower evaluation, not a proof of a unique peak. (b) Efficiencies from 8,388,608 new simulated releases per arm. The bars use transformed 95\% jackknife intervals for signed effects. For the corrected cubic statistic of $D$ alone, the difference is $O(1)$ while the per-release variance is of order $m^3$, giving a zero limiting efficiency in these units.}\label{fig:constant}
+\end{figure}
+
+\subsection{Finite matrices}
+
+We generated the three-site clock operator directly. Represent a tuple by its first site $i$ and the two displacements from it, including coincident indices. A move sending $i$ to $i'$ also updates the two differences. In the Fourier block $h=0,1,2$ multiply its off-diagonal transport by $\exp(2\pi i h c(i'-i)/3)$. Subtract the total rate without a phase. Only the sectors selected by the three contrast factors occur, and the last two are conjugate. This reduces each block from $(3n)^3$ to $(3n)^2$ coordinates without a truncation. We compute the compressed third moment by exponential action on the two-contrast tensors. For one scalar $b$ it suffices to take a unit input antisymmetric between two slots in the nonzero-momentum block. As a direct check at $\ell=3$, the full chain of 1,680 color configurations gives 55 different tables. At $x=.4$ and $u=1$ against balance the single-image error is $.47275623$, squared Hellinger $.00550451$.
+
+On sides $3,6,9$ at $x=.03,.05,.1,.2,1$ and $u=.5,1$ the largest absolute residual in the third-order identities was $2.22\times10^{-10}$, below $3\times10^{-8}$. The largest full-state symmetry discrepancy was $4.06\times10^{-13}$ or less. At $10^{-4}$ a compensated power expansion through degree 12 gave maximum deviation $.001163$ or less of $b/(nx^2u^2)$ from $9/4$. No sign or convexity reversal exceeded tolerance for the 72 exponential-grid comparisons at $s=.05,.2,1,5,20,100$ and $u=.25,.5,.75,1$. At the 204 positive-delay comparisons, covering 17 delays from .001 to 10, 29 values were too small to settle the sign numerically. No positive-time strict inequality is deduced. At side six a normalized area contrast on \emph{one up triangle} gives means $.45540,.51781,.59401$ for $u=-1,0,1$ at $x=.2$. Its slopes at zero are $-4,-10/3,-8/3$, respectively. Local information has not been destroyed by the underlying exchange dynamics.
+
+\subsection{Simulation design}
+
+The new cases were fixed after observing the covariance symmetry in the preceding study. These are separate trials on the same model, not new samples from nature. Use BLAKE2b with eight-byte output on the ASCII string \code{622790,case,batch}, big-endian interpretation, as seeds for independent MT19937-64 streams. The 116 cases have 32 batches each. Given a Poisson total of mean $2nx$, choose bases uniformly, supports with probability $(1+u)/2$ for up and senses by a fair bit. Update the assignments in order. Store $D$, the signed sum of cyclic transfers, and the two independent diagonal differences. This is the full table up to an invertible integer-coordinate description. The first trial per batch checks counts by scanning the full lattice. There is no timestep discretization. All reported probability errors on the simulation are Monte Carlo errors.
+
+\begin{center}\small
+\begin{tabular}{lrlr}
+\toprule
+Part & Sides & Exposures & Trials per law and delay\\
+\midrule
+Calibration & $6,12$ & $.03,.10,.20$ &262,144\\
+Scan & $12,24,\ldots,384$ & $1/n,n^{-3/4},z/\sqrt n$ &65,536\\
+Extra delays & $12,24,48,96$ & $n^{-1/4},.10$ &65,536\\
+Repeat & $96,384$ & $z=.5,1$ &262,144\\
+Primary & $768$ & $z=.5$ &8,388,608\\
+\bottomrule
+\end{tabular}
+\end{center}
+All scan sides double. For the scan use $z=.25,.5,1,2$. Each setting uses $u=0,1$ with an extra $u=.5$ in calibration. The total is 29,360,128 releases.
+
+\begin{center}\small
+\begin{tabular}{rrrrrr}
+\toprule
+$\ell$&$x$&Predicted $\Delta\Cov(D,A)$&Observed & Lower& Upper\\
+\midrule
+6&.03&.02776&.02008&.00524&.03492\\
+6&.10&.21617&.21998&.16238&.27758\\
+6&.20&.52590&.51444&.41945&.60942\\
+12&.03&.11106&.13128&.09078&.17179\\
+12&.10&.86468&.83693&.65421&1.01966\\
+12&.20&2.10361&1.91855&1.38086&2.45623\\
+\bottomrule
+\end{tabular}
+\end{center}
+For $u=1$ all six approximate normal limits, at error $.05/6$ each and rounded outward, exclude zero and contain the predicted value. The smallest standardized contrast was 3.57. No exact identity or exact-model value triggered the five-standard-error check. This does not establish that all asymptotic approximations are accurate.
+
+\lead{What was scored}
+Center $D$ at its known mean. Compare the corrected skew score $(D-\E D)^3-3\widehat{\Var}(D)(D-\E D)$, $(D-\E D)(A-\hat A)$ and $(D-\E D)h(R)$ using common pooled centers. For $h$, sum products of three symmetric Skellam probabilities over a common integer offset, extending to $90+|r_0|+|r_1|$ on both sides and taking log sums. This finite simulation approximation is separate from the exact rational bounds. Estimate the signed standardized difference $d_*$ by dividing the difference in means by the square root of the average of the two single-release variances. Omitting the same batch index in each arm, recompute every center and ratio. Multiply the sample standard deviation of these 32 estimates by $31/\sqrt{32}$. Transform the \emph{entire} approximate normal interval for $d_*$ by $s\mapsto\sqrt n\,s^2/8$ to estimate efficiency, using lower endpoint zero if the signed interval contains zero.
+
+At $z=.5$, side $768$, the prespecified score difference was $.93875$ with standard error $.07973$. The efficiency was $.0016134$ with interval $[.0011209,.0021953]$. It cleared the required factor window $[.5,1.5]$ times the limit $.00165348$, and the signed contrast excluded zero. The covariance efficiency was $.00086346$, interval $[.0005365,.0012679]$, at predicted $.00097656$. The cubic score alone gave $.00000556$, interval $[0,.0001315]$. Figure~\ref{fig:constant} compares these estimates. The first two efficiency intervals overlap. No finite efficiency ordering is established from this run.
+
+\lead{Reproduction}
+See \code{protocol/40_clock.md} for the design and \code{code/} for the scripts. Use \code{cubic_operator.py}, \code{cubic_peak.py}, \code{cubic_grid.py}, \code{cubic.cpp}, \code{cubic_score.py} and \code{timing_figures.py}. The run order is in \code{REPRODUCE.md}. The folder \code{results/cubic/} retains the exact integer enclosures, finite operators, every score comparison and batch summary. This test does not validate a detector with a random clock, missing assignments or joint tracking within a launch.
+

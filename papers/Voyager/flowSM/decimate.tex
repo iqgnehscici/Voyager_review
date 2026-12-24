@@ -1,0 +1,96 @@
+\section{Time rescaling and its interaction with a spatial merge}\label{sec:rg}
+\subsection{A renormalization map on the observation law}
+Independent renewal intervals have a common law $T\ge0$, $\E T=1$ in a stated time unit. Start at a recorded renewal. Keep each subsequent frame independently with probability $p$. To restore the mean let
+\[
+ T_p=p\sum_{i=1}^{G_p}T_i,\qquad
+ \Prb(G_p=j)=p(1-p)^{j-1},\quad j=1,2,\ldots.
+\]
+All intervals and retention choices are independent of the system. In a measurement at fixed mean separation the primitive intervals must be programmed as $pT_i$. Deleting frames without changing the time unit increases the mean separation. Initializing at a random laboratory time rather than at a renewal would also change the first waiting law.
+
+With $f(x)=\E e^{-xT}$ let
+\begin{equation}
+ (\mathcal T_p f)(x)=f_p(x)=\Phi_p(f(px)),\qquad
+ \Phi_p(z)=\frac{pz}{1-(1-p)z},\qquad b(x)=\frac{f(x)}{1-f(x)}. \label{eq:geo}
+\end{equation}
+Summing the geometric series gives \eqref{eq:geo}. The variable $b$ linearizes the map, since $b_p(x)=p\,b(px)$ for $x>0$. This proves $\mathcal T_q\mathcal T_p=\mathcal T_{pq}$. Since $x b(x)\to1$ as $x\downarrow0$, all such laws flow to $f_*(x)=(1+x)^{-1}$ as $p\downarrow0$. This is the unique fixed point at mean one even for invariance under one fixed $p\in(0,1)$. Rarefaction, this exponential limit, and expansions of geometric sums have a classical literature \cite{Geom,Thin}. We investigate their consequences for a \emph{projected difference} of fluctuation responses; the distributional limit alone gives no sign estimate.
+
+\begin{proposition}[Exact sign class]\label{prop:class}
+For every $p>0$, $p\le1$, the law of $T_p$ has the universal sign property in \cref{thm:lags} if and only if the initial law has it.
+\end{proposition}
+\begin{proof}
+Both $\Phi_p$ and $\Phi_p^{-1}(y)=y/(p+(1-p)y)$ preserve matrix order on positive contractions, by order reversal under inversion. At $p=1$ the map is the identity. Positive rescaling of the argument also preserves and reflects operator monotonicity. Apply \cref{thm:lags}.
+\end{proof}
+A law with a nonzero minimum positive gap can approach the fixed point indefinitely while failing the universal sign test after every finite number of decimations. This is a statement with the network and observable chosen \emph{after} $p$. On any fixed aperture with positive exponential excess the sign is eventually positive.
+
+\subsection{Sharp worst negative effect}
+Write $\mathscr E=\wedge^2\one^\perp$. Let $D$ be the restriction to $\mathscr E$ of $\Pi_f-\Pi_c$ at a nested merge, including the case of merging directly to one cell. The restriction is a projector because each retained subspace contains the constant vector on the one-particle space. Set $r_D=\rank D>0$. For maximum reference weighted degree at most $d$ define
+\[
+ X_p(D)=\frac1{r_D}\tr D[f_p(H)-f_p(A)],\qquad
+ V_d(p)=\sup[-X_p(D)]_+ .
+\]
+The supremum ranges over all finite sizes, allowed rates and such merges. Normalization per lost centered pair keeps $|X_p|\le1$. The degree is a rate in units of the inverse restored mean interval. We write $V_\infty$ if it is unbounded. Define $m_i=\E T^i$, and, when finite,
+\[
+ a=m_2/2-1,\qquad \kappa=m_2^2/4-m_3/6 .
+\]
+
+\begin{theorem}[Worst reversal under thinning]\label{th:rg}
+For a law outside the sign class with finite second moment, $V_\infty(p)\asymp p$ as $p\downarrow0$. If $m_3<\infty$, then
+\[
+              V_d(p)\le C_T\min\{p,p^2d\}.
+\]
+For $\kappa>0$ there is a matching lower bound with constant $c_T>0$ simultaneously for all $d\ge16$, even if the cap depends on $p$. Seven sites suffice for this construction. The general construction in \cref{th:higher} below extends the same order to all $d\ge2$ without a seven-site restriction. At the mean-one gamma law of shape $k$, $\kappa=(1-k^{-2})/12$. A unit regular interval gives $\kappa=1/12$.
+\end{theorem}
+\begin{proof}
+\block{Unbounded local rates}
+With finite $m_2$, $b(x)-1/x$ tends to $a$ at zero and is bounded on the positive axis. The scalar map $v\mapsto v/(1+v)$ on $[0,\infty)$ is 1-Lipschitz. Hence
+$\sup_{x\ge0}|f_p(x)-f_*(x)|\le C p$.
+Apply this bound to $H$ and $A$ separately by the spectral theorem and use positivity at $f_*$. No Lipschitz estimate between two noncommuting matrices is used.
+
+If $b$ were operator monotone decreasing on $(0,\infty)$, then $f=b/(1+b)$ would have that property. For a law outside the class this fails. The conditional argument in \cref{th:regular} applies to $b$ as well. It is holomorphic in the right half-plane since $|f(x)|\le f(\Re x)<1$, remains bounded at positive infinity, and $b'(R)\to0$. Its possible singularity at zero is immaterial. On the complete graph in that construction take a sufficiently small positive substitution, with strictly positive residual swaps. Both exterior generators are positive definite. We obtain a fixed negative projected difference for $b$. Scale both generators by $1/p$. On their fixed spectra,
+\[
+          f_p(F/p)=p\,b(F)(I+p\,b(F))^{-1}=p\,b(F)+O(p^2),\qquad F=A,H.
+\]
+This yields a strictly negative response of order $p$.
+
+\block{Bounded local rates}
+For finite $m_3$, Taylor expansion with dominated remainder gives $b(x)=1/x+a+\kappa x+o(x)$. Let $w=1+pa$, $s=1/w$ and $r_s(x)=s/(s+x)$. For $0\le x\le4d$,
+\begin{equation}
+ f_p(x)=\frac{pa}{w}+\frac{r_s(x)}w
+             +\kappa p^2\,\frac{x^3}{(1+w x)^2}+o(p^2d). \label{eq:pole}
+\end{equation}
+The remainder is uniform when $p\to0$ and $pd\to0$. In fact put $b_p=1/x+pa+p^2x(\kappa+\delta(px))$, where $\sup_{0<y\le u}|\delta(y)|\to0$ as $u\downarrow0$. Substitution in $b_p/(1+b_p)$ gives a remainder bounded by $C p^2d[\sup_{0<y\le4pd}|\delta(y)|+p^2d]$ on this range for sufficiently small $p,pd$. The limit at zero follows by continuity. Because $\|L\|\le2d$, both $H$ and $A$ have spectra in $[0,4d]$. In the difference, the scalar constant cancels and the shifted exponential term is positive in matrix order. The remaining norm is $O(p^2d)$ for $pd$ sufficiently small. For larger $pd$ use the first bound. This completes the upper estimate.
+
+\block{Attainment with a tunable exact zero}
+Suppose $\tr DW_s=0$, $W_s=r_s(H)-r_s(A)$. Positivity implies $W_sD=0$. In particular the two squared resolvents also have equal projected traces since $\|r_s(H)D\|_F^2=\|r_s(A)D\|_F^2$. The identity
+\[
+ \frac{x^3}{(1+w x)^2}=w^{-3}\big[(1+w x)-3+3r_s(x)-r_s(x)^2\big]
+\]
+then gives
+\begin{equation}
+ X_p(D)=-\frac{\kappa p^2}{w^2 r_D}\tr(DC)+o(p^2d). \label{eq:negative}
+\end{equation}
+Use the three-cell network constructed in \cref{sec:seven} with all rates multiplied by $k=\min(d/8,c/p)$. Its unscaled transfer zero varies continuously from zero to $0.676811\ldots$ as the contact strength varies on $[m_0,3]$. For $k\ge2$ and small $p$ we can tune that zero to $1/(kw)$. The maximum weighted degree is at most $8k$, $r_D=1$ and $\tr DC=14k/9$. Apply the explicit remainder bound with $8k$ as the cap. First choose $c$ small enough, then $p$ small enough, that it is dominated by half the magnitude in \eqref{eq:negative}. This proves the uniform lower bound, including $d=\infty$.
+\end{proof}
+
+\subsection{How much rate error can change the sign on one fixed graph?}
+With $Y(s)=\tr(DW_s)/r_D$, suppose $Y(1)=0$ in the chosen rate units. Change the primitive intervals to $pT/(1+py)$, for fixed $y$ and $1+py>0$. Denote the resulting excess by $X_{p,y}$. Since $Y$ is nonnegative analytic, $Y'(1)=0$. The shifted positive part in \eqref{eq:pole} becomes $Y((1+py)/w)/w$. Retaining the next term gives the finite-graph prediction
+\begin{equation}
+ \lim_{p\downarrow0} X_{p,y}/p^2
+   =\tfrac12 Y''(1)(y-a)^2-\kappa\tr(DC)/r_D. \label{eq:rateerror}
+\end{equation}
+The limit is uniform on compact intervals of $y$. Centering the effective exponential pole ($y=a$) and centering the mean ($y=0$) are different protocols. A simple transfer zero, $\kappa>0$ and $\tr DC>0$ produce opposite signs at interior and exterior offsets separated by order $p$ in the nominal rate. This distinction matters when extrapolating discrete observations.
+
+\subsection{Projection and temporal composition need not commute}\label{sec:reset}
+Let $M=f(pF)$ and let $J$ be any retained isometry. There are two different operators
+\[
+  J^\top\Phi_p(M)J,\qquad \Phi_p(J^\top M J).
+\]
+The first allows a discarded amplitude to return. The second projects after each primitive interval. On particle space, projecting a cell to its internal uniform measure is one physical example of extra resetting. On exterior coordinates we mean a linear projection. The difference is positive semidefinite for each $F$, an instance of the operator Jensen inequality \cite{Jensen}. For $p<1$ use $\Phi_p(M)=p[(I-(1-p)M)^{-1}-I]/(1-p)$ and take the block inverse. Equality requires $(I-JJ^\top)MJ=0$. Since $f$ is strictly decreasing, this is equivalent to invariance under $F$.
+
+For fixed rates, $f(pF)=I-pF+o(p)$, so the difference tends to
+\[
+      J^\top(I+F)^{-1}J-(I+J^\top FJ)^{-1}.
+\]
+It generally remains finite. For example, if $J^\top CJ=0$ then both projected primitive generators agree, and projecting after every step predicts zero excess in this limit. The exact answer can be strictly positive because $C^{1/2}(I+A)^{-1}J$ need not vanish. The sign of the \emph{difference of two} projection errors is unconstrained. In \cref{c:schur} retaining the frequency-dependent operators resolves this loss.
+
+The operations thus constitute an exact rescaling of observation intervals and a composable spatial elimination of a response. Laplacian renormalization \cite{LRG} instead starts from diffusion on a network to construct scale-dependent nodes. Here the recursion has a fixed point in the \emph{sampling law}. We infer neither a thermodynamic transition nor a fixed point of the microscopic dynamics.

@@ -1,0 +1,78 @@
+\section{Two delays attain the optimal coefficient}\label{p:pilot}
+\subsection{A uniform expansion in the presence of fast sites}
+Write $p(x)=\Prb(J\ne0)$ and retain $H'$ for the actual residual swap system. For $r=Mx\ge1$,
+\begin{equation}
+ p(x)=\frac{4Gx+H'x^2}{9}
+  +O\left((Mx^2+Gx)^2+Mx^2 r a_M+xr\sqrt{G a_M}\right).
+ \label{eq:unif}
+\end{equation}
+All constants in this section are independent of the unknown graph. A candidate is either a turn occurrence or a pair counted by $U$ in \eqref{eq:count}. Its mean count is $m_x=2Gx+H'x^2/2$. A candidate is isolated if no other event during the exposure touches any of its sites. Distinct isolated candidates use disjoint event lists, so their second factorial moment is at most $m_x^2$ by the Poisson factorial moment formula. If there is exactly one candidate and it is isolated, all other components are dimers or singletons. The alarm probability is $2/9$. With no candidates there is no alarm. In general, if there are $l$ isolated and $b_0$ disturbed candidates, the absolute difference between the conditional alarm probability and $2(l+b_0)/9$ is bounded by $C(b_0+l(l-1))$, by checking $l=0,1$ and $l\ge2$ separately.
+
+For each candidate inserted by factorial integration, another event touching its support $I$ has probability bounded by $\sum_{i\in I}\min(1,xd_i)$, using the independent remaining clocks \cite{LastPenrose}. Put $f_i=\min(1,d_i/M)$, so the summands are at most $r f_i$. For a swap pair with central site $j$, the sum of path weights times $f_j$ is at most $\sum_j H_j f_j$ since $W'\le W$. The cost of one endpoint is bounded by
+\[
+ \sum_{i,j} W_{ij}(d_j-W_{ij})f_i\le 2\sum_i H_i f_i .
+\]
+On $d_i\le d_j$ replace $f_i$ by $f_j$ and sum without the restriction. On the complementary set replace $d_j$ by $d_i$ and use symmetry. Hence the total for both endpoints and the center is at most $5\sum H_i f_i$. Multiplication by $rx^2/2$ gives the second error term.
+
+For a turn let $\ell_i=2\sum_{f\ni i}g_f$. For a face $ijk$, $(d_i-W_{ij})+(d_i-W_{ik})\ge d_i$. Summing with weights $g_f$ and using \eqref{eq:main} yields $d_i\ell_i\le2H_i$. Thus
+\[
+ \sum_i \ell_i f_i^2\le 2\sum_i H_i f_i/M\le12 a_M,\qquad
+ \sum_i\ell_i f_i\le \sqrt{6G\cdot 12a_M}.
+\]
+These give the remaining term in \eqref{eq:unif}. The estimate does not require estimating $H-H'$.
+
+\subsection{Centering by the pilot}
+Choose $b=b_M\to\infty$ with $b\le\min(\log M,a_M^{-1/6})$. Use independent trials at
+\[
+ z=b^2/M\quad\text{for the pilot},\qquad x=b/M\quad\text{for the decision}.
+\]
+Substitution in \eqref{eq:unif} shows
+\[
+ \frac{p(x)-p(z)/b^2}{x}
+ =\frac{4G}{9}+O(1/b+b^5/M+b^3a_M+b\sqrt{a_M}).
+\]
+For example the pair term at $z$, after subtraction and division by $x$, costs $O(b^3a_M)$. The entire unknown $H'$ contribution cancels. With $l_M=\lceil M/b^{3/2}\rceil$ observations estimate $p(z)$ by the sample mean $\est p(z)$. Since $p(z)\le C b^4/M$,
+\[
+ \frac{\est p(z)-p(z)}{b^2x}=O_{\Prb}(b^{-1/4}),\qquad
+ \est\al=\left[\frac{3\est p(z)}{2Mz^2}\right]_{[0,1]}
+          =\frac{H'}{6M}+o_{\Prb}(1).
+\]
+Here brackets denote clipping to the indicated closed interval. The pilot costs $o(M)$ trials and $O(\sqrt b)$ total delay. No assertion about a rate of convergence for deterministic finite-size errors follows just from this limit.
+
+\subsection{Decision on a bounded time interval}
+For the independent main bits $Y_i$ define the process
+\begin{equation}
+ S_M(t)=\frac{2}{3b}\sum_{i\le Mt}
+   \left[Y_i-\frac{\est p(z)}{b^2}-\frac{2x}{9}\right].
+ \label{eq:stop}
+\end{equation}
+For every sequence of admissible systems with fixed $G$ take a subsequence such that $H'/(6M)\to\alpha\in[0,1]$. On bounded time intervals
+\begin{equation}
+ S_M(t)\ \Longrightarrow\ (2G-1)\mu t+\sigma B(t),\qquad
+ \mu=4/27,\quad \sigma^2=8\alpha/27.
+ \label{eq:fclt}
+\end{equation}
+Here $B$ is standard Brownian motion. The mean conditional on the pilot tends to the indicated drift, uniformly in probability. For the centered sum the largest jump is $O(1/b)$, while $4Mp(x)(1-p(x))/(9b^2)\to8\alpha/27$ by \eqref{eq:unif}. These are the vanishing-jump and quadratic-variation conditions of the martingale functional central limit theorem \cite[Theorem 2.1(ii)]{Whitt}. When $\alpha=0$ the maximal inequality alone suffices. Along the same subsequence $\est\al\to\alpha$ in probability.
+
+Take $0<\eta<.1$ and let $L_\eta=\log((1-\eta)/\eta)$. Stop when $S_M$ first exits the interval with half-width $\max(1/2,\est\al)L_\eta$ and return the sign of that exit, positive designating a change. Cap the main count at $\lfloor MT\rfloor$ and use the current sign at the cap, resolving a tie by a fair coin. Choose $T$ larger than $L_\eta/\mu$. For fixed $T$ and $\eta$, bounded stopped counts divided by $M$ converge in mean and the decision probabilities converge to those of the capped limit. A Brownian path with positive volatility crosses its hit boundary immediately almost surely. It has no atom at a fixed terminal boundary or at zero at the cap. The zero-volatility path crosses transversely before the cap. This proves the required continuity at the limiting paths.
+
+For the uncapped limit put $A=\max(1/2,\alpha)L_\eta$. Under either sign of drift the error and mean stopping time are
+\[
+ e_\alpha=\frac{1}{1+\exp(2\mu A/\sigma^2)},\qquad
+ t_\alpha=\frac A\mu(1-2e_\alpha)
+\]
+with the continuous interpretation $e_0=0$. One derivation solves the two-boundary hitting problem with the martingale $\exp(-2\mu S/\sigma^2)$ for positive drift, then uses $S(t)-\mu t$. The exit time has a geometric tail on a fixed grid since each sufficiently long independent increment has a positive probability of exceeding the entire width. Equivalently one may stop at a finite cap and pass to the limit. The boundaries implement the usual sequential test in the Brownian limit \cite{Wald}. For $\alpha\ge1/2$, $e_\alpha=\eta$ and $t_\alpha=\alpha(1-2\eta)L_\eta/\mu$. For smaller $\alpha$, $e_\alpha<\eta$ and $t_\alpha\le L_\eta/(2\mu)$. Thus the maximal mean is $(1-2\eta)L_\eta/\mu$, tending to $C_*$.
+
+\subsection{Passing the limits in the correct order}
+For fixed $\eta$ choose finite $T$ so that $\sup_\alpha t_\alpha/T<(.1-\eta)/3$ and $T>L_\eta/\mu$. The first bound controls the extra error at truncation by Markov's inequality. Truncation only reduces mean main cost. For all sufficiently large $M$, uniformly over the class, both errors are below $.1$ and the normalized expected count is at most $(1-2\eta)L_\eta/\mu+(.1-\eta)$. Otherwise an offending sequence has a convergent $\alpha$ subsequence contradicting the capped limit, including the negligible pilot.
+
+If an allowance $U_M\to\infty$ is specified, further restrict $b\le U_M^{1/3}$, keeping $b\to\infty$. The total delay is at most $bT+\sqrt b+z$ on every path. Take a sequence $\eta_j\uparrow.1$ and associated finite caps $T_j$. Increase the start of the $j$th range of $M$ so that the uniform bounds above hold throughout, $T_j b^{-1/4}\le1/j$, and $bT_j+\sqrt b+z\le U_M$. Use the $j$th settings until the next range. This is a diagonal existence proof, with no claimed useful numerical crossover. It finishes Theorem~\ref{th:unknown}.
+
+\subsection{What if the count is fixed in advance?}
+At the same two prescribed delays, the corresponding sharp fixed-count coefficient is
+\[
+ C_{\rm fixed}=\frac{27}{2}\Phi^{-1}(.9)^2=22.17\ldots,
+\]
+where $\Phi$ is the standard normal distribution function. For the upper bound use the pilot and a single decision by the sign of \eqref{eq:stop} after $\lfloor tM\rfloor$ main trials. The worst limiting error is $\Phi(-\sqrt{2t/27})$, attained at $\alpha=1$. The previous subsequence argument with $t\downarrow C_{\rm fixed}$ suffices.
+
+For the lower bound grant the anonymous histogram on the trimer witness. For either delay $y=x,z$, $My\to\infty$, $y\to0$, and $\E \xi^2\to8/27$. From the actual probabilities $\E\xi^4=O(1/y^2)$, so $\E Z^4=O(M^{-2}+M^{-3}y^{-2})$. For $tM+o(M)$ independent trials with any predetermined mixture of these two delays, the sum of these fourth moments tends to zero. The sum of $Z$'s converges under the reference to a normal with variance $V=8t/27$, the sum of $Z^2$'s tends to $V$, and the largest absolute $Z$ vanishes in probability. Thus $\sum\log(1+Z)\Rightarrow\mathcal N(-V/2,V)$ under the reference. The minimum sum of errors is the reference expectation of the likelihood ratio truncated above at one. By bounded convergence in distribution this tends to $2\Phi(-\sqrt V/2)$, proving the claim. This is a local Gaussian limit of experiments \cite{LeCam}. The connected witness uses the same histogram with one fewer group. This coefficient is for the two-delay design and does not optimize over all fixed-count schedules with arbitrary lags.

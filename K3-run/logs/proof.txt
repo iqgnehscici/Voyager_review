@@ -1,0 +1,2 @@
+{'twoD': [[np.float64(0.5), np.float64(0.5), np.float64(1.0), 2.0], [np.float64(24.5), np.float64(3.5), np.float64(7.0), 2.0]], 'threeD': [[np.float64(0.5), np.float64(0.5), np.float64(1.0), 2.0], [np.float64(84.5), np.float64(6.5), np.float64(13.0), 2.0]], 'field': {'max_error': np.float64(3.9968028886505635e-15), 'changed_ranks': 0, 'second_harmonic_max': np.float64(0.3194477690438944), 'groups': 189}}
+{'sets': 153728, 'max_ratio': np.float64(1.0000000000000004)}

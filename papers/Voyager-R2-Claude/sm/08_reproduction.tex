@@ -1,0 +1,76 @@
+\pstart
+\section{Reproducing the results and reading the evidence}\label{sec:replay}
+\subsection{Compact replay from the recorded returns}
+Run the following from the root of an extracted copy. The first five commands need only Python and NumPy. They neither use an outside service nor invoke a molecular force calculation. The first command compares the recorded binary returns and memberships against the saved disjoint-pair arrays, regenerating pair and scale tables. The next two independently rebuild the identity curves. The fourth verifies the rational crossings.
+\begin{small}
+\begin{verbatim}
+python code/record_cards.py
+python code/regional_returns.py --input results/replay/G2_binary.npz
+python code/regional_returns.py --input results/replay/G4_binary.npz
+python code/pooled_integer.py
+python code/score_replay.py
+python code/ladder.py
+python code/ladder_cert.py
+python code/tag_boundary.py
+python code/occupancy_check.py
+python code/paper_figures.py
+python code/supp_figures.py
+\end{verbatim}
+\end{small}
+The fifth reassembles the 19 primary scores and nine scale checks from stored reductions in \code{results/KA/}, \code{results/depth/}, \code{results/summary/} and \code{results/colors/}. The remaining commands also use SciPy, SymPy, pandas and Matplotlib. The binary records have arrays \code{h} of shape $(16,24,4096)$, \code{cells} of shape $(16,3,4096)$ and start IDs. To apply the identity diagnostic elsewhere, use integer cell names independent of the responses, the same named probes in every launch of a start and the same number of probes and independent repeats at all starts. Choose the error allocation and scales beforehand. The default threshold of 380 here belongs to the 19-procedure design.
+
+\begin{table}[!ht]
+\caption{Map from claims to calculations. Paths beginning with a directory name are relative to the released root. Other programs are in \code{code/}.}
+\centering\small
+\begin{tabularx}{\linewidth}{@{}p{.29\linewidth}X@{}}
+\toprule
+Claim & Derivation and numerical record\\
+\midrule
+Bound on $C/V$ &Theorem~\ref{thm:share}, Proposition~\ref{prop:pool}, \code{checks/pooled_exact.json}.\\
+Letter Fig. 1 &\code{results/replay/first_pair.csv}, \code{results/exploratory/cage.csv} (unfiltered original rows), \code{results/visual/e_curves.csv}.\\
+Velocity constraints &Eq.~\eqref{eq:kac} and the spectral bounds of Carlen, Geronimo and Loss \cite{cgl}.\\
+Tracer boundary &Theorem~\ref{thm:threshold}, \code{checks/occupancy.json}, \code{checks/tag_boundary.json}, \code{results/ladder/envelope.csv}.\\
+Fig.~\ref{fig:ladder-vertical} &\code{results/ladder/vertical.csv}, \code{results/visual/global.csv}. The connected finite certificate is \code{checks/connected.json}.\\
+Fixed and ordered tests &\code{clock_statistics.py}, \code{glass_analyze.py}, \code{results/KA/}.\\
+Masks and caps &\code{colors.py}, \code{conditional_correlation.py}, \code{results/colors/}, \code{results/depth/}.\\
+All comparisons &\code{results/summary/decisions.csv}, \code{subscales.csv} in the same folder. Figures~\ref{fig:w} and \ref{fig:history} use \code{cell_end.csv}, \code{times.csv} and \code{cell_times.csv}.\\
+Independent gates &Sec.~\ref{sec:gates}, \code{gate_checks.py}, \code{checks/gates.json}.\\
+Fresh grid test G5 &Sec.~\ref{sec:G5}, \code{temper_analysis.py}, \code{results/replication/decision.json}.\\
+Identity sketches &Sec.~\ref{sec:agreement}, \code{agreement_replay.py}, \code{results/replay/mask_summary.csv}.\\
+Post-opening diagnostic &\code{cage_diagnostic.py} and \code{results/exploratory/}.\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\pstart
+\subsection{Source replay and quality checks}
+Use the object names, sizes, generations and digests in \code{checks/KA_locked_inputs.json} and \code{checks/KA_G4starts.json}. The official public bucket is \url{https://storage.googleapis.com/deepmind-research-glassy-dynamics/}. The scripts read numeric records with a restricted parser, checking the pinned objects. The full path from public inputs through the C++ libraries and simulations is given in \code{REPRODUCE.md}. We do not distribute public raw positions or velocity trajectories. In particular the compact return arrays cannot reconstruct general arrivals, minimizations, archive launches or unobserved paths. The calculations of Table~\ref{tab:tests} can also be traced from the recorded arrays of component products. Reintegrating chaotic trajectories under other compilers can change individual return indicators. Replaying the saved reductions and rerunning the dynamics answer different questions.
+
+NumPy's PCG64 via \code{default_rng} used the ordered seed lists below. Temperature $t$ in a list is the integer obtained from the archive string (050 gives 50). $i$ denotes the source ID, $g$ the numeric group, $b$ a replica starting at zero, $q$ an alphabet size, $j$ a trial starting at zero, and $a$ the subset code (0 for all, 1 for species A).
+\begin{table}[!ht]
+\centering\small
+\caption{Generator addresses. Repeated settings deliberately share the same draws.}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}ll@{}}
+\toprule
+Draw & Seed list\\
+\midrule
+Archive sample of 40 IDs per temperature & $[620425,t]$\\
+Velocity, including half-step reuse & $[620426,t,i,b]$\\
+Fixed-model matchings and far packings & $[620427,t,i,a]$, $[620428,t,i,a]$\\
+Circular resampling of starts, block length $l$ & $[620429,t,g,l]$\\
+Shuffle of individual indicators & $[620430,t,i,g]$\\
+Order, rank and color groupings of size $m$ & $[620431,t,i,m]$\\
+Independent and coherent controls & $[620432,50,i,0]$, $[620432,50,i,1]$\\
+Energy-difference verification & $[620433,i,b+1]$, $b=-1$ for initial sites\\
+Fresh and paired color assignments & $[620440,g,q,i,j]$, $[620441,g,3,i,j]$\\
+Post-opening vector shuffle & $[620457,g,i,u]$, $u=0,1,2$ for liquid, iid, wave\\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+Random groupings reshape successive independent permutations row by row. Generate fresh masks in 64-bit integer order on launch by site arrays, paired masks on half as many rows. Reuse the same trial-zero ternary encodings in C5 and C6. Clock and rank checks on small synthetic examples preceded outcome inspection. The arithmetic audit recombined all 19 scores and checked selected factors by separate code, including singular values for covariance tails and direct color calculations. The largest aggregate log discrepancy was $1.14\times10^{-13}$ or less. For 255 descriptive early-time rows with no changes a difference of nearly equal floating point terms could affect a square root. The exact zero was restored only in that case. The original comparison against the old checksum therefore flags \code{cell_times.csv}. The 84 sealed source reductions and all endpoint tables are unchanged. Neither the audit nor these trials constitute independent laboratory replication.
+
+\subsection{Relation to prior questions and remaining limits}
+Isoconfigurational protocols distinguish structure from run fluctuations \cite{widmer,berthier,mahajan}. Particle and collective contributions to overlap fluctuations and finite-block measures of dynamic lengths are established subjects \cite{pandit,blocks}. We ask a conditional variance question after allowing a latent common ordering, with a finite-sample lower bound valid at an unknown member of a fixed set of resolutions. This is distinct from conditional independence in monotone latent models \cite{holland}. The projection bound does not assume conditional independence. It does not settle comparisons between algorithms \cite{ghimenti,pica}, local-time fluctuations \cite{avila}, or the success of predicting mobility from local structure \cite{bapst}.
+
+At the first temperature we used two disjoint sets of starting structures. The additional temperature and time pairs have separate fixed-grid designs. All new trajectories come from discrete, energy-conserving integration subject to the reported numerical drift. Its sources of covariance can include shared conservation constraints, smooth displacements, collective rearrangements, local changes of phase and errors in a reduced measurement model. Neither an inferred cooperative event size, a cause of vitrification nor a physical number of clocks follows. The sharpness example uses binary responses without imposing a microscopic liquid. In the other direction the tag construction requires programmed latent mixtures. The extent of the ambiguity in natural autonomous materials, at finite repetition budgets or with realistic identity loss, remains open. No priority claim about latent factor tests or low-degree approximation in general is intended.

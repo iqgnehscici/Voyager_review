@@ -1,0 +1,58 @@
+\pstart
+\section{The two fluctuation channels and their constraints}\label{s:detector}
+
+\subsection{Three bins, unequal populations allowed}
+
+Apply the following definitions to a three-color table or to a four-color table after merging two colors. Define $D_i=n_i-K_{ii}$, $D=\sum_i D_i$, and
+\begin{align}
+ \Delta_i&=Z_{ii}+D/3,\quad A=3\sum_i \Delta_i^2,\quad
+ J=\frac{1}{\sqrt6}\sum_{i=0}^2(K_{i+1,i}-K_{i,i+1}),\label{eq:stats}\\
+ H&=K_{20}-K_{02},\qquad T=D_0-D_1 .\label{eq:ht}
+\end{align}
+Indices of $J$ are cyclic. Row and column conservation imply $J=-\sqrt{3/2}\,H$. Denote the full unmerged number of changes by $D_f$. Always $D\le D_f$ for true tables. An ordinary exchange of colors $j,k$ contributes to $\Delta$ the vector $v_i=e_i-\one/3$ for the missing index $i$. It has $J=0,A=2$. A three-color turn has $J=\pm\sqrt{3/2}$ and $A=0$. These are single-event increments. Only the \emph{unsquared} contrasts add for independent, disjoint events.
+
+Let $W$ have two orthonormal rows spanning $\one^\perp$ in $\R^3$. In the centered plane $M=W Z W\T$ has trace $-D$. Its skew projection has squared norm $J^2$. The squared norm of the symmetric traceless part is $A$. For instance use rows $(1,-1,0)/\sqrt2$ and $(1,1,-2)/\sqrt6$ and expand. The identity for the two singular directions of a real two by two matrix is
+\begin{equation}
+ 2\det M=D^2/2+J^2-A.\label{eq:det}
+\end{equation}
+Conservation, rather than balance of the populations, is required. Using $K_{ii}-\tr K/3$ for unequal populations would introduce an initial imbalance.
+
+\begin{lem}[Area identity for swaps]\label{lem:area}
+For any prescribed independent Poisson transpositions, including deterministic time-varying rates,
+\begin{equation}
+ 3\tr\Cov(\Delta)=\Var J+\tfrac12\Var D .\label{eq:area}
+\end{equation}
+If rates are steady, $\E J=0$.
+\end{lem}
+\begin{proof}
+Write $P_s$ for the permutation at time $s$ and $P_*=\E P_s$. For a single transposition $G$ the difference $G-I$ has rank one. On $a\wedge b$ the product term $(G-I)a\wedge(G-I)b$ vanishes. Thus the generator of $\E\bigwedge^2 P_s$ is the derivation of the tag generator on the two factors. The same equation and initial condition hold for $\bigwedge^2 P_*$. Every two by two minor of the permutation therefore has expectation equal to the corresponding minor of its mean. Compression by fixed matrices preserves this equality by bilinearity and the minors formula. Subtracting a deterministic matrix changes a determinant only by an affine function of the entries. Apply this to $M$ and subtract \eqref{eq:det} at its mean. For steady swaps the tag matrix is symmetric.
+\end{proof}
+
+\subsection{Negative correlations and a size check}\label{s:occ}
+Start one binary subset deterministically, and let $p_i(s)$ denote its occupation probabilities. For $i\ne j$ the covariance of occupations obeys the two-particle exclusion equation with initial value zero and nonpositive source
+$-w_{ij}(s)(p_i(s)-p_j(s))^2$.
+Indeed an $ij$ exchange does not affect the product, whereas differentiating the product of the means adds that term with the opposite sign. All other incident edges propagate the covariance by the exclusion generator. Positivity of this transition kernel proves nonpositive covariances. The same proof works under the matched triangle system by S2. For any fixed number $q$ of bins we obtain
+\begin{equation}\label{eq:size}
+ \Var K_{ij}\le\E K_{ij},\qquad
+ \Var D_i\le \E D_i,\qquad
+ \Var D_f\le q\,\E D_f .
+\end{equation}
+For $D_i$ paint the complement of bin $i$ and count those marked particles arriving in bin $i$. The last inequality is Cauchy's inequality on $q$ counts. Constants do not depend on the rates. In particular for steady swaps $\Var J\le 3\sum_i\Var D_i\le 3\E D$ by \eqref{eq:area}. The same variance bound on $\Delta$ follows by orthogonal projection without assuming independence of entries.
+
+\subsection{Short-time separation under pure turns}
+
+Define the additive table by applying each event to the \emph{initial} colors separately and summing the increments. A turn in a component of one event has exactly its additive effect. Components with at least two events contain at most twice as many events as intersecting pairs, including repeated hits. Since the effect of a single event on any fixed count is bounded, the difference between the actual and additive tables is $\Op(1)$ under \eqref{eq:scale}. If a conclusion requires no local collision, we will restrict the collision estimate to the relevant region. We never replace the law of the entire permutation by the additive law in total variation.
+
+For $d_{\rm t}$, the two opposite signs of a rainbow turn each have Poisson mean $m(1-u)/3$. Each of the three transposition types has independent Poisson mean $m(1+u)/3$. The means are computed from S2 with the factor two for the senses of a bichromatic face. Thus in the additive description
+\[
+ \E J^2=m(1-u),\quad \E A=2m(1+u),\quad
+ \E D=4m .
+\]
+The counts with the three missing indices project by $\sum_i v_i v_i\T=I-\one\one\T/3$. Independence and the elementary Poisson limit give, jointly,
+\begin{equation}\label{eq:trimer}
+ J^2/m\ \Longrightarrow\ (1-u)\chi_1^2,\qquad
+ A/m\ \Longrightarrow\ (1+u)\chi_2^2
+\end{equation}
+with independent limits. In the actual law the channels that vanish have unsquared size $\Op(1)$. At the endpoints $u=\pm1$ precisely one channel is suppressed, while at zero both fluctuate. A threshold tending to infinity slower than $m$ separates the three pure cases. For any three-color map the leading additive $\E J^2$ is $x[(1+u)r_U+(1-u)r_D]/2$. The extremum in S2 therefore concerns the slope of this response.
+
+For $c$ all turns are rainbow, so the additive $D$ has mean $6m$ and $\E J^2=3m$ while $\Delta=0$. This shows why the two preparations are complementary. The one-record problem includes the additional decision against ordinary swaps. The next section proves that any use of three colors alone has a cost in this problem.

@@ -1,0 +1,58 @@
+\section{The limiting experiment and the two coarse operations}\label{sec:limit}
+\subsection{Proof of Theorem~\ref{th:sharp}}
+Introduce the per-table score direction and its normalization,
+\begin{equation}
+ Z_n=\tfrac12\sum_{j=1}^4\sig_j(Y_j^2-V_j)/V_j^2,\qquad
+ D_n^2=\tfrac12\sum_{j=1}^4V_j^{-2}.
+ \label{eq:score}
+\end{equation}
+It has $\E_0Z_n=0$ and $\E_f Z_n=\Delta_fD_n^2$ \emph{exactly}. By the Gaussian and moment limits in Section~\ref{sec:lattice}, $\var_0 Z_n,\var_f Z_n\sim D_n^2$. In the coordinates $(U,Y)$ the right side of \eqref{eq:local} is the limit of $n\Delta_f Z_n$ on rescaled compact sets. This follows by congruence under the invertible coordinate change, as only the $Y$ covariance changes. The coefficients of the change converge on a parameter subsequence. The laws of the rescaled table are tight. Using \eqref{eq:ui} and bounded moments of $n Z_n$ gives
+\begin{equation}
+  \E_{P_n}\big|\elln-\Delta_f Z_n\big|^2=o(n^{-2}),\qquad
+  \elln= Q_{n,f}/P_n-1,
+ \label{eq:l2}
+\end{equation}
+first on a compact set and then on its complement by H\"older. This proves \eqref{eq:info}. The order is exact because $\In_f=\Delta_f^2D_n^2\asymp n^{-2}$.
+
+For independent repetitions with $R\In_f\to w\in(0,\infty)$, the sum of the $R$ density increments $\elln$ converges under the reference to $N(0,w)$. The Lyapunov remainder is $O(R n^{-2-\delta})=o(1)$. Their squared sum in the sense $\sum_{i=1}^R\ell_{n,i}^2$ converges in probability to $w$. For example truncate at $|\ell|\le\gamma$, use the bound $\gamma^2 R\E_0\ell^2$ on the variance of the truncated sum and \eqref{eq:ui} for the complement, then let $\gamma\downarrow0$. The probability of \emph{any} increment with $|\ell|>1/2$ is $o(1)$. In particular even a zero alternative likelihood is handled. Taylor expansion on the good event has vanishing total remainder by the same moment bound. Consequently the log likelihood ratio converges to $N(-w/2,w)$. Its exponential has bounded second moment since $(1+\chi^2)^R\to e^w$. Exponential tilting of the limit gives $N(w/2,w)$ under the alternative \cite{LeCam}.
+
+The optimal equally weighted average error thus tends to $\Phi(-\sqrt w/2)$ and lower-bounds the larger error of any test. The likelihood rule attains that limit for both errors. For $R\In_f\to0$, tensorization of $\chi^2$ excludes any nonvanishing advantage. Taking a fractional enlargement and reduction of $4\crit^2/\In_f$, then letting the fraction tend to zero, proves \eqref{eq:Rsharp} by monotonicity in the number of repetitions.
+
+\block{Unknown location}
+For any given nonempty set of eligible faces, a test for the least $\Delta_f$, say $\Delta_{\min}$, is necessary. For sufficiency average $Z_n$ and threshold at $\Delta_{\min}D_n^2/2$. Its standardized moments are uniformly bounded. A triangular-array central limit theorem under the reference and along every sequence of alternative faces gives both error guarantees with any fixed fractional increase of the hardest cost. A violation of uniformity would give a violating sequence, already excluded. Keeping just $Y_4^2=(27/2)J^2$ proves the last efficiency statement since $V_a\le V_t,V_0$.
+
+\block{Detection versus location}
+Under the reference, $\sqrt{1+\elln}=1+\Delta_f Z_n/2+o_{L^2}(n^{-1})$. For the remainder use \eqref{eq:l2} and $|\sqrt{1+t}-1-t/2|^2\le C|t|^{2+\delta}$ for $t\ge-1$. Two locations with equal $\Delta_f$ therefore have squared Hellinger distance $o(n^{-2})$ per table. Product affinities multiply, so total variation tends to zero for $R=O(n^2)$. This need not be an exact equality of finite laws. Conversely it can be exact, for example for faces related by a weight-preserving permutation of the sites.
+
+\subsection{What is being renormalized?}\label{sec:rg}
+Two operations occur in this problem. One changes the scale of the probability law of the detector. The other eliminates coordinates of the transport dynamics. They answer different questions.
+
+\block{Addition of independent observations}
+For a centered law with characteristic function $\phi$, the normalized addition of $b$ independent copies gives $\mathcal T_b\phi(t)=\phi(t/\sqrt b)^b$ for integer $b$. The distinguished change in \emph{one} summand, with signed transform $\psi$, is transported as
+\[
+   \mathcal U_{b,\phi}\psi(t)
+       =\phi(t/\sqrt b)^{b-1}\psi(t/\sqrt b).
+\]
+Both operations compose under multiplication of block sizes, with the background updated in the second step. At a centered unit-covariance Gaussian fixed point, a homogeneous polynomial of degree $j$ times the Gaussian transform is multiplied by $b^{-j/2}$ in this insertion rule. Perturbing every input equally has derivative $b\,\mathcal U_{b,\phi}$, giving the familiar exponent $1-j/2$ \cite{RGJona}. One altered face is a single insertion. The loss $n^{-1}$ in relative density corresponds to degree two, hence $n^{-2}$ in information. But independent addition is not an identity for disjoint regions coupled by the dynamics. Equations~\eqref{eq:local} and \eqref{eq:ui} prove the degree-two rule, including the tails required for a decision bound, on the single heterogeneous network in \eqref{eq:class}. Neither independent samples of spatial patches nor a Gaussian model for motion were assumed. No such argument justifies replacing \eqref{eq:noise} by this Gaussian limit at shrinking delays.
+
+\block{Elimination in the transport operator}
+The exterior vector $a$ in \eqref{eq:a} is the oriented boundary of the triangle, normalized in the complete pair space. Identifying $e_i\wedge e_j$ with a directed edge, its divergence is zero. This is the cycle component in an edge decomposition into gradients and divergence-free fields. If the triangle is filled, $a$ is a boundary and hence has zero homology class. A nonzero response requires no topological hole. A choice of filled faces is needed to split cycles further into boundaries and harmonic modes.
+
+For a partition let $J_1$ have normalized indicators of its cells as columns and $J_2=\Lambda^2J_1$. Write $\Pi=J_2J_2^\transp$. The compressed alternating two-particle propagator determines the signed return of distinct pairs of cells. For example the expected oriented area of the return submatrix of the particle transfer matrix $J_1^\transp P_\pi J_1$ on a pair of cells is a diagonal entry of $J_2^\transp e^{-xB_f}J_2$. This follows by applying $\Lambda^2$ before expectation. The law of this separate spatially resolved readout is not supplied to the anonymous detector in \eqref{eq:score}.
+
+Draw the delay with density $s e^{-sx}$, $s>0$. With $R_F=(sI+F)^{-1}$, the projected excess trace is exactly
+\begin{equation}
+  D_\Pi(s)=\tr\{\Pi\,s(R_{B_f}-R_A)\},\qquad
+  s(R_{B_f}-R_A)=\frac{6s R_Aaa^\transp R_A}{1-6a^\transp R_Aa}\succeq0 .
+  \label{eq:rg}
+\end{equation}
+The denominator is positive since $sI+B_f$ is positive definite. For the identity projection this is the exponential average of $\Delta_f(x)$. For nested partitions, the coarser exterior projection $\Pi_c$ is a subprojection of the finer one $\Pi_g$. The exact loss is $6s\|(\Pi_g-\Pi_c)R_Aa\|^2/(1-6a^\transp R_Aa)$. It adds along any chain. Partitions with at most two cells retain zero response, since their exterior space lies in $\one\wedge\R^n$, an invariant subspace orthogonal to $a$. No claim of monotone projected response at a deterministic lag follows from this proof.
+
+For $F=A$ or $B_f$, complete $J_2$ by orthonormal columns $Q$. The change of resolution is the Schur elimination
+\begin{align}
+ (J_2^\transp R_F J_2)^{-1}
+  &=sI+J_2^\transp FJ_2 \nonumber\\[-1mm]
+  &\quad-J_2^\transp FQ(sI+Q^\transp FQ)^{-1}Q^\transp FJ_2 .
+  \label{eq:schur}
+\end{align}
+Successive eliminations give the same answer as one elimination because each is minimization of the same strictly positive quadratic form over the discarded coordinates \cite{Kron}. The last term is the Laplace transform of a memory kernel with middle factor $e^{-xQ^\transp FQ}$ \cite{Mori}. The frequency argument has to be kept. On the full space, $G_\tau=(I+\tau F)^{-1}$ satisfies $G_{b\tau}=G_\tau[bI+(1-b)G_\tau]^{-1}$ for any $b>0$. This time map applied after compressing $G_\tau$ generally disagrees with compressing $G_{b\tau}$. Even a one-dimensional retained direction mixing two distinct eigenvectors averages two distinct scalar resolvents. The nonlinear time map fails to commute with that average by strict Jensen for $b\ne1$. This identifies the extra data a spatial flow needs to retain. In diffusion-based tests of scale invariance \cite{LRG} one may seek a heat-trace exponent. Our argument requires no such exponent and establishes no scale-invariant graph ensemble.

@@ -1,0 +1,72 @@
+\documentclass[11pt,a4paper]{article}
+\newcommand{\secmark}{S}
+\newcommand{\headkind}{Supplemental Material}
+\newcommand{\runningtitle}{Collective motion in pooled color measurements}
+\input{../shared/layout}
+\fancyfoot[L]{\footnotesize\sffamily\color{graytext}Voyager \enspace / \enspace 16 December 2026 \enspace / \enspace Research draft}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\g}{\mathfrak S}
+\newcommand{\pr}{\mathbb P}
+\newcommand{\Po}{\mathsf P}
+\newcommand{\Qo}{\mathsf Q}
+\newcommand{\crit}{z_{.9}}
+\newcommand{\ttv}{\mathrm{TV}}
+\newcommand{\cK}{\mathcal K}
+\newcommand{\sig}{\boldsymbol{s}}
+\newcommand{\transp}{\mathsf T}
+\newcommand{\dd}{\mathfrak d}
+\newcommand{\Law}{\mathcal L}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\kron}{\mathbin{\otimes}}
+\newcommand{\Area}{\mathcal A}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\EE}{\mathcal E}
+\newcommand{\CM}{\mathsf C}
+\newcommand{\hatS}{\widetilde S}
+\newcommand{\hatD}{\widetilde D}
+\newcommand{\Mr}{M_{\rm i}}
+\newcommand{\Nr}{M_{\rm f}}
+\newcommand{\xbar}{\overline x}
+\newcommand{\In}{\mathcal I}
+\newcommand{\chiSq}{\chi^2}
+\newcommand{\KL}{D_{\rm KL}}
+\newcommand{\elln}{\ell_n}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\alt}{\operatorname{Alt}}
+\newcommand{\suppp}{\operatorname{supp}}
+\newcommand{\per}{\mathfrak p}
+\newcommand{\ind}{\mathbf1}
+\DeclareMathOperator{\Sym}{Sym}
+\DeclareMathOperator{\Proj}{Proj}
+\begin{document}
+\cover{Supplemental Material}{When Does Diffusion Hide Collective Motion?}{Measurements at two times on one heterogeneous network}
+This is a self-contained derivation. A particle has a conserved identity. The measurement forgets that identity, retaining a time-lagged table of colors. The central question is which information about a microscopic rearrangement survives that operation.
+{\small\setlength{\parskip}{0pt}\tableofcontents\par}
+\block{Reading guide}
+Sections S1--S4 specify the instrument and exact identities. Sections S5--S9 give the costs of rapid exchange and read errors, including adaptive lower bounds. Sections S10--S14 give a sharp fixed-delay limit on heterogeneous networks and the correction needed for small samples. Sections S15--S20 distinguish proofs, controlled calculations, simulation and experimental context.
+\clearpage
+\input{01_experiment}
+\input{02_area}
+\input{03_detector}
+\input{04_clocks}
+\input{05_screening}
+\input{06_witness}
+\input{07_lower}
+\input{08_upper}
+\input{09_cubic}
+\input{09b_internal}
+\input{10_covariance}
+\input{11_lattice}
+\input{12_ratios}
+\input{13_limit}
+\input{14_fourth}
+\input{15_algorithms}
+\input{16_precision}
+\input{17_noise}
+\input{17b_internal}
+\input{18_trials}
+\input{19_reality}
+\input{20_reproduction}
+\bibliographystyle{apsrev4-2}
+\bibliography{../shared/references}
+\end{document}

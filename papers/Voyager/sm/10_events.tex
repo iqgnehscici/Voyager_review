@@ -1,0 +1,58 @@
+\section{Changing the instrument to a continuous one-site trace}\label{sec:events}
+The event record distinguishes an extra piece of data. Between two consecutive changes of the observed color there were no other visible changes. Two directions in this section can therefore use information unavailable in three prescribed readings.
+
+\subsection{Exact conditional law}
+Let $\lambda=2w$. Visible jumps form a rate-$\lambda$ Poisson process, because swaps incident to 0 and triangle rotations always change the color at 0. Let $d_j=\pm1$ denote the $j$th jump direction, $u_j$ its time, $\tau_j=u_{j+1}-u_j$ and $S_{j,l}=\lambda(u_{j+l}-u_j)$. The gaps in units of $1/\lambda$ are independent unit exponentials. Hidden swaps occur during each gap at rate $w(\eta-\rho/2)$. If $X_j=e\E[s_j^-\mid\text{past}]$ with $s_j^-$ the parity just before the jump, then
+\begin{equation}
+ \Prb(d_j\mid\text{past})=\frac{1+d_j X_j}{2},\qquad
+ X_{j+1}=-e^{-(\eta-\rho/2)\lambda\tau_j}
+ \frac{(1-\rho)X_j+e^2d_j}{1+d_jX_j}.
+ \label{eq:event}
+\end{equation}
+Indeed the two rotations keep parity and give either direction with probability $\rho/4$ each per visible event. The two incident swaps flip parity and supply the remaining directional probabilities. The independent hidden swaps multiply the conditional parity by the exponential. Starting from $X_1=0$, the corresponding unconditional-in-directions contraction gives
+\begin{equation}
+ \E[d_jd_{j+l}\mid(\tau_i)]=(-1)^l e^2(1-\rho)^{l-1}e^{-(\eta-\rho/2)S_{j,l}} .
+ \label{eq:eventcov}
+\end{equation}
+The first jump supplies a direction times post-jump sign of mean $-e$, each intervening jump a sign factor $-(1-\rho)$, and the last a mean direction given by $e$ times its pre-jump sign.
+
+Write $A_0=1/(1+\eta-\rho/2)$. A short observable is
+\begin{equation}
+ \E[d_jd_{j+2}+\lambda \tau_jd_jd_{j+1}]=-\rho e^2 A_0^2 .
+\end{equation}
+For a tunable $\theta>0$, put
+\begin{equation}
+ Y_j(\theta)=\sum_{l\ge1}(-1)^l d_jd_{j+l}
+  e^{-\theta S_{j,l}}(S_{j,l}-l+1).
+ \quad
+ \E Y_j(\theta)=\frac{e^2\rho}{(\theta+\eta+\rho/2)^2}.
+ \label{eq:eventY}
+\end{equation}
+Convergence in $L^2$ follows by summing a polynomial in $l$ times $(1+2\theta)^{-l/2}$. To see the mean, at $S=s$ the gamma density for $l=k+1$ equals $\Prb(\Pois(s)=k)$. Summing $(s-k)(1-\rho)^k$ under this distribution gives $\rho s e^{-\rho s}$. Integrate against $e^{-(\theta+\eta-\rho/2)s}$. In particular the entire curve vanishes under the pure-swap null for every hidden rate. At $e=0$ there is again complete blindness.
+
+\subsection{Efficiency and the clock}
+At $e=0$ the directions are independent fair signs even given the gaps. Distinct endpoint pairs are orthogonal. The limiting variance per jump of the summed $Y_j$ at the null is
+\begin{equation}
+ \int_0^\infty e^{-2\theta s}\E[(s-\Pois(s))^2]\,\dt s
+ =1/(4\theta^2).
+\end{equation}
+At fixed $\eta$ in a compact subinterval of $(0,\infty)$ let $m$ be the number of visible jumps. For $e,\rho\to0$ and $m e^4\rho^2\to v>0$, the standardized mean difference tends to $2\theta\sqrt v/(\theta+\eta)^2$. This is maximal at $\theta=\eta$. The squared efficiency fraction at a fixed other weight is $[4\theta\eta/(\theta+\eta)^2]^2$.
+
+We justify optimality for unknown rates. Vary the physical hidden rate parameter from $\eta$ to $\eta-\rho/2$ \emph{in addition} to the rotation subtraction. This is a feasible local alternative. With $b_{\rm ev}=e^2$, linearization of \cref{eq:event} for the same past gives
+\begin{equation}
+ \frac{X_j}{b_{\rm ev}}
+ =\sum_{l=1}^{j-1}(-1)^l(1-\rho)^{l-1}
+   e^{-(\eta_{\rm actual}-\rho/2)S_{j-l,l}}d_{j-l}
+   +O_{L^p}(b_{\rm ev})
+ \label{eq:eventlinear}
+\end{equation}
+for any fixed finite $p$ at sufficiently small parameters. The estimate also holds for a first derivative in $\rho$ along the path. For detail, $|X_j|\le |e|$ under either parameter. The derivative of the fractional update is bounded by $(1+C|e|+C\rho)e^{-c\lambda\tau_j}$ with $c>0$. This has $L^p$ norm less than one uniformly by shrinking the parameter neighborhood. The fresh gap is independent of all earlier inputs. Iterating from zero first gives $\|X_j\|_p=O(b_{\rm ev})$. Upon replacing the denominator by one the forcing error is $O_{L^p}(b_{\rm ev}^2)$ by the $2p$ bound. A differentiated recursion adds factors polynomial in the fresh gap times this exponential. Repeating the moment bound gives the stated derivative control and bounded second derivatives for $X_j/b_{\rm ev}$. No denominator gain is assumed at an arbitrarily long string of near-zero gaps.
+
+On the chosen path the derivative of the weights at zero contributes $S-l+1$. Thus the leading log-likelihood increment is $\rho e^2$ times the past-directed version of $Y_j(\eta)$. For fixed known rates the corresponding factor is $S/2-l+1$. Its squared norm is $\int e^{-2\eta s}(s+s^2/4)\,\dt s=1/(4\eta^2)+1/(16\eta^3)$. In both cases the predictive relative changes are centered martingale differences. Their third moments sum to $o(1)$ by the recursion bounds. To check convergence of the quadratic variation, truncate the linear filters at $l\le L$ with an $L^4$ tail decaying exponentially in $L$. Finite windows satisfy a uniform law of large numbers by the independent Poisson marks, or by mixing of the parity chain at the gap times. Then let $L$ increase. The same truncation proves the normal limit for the centered $Y$ sums. For example the products of two directions and intervening parity multipliers depend only on the independent swap and rotation choices and gaps in that interval. A tail term of length $l$ has at most $2l+1$ overlapping translates, giving a summable variance bound. Finite end corrections vanish on the $\sqrt m$ scale. This proves the local likelihood bound and its realization by the matched statistic.
+
+Unknown $\lambda$ can be replaced by the event frequency. Its root-$m$ error enters an empirical mean of derivatives with expectation $O(e^2)$ by \cref{eq:eventcov}. A consistent $\theta$ can be obtained internally. The ratio of the empirical means of $\lambda\tau_j d_jd_{j+1}$ and $d_jd_{j+1}$ tends to $A_0$ with error $O_{\Prb}(1/(e^2\sqrt m))$. Use $A_0^{-1}-1$ with a compact positive clamp. Smoothness and the summable derivative bounds give the same plug-in argument as in \cref{sec:tangent}. For deterministic time $T$, the count divided by $\lambda T$ tends to one. The likelihood sum can be stopped at the last complete jump since the censoring law on the last gap is common for the lower-bound pair. Equivalently the change over $o_{\Prb}(m)$ additional summands is negligible by the martingale maximal inequality for the linearized score and the uniform variance bounds. The efficient error limit is $\Phi(-\sqrt v/(4\eta))$. With $z_\varepsilon=\Phi^{-1}(1-\varepsilon)$ the local time budget is
+\begin{equation}
+ 2wT_\varepsilon\sim \frac{16\eta^2 z_\varepsilon^2}{e^4\rho^2}.
+ \label{eq:eventclock}
+\end{equation}
+The midpoint rule presumes the target alternative size as in \cref{thm:Fisher}. This result concerns local classification with nuisance rates and continuous event times. It does not assign a finite prescribed-frame order to $Y$.

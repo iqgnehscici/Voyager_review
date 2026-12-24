@@ -1,0 +1,2 @@
+2026-12-23T09:23:09+00:00 synthetic seed 0 0 loss -0.813138 -0.839213 best -0.839213 seconds 1.52
+2026-12-23T09:23:10+00:00 synthetic seed 0 3 loss -0.921471 -0.94808 best -0.94808 seconds 2.11

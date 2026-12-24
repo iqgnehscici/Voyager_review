@@ -1,0 +1,76 @@
+\pstart
+\subsection{A limit specific to estimating one cell at a time}\label{sec:floor}
+
+It is tempting to think that concentration of resources always improves a measurement. It need not, even for identical starting geometry. Write $V_U$ and $V_A$ for the two estimators' mean squared errors relative to $W/N$ on each complete pair, averaged over the fixed pairs and over the random choice of visible names. The focal estimator is unbiased \emph{conditional on the focal cell} for $y_b^2/(N\pi_b)$. The law of total variance gives
+\begin{equation}\label{eq:maskfloor}
+ V_A=J+\E\Var(\widehat w_A\mid \text{releases},b),\qquad
+ J=\E\left[\sum_b\frac{y_b^4}{N^2\pi_b}-\frac{W^2}{N^2}\right]\ge0 .
+\end{equation}
+Even complete readings in the chosen cell leave this term when only its contribution is estimated. An observer using the whole image differently is not subject to this restriction. The uniform estimate is exact at $q=N$. Hence a reversal is inevitable for these two estimators if $J>0$ and the focal estimator wins at some smaller $q$. The inequality $V_U<J$ is sufficient, but not necessary, for the uniform estimator to win. It cannot be assumed that the two curves cross exactly once.
+
+As an interpretation, when $W>0$ define $s_b=y_b^2/W$. The integrand is $(W/N)^2\sum_b(s_b-\pi_b)^2/\pi_b$. It is zero at $W=0$. Thus repeated localization in regions that are underrepresented by the readout is costly. Even if the \emph{average} shares are correct, fluctuations in where the movement occurs cause error. The value $\pi_b$ used here only requires occupancies. A rule allowed the unknown complete-record fourth moments would minimize $J$ with $\pi_b$ proportional to $\sqrt{\E y_b^4}$ by Cauchy--Schwarz, omitting identically zero cells. That rule is not used in the tests.
+
+\lead{A reference value}
+If $\pi_b=1/d$ and $y$ is centered Gaussian with covariance $\sigma^2(I-\mathbf 1\mathbf 1^t/d)$, then $w=(d-1)\sigma^2/N$. We have $\E[d\sum_b y_b^4]/N^2=3w^2$ and $\E W^2/N^2=(1+2/(d-1))w^2$, using the $d-1$ dimensional chi-square law. Hence
+\begin{equation}
+ J=2\{1-1/(d-1)\}w^2 .
+ \label{eq:gaussJ}
+\end{equation}
+This is a scale for comparison, without treating the actual ranks as Gaussian.
+
+\lead{Monte Carlo convention}
+The unit for Monte Carlo errors is one batch of new masks over the entire fixed pair table. For batch means $a_i,b_i$ of the two mask errors, report the ratio $\bar a/\bar b$ with log standard error given by the sample standard deviation of $a_i/\bar a-b_i/\bar b$ divided by $\sqrt{64}$. Show limits at $\pm1.96$ standard errors, transformed back. They concern numerical integration only. Launch pairs reuse trajectories.
+
+\pstart
+\subsection{Mask experiment on known G6 trajectories}\label{sec:T50}
+
+T50 was fixed after the full G6 rank results were known. It is a descriptive design calculation, with a prospective numerical target for its new mask draws. For clarity use species A alone ($N=3277$), all 16 structures per state, 24 launches per structure, every one of the 276 pairs and the original 64 cells. Use the orders only among visible names. Hidden global rank values are used to compute the truth, never in the estimate. Draw 64 fresh masks per pair per design at each $q$, giving 282,624 mask evaluations per design, state and budget.
+
+\begin{figure}[ht]
+\centering\includegraphics[width=\linewidth]{../figures/rank_panel.pdf}
+\caption{\label{fig:panel}Mean squared error ratio for the two specified estimators. (a) Sign examples for three partitions. Dotted curves use intermittent switches. (b) G6, with numerical integration bands, often narrower than the markers. A ratio below one favors uniform sampling. (c) Error of the focal estimate and its floor from cell selection, Eq.~\eqref{eq:maskfloor}.}
+\end{figure}
+
+\begin{center}\small
+\begin{tabular}{@{}r rrr rrr@{}}
+\toprule
+&\multicolumn{3}{c}{G6 cold, lag 73.2}&\multicolumn{3}{c}{G6 warm, lag 1.65}\\
+$q$&$V_U$&$V_A$&Ratio&$V_U$&$V_A$&Ratio\\
+\midrule
+4&3372.58&302.00&11.17&3736.55&332.17&11.25\\
+8&225.43&45.87&4.91&250.20&46.25&5.41\\
+16&37.37&11.93&3.13&41.32&10.17&4.06\\
+32&7.93&4.34&1.83&8.63&2.84&3.04\\
+64&1.96&2.10&.93&2.04&.97&2.11\\
+128&.54&1.32&.41&.52&.44&1.18\\
+\bottomrule
+\end{tabular}
+\end{center}
+Both $q=8$ targets exceeded four, with numerical intervals $[4.82,5.01]$ and $[5.30,5.52]$. In absolute terms even the better $q=8$ estimates are extremely noisy. The cold $q=128$ reversal was discovered in this sweep. The geometry is nearly identical, $\overline H=50.517$ and $50.524$. Yet $w$ equals $.737$ and $.375$ and $J$ equals $1.047$ and $.273$. The floor alone accounts for $79.6\%$ of $V_A$ at $q=128$ in the colder records. The ratio $J/w^2$ was 1.93 and 1.95 respectively. Proximity to Eq.~\eqref{eq:gaussJ} motivated the next check without validating a Gaussian law. The arms are confounded by recording time.
+
+\pstart
+\subsection{Additional verification of the sampling result}
+
+\lead{Finite calculations}
+At $2\le N\le10$, enumerating 64,916 bit patterns over the 128 integer partitions with at least two nonempty cells gave exact agreement with Eq.~\eqref{eq:maskSlope} at $\rho=0,1/4$. The second moment is linear by the conditional variance calculation. An independent sum over all ordered edge products agreed with the optimized scoring kernel on 2,519 masks for nine small partitions, and both exact mask averages equaled the full-record value. The grouped four-sign examples at $m=64$ and $t=14$ gave $w=0$ versus $2401/32768$ for $d=2,4,64$. All three-sign projections and one-site rank marginals agreed. The posterior divergence bound was checked on every binary path up to 12 reads on four groups of four, with three selection rules and four biases ($144$ cumulative checks). These calculations test implementations and selected special cases.
+
+\lead{Constructed fields}
+Use $N=4096$ and occupancies of 64 in each of 64 cells, 96 and 32 in 32 cells apiece, or a cell of 3072 with 32 cells of 32. In the first two cases use one sign per cell. In the last case the sign is shared on the complement of the large cell. Use $\rho=2/H$ for the ordinary example, or $\rho=1$ with probability $1/H$ and $\rho=0$ otherwise, with independent switches on the two launches. Generate 4096 pairs per case, using PCG64 with $[621501,j,i]$ where $j$ indexes the partition from zero and $i=0,1$ selects the ordinary and intermittent cases. Use independent uniform jitter within each of two separated score intervals. Mask budgets and replication are as in G6.
+
+\begin{center}\small
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Design example & $H$ & Exact $w$ & Sample mean & SE & Ratio at 8\\
+\midrule
+Equal &63&.41024&.41031&.00102&5.34\\
+Equal, rare &63&.28717&.29165&.01083&5.67\\
+Unequal &78.06&.41035&.40921&.00123&4.45\\
+Unequal, rare &78.06&.28690&.28948&.01231&4.60\\
+Large cell &160.89&.30285&.31191&.00463&2.43\\
+Large cell, rare &160.89&.18773&.17599&.01549&2.42\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The costs in Theorem~\ref{thm:mask} are minimax orders. The factor $N/H$ is not a point prediction for these curves. For example the equal ordinary case gives 5.34 at eight reads, far below $4096/63\simeq65$. In the large-cell examples the cell-selection term is only about 5--7\% of $V_A$ at $q=128$. All six budgets, negative estimates, conditional and total risks, fourth moments and 64 batches are retained in \code{results/aperture/}. The largest absolute estimated mask bias divided by its numerical standard error among all 96 entries was 2.50 or less. The proof of unbiasedness does not depend on a numerical test.
+

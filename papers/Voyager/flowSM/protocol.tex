@@ -1,0 +1,72 @@
+\section{Reproducible checks of the Letter}\label{sec:tests}
+\subsection{Two six-site comparisons and a small-amplitude control}
+The independent units are preparations with known initial locations. The controls and all alternatives have unit reference rates on the listed edges and zero on the others. In the alternative the face $012$ moves at unit rate in each direction. Both use $P=01|23|45$. The full view uses six singletons. The clock is either fixed $t=4/5$ or exponential of mean $4/5$.
+\begin{center}\small
+\begin{tabular}{llll}\toprule
+Host & Edges & $Q$ & Reference symmetry\\\midrule
+Split & $01,13,02,23,12,14,24,25$ & $31|20|45$ & $(03)$\\
+Cross & $01,05,02,03,12,25,24$ & $05|23|41$ & $(15)$\\\bottomrule
+\end{tabular}
+\end{center}
+Only $Q$ in the second host separates the three face sites. All views are applied to the same simulated endpoints within a condition. These two graphs are selected examples, suitable for proving existence. They estimate no population prevalence. The search in \ttt{twin_search.py} used 3,072 randomized orbit weights per involution and 25 geometric delays from 0.04 to 5 (PCG64 seed 20261544). Symmetry-related trials were retained. \ttt{twin_unit.py} examined discrete edge sets and 100 delays spaced by $0.02$. Candidate searches used ordinary precision. The records \ttt{twin_search.csv} and \ttt{twin_unit.csv} include 44 search orientations and 132 summary rows respectively.
+
+\begin{center}\small
+\begin{tabular}{llrr}\toprule
+Host & View & $X_B(0.8)$ & $X_B[\mathrm{Exp}(1.25)]$\\\midrule
+Split & $P$ & $-0.000151734638$ & $0.000076753022$\\
+      & $Q$ & $+0.005553075779$ & $0.003196177636$\\
+      & Full & $+0.1215506294$ & $0.1855730152$\\
+Cross & $P$ & $-0.00049818851$ & $0.000000855393$\\
+      & $Q$ & $+0.0292733074$ & $0.04664498699$\\
+      & Full & $+0.20348074$ & $0.2398194893$\\\bottomrule
+\end{tabular}
+\end{center}
+The sign certificate uses integer matrices on the 15 unordered pairs. With $b$ bounding the maximum absolute row sum of both generators, the operator norm of the remainder after degree $k$ is at most $(tb)^{k+1}/(k+1)!$ by scalar Taylor remainder on $[0,b]$. Multiply by twice the projector rank, bounded above by 30, for the trace difference. The code stops when this bound is below $10^{-25}$, at degrees 75 and 69. The table rounds the stored exact partial sums. The exponential-lag values use rational inverses. The file \ttt{twin_exact.csv} includes numerators, denominators and errors.
+
+For the regular construction in \cref{sec:twin}, put $r_0=e^{-\delta/2}$ and $b_0=|\xi_i-\xi_k|/(4\sqrt3)$. Apart from the sign, the negative-test impulse is $b_0 e^{-2t}(1-e^{-\delta t})(e^{-\delta t}-r_0)/[2(1+r_0)]$. On $0\le t\le1$ it is bounded by $Bt$, $B=b_0\delta^2/[4(1+r_0)]$. For the positive test use $B=b_0\delta/2$. Terms of order $l\ge2$ in the Duhamel series for the scalar response have two outer impulses and contraction factors between insertions. The integral of the product of the first and last time lengths over the simplex is $1/(l+2)!$. Thus the absolute remainder after one insertion is bounded by $B^2(6g)^2 e^{6g}/24$. Both intervals in \ttt{twin_analytic.csv} exclude zero for each spacing. The transfers constructed in floating point agree with their analytic counterparts to $10^{-14}$ in absolute units. The small signs follow from the formula and remainder, not the floating-point subtraction.
+
+\begin{figure}[tb]
+ \centering\figfile{flow_controls}
+ \caption{Independent practical checks. (a) Simulated alternative rejection with the common null cutoff and the specified budget for each graph. The errors are smaller than the symbols. (b) Designed graphs at $l=1$, with propagation index $j_*$ and sign indicated. At fixed survival rate the first signal can be orders of magnitude below double precision. (c) Operator error for the six-site split example, $s=1$. The positive quadrature rules have different accuracies, neither has an unconditional sign guarantee.}
+ \label{fig:fc}
+\end{figure}
+\subsection{A common threshold and a sign-specific control}
+Compute the $720\times720$ permutation generator directly by left composition with each elementary event. The spectral integrals from the identity give the full endpoint probabilities at either delay law. We also used normalized trapezoidal and Simpson schedules with $h=1/256$ at the same exponential rate. The largest discrepancy between the group and exterior expectations over the eight host and schedule combinations was below $1.5\times10^{-12}$. Eight independent batches of 100,000 compound-Poisson endpoints at the fixed and exponential delays (two hosts, both mechanisms) gave maximum empirical total variation $0.03011$ after rounding up. The largest absolute standardized deviation for the reported means was below $2.08$. The prespecified tolerances were $0.06$ and 5. The full records include the reciprocal return, the circulation and independently painted currents, with the same assignment for both views. See \ttt{twin_accuracy.csv}, \ttt{twin_compound.csv} and \ttt{twin_design.csv}.
+
+Write $U=(\mathcal C_P,\mathcal C_Q)$, with mean $\mu_i$, covariance $\Sigma_i$ under $i=0,1$. For an alternative batch and an independent reference batch the mean of $\alpha^\top\bar U_1-\beta^\top\bar U_0$ is $\delta=\alpha^\top\mu_1-\beta^\top\mu_0$. At $n$ releases per used arm its variance is $V/n$ with $V=\alpha^\top\Sigma_1\alpha+\beta^\top\Sigma_0\beta$. Take $\alpha=(-1,1),\,\beta=0$ for the within-release contrast, or $\alpha=(1,0),\,\beta=(1/2,1/2)$ for direct negative-sign detection. Five alternative standard errors correspond to $n=\lceil25V/\delta^2\rceil$. This is a design calculation for these statistics. It imposes no lower bound on an observer who knows the complete candidate models.
+\begin{center}\small
+\begin{tabular}{lrrrr}\toprule
+ & Paired effect & Paired $n$ & Sign effect & Sign $n$ per arm\\\midrule
+Split & $0.00570481$ &269,699&$-0.00015173$&308,477,868\\
+Cross & $0.02977150$ &9,598&$-0.00049819$&26,825,784\\\bottomrule
+\end{tabular}
+\end{center}
+
+In the first simulation (\ttt{twin_power.py}, seeds 20261546 and 20261547) each hypothesis used its own exact standard deviation. At the paired budgets the paired statistic exceeded 2.32635 standard deviations in 0.9912 and 0.9961 of 1,024 repetitions under the respective alternatives, compared with 0.0107 and 0.0059 under the nulls. This comparison checks standardization. It does not use a common decision threshold. The locked follow-up (\ttt{decimate.py}, seed 20262133) used the same critical value in raw units under both hypotheses, namely $2.326347874\sqrt{V_0/n}$ after orienting the mean toward the alternative. Here $V_0$ replaces $\Sigma_1$ with $\Sigma_0$. We simulated 8,192 independent multinomial data sets for each mechanism at the old paired budgets. The table gives rejection fractions with Wilson 95\% intervals for the paired test and direct sign test.
+\begin{center}\small
+\begin{tabular}{llcc}\toprule
+Host & Test & Null & Alternative\\\midrule
+Split & Paired & $0.0089\ [0.0071,0.0112]$ & $0.9973\ [0.9959,0.9982]$\\
+ & Sign & $0.0095\ [0.0076,0.0119]$ & $0.0137\ [0.0114,0.0164]$\\
+Cross & Paired & $0.0093\ [0.0074,0.0116]$ & $0.9961\ [0.9945,0.9972]$\\
+ & Sign & $0.0116\ [0.0095,0.0142]$ & $0.0112\ [0.0092,0.0138]$\\\bottomrule
+\end{tabular}
+\end{center}
+For known simple hypotheses, likelihood ratios of the paired current or of the complete endpoint permutations at cutoff 100 are additional controls. The size is at most 0.01 by Markov's inequality. The paired-current powers were 0.9989 and 1.0000 and the full permutation powers were both 1.0000 in these finite simulations. A rejection of the reference can be much easier than resolving the negative sign of a particular variance change. The full results are in \ttt{rg_paired.csv}. No instrument noise was added.
+
+\subsection{How the timing laws were tested}
+\block{Composition and elimination}
+The file \ttt{rg_composition.csv} compares successive and combined retention probabilities in 54 settings. The largest error was $7.44\times10^{-15}$. The six unit-mean intervals are a regular clock, exponential, gamma of shapes $1/2,2,4$ and uniform on $[3/4,5/4]$. The 912 comparisons in \ttt{rg_merges.csv} use $p=2^{-j}$, $0\le j\le18$, both six-site graphs and views $P,Q$, two cells and six singletons. Projection is applied before or after temporal composition, always at mean 0.8. The full permutation check differed by at most $4.04\times10^{-11}$. The minimum computed eigenvalue of the Jensen difference was $-6.88\times10^{-11}$ within the locked tolerance $10^{-10}$. At the limit the Schur and direct answers agree to $4.6\times10^{-16}$. The premature reset predicts zero in both split views despite positive exact values. For the cross host and $Q$ it gives $0.044978$ in place of $0.046645$. These numbers, including invariant and two-cell controls, are in \ttt{rg_memory.csv}.
+
+\block{Finite rate windows}
+The 100-digit calculations in \ttt{decimate_limits.py} use all 21 exterior coordinates for the seven-site system. We evaluated \eqref{eq:rateerror} at $m=3$ after setting the zero to unity by rate scaling and at four further exact zeros created by scaling the rates by $2,4,8,16$ and changing $m$. The offsets were $0,a$ and, when $\kappa>0$, $a$ plus or minus 0.5 and 1.5 times the predicted half-width coefficient. Nonpositive programmed rates were skipped. At $p=2^{-20}$, 8 of 140 comparisons missed the local tolerance $10^{-3}(1+|\mathrm{limit}|)$ on $X_{p,y}/p^2$. All eight had scale 16 and $|y|>2000$. The worst normalized discrepancy was 0.003992. We retained these misses in \ttt{rg_limits.csv}. A separate follow-up repeated all terminal cases at $j=24,28,32$ and gave maximum discrepancies $2.50\,10^{-4}$, $1.56\,10^{-5}$ and $9.76\,10^{-7}$, respectively (\ttt{rg_extend.csv}). This is a finite-scale limitation.
+
+For the growing rate family in \ttt{rg_growth.csv}, let $k$ multiply all rates and tune $m$ to the pole in \eqref{eq:negative}. With regular intervals and $k=2,p^{-1/2},0.1/p$, the final adjacent powers $\log_2|X_{2p}/X_p|$ were $2.00000,1.49999,1.00000$ at $p=2^{-20}$. At $k=1/p$ the small-$pk$ coefficient in \eqref{eq:negative} overpredicts the effect by about a factor of 100, even though the power is one. We keep the order claim separate from this coefficient limit.
+
+\block{Frame grid}
+The files \ttt{twin_quadrature.csv} and \ttt{twin_dark.csv} check \eqref{eq:quad} and the seven-site zero. Maximum ratios to the two upper bounds were $0.999993$ and $0.377612$. In \ttt{decimate_depth.py} we used 124 digits, the two small examples and each $j_*=1,2,3,4$ with $l=1,2,3$ in \eqref{eq:partial}, $s_0=1$ and $x_i=2+(2i+1-m)/(3Nm)$ for $0\le i<m$. The code checks the moment cancellations rationally and evaluates the response independently by spectral sums. At $h=2^{-14}$ the largest relative discrepancy of the leading correction over these 14 cases was below $9.4\times10^{-7}$. The nearby profiles, including shifts outside the local validity range at larger $h$, are retained in \ttt{rg_windows.csv}. The two most important distinctions are exact versus finite sensitivity, and a programmed time unit versus an inferred physical timescale.
+\begin{figure}[htbp]
+ \centering\figfile{flow_clocks}
+ \caption{Observation intervals at different resolutions. (a) Retaining the internal dynamics gives a finite limiting signal on the split example, $Q$, restored mean $0.8$. Projecting after every primitive step erases it at the limit. (b) At contact strength $m=3$ the seven-site network in \cref{sec:rg} has an isolated zero at $s_0=0.676811\ldots$. (c) Negative excess for regular frames, restored mean one. We tune a contact and use rate multipliers of order $1/p$, $1/\sqrt p$ and one. Labels are predicted orders for these three sequences. Points are generator calculations.}
+ \label{fig:clock}
+\end{figure}

@@ -1,0 +1,6 @@
+results\review\HS55-pilot\structure-zero.npz 1151960 f288aaab6909b1b45a8483584ef763b7a147ad81d89a0f7659d7814d6f9e5845
+HS55-pilot structure 0 at t 5.809156681721662
+raw pairs 276 mean W, D, ratio 1056.540482 449.782827 2.349001
+cage pairs 276 mean W, D, ratio 1022.535531 444.767023 2.299036
+group pairs 276 mean W, D, ratio 38.811228 41.753153 0.92954
+All recorded comparisons on the selected structure reproduced.

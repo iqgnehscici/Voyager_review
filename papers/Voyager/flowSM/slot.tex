@@ -1,0 +1,201 @@
+\section{How rotation can produce a sign reversal in an observed movie}\label{c:sectors}
+
+The matched exchange problem asks which kinetic mechanisms can be distinguished by a spatially coarse observable. In a movie we can ask a related question without specifying a generator. If changing only the partition reverses the sign of \eqref{eq:selfcal}, does it establish internal rearrangement? We give a geometric obstruction, test it on measured positions, and quantify where the obstruction fails. In this section write
+\begin{equation}
+ X=\E e_2(F)-e_2(\E F),\qquad e_2(U)=\tfrac12[(\tr U)^2-\tr(U^2)] .
+ \label{c:oriented}
+\end{equation}
+The same statistic gives the matched return-variance excess under the hypotheses of \cref{c:excess}. For general motion we call it a signed covariance. The kinetic interpretation requires the hypotheses separately. In particular a model for one set of sectors cannot automatically be used for another set moving with a fluctuating reference frame.
+
+\subsection{A geometric null for three regions}
+Consider $m$ angular positions numbered counterclockwise. A word in three symbols groups the positions into cells of sizes $a,b,c>0$. Let $T$ count origins and destinations in each cell, $D=\diag(a,b,c)$ and $F=D^{-1/2}TD^{-1/2}$. We write destination rows in the text. The code also uses the transpose, which gives the same principal minors. Each endpoint is a permutation. Thus $F$ and $F^\top$ fix $l=(\sqrt a,\sqrt b,\sqrt c)^\top/\sqrt m$. For independent copies, let $D_F=F-F'$ and $D_T=T-T'$. Then
+\begin{equation}
+ X=\tfrac12\E e_2(D_F)=\tfrac12\E\det(D_F|_{l^\perp})
+   =\frac{m}{2abc}\E\det (D_T)_{01,01}.
+ \label{c:minor}
+\end{equation}
+Indeed all three principal cofactors of $D_T$ agree by its zero row and column sums. The three normalization factors sum to $1/(ab)+1/(ac)+1/(bc)=m/(abc)$. For different starting and ending cell sizes the prefactor before the raw minor becomes the dot product of the two unit mass vectors times $m$ divided by twice the geometric mean of the two size products. This follows by expanding the principal minors with their two different row and column factors. Their sign is unchanged.
+
+\begin{proposition}[Three contiguous sectors]\label{c:arcs}
+For any distribution on cyclic shifts, $X\ge0$ when each of the three cells is one arc of the ring. The result holds also for two different arc partitions at the endpoints with the same cyclic order of the three labels.
+\end{proposition}
+\begin{proof}
+For the proof use origin rows. Take shifts $k$ and $k+h$ modulo $m$, $0<h<m$. Write $x_i$ for the last position of origin arc $i$ and $W_i$ for the vector of counts of destination labels in the next $h$ positions after $x_i+k$. Subtraction of the shifted intervals shows that row $i$ of the difference is $W_i-W_{i-1}$ (indices modulo three), even when they overlap around the cut.
+
+Replace each site by a unit interval and slide a window of length $h$ forward. Its vector of overlaps $w$ with the three destination arcs, of lengths $a_i$, traces the boundary of the convex polygon
+\[
+ 0\le w_i\le a_i,\qquad \sum_i w_i=h.
+\]
+Only the arcs containing the endpoints can be partly covered. Whenever $w_i=0$ the entire window lies in the complementary arc, traversing the side from greater coverage of $i+1$ to greater coverage of $i-1$. During that single traverse the overlap with $i+1$ can only decrease. Sides $w_i=a_i$ follow by using the complementary window and the orientation-preserving planar map $w\mapsto a-w$. These sides exhaust the boundary, possibly with pauses at vertices. In $(w_0,w_1)$ coordinates the side $w_2=0$, when present, goes from larger $w_0$ to larger $w_1$ along the upper right boundary. Thus the traversal is counterclockwise for all $h$, including by complementation when the zero sides are absent. The ordered triple $W_0,W_1,W_2$ has nonnegative oriented area. The determinant of the two projected rows $W_0-W_2,W_1-W_0$ is twice this area. The case $h=0$ contributes zero. Apply \eqref{c:minor} pairwise.
+\end{proof}
+
+This supplies a one-sided check of circular order in an ensemble with a fixed camera. If a fraction $\epsilon$ lies outside the cyclic shifts, both draws are cyclic with probability $(1-\epsilon)^2$. Each centered difference has norm at most two, as it is the difference of contractions. Thus $X\ge-2(2\epsilon-\epsilon^2)$. A negative arc value requires some noncyclic motion or a violation of the measurement conditions. The converse fails, for example at a deterministic noncyclic permutation, for which $X=0$.
+
+\block{Why the hypotheses matter}
+With all sites distinguished and $m$ even, a half-turn $S_{m/2}$ and a shift $S_k$ with $k\ne0,m/2$ obey $e_2(S_{m/2}-S_k)=-m/2$ by tracing the square. With only three cells their connectedness matters. We selected the following balanced words using shift tables alone.
+\begin{center}
+\begin{tabular}{crrrr}\toprule
+$m$ & partitions & split $P$ & arcs $Q$ & $m/(abc)$\\\midrule
+7&105&\texttt{0012121}&\texttt{0001122}&$7/12$\\
+8&280&\texttt{00012121}&\texttt{00011122}&$4/9$\\\bottomrule
+\end{tabular}
+\end{center}
+Enumerate words with the required size multiset, assigning symbols $0,1,2$ in order of first appearance. Choose for $P$ the first lexicographic minimizer of the upper principal minor for shifts one and two. Choose for $Q$ the first word, consisting of consecutive arcs. The resulting two raw minors are $-2,+1$ for both sizes. A mixture with fraction $r$ on shift two gives
+\begin{equation}
+        (X_P,X_Q)=\frac{m}{abc}r(1-r)(-2,1).
+        \label{c:arcex}
+\end{equation}
+At $m=7,r=1/2$ this gives $(-7/24,7/48)$. These two cameras are matched in populations up to cell naming. They need not be equivalent under a symmetry of the motion. The stronger symmetry requirement holds in the network example in \cref{sec:twin}. Exhaustive checks on $m=3,\ldots,24$ included 2,024 consecutive three-arc compositions, 751,410 ordered determinants, 364,470 ties, no negative arc values and 132 negative full-resolution checks. See \ttt{slot_arcs.csv}, \ttt{slot_masks.csv} and \ttt{slot_minors.csv}.
+
+\subsection{Which readout errors can change this sign?}\label{c:confusion}
+Let the columns of $J$ be an orthonormal basis of $l^\perp$. For fixed linear maps $U,V$ into the same reported space, substitute $UFV^\top$ in \eqref{c:oriented}. The new statistic is exactly
+\begin{equation}
+        X_{\rm out}=\det(J^\top V^\top UJ)\,X .
+        \label{c:map}
+\end{equation}
+Indeed $D_F=J(J^\top D_F J)J^\top$. Its exterior square has just one possible direction. The trace after applying the two maps multiplies this coefficient by the oriented inner product of the transformed areas. A common map gives a Gram determinant and can erase the sign but cannot reverse it. The restriction to three \emph{input} cells matters. With four singleton cells, equally likely destination lists $0231,1023$ give $X=-1/2$. The common merge to \texttt{0012} gives $+1/2$.
+
+Suppose the color of each particle is reported independently at the two endpoints via column-stochastic three-by-three confusion matrices $M_{\rm end}$ and $M_{\rm start}$. Use the original fixed $D$, even if the reported counts fluctuate. Each particle contributes a rank-one matrix with zero $e_2$. Conditional on the motion, only terms from distinct particles contribute to the expected quadratic statistic and these factor by independence. Thus the conditional means substitute exactly, with $U=D^{-1/2}M_{\rm end} D^{1/2}$, and analogously for $V$. Since $l^\top U=l^\top$ and likewise for $V$, both maps preserve the centered plane and have unit action on the quotient. The multiplier is
+\[
+          \det M_{\rm end}\det M_{\rm start}.
+\]
+A common nonsingular confusion law preserves the direction. In particular replacing each readout with probability $\eta$ by an independent draw from the sector mass fractions multiplies $X$ by $(1-\eta)^4$. This statement concerns population values. It does not preserve estimation precision. Whole-frame errors, fitted margins and coordinate errors before angular sorting require separate analysis.
+
+For \ttt{protocol/RAY.md}, \ttt{slot_color.py} sums over all $9^2$ pairs of particle reports on 245 fixtures of sizes $3,4,7,8$ at $\eta=0,.01,.05,.10,.20,.50,1$. The largest residual was $1.78\times10^{-15}$. The general maps were derived afterward. A second 448 checks with independently drawn, common, singular and label-reversing channels in \ttt{slot_channels.py} gave errors below $10^{-15}$. No channel has been calibrated on the recorded movies.
+\subsection{Rank assignment in driven particle clusters}
+We applied \eqref{c:oriented} to the six series A--F of charged microparticle coordinates of Mitu et al.\ \cite{Mitu,MituData}. The file layout, digests, earlier affected analyses and quality gates are given in \cref{c:data,ctab:gates}. Every coordinate comes from those measurements. Partitions and readouts are constructed digitally. Groups A, B, D and E met previously set integrity and geometric checks. C and F are stress cases. We knew the near-rotations and plausible lag range from earlier work on the same archive. We fixed \ttt{RANK_DRAFT.md} and \ttt{RANK.md} before measuring the signed endpoint statistics. All thresholds here are descriptive, without independent-record inference.
+
+At each frame subtract the arithmetic centroid of all $N=m+2$ particles. At frame zero choose the outermost $m$ columns and follow their identities even when particles later change shells. For the remaining two columns let $z$ be the complex vector between the positions. Define $\psi$ by taking half the continuously lifted argument of $z^2$ relative to frame zero. We sum the principal phase increments between consecutive rows. Axis comparators are a fixed laboratory ray and the lifted phase of the outer harmonic divided by $m$, also relative to the first frame.
+
+At lag $h$ select the start uniformly from the $F_{\rm tot}-h$ possible starting rows. Measure ranks counterclockwise from $\psi+\phi$ at both endpoints, with the \emph{same} $\phi$ uniform over one turn. For example the initial occupant of slot zero is the first particle past that ray. Map each rank to the destination rank of its tracked column. Evaluate both words on exactly this permutation. The law includes the sampling of the starting row and offset. We evaluate $e_2$ before averaging, with a separate $e_2$ of the mean. Sorting the $2m$ endpoint angles relative to their axes splits the offset integral into constant sectors. Each is weighted by its length divided by $2\pi$. We used this finite sum with floating coordinates. Tests on rigid and shuffled sequences of both sizes agreed with an independent midpoint sort within $3\times10^{-16}$ in probability. A later midpoint calculation on every primary-frame pair at the four lags, including C and F, gave maximum pooled error $3.11\times10^{-15}$. Recomputing the signed statistic by the two expressions in \cref{c:oriented,c:minor} agreed to better than $10^{-12}$.
+
+\block{A description without identities}
+In each row use the current two innermost particles for the director and the other $m$ for the harmonic, without following columns. With $\theta_j$ their laboratory polar angles and $\psi$ the indicated axis, set
+\[
+ Z_m=\frac1m\sum_j \exp[\mathrm i m(\theta_j-\psi)],\qquad
+ \delta=\frac{\operatorname{lift}\arg Z_m(t+h)-\operatorname{lift}\arg Z_m(t)}{2\pi}.
+\]
+The lift uses the intervening snapshots. This is an explanation of measured endpoints, with no extrapolation to future times. On a regular shell rotating through $\delta$ slot widths relative to the ray, with the lift unaliased, the only possible shifts are $k=\lfloor\delta\rfloor$ and $k+1$ modulo $m$. The latter occurs on fraction $\delta-k$ of the rays. Mix these laws over the starts and then evaluate \eqref{c:oriented}. In the outer frame the predictor gives zero by construction. A steady laboratory rotation can coexist with changes in relative shell orientation.
+
+\block{Error checks}
+Couple the tracked list and an ideal equally spaced list at the same ray. Assign the ideal list the initial ordering and its best cyclic offset in total absolute circular distance to the initial regular harmonic phase. Rotate it by the predicted cumulative angle. The angular fraction of disagreement in either endpoint list bounds the error in the joint assignment, by the sum of the two fractions capped at one. We integrate these disagreements over the ray, so that a changed order is counted. If the measured and predicted permutation laws have total variation $d$, a maximal coupling of two independent copies changes either draw with probability $2d-d^2$. Hence
+\[
+ |X-\widehat X|\le\tfrac12(\max D_*-\min D_*)(2d-d^2),
+ \qquad D_*=\det(D_F|_{l^\perp}).
+\]
+We use the cyclic range when both laws have cyclic support, otherwise the safe bounds $[-4,4]$. In coding, only permutations of positive weight enter the law. These are deterministic checks on the fitted geometry using tracked columns. The predictions themselves have no error parameter or fitted amplitude.
+
+\subsection{The four fixed lags}
+\begin{table}[htbp]
+\caption{Every group and preselected lag. The two signed values use the dimer frame. The next two are measured in the outer frame. $e$ is the larger of the two absolute dimer prediction errors, and $d$ is dimer permutation total variation. Bold lags meet both signs and both control margins. A dash in the last column denotes a previously excluded series.}
+\label{ctab:rank}
+\centering\small
+\begin{tabular}{crrrrrrrc}\toprule
+ & $h$ & $X_P$ & $X_Q$ & $X_P^{\rm out}$ & $X_Q^{\rm out}$ & $10^3 e$ & $10^3d$ & eligible\\\midrule
+A&15&$+0.2002$&$+0.1001$&$+0.0183$&$+0.0092$&0.161&0.246&$+$\\
+&30&$+0.2848$&$+0.1442$&$+0.0250$&$+0.0126$&0.049&0.078&$+$\\
+&60&$+0.1479$&$+0.1100$&$+0.0382$&$+0.0193$&0.182&0.300&$+$\\
+&\textbf{120}&$-0.2394$&$+0.1200$&$+0.0546$&$+0.0277$&0.062&0.605&$+$\\
+\addlinespace[2pt]
+B&15&$+0.2712$&$+0.1439$&$+0.0299$&$+0.0151$&0.323&0.481&$+$\\
+&30&$+0.2195$&$+0.2128$&$+0.0410$&$+0.0207$&0.525&0.654&$+$\\
+&\textbf{60}&$-0.1174$&$+0.3348$&$+0.0530$&$+0.0268$&0.403&0.799&$+$\\
+&120&$+0.1380$&$+0.4462$&$+0.0473$&$+0.0239$&0.289&0.483&$+$\\
+\addlinespace[2pt]
+C&15&$+0.2528$&$+0.1387$&$+0.0673$&$+0.0354$&34.622&91.435&--\\
+&30&$+0.1435$&$+0.2095$&$+0.0908$&$+0.0479$&33.359&173.291&--\\
+&60&$-0.0449$&$+0.3742$&$+0.1127$&$+0.0558$&87.188&216.799&--\\
+&120&$+0.0206$&$+0.3444$&$+0.1175$&$+0.0711$&20.408&243.397&--\\
+\addlinespace[2pt]
+D&15&$+0.0419$&$+0.0212$&$+0.0054$&$+0.0027$&0.378&0.472&$+$\\
+&30&$+0.0653$&$+0.0334$&$+0.0057$&$+0.0029$&0.211&0.282&$+$\\
+&60&$+0.1067$&$+0.0555$&$+0.0066$&$+0.0033$&0.077&0.120&$+$\\
+&120&$+0.1665$&$+0.0913$&$+0.0083$&$+0.0042$&0.159&0.216&$+$\\
+\addlinespace[2pt]
+E&15&$+0.0919$&$+0.0470$&$+0.0089$&$+0.0044$&0.189&0.277&$+$\\
+&30&$+0.1542$&$+0.0807$&$+0.0104$&$+0.0052$&0.085&0.173&$+$\\
+&60&$+0.2055$&$+0.1393$&$+0.0147$&$+0.0074$&0.093&0.089&$+$\\
+&120&$+0.1004$&$+0.2301$&$+0.0218$&$+0.0110$&0.200&0.460&$+$\\
+\addlinespace[2pt]
+F&15&$+0.1389$&$+0.0771$&$+0.0378$&$+0.0204$&37.656&104.279&--\\
+&30&$+0.1826$&$+0.1218$&$+0.0545$&$+0.0302$&32.584&184.632&--\\
+&60&$+0.0956$&$+0.2344$&$+0.0766$&$+0.0403$&46.656&262.476&--\\
+&120&$+0.0490$&$+0.3711$&$+0.0932$&$+0.0466$&73.985&401.481&--\\
+\bottomrule\end{tabular}
+\end{table}
+
+At least two of four eligible groups had to have a lag with $X_P\le-.005,\ X_Q\ge.005$ and both magnitudes at least $.005$ above those in the co-rotating control. A at 120 frames and B at 60 met this criterion. Neither D nor E did. A and B also showed the two signs in the lab frame at those lags. E at 120 showed them only in the laboratory frame among the lab and dimer conventions. C at 60 met the dimer sign criterion but missed the control comparison. We do not replace the primary frame with a favorable alternative.
+
+Split the ordered start indices into three contiguous parts as evenly as possible, allocating remainders to the first parts. At A120, $(X_P,X_Q)$ in the three parts were $(-.2230,.1115)$, $(-.1135,.0570)$ and $(-.2912,.1458)$. At B60 they were $(-.2567,.1392)$, $(+.0500,.3599)$ and $(-.1138,.3373)$. Only A kept both signs at magnitude $.001$ across the three parts. Parts can overlap in elapsed time.
+
+All 16 eligible group--lag comparisons met the $.025$ maximum-error tolerance on the two words, above the threshold of 12. All 31 individual magnitudes above $.025$ had the correct sign. Median and maximum absolute errors over the 32 values were $.000099$ and $.000525$. The root mean square error was $.000201$ compared with $.177929$ for a constant zero, whose median absolute error was $.138649$. On the 31 above threshold, the two root mean squares were $.000202$ and $.180736$ and the medians were $.000096$ and $.139345$. Median and maximum $d$ were $.000291$ and $.000799$. The corresponding upper bounds from the endpoint lists were $.0511$ and $.0628$. The very good agreement has a mathematical explanation below.
+
+\begin{figure}[htbp]
+\centering\figfile{slot_series}
+\caption{Exploratory lag sweep on the six records. Curves use the empirical law of the same ray at each endpoint, under the two partitions in the dimer frame. Dashed predictions use positions without particle identities and a signed temporal lift. Open circles denote the four specified lags. C and F violate the earlier quality gates. Time is in row intervals.}
+\label{cf:series}
+\end{figure}
+
+\block{Loss of physical symmetry}
+At lags $h,2h$ average over the same starts $0$ to $F_{\rm tot}-1-2h$ and calculate the mean site maps $M_h,M_{2h}$. At A120 and B60 the Frobenius norms $\|M_h-M_h^\top\|_F$ are $3.080,1.731$, and $\|M_{2h}-M_h^2\|_F$ are $.884,.492$. A reversible symmetric semigroup has zero for both population quantities in its actual site frame. These are descriptive discrepancies in a short rotating record with overlapping intervals. We supply the cell versions in \ttt{slot_semigroup.csv}, noting that an exact semigroup can lose composition under projection. The data supply neither a matched swap intervention nor a direct test of the timing theorem.
+
+\subsection{Conditioning on angle changes the question}
+A second test used all lags from 1 to $\min(240,\lfloor F_{\rm tot}/3\rfloor)$. Select starts with $1.25\le|\delta|\le1.75$ by the anonymous phase, invert the permutation on negative motion, and give each selected pair the same weight. This can overrepresent slow motion. The phase law now gives \eqref{c:arcex} with $r=\E(|\delta|-1)$. Require at least 30 pairs and at least three disjoint closed time intervals, predicted signs and both absolute errors at most $.05$, in at least two eligible records. The maximum number of disjoint intervals follows by taking the earliest finish and discarding overlapping intervals repeatedly. Replacing the first member of an optimal collection by this earliest finish never reduces its remaining choices.
+
+\begin{center}
+\begin{tabular}{crrrrrrl}\toprule
+ & pairs & disjoint & $r$ & $X_P$ & $X_Q$ & max. error & decision\\\midrule
+A & 6,796 &4 &.4681&$-.29048$&.14524&$.000006$&meets\\
+B &29,286 &24&.5024&$-.29166$&.14583&$<.000001$&meets\\
+C &16,391 &21&.4980&$-.12634$&.29067&$.16532$&stress, misses\\
+D &1,048 &1 &.2757&$-.17746$&.08873&$.000027$&too little coverage\\
+E &22,217 &5 &.4545&$-.22038$&.11019&$.000001$&meets\\
+F &24,723 &11&.4775&$-.07882$&.19864&$.14296$&stress, misses\\
+\bottomrule\end{tabular}
+\end{center}
+Thus A, B and E met this distinct test. The agreement at D cannot satisfy the coverage requirement. This construction mixes ages, so its covariance includes variation in the conditional mean. It must not be interpreted as the average of the fixed-lag excess. All start counts by lag and retained disjoint intervals are in \ttt{slot_durations.csv} and \ttt{slot_coverage.csv}. No acquisition time in seconds is inferred.
+\subsection{Winding explains the small errors}
+The following analysis was designed after the primary results (\ttt{protocol/WIND.md}). Write $\alpha_j=\theta_j-\psi$ and $p=\prod_j e^{\mathrm i\alpha_j}$. Let $u$ be its lifted advance in turns between two frames. In a stable shell whose labeled paths preserve cyclic order, with the total angular increment correctly unwrapped, the rank shift is the signed count of crossings of the cut at $\phi$, modulo $m$. A forward crossing moves the last rank to the first and adds one to every rank. A backward crossing does the reverse. For $[x]_{2\pi}\in[0,2\pi)$ this integer equals
+\begin{equation}
+ W(\phi)=u+\frac{\sum_j[\alpha_j(t)-\phi]_{2\pi}
+                     -\sum_j[\alpha_j(t+h)-\phi]_{2\pi}}{2\pi}.
+ \label{c:winding}
+\end{equation}
+This follows by summing unwrapped minus principal differences, leaving only the number of boundary turns. The same formula applies to sampled angles when their chosen angular lifts preserve the circular ordering including wrap counts. The measured checks compare the product lift with summed tracked principal steps and verify the resulting rank laws. No continuous-path assertion between observed frames follows.
+
+The ray mean of $W$ is $u$. As the ray advances it jumps by $+1$ at each initial direction and $-1$ at each final direction. Interlacing therefore forces the two-neighbor interpolation law exactly, even with unequal spacings. Without interlacing put $k=\lfloor u\rfloor$, $d_W=\dist(W,\{k,k+1\})$. First clip to those two integers at TV cost at most $\Prb(d_W>0)$, then restore the target mean at cost at most $\E d_W$. The projection modulo $m$ cannot increase either distance. Changing from $u$ to the harmonic advance adds at most $\min(1,|u-\delta|)$ by using the same uniform variable in the two roundings.
+
+For an explanation of their proximity, sort the angles at one frame, set $a_j=m\alpha_j-2\pi j$ for $j=0,\ldots,m-1$ and subtract their average to get $e_j$. The harmonic relative to the product phase corrected by $(-1)^{m-1}$ is the mean of $e^{\mathrm i e_j}$. The linear terms cancel. Its absolute phase error is bounded by
+\[
+ \arctan\!\left(\frac{\overline{|e|^3}/6}{1-\overline{e^2}/2}\right)
+\]
+when the denominator is positive, by bounding sine and cosine separately. Otherwise use $\pi$. Accumulating errors by subtraction of endpoint angles requires consistent lifts.
+
+The eligible dimer series had no change of shell membership or order, no disagreements of product increments and no harmonic lift slips. Their smallest outer harmonic magnitude exceeded $.90$ and the largest harmonic phase error was $.01608$ rad. For the 16 selected cases, the exact crossing construction gave the empirical rank laws to numerical precision. The interlaced fraction ranged from $84.4\%$ to $99.1\%$. Maximum TV discrepancy on replacing $W$ by two-neighbor rounding was $.000844$ and that in the next, harmonic step was $.000100$ or less. Thus the high accuracy largely recovers a geometric identity from the same measurements. It supplies no independent evidence of a dynamical law.
+
+For C and F, membership differed from its initial set in $29.7\%$ and $40.6\%$ of frames. There were eight and seven breaks of angular order and 297 and 394 disagreements of the tracked and product increments. In each, the relative harmonic lift disagreed with separately unwrapping the two axes on four steps. We kept these errors in the results. See \ttt{wind_steps.csv}, \ttt{wind_winding.csv}, \ttt{wind_midpoint.csv} and \ttt{slot_metadata.csv}.
+
+\subsection{Does randomizing the reference ray create the effect?}
+Fix one offset for \emph{all} temporal origins. This changes the law inside \eqref{c:oriented}. By adding and subtracting the same quadratic term, for either $Y=\phi$ or $Y=$ starting frame,
+\[
+ X=\E_Y X(F\mid Y)
+      +\E_Y e_2(\E[F\mid Y])-e_2(\E F).
+\]
+Either term can have either sign. In \ttt{protocol/RAY.md}, a follow-up after seeing both positive cases, we fixed a criterion of $.90$ of the common offset measure, separately for the two signs and the control comparison. We recomputed \eqref{c:oriented} as a function of a fixed $\phi$ by sorting the endpoint boundary rays across all starts. At a boundary we update the sums of the four table entries and their determinant. Equal boundaries are grouped before a nonzero interval is recorded. Comparing the two frames of reference uses the same numerical offset from each axis. An independent direct sort at 19 offsets per group, lag and axis and the two reconstructions above had maximum discrepancy below $5.3\times10^{-14}$.
+
+\begin{center}\small
+\begin{tabular}{ccrrrrr}\toprule
+ & view & pooled & within ray & within start & min. fixed & max. fixed\\\midrule
+A120 & $P$&$-.23944$&$-.23846$&$-.17335$&$-.27163$&$-.19955$\\
+ & $Q$&$.11999$&$.11951$&$.08668$&$.09978$&$.13687$\\
+B60 & $P$&$-.11744$&$-.11868$&$-.04479$&$-.17760$&$-.03441$\\
+ & $Q$&$.33485$&$.33399$&$.07971$&$.31372$&$.36862$\\\bottomrule
+\end{tabular}
+\end{center}
+
+The two signs met the $.005$ cutoff on all open intervals in both records (2,535 in A and 9,969 in B). The stronger margin above the co-rotating control held for $92.09\%$ and $87.98\%$ of offsets. Hence the two-record control requirement \emph{failed}. The worst signed margins were $-.0688$ and $-.1854$ respectively, near offsets $.2413$ and $.7071$ turns. Neither case passes if unrelated orientations of the two controls must also be allowed. At the weaker $.001$ sign threshold the middle third of B passed on only $40.4\%$ of offsets. These adverse cases are part of the result.
+
+As a separate dependence check, use only starts $u,u+h+1,\ldots$ for each $u\in\{0,\ldots,h\}$, integrating rays within each tile. At $u=0$ A has just two tiles and $(-.2641,.1320)$, B has 23 and $(-.1380,.3331)$. Both signs passed across all 121 and 61 offsets respectively. These tilings overlap one another. The first series in particular affords very little independent information at this lag. Full fixed-ray summaries, split windows and tilings are in \ttt{ray_rows.csv}, \ttt{ray_main.csv}, \ttt{ray_parts.csv}, \ttt{ray_offsets.csv} and \ttt{ray_tiles.csv}.
+
+\block{Reproduction}
+Run the measured stage, then \ttt{slot_rank.py}, \ttt{rank_score.py}, \ttt{slot_run.py}, \ttt{slot_winding.py}, \ttt{slot_ray.py}, \ttt{slot_color.py}, \ttt{slot_channels.py} and \ttt{slot_plots.py} via the supplied replay program. The fixed, exploratory and split records are \ttt{slot_planned.csv}, \ttt{slot_lags.csv} and \ttt{slot_segments.csv}. The matched-angle results are in \ttt{slot_pool.csv}. We did not select a different word from \ttt{slot_partitions.csv}, which archives all balanced partitions. No angular sectors, starts, selected shifts or records were counted as independent random samples of a population.

@@ -1,0 +1,57 @@
+\clearpage
+\section{One launch, one table, two mechanisms}
+
+Fill the triangular torus $\Lambda=(\Z/\ell\Z)^2$ with one particle per site, $3\mid\ell$, $\ell^2=3n$. Color each particle by its initial site class $c(i,j)=i-j\bmod3$. At base $p$ put the triangles
+\[
+ U_p=(p,p+e_1,p+e_2),\qquad
+ D_p=(p+e_1+e_2,p+e_1,p+e_2).
+\]
+Rotate the occupants in either sense by independent Poisson clocks. Each sense has integrated rate $x(1+u)/6$ on each $U$ and $x(1-u)/6$ on each $D$. The exposure $x$ is the product of a known rate and the delay. The unknown $u\in[-1,1]$ concerns \emph{where} the rotations occur. The senses are always equiprobable. On a lattice with shares $1/2,1/2$ both families operate throughout the launch. It is not a mixture of runs with only one active family.
+
+If $V$ has the three class indicators as columns and $P$ is the resulting destination-by-source permutation matrix, the observation is $K=V\T P V$. Rows and columns both sum to $n$. No positions within a class survive. Observe one $K$ per launch. Denote its law by $P_{x,u}$, writing $P_u$ for short. Set
+\[
+ m=nx,\qquad a=nx^2,\qquad
+ H^2(P,Q)=1-\sum_y\sqrt{P(y)Q(y)}.
+\]
+The expected number of rotations is $2m$. The sum over ordered pairs of distinct overlapping faces of the products of their per-sense weights is $2a$, as derived below. All constants in asymptotic comparisons are independent of $x,n$ in the specified ranges.
+
+\begin{thm}[Exposure and repetition]\label{th:clock}
+The two supports at $u$ and $-u$ give identical whole-table movies. All first and second moments of the tables coincide for all $u$. Nevertheless for some $x_0>0$ uniformly on $0<x\le x_0$ as $n\to\infty$,
+\begin{equation}\label{eq:clock}
+ H^2(P_0,P_1)\asymp \frac{a}{(1+m)(1+a)}
+ \asymp \min\{nx^2,\ x,\ (nx)^{-1}\}.
+\end{equation}
+For $0<x_0\le x\le H_*<\infty$ the squared distance is $O_{x_0,H_*}(n^{-1})$. At $x=z/\sqrt n$, locally uniformly in $z>0$,
+\begin{equation}\label{eq:constant}
+ \sqrt n\,H^2(P_0,P_u)\longrightarrow u^4 C(z),
+ \qquad C(z)=\frac{\Var\!\big(\E[N_+\mid R_*]\big)}{256z},
+\end{equation}
+where $R_*$ is the signed sum of six independent Poisson counts in three planar directions and $N_+$ counts positive steps, as specified in Section~\ref{sec:const}. The coefficient is positive and continuous. The global peak is bounded in Section~\ref{sec:num}.
+\end{thm}
+
+The universal short-time comparison is meant for the specified lattice and painting. With $B$ independent repetitions at the same $z$ and $B/\sqrt n\to t$ the optimal equal-prior error for $0$ against $u$ tends to
+\begin{equation}\label{eq:error}
+ \Phi(-\sqrt{2t u^4 C(z)}).
+\end{equation}
+Here $\Phi$ is the standard normal distribution function. The optimum over common exposures in $(0,H_*]$ replaces $C(z)$ by its maximum. Even with adaptive choices of bounded exposures on fresh launches, $o(\sqrt n)$ launches have vanishing total variation for this comparison. The optimized constant is stated for a common exposure only.
+
+\pstart
+\section{Why the first difference has degree three}\label{sec:moment}
+
+\subsection{Identical lower moments}
+
+A coloring of a triple by two labels is constant or specified by the unique minority site. A rotation with rate $r$ per sense moves the minority to either alternative at rate $r$, exactly as do swaps of each pair at rate $r$. The projected generators add. Each edge belongs to one triangle of each support, so every binary occupation process, initialized deterministically, has the path law of exclusion with nearest-neighbor rates $1/3$ in time $x$. The same is true for a single tag. Its generator is $Q$ with diagonal $-2$ and three neighbors of each other class. The two centered color contrasts are eigenfunctions at $-3$. Thus
+\[
+ D=3n-\tr K,\qquad \E D=2n(1-e^{-3x}).
+\]
+A particle counted in $D$ ends in a different class. A particle that moved but returned to its own class is invisible to $D$. The site reflection $(i,j)\mapsto(-j,-i)$ interchanges the supports while fixing every class. Conjugate all clocks by this same reflection. This proves equality under sign reversal even for a movie.
+
+For the second moments of $K$, the two-copy propagator is the expectation of $P\otimes P$. On diagonal inputs it is the tag propagator. On symmetric off-diagonal inputs it is the unordered-pair propagator given by binary transport. Relative to matched swaps, the generator on the remaining alternating subspace has for each triangular face $f=(i,j,k)$ the correction
+\[
+ 6r_f a_fa_f\T,\qquad
+ a_f=(e_i\wedge e_j+e_j\wedge e_k+e_k\wedge e_i)/\sqrt3,
+\]
+where $r_f=(1\pm u)/6$ in time $x$, and the distinct ordered basis wedges $e_i\wedge e_j$ for $i<j$ are orthonormal. Indeed on the centered plane of a triple every rotation has determinant $1$ and every transposition $-1$. On wedges with one factor in the fixed complement the tag law suffices.
+
+A translation acts by a cyclic permutation on the three colors. Hence the wedge of the two contrasts is translation-invariant. This sector of the propagator is invariant as well. For a translation-invariant alternating array $h(i,j)=h_0(j-i)$, the circulation on a positively oriented up triangle is the negative of that on a positively oriented down triangle. On a shared edge the orientation sign reverses again. Thus the two sums of the boundary projectors act identically on this sector. A wedge with a constant factor again uses just the tag. This proves equality of every second moment of the table. Conditional expectation of the later contrast given the earlier permutation is a scalar multiple of the earlier contrast. This extends the equality to all pairs of times.
+

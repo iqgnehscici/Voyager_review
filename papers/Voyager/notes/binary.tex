@@ -1,0 +1,61 @@
+\section{Why the sharp linear limit eludes a single block}
+Here $f$ is the indicator of membership of a set, $q=\E f\in(0,1)$, $z=(f-q)/\sqrt{q(1-q)}$. We work in $L^2(\pi)$, using the same symbol for the conjugated positive generator. Each graph is finite and we may take complements so that $q\le1/2$. For a sequence of realizations, allow equilibrium measures, rates and profiles to vary. Put the spectral distributions in $z$ on $[0,\infty]$. A mass at infinity denotes a mode lost immediately at every fixed positive time in the limit.
+
+\begin{theorem}[A restriction from two conditional means]\label{th:integer}
+Let $A,H$ both be reversible Markov generators in the positive convention, $0\preceq H\preceq A$. Suppose that along the sequence the two spectral laws converge to
+\[
+ \mu=p\delta_x+(1-p)\delta_\infty,\qquad
+ \nu=d\delta_0+(1-d)\delta_a,\qquad
+ 0<x<a,\quad 0<p<1 ,
+\]
+and their responses \eqref{eq:R} agree at some $s>0$. Then
+\begin{align}
+ p&=\frac{(s+x)^2}{s^2+(a+2s)x},&
+ d&=p b-\tfrac{s}{a}(1-p b),& b&=\frac{s}{s+x},\\
+ N&=\frac{a+s}{s+x}\in\{2,3,\ldots\}.
+\end{align}
+Conversely at every such integer the two limiting laws can occur under actual conductance reductions.
+\end{theorem}
+A related support argument for two calibrated forecasts uses a sum constrained by the Bernoulli outcome \cite{Krav}. Here the different coefficients and signs arise from the contact of two relaxation curves. We spell out the rare-event case because an unnormalized $L^2$ argument alone would lose it.
+
+\begin{proof}
+Let $R_G=s(s+G)^{-1}$. The operator $R_H-R_A$ is a positive contraction. Its quadratic form in $z$ tends to zero, so its action on $z$ tends to zero in norm. Equating the limits of the first and second moments of the two resolvents gives the formulas for $p,d$. Alternatively the scalar difference has an interior minimum at $s$, so value and derivative agree.
+
+By a diagonal choice of $\epsilon\downarrow0$ and $T\uparrow\infty$ form $B=e^{-\epsilon A}f$, $D=e^{-T H}f$. Choose the rates of these limits so that the $A$ filter retains the finite rate and kills the escaping rate, and the $H$ filter retains just the mass approaching zero. Formally for fixed $\epsilon,T$ take limits of continuous spectral tests first, then let $\epsilon$ decrease and $T$ increase and diagonalize. The Markov property gives $0\le B,D\le1$. In $L^2(\pi)$,
+\begin{equation}\label{eq:approxd}
+ D=q+c(B-q)-e(f-q)+o(\sqrt q),\qquad
+ c=(a+s)b/a,\quad e=s/a.
+\end{equation}
+Indeed $R_A f$ approaches $q+b(B-q)$ with this error and $R_H f$ approaches $D+s(f-D)/(s+a)$. The operators $P$ defining $B,D$ also satisfy $\IP{Pf}{(I-P)Pf}=o(q)$. Consequently every fixed Lipschitz function $F$ satisfies
+\[
+ |\E[(f-Pf)F(Pf)]|\le
+ \sqrt q\,{\rm Lip}(F)\sqrt{2\IP{Pf}{(I-P)Pf}}=o(q).
+\]
+This follows by moving $I-P$ onto $F(Pf)$ and using the stationary two-point form of its energy.
+
+Pass to a subsequence $q\to q_0\in[0,1/2]$. The joint law of $B,D$ given $f=1$ has a weak limit $\alpha$ on the unit square. For $f=0$ divide the joint subprobability by $q$. Off the origin this has a vague subsequential limit $\beta$, since on $\max(B,D)\ge\eta$ the mass is at most $2/\eta$ by the two expectations. When $q_0>0$ we use weak convergence on the whole square. By \eqref{eq:approxd} these measures lie on the respective lines
+\[
+ D=D_i(B)=(1+e-c)q_0+cB-e i,\qquad i=1,0 .
+\]
+Writing marginal measures with subscripts, calibration gives
+\[
+ (1-B)\alpha_B=B\beta_B,\qquad (1-D)\alpha_D=D\beta_D
+\]
+on $(0,1]$, and also at zero if $q_0>0$.
+
+Let $\mathcal S=\supp\alpha_B$. At $q_0=0$, $D_1(B)\ge0$ forces $B\ge e/c$. At positive $q_0$, any $B<e/c$ would put $D$ below the minimum $D_0(0)$ of its partner line, impossible even at $D=0$ by calibration. If $B>e/c$ then $0<D_1(B)<1$, hence the same $D$ occurs on the $i=0$ line at $B-e/c>0$. Calibration at that interior $B$ returns a point in $\mathcal S$. Compactness now forces $\min\mathcal S=e/c$. If $B<1$ in $\mathcal S$, its partner with $i=0$ has $D_0(B)>0$ and requires a partner on the $i=1$ line at $B+e/c$. In fact $D_0(B)\le D_1(1)<1$ at such a partner. On $(D_1(1),1]$ calibration forces $\beta_D$ to vanish since $\alpha_D$ has no mass there. This argument also applies at $q_0=0$. This finite ascent must reach 1, proving the integer condition.
+
+For sufficiency draw $Q$ from a beta law with parameters $\theta q,\theta(1-q)$, where $\theta=Nx/s$. Conditional on $Q$ draw $N$ independent bits. Mark the first bit $f$ and write $J$ for the total. Then
+\[
+ B=J/N,\qquad
+ D=\E[f\mid\text{other bits}]=\frac{J-f+\theta q}{N-1+\theta}.
+\]
+Let $H$ redraw the first bit conditionally at rate $a$ and add at rate $m$ a uniform reshuffle conditional on $J$ to obtain $A$. Both transitions are reversible for this law. As $m$ grows the second clock projects onto functions of $J$. On $B-q$ the compression of $H$ has rate $x$, since $H B=(s+x)(f-q)-s(B-q)$. To see the projection rigorously use a Schur complement at any fixed positive frequency. The fast hidden block of the resolvent is $O(1/m)$, so its effect vanishes. The weight at $x$ is $\var(B)/\var(f)=(N+\theta)/[N(1+\theta)]$, the stated $p$. The zero weight for $H$ is $\var(D)/\var(f)=d$. A vanishing common refresh allows connected realizations throughout.
+\end{proof}
+
+\begin{corollary}
+The supremum of $D(t)$ with a binary indicator on arbitrary finite reversible systems under conductance reductions is strictly less than $C_0$.
+\end{corollary}
+\begin{proof}
+If a sequence reached the limit, absorb its times into the rates and take subsequential spectral limits on the compactified interval. The three nonnegative losses in Theorem~\ref{th:chord} at $a_*$ must all vanish. Thus the fast law is supported on $x_*,\infty$, the slow one on $0,a_*$, and the resolvent responses agree at $s_*$. The first two moment equations force both fast weights to be nonzero. But the required integer is $a_*+s_*=3.5128624\ldots$. The bracket $2.933<a_*<2.935$ from the scalar test gives $3<N<4$ even with coarse rounding. This argument is strict but nonquantitative. It does not compute the binary supremum.
+\end{proof}

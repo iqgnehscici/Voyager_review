@@ -1,0 +1,14 @@
+HS58 n 80 full family eligible False screen {'power': True, 'calibration_PSL': False, 'calibration_waves': False, 'queue_review': True, 'overlap': True} lag 3252.8674037713977
+HS55 n 80 full family eligible False screen {'power': False, 'calibration_PSL': False, 'calibration_waves': False, 'queue_review': True, 'overlap': True} lag 5.809156681721662
+2026-12-24T01:45:00+00:00 HS58 1 validation structures checked
+2026-12-24T01:45:29+00:00 HS58 5 validation structures checked
+2026-12-24T01:45:57+00:00 HS58 9 validation structures checked
+2026-12-24T01:46:25+00:00 HS58 13 validation structures checked
+2026-12-24T01:46:46+00:00 HS58 16 validation structures checked
+HS58 [('rank24', 'raw', np.float64(0.9208)), ('rank240', 'raw', np.float64(0.9929)), ('vector24', 'cage', np.float64(0.5894)), ('vector24', 'group', np.float64(0.7216)), ('vector24', 'raw', np.float64(0.5375))]
+2026-12-24T01:46:53+00:00 HS55 1 validation structures checked
+2026-12-24T01:47:21+00:00 HS55 5 validation structures checked
+2026-12-24T01:47:49+00:00 HS55 9 validation structures checked
+2026-12-24T01:48:17+00:00 HS55 13 validation structures checked
+2026-12-24T01:48:38+00:00 HS55 16 validation structures checked
+HS55 [('rank24', 'raw', np.float64(0.9424)), ('rank240', 'raw', np.float64(0.9937)), ('vector24', 'cage', np.float64(0.572)), ('vector24', 'group', np.float64(0.801)), ('vector24', 'raw', np.float64(0.5345))]

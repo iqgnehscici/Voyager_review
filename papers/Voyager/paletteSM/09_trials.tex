@@ -1,0 +1,84 @@
+\section{Finite tests on connected and heterogeneous systems}\label{p:trials}
+\subsection{Which comparisons were frozen}
+The signed input \ttt{protocol/CONNECTED.md} fixes three checks after earlier independent-triangle work. They use synthetic histories. The scripts use the label V for the faster bounded-exit rule F. In all tables a numerical pass requires both error upper endpoints below $.1$. Intervals quantify sampling alone. Coverage of several different families is not combined into a single joint confidence statement.
+
+\block{Generators}
+Use every connected graph in the NetworkX small-graph atlas on 3--6 vertices that has a triangle, vertices indexed from zero. Set the first lexicographic edge to 1.35 and the others to $1+((5i+7j)\bmod 11)/8$ for $i<j$. Put total $G=.75$ on the first face or split it equally across all faces. At $x=.01,.2,1$ form the expected $F$ from ordered distinct pairs by summing the probabilities of an ordered pair returning reversed. More explicitly, subtract the expected number of fixed sites and the sum of these reversal probabilities from $N$. Equivalently, with the first member starting at $i$, compute the entry for $(i,j)\to(j,i)$ and sum over $i\ne j$. Compare its change with \eqref{eq:trace}, and through five vertices also with direct permutation probabilities. In this check one may sharpen the lower bound to $6Gx e^{-3Kx}$. Indeed $\langle u_f,Au_f\rangle$ equals the trace of $L$ on the two-dimensional contrast plane of the face, namely $(2/3)(\sum_{i\in f}d_i+\sum_{ij\subset f}W_{ij})\le3K$ with unordered edges. Apply scalar Jensen in \eqref{eq:trace}.
+
+Across 112 hosts and 672 comparisons the largest discrepancy was $4.27\times10^{-14}$ or less, within the preset $10^{-9}\max(1,\Delta\E F)$. Enumeration of all $3^N$ paintings of all 870 permutations through six sites checked \eqref{eq:f} for the second moment. Both saturation examples in \eqref{eq:count} were attained. Rows are in \ttt{connected_atlas}, \ttt{connected_paint} and \ttt{connected_saturation} under \ttt{results/}, with extension \ttt{.csv} understood.
+
+\subsection{Nine host families}
+At $M=64,256,1024$ use $N=3M$ sites. The protected core is a unit triangle $012$, except in families 3--5 where $012$ and $013$ have weights $1/2$ each, and in 9 as described below. Its swaps are present under the reference and its turns under diversion. Background weights add to the protected ones. For 2--6 multiply all background weights by the largest common scalar respecting $H\le6M$ and $d_i\le4$ (relative numerical slack $10^{-11}$). The following list gives the precise backgrounds and exceptions.
+\begin{enumerate}[leftmargin=*]
+\item The other $M-1$ consecutive triples form disjoint unit triangles.
+\item Overlay the cycle on the vertex indices, each edge of weight one.
+\item Use iid uniform points in a unit square (PCG64 seed $161223+M$). Take the unweighted union of the six nearest neighbors of each point, adding the index cycle.
+\item Join vertex zero to all others with weight $1/\sqrt N$. Split the remaining indices into six consecutive chunks, placing any extras in earlier chunks. Use unit cycles within chunks and weight $.01$ between the first vertices of successive chunks.
+\item Use consecutive cliques of size 12 with weights $.1$ if the sum of the endpoint indices is odd and one otherwise. Connect successive first sites with weight $.03$.
+\item Use the background of 1 plus a complete graph at $.25/N$ per pair. Rescale both parts of this background.
+\item Add $1/(M^2N)$ to every pair. Increase bond $01$ to the $H$ cap without an exit cap.
+\item Use 2 on the first half of the sites with the original $H$ budget, and pair the remaining sites into disjoint dimers at rate $M^2$. These dimers cancel identically in $J$.
+\item Replace the protected core by a rate-two directed four-cycle $0123$ in the alternative only. Add an index cycle of swaps in both arms, scaled to satisfy the two caps on the alternative. This changes the tracer, a control outside the model of \eqref{eq:main}.
+\end{enumerate}
+
+\block{Sampling rare alarms}
+In the absence of collective events an alarm requires at least one touching pair. Let $U$ count these pairs and $\mu'=H't^2/2$, where $H'$ is for the residual swaps alone. Insert two swap occurrences into an independent background, picking a wedge with probability proportional to its rate product and independent uniform occurrence times. Write $\E^+$ for the resulting law. For an alarm indicator $Y$,
+\[
+ \E[Y\mid \text{no collective jump}]=\mu'\E^+[Y/U].
+\]
+Indeed sum $Y/U$ over pairs in the unconditioned swap process and integrate by the second factorial moment formula. A zero $\mu'$ makes this term zero. For a collective clock rate $\lambda$ use a second stratum conditioned on at least one such jump. Weight the two terms by $e^{-\lambda t}$ and $1-e^{-\lambda t}$. Both sampled statistics are in $[0,1]$.
+
+Each nonzero stratum uses $2^{20}$ histories. We used 206 streams including direct simulations at $M=64$ and controls. With graph $i$, rule $j=0,1$, hypothesis $l=0,1$, stratum $h=0,1,2$ (last for direct), use \ttt{mt19937_64} seeded by
+\[
+ 16900100+100000M+1000i+100j+10l+h+800000000\one\{h=2\}.
+\]
+Single-triangle controls with and without an extra dimer use $M=i=1$, $t=.2$ and the two rule indices. For each bounded stratum form a Hoeffding radius $\sqrt{\log(432/.01)/(2\cdot 2^{20})}$, clipping to $[0,1]$. Propagate by the positive weights and the monotone binomial tail for each arm. The direct checks have separate exact equal-tailed binomial intervals with tail probability $.01/80$. All 36 direct checks overlap the stratified intervals. All four control probabilities fall in both kinds of interval.
+
+\begin{center}
+\begin{tabular}{lrrrrrrrrr}
+\toprule
+Family & 1&2&3&4&5&6&7&8&9\\\midrule
+U &.08682&.08662&.08693&.01783&.08709&.08667&.07580&.03064&.08581\\
+F &.09678&.09713&.09651&.07919&.09712&.09701&.18190&.04686&.09458\\
+\bottomrule
+\end{tabular}
+\end{center}
+Entries are maxima of simultaneous 99\% upper risk limits across both arms and three sizes, rounded for display. U passes 54/54 in-scope arms, F passes 36/36. F under family 7 has miss rates $.1725$--$.1746$ with lower endpoints above $.165$. The assumptions for F do not include 7--9. The hub in family 4 has $H$ only about $26.8$--$29.2$, well below its allowed cap. All individual intervals, clock values and seeds appear in \ttt{connected_arms}, \ttt{connected_histories} and \ttt{connected_controls}.
+
+\block{Numerical interruption}
+An assertion stopped an initial run for family 7 at $M=256$ under diversion. Calculating $H'$ by subtracting terms of order $10^5$ produced values $.0232849603863$ and $.0232849714836$ in two implementations, exceeding the $10^{-8}$ tolerance. We replaced subtraction by positive mixed products and stable summation of the complement of the largest neighbor. All cells were rerun with the same seeds, cuts and rules. Ordering the neighbors changes paths even at the same seed. The first sources are in \ttt{checks/connected_before/}.
+
+\subsection{The sequential rule as a finite instrument}
+For independent unit triangles let $u=1-e^{-3t}$. Each reference group supplies a fair sign with probability $r=2u^2/27$, otherwise zero. The last group uses $e=r$ or $4u/27$ according to hypothesis. With $k\sim\Bin(M-1,r)$ nonzero reference signs, the conditional probability of a zero total is
+\[
+ 2^{-k}{k\choose\lfloor k/2\rfloor}
+ \begin{cases}1-e,&k\text{ even},\\e,&k\text{ odd}.\end{cases}
+\]
+Sum the binomial series at 85 decimal digits, bounding the remaining mass by the next term over one minus the decreasing consecutive ratio once below one. The cutoff is $10^{-64}$. Store the probabilities as double precision for simulation.
+
+Test $b=2,4,\dots,64$ in powers of two with $M=b^6$. The main cap is $80M$ in every arm. Use the sign at the cap, assigning exact zero to the reference in this implementation. The three prespecified variants use the same delays as Sec.~\ref{p:pilot}.
+\begin{enumerate}[leftmargin=*]
+\item Primary uses \eqref{eq:stop} with $\eta=.09$ and the estimated clipped boundary.
+\item Supplied uses no pilot, replacing $\est p(z)/b^2$ by the true reference $p_0(x)$ and using $\alpha=1$.
+\item Long uses $\lceil12M/b\rceil$ pilot trials, midpoint increment $(2x/9)(1-1/b)$ and constant half-width $\log19$.
+\end{enumerate}
+Draw the pilot success count from its binomial law. Skip each run of zeros by a geometric draw, checking for a negative crossing before the next success. The code rechecks the stopping inequalities using each realized center and trial count. With method index $j=0,1,2$ and arm $l=0,1$ the seed is $162610300+100000b+10000j+1000l$. There are 8,192 replicates per arm. The preregistered comparison uses exact equal-tailed binomial intervals at per-cell failure probability $.01/36$. Marginal 95\% intervals and separate simultaneous Hoeffding limits are retained.
+
+\begin{center}
+\begin{tabular}{rccc rr}
+\toprule
+&\multicolumn{3}{c}{Larger arm error (simultaneous upper limit)}&
+\multicolumn{2}{c}{Long, larger means}\\
+$b$ & Primary & Supplied & Long & $R/M$ & Wait\\ \midrule
+2 & .479 (.500) & .168 (.184)&.653 (.672)&33.14&78.3\\
+4 & .429 (.449) & .111 (.124)&.340 (.360)&27.47&145.9\\
+8 & .365 (.385) & .105 (.117)&.170 (.185)&23.20&269.6\\
+16& .318 (.337) & .097 (.109)&.101 (.113)&20.47&507.5\\
+32& .287 (.305) & .089 (.101)&.069 (.079)&19.40&992.9\\
+64& .264 (.282) & .091 (.104)&.057 (.067)&18.49&1939.6\\
+\bottomrule
+\end{tabular}
+\end{center}
+Both reported costs include the pilot. Long corresponds to \ttt{practical} in the files. Only the last two long-pilot sizes pass. For $b=64$ the primary policy's larger mean count is $11.71M$ and larger mean wait is $757.0$, with unacceptable error. Even an accurate asymptotic count can conceal the practical cost of estimating a nuisance probability. This schedule $b=M^{1/6}$ stresses finite performance. It does not implement the slowly varying diagonal sequence of the proof. The rows in \ttt{connected_seq} include standard errors, cap hits and intervals for costs. The probability input is in \ttt{connected_laws} and all stopped paths are in \ttt{connected_seq_paths.txt}.
+
+Finally \ttt{connected_fast} evaluates the three entropy terms of Sec.~\ref{p:fast} separately on $M=8,64,512,4096,32768$, $Mx=2^{j/8}$, $-96\le j\le48$, and at $x=1$. All satisfy the analytic envelopes. At the largest $M$ the largest sampled $M\KL(P_0^x\Vert P_1^x)$ was $.024416$ to six decimals. This is a grid diagnostic, with the all-delay result proved separately.

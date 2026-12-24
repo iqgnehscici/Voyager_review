@@ -1,0 +1,20 @@
+HS58 n 80 full family eligible False screen {'power': True, 'calibration_PSL': False, 'calibration_waves': False, 'queue_review': True, 'overlap': True} lag 3252.8674037713977
+HS55 n 80 full family eligible False screen {'power': False, 'calibration_PSL': False, 'calibration_waves': False, 'queue_review': True, 'overlap': True} lag 5.809156681721662
+2026-12-24T12:13:31+00:00 HS58 checked validation structure 0
+2026-12-24T12:13:32+00:00 HS58 checked validation structure 1
+2026-12-24T12:13:33+00:00 HS58 checked validation structure 2
+2026-12-24T12:13:33+00:00 HS58 checked validation structure 3
+2026-12-24T12:13:34+00:00 HS58 checked validation structure 4
+2026-12-24T12:13:35+00:00 HS58 checked validation structure 5
+2026-12-24T12:13:35+00:00 HS58 checked validation structure 6
+2026-12-24T12:13:36+00:00 HS58 checked validation structure 7
+HS58 [{'arm': 'MD', 'endpoints': 192, 'sites': 384000, 'illegal': 0, 'any_overlap': 0.0, 'matching_pairs': 0, 'rms_displacement': np.float64(0.8731739211786005), 'rms_lower': np.float64(0.0), 'relative_lower': np.float64(0.0), 'fraction_forced_above005': 0.0}, {'arm': 'L', 'endpoints': 192, 'sites': 384000, 'illegal': 192, 'any_overlap': 0.9755859375, 'matching_pairs': 157239, 'rms_displacement': np.float64(0.8907636120291265), 'rms_lower': np.float64(0.1684574579022706), 'relative_lower': np.float64(0.1891157829387875), 'fraction_forced_above005': 0.32824739583333334}]
+2026-12-24T12:13:37+00:00 HS55 checked validation structure 0
+2026-12-24T12:13:38+00:00 HS55 checked validation structure 1
+2026-12-24T12:13:39+00:00 HS55 checked validation structure 2
+2026-12-24T12:13:40+00:00 HS55 checked validation structure 3
+2026-12-24T12:13:41+00:00 HS55 checked validation structure 4
+2026-12-24T12:13:42+00:00 HS55 checked validation structure 5
+2026-12-24T12:13:43+00:00 HS55 checked validation structure 6
+2026-12-24T12:13:44+00:00 HS55 checked validation structure 7
+HS55 [{'arm': 'MD', 'endpoints': 192, 'sites': 384000, 'illegal': 0, 'any_overlap': 0.0, 'matching_pairs': 0, 'rms_displacement': np.float64(0.3791009623862986), 'rms_lower': np.float64(0.0), 'relative_lower': np.float64(0.0), 'fraction_forced_above005': 0.0}, {'arm': 'L', 'endpoints': 192, 'sites': 384000, 'illegal': 192, 'any_overlap': 0.9706875, 'matching_pairs': 154702, 'rms_displacement': np.float64(0.38168184469777294), 'rms_lower': np.float64(0.1256032818505675), 'relative_lower': np.float64(0.3290784814510208), 'fraction_forced_above005': 0.31990104166666666}]

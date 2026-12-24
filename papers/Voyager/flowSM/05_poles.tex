@@ -1,0 +1,165 @@
+\section{Local clocks without a network mixing-time bound}\label{c:poles}
+
+A nearly isolated, rapidly rotating triple can preserve the parity of its occupants. A weak contact with the rest of the graph then sets the lifetime. A different question concerns a hidden sign inferred from partial frames. The statistical difficulty of finding a rare substitution in a single local record occurs near \emph{pure swaps}, while the slow modes here occur near \emph{saturated rotations}. We distinguish the two mechanisms throughout.
+
+\subsection{An inequality supported on one or two elementary events}
+Index each residual swap or pair of opposite rotations by $a$, with weights $h_a=v_e$ and $h_a=g_\Delta$ respectively. The latter counts a pair once. Let $H_a$ be the positive generator on signed pairs per unit weight, so $H=\sum h_a H_a$ and $\|H_a\|\le3$. Call a triangle active if $g_\Delta>0$. For an active triangle $t$ put
+\begin{equation}
+ d_t=\sum_{a\ne t:\, a\cap t\ne\varnothing} h_a,\quad
+ W_t=\sum_{e\subset t}w_e,\quad
+ \ell_t=W_t-3g_t+\sum_{e\in\partial t}w_e .
+ \label{c:rates}
+\end{equation}
+In this section $t$ labels a triangle, and $\partial t$ is its cut to the exterior. A swap touching the triple contributes one unit to both $d_t,\ell_t$. A triangle sharing an edge contributes one and three units respectively, and one sharing just a vertex contributes one and two. Therefore $d_t\le\ell_t\le3d_t$.
+
+\begin{lemma}[Competition]\label{ct:comp}
+On any finite weighted support, with a sum over active triangles,
+\begin{equation}
+ H\succeq\gamma\sum_t \min(g_t,d_t)u_tu_t^\top,\qquad \gamma=3/104 .
+ \label{c:comp}
+\end{equation}
+\end{lemma}
+\begin{proof}
+For $a$ touching $t$ and different from $t$, $H_t+H_a\succeq c_a u_tu_t^\top$. Take $t=012$, $b=\sqrt3\,u_t$ and use lexicographic signed-pair coordinates on $t\cup a$. On that block $M=H_t+H_a$ is positive definite. The table gives $z$ solving $Mz=b$, so $c_a=3/(b^\top z)$ by Cauchy--Schwarz in the $M$ inner product. Direct multiplication checks the vectors using $I-\wedge^2P$ for a swap and $2I-\wedge^2P-\wedge^2P^\top$ for a rotation pair. The remaining invariant subspaces have nonnegative energies and the probe vanishes there.
+\begin{center}\small
+\begin{tabular}{@{}lcrrl@{}}\toprule
+$a$ & dimension & $c_a$ & $\langle u_t,H_a u_t\rangle$ & $z$\\\midrule
+$01$ &3&$2$&$2$&$(1,-1,1)/2$\\
+$03$ &6&$6/13$&$2/3$&$(4,-4,0,5,-1,1)/2$\\
+$013$&6&$12/5$&$8/3$&$(4,-3,-1,3,1,0)/8$\\
+$034$&10&$6/7$&$4/3$&$(4,-4,0,0,6,-1,-1,1,1,0)/4$\\\bottomrule
+\end{tabular}
+\end{center}
+These are unit-event constants. In the second step choose for each $t$ a vertex $i(t)$ in it with total incident weight $D_{i(t)}$ satisfying $D_{i(t)}-g_t\ge d_t/3$, possible by summing over the three choices. Give each competing $a$ at that vertex weight $x_{ta}=g_t h_a/D_{i(t)}$. The row sum is between $\min(g_t,d_t)/4$ and $g_t$, by the scalar formula $g_t(D_{i(t)}-g_t)/D_{i(t)}$. The column sum is at most $3h_a$, since $a$ has at most three vertices and each vertex distributes at most its own incident weight. Summing $x_{ta}(H_t+H_a)$ costs at most $4H$. The smallest local coefficient $6/13$, the row loss and the cost of four give \cref{c:comp}. In particular vertex degree does not appear.
+\end{proof}
+
+\subsection{When a hidden response survives}
+Write $R_F=(sI+F)^{-1}$, $W_s=s(R_H-R_A)$ for frequency $s>0$, as in \cref{c:flow}. A subscript $t$ on $W_t$ in \cref{c:rates} denotes instead a scalar internal sum. Cauchy--Binet applied to $L=\sum_e w_e b_e b_e^\top$ gives
+\begin{equation}
+ 3\sum_t g_t W_t u_tu_t^\top
+ \preceq 3\sum_t\Big(\sum_{e<f\subset t}w_e w_f\Big)u_tu_t^\top
+ \preceq \wedge^2 L\preceq A^2/4 .
+ \label{c:grad}
+\end{equation}
+Indeed two edges on a triangle give a wedge $\pm\sqrt3\,u_t$ and occur together on at most one triangle. Each weight is at least $g_t$. The last inequality is $4\lambda_i\lambda_j\le(\lambda_i+\lambda_j)^2$. Here $\wedge^2 L$ multiplies the two eigenvalues, whereas $A$ adds them. In particular
+$\sum g_t W_t R_A u_tu_t^\top R_A\preceq I/12$.
+
+With $U$ collecting all active columns and $D_*=\diag\min(g_t,d_t)$, \cref{c:comp} implies
+$D_*^{1/2}U^\top R_HUD_*^{1/2}\preceq I/\gamma$, by bounding a matrix times its transpose in the opposite order. No linear independence is needed. For positive $d_t$, $C+C R_H C$ is therefore bounded above by the sum of $u_tu_t^\top$ with coefficients
+$6g_t+1248g_t^2/\min(g_t,d_t)$. Use $W_t\ge3g_t$, \cref{c:grad} and $W_s=sR_A(C+C R_H C)R_A$ to get
+\begin{equation}
+ \|W_s\|\le\min\left(1,s\max_t
+ \left\{\frac{104.5}{W_t}+\frac{104}{3d_t}\right\}\right).
+ \label{c:uppernorm}
+\end{equation}
+An empty support gives zero. Use the trivial bound one if any $d_t$ vanishes. Conversely, for an individual active $t$,
+\begin{equation}
+ \langle u_t,W_s u_t\rangle \ge
+ \frac{s}{s+3d_t}-\frac{s}{s+6g_t}.
+ \label{c:lowernorm}
+\end{equation}
+The first term uses scalar Jensen on the spectral measure of $u_t$, $H_tu_t=0$ and $\|H_a\|\le3$. The subtraction uses $A\succeq6g_tu_tu_t^\top$.
+
+\begin{corollary}[Operator visibility]\label{ct:visible}
+Along any sequence with $s\downarrow0$ and internal sums on all active triples bounded below by a fixed $w_0>0$, $\|W_s\|\to0$ if and only if $\min_t d_t/s\to\infty$. The empty minimum is infinity.
+\end{corollary}
+Indeed if $d_t=O(s)$ for some subsequence, $g_t\ge W_t/3-d_t$ stays positive, so \cref{c:lowernorm} rules out decay. One rare triple can leave a finite operator response while its contribution to a per-site average vanishes. In a connected graph with $N>3$ and uniformly positive lower bound on present edge weights, each triple has a cut edge. Then $3d_t\ge\ell_t$ bounds the competing rate below, even if the global mixing time diverges.
+
+\subsection{A simultaneous expansion on all almost isolated triples}
+
+Define the rate
+\begin{equation}
+ D_t=u_t^\top H u_t=2(W_t-3g_t)+\frac23\sum_{e\in\partial t}w_e
+            -\frac23\sum_{a\ne t:\,|a\cap t|=2,\ a\text{ a triangle}}g_a .
+ \label{c:leak}
+\end{equation}
+The four local energies in the proof of \cref{ct:comp} give $(2/3)d_t\le D_t\le (8/3)d_t$. In particular a crossing triangle sharing an edge cannot be charged as three uncorrelated swaps. Choose a fixed sufficiently small positive absolute $\epsilon$ and select all active $t$ with $d_t\le\epsilon w_0$. Then $g_t\ge(1/3-\epsilon)w_0$. No two selected triples can meet, since each would contribute more than $\epsilon w_0$ to the other's competing rate. In the rest of this section $U$ contains only these selected orthonormal vectors. Put $P=UU^\top$, $Q=I-P$, $D=\diag D_t$ on the selected coordinates. A single event meeting at most three vertices cannot move a pair from one such triple to a disjoint one. Hence $U^\top HU=D$.
+
+\begin{theorem}[Leading local modes]\label{ct:poles}
+With $x=s/w_0\le1$, for the two functions $\psi(z)=(1+z)^{-1}$ and $\psi(z)=e^{-z}$ one has
+\begin{align}
+ \psi(H/s)-\psi(A/s)&=U\psi(D/s)U^\top+E,\nonumber\\
+ \|E\|+N^{-1}\|E\|_1&=O(\sqrt x),\qquad
+ N^{-1}|\tr E|=O(x).
+ \label{c:expansion}
+\end{align}
+The norm with subscript 1 is the trace norm. Both diagonal blocks of $E$ relative to $P,Q$ have operator norm $O(x)$ and trace norm $O(Nx)$. For the first function and $0\preceq B_*\preceq I$, put $J=N^{-1}\tr[B_* U\psi(D/s)U^\top]$. Then $|\tr(B_*E)|/N=O(x+\sqrt{xJ})$. The constants are independent of $N$, of the largest weight and of the spectral gap. They may depend on the fixed selection cutoff.
+\end{theorem}
+\begin{proof}
+Rescale to $w_0=1$, so $s=x$. We give all steps because bounding the error by the dimension of pair space would lose an entire power of $N$.
+
+\emph{Restore the nonrotating edges of the selected triples.}
+Set $H_f=H+6U\diag(g_t)U^\top$. This replaces their rotation pairs by three equal transpositions. The competing weight at any remaining active triangle cannot decrease. Applying \cref{c:uppernorm} to the remaining set gives
+$\|R_{H_f}-R_A\|=O(1)$. For the trace let $r_e=b_e^\top L^+ b_e$, with the inverse on the positive spectral subspace, and use $u_t=\pm b_e\wedge b_f/\sqrt3$ for two edges of $t$. In the eigenbasis,
+\begin{equation}
+ \|R_Au_t\|^2
+ \le\{r_e r_f-(b_e^\top L^+b_f)^2\}/12
+ \label{c:resist}
+\end{equation}
+by the same scalar inequality as in \cref{c:grad}. The columns are in $\wedge^2\ran L$. Let $e$ maximize the weight on $t$. Then $r_e\le1/w_e\le\min(3,1/g_t)$, since $L\succeq w_e b_e b_e^\top$. The coefficient $6g_t+1248g_t^2/\min(g_t,d_t^{\,f})$ for a remaining triple is at most $C_\epsilon(g_t+g_t^2)$, as $d_t^{\,f}>\epsilon$. Multiplication by $r_e$ leaves at most a constant times $g_t$, even for unbounded weights. Therefore
+\[
+ \|R_{H_f}-R_A\|_1=\tr(R_{H_f}-R_A)
+ \le C_\epsilon\sum_t g_t r_{f(t)}
+ \le C_\epsilon\sum_e w_e r_e=C_\epsilon\rank L .
+\]
+The penultimate inequality is the edge budget. The last is $\tr(L^+L)$.
+
+\emph{Control the leakage without inverting the slow part.}
+On the complement of $P$ put $Y=QHU$, $S=(s+QHQ)^{-1}$ and $J_*=Y^\top S Y$. For each selected $t$, let $V_t$ be the centered plane on its three sites. Acting on $u_t$ with a competing transposition leaves a wedge with at least one leg in $V_t$. For another triangle use its additive lift minus its sign projector. An edge-sharing sign projector has a common edge as a leg. A vertex-sharing one kills $u_t$. Projecting out $u_t$ leaves $V_t\wedge V_t^\perp$. The unit rotation generator on this mixed sector is three times the identity, since a $120^\circ$ rotation plus its inverse acts as minus the identity on the centered plane. Decompose the site space into the mutually orthogonal planes $V_t$ and a remainder. Each mixed pair sector belongs to at most two of these ranges. If $P_*$ projects on their sum then
+\[
+ QHQ\succeq 3(1/3-\epsilon)P_*,\qquad
+ Y^\top Y\preceq C D^2,\qquad 0\preceq J_*\preceq C'D^2 .
+\]
+For the middle bound use the column norm $\le3d_t$ and the at-most-two overlap. For the last, inverse order bounds the compression of $S$ to $P_*$ uniformly. Choose $\epsilon$ small enough that $J_*\preceq D/2$. Zero-leakage columns have $Y=0$, and inverses of $D$ below are taken only on positive entries.
+
+\emph{Bound the off-diagonal portion.}
+One still needs $\|S YD^{-1/2}\|=O(1)$. The estimate by $\|S\|$ would depend on the slow complementary modes. Instead use the exact identity
+\begin{equation}
+ SY=R_{H_f}(Y+U J_*),\qquad Y=HU-UD .
+ \label{c:SY}
+\end{equation}
+By \cref{c:grad}, $\|R_A U\|=O(1)$ since the selected $g_t W_t$ are bounded below. It suffices to control $R_A HU D^{-1/2}$ because $\|R_{H_f}-R_A\|=O(1)$ and all other factors in \cref{c:SY} after scaling have bounded norm.
+
+Each column $Hu_t$ is a sum of terms $q b_e\wedge z$ with $z\in V_t$, $\|z\|\le C$, $|q|\le C w_e$ and $\sum|q|\le C d_t$ per column. To see this, subtract the entire matched rotation on $t$ first. On each remaining additive edge the action is $b_e\wedge\iota_{b_e}u_t$ times the residual edge weight, where $\iota_b(v\wedge w)=(b^\top v)w-(b^\top w)v$. For an edge-sharing correction write $u_a$ using an external edge and the shared edge in $V_t$. The coefficient is bounded by a constant times $g_a$. Each edge can be used in only a bounded number of terms across the selected columns. The additive part groups each edge first. In a correction the external edge endpoint inside $t$ leaves only two choices of the other inside vertex. At most two selected triangles contain the endpoints.
+
+For a vector of coefficients $\ell_t'$ of norm one apply $(L^+)^{1/2}$ to both legs of this sum, before antisymmetrizing. The matrix with columns $\sqrt{w_e}(L^+)^{1/2}b_e$ is a contraction by the definition of $L$. A bounded number of repetitions costs a constant. On the other leg $\|(L^+)^{1/2}z\|\le C$, since the internal edges bound $L$ below by $3g_t$ times the projection onto $V_t$. The sum of squared norms of the coefficient vectors entering the tensor product is bounded by
+\[
+ C\sum_t|\ell_t'|^2\sum_{\text{terms on }t}
+       \frac{q^2}{w_e D_t}\le C' .
+\]
+Antisymmetrization costs at most an absolute factor. The inequality $1/(s+\lambda_i+\lambda_j)\le1/(2\sqrt{\lambda_i\lambda_j})$ on positive legs proves the desired estimate and hence \cref{c:SY} with the stated norm bound.
+
+\emph{Block inversion.}
+Let $T=(s+D-J_*)^{-1}$, $T_f=(s+D+6\diag(g_t)-J_*)^{-1}$. In the decomposition by $U,Q$ the correction is
+\[
+ R_H-R_{H_f}=
+ \begin{pmatrix}I\\-SY\end{pmatrix}(T-T_f)
+ \begin{pmatrix}I&-Y^\top S\end{pmatrix}.
+\]
+Here $\|T_f\|=O(1)$, and $\|T-(s+D)^{-1}\|=O(1)$. For the second bound use $J_*\preceq D/2$, expand once and bound the remaining inverse by twice the first inverse, giving
+$0\preceq T-(s+D)^{-1}\preceq2(s+D)^{-1}J_*(s+D)^{-1}\preceq C I$.
+The lower-right block has norm $O(1)$ since $SYD^{-1/2}$ and $D^{1/2}TD^{1/2}$ do. The cross block is $O(1/\sqrt s)$ by the same factorization. Every block has rank at most the number of selected triples. Multiply by $s$ and restore the error for $H_f$. This proves all stated norm and trace conclusions for $\psi(z)=(1+z)^{-1}$.
+
+For the detector bound, $W_s$ is positive. Trace Cauchy--Schwarz bounds
+$|\tr(B_* P W_s Q)|$ by
+$\sqrt{\tr(B_*PW_sP)\tr(B_*QW_sQ)}$.
+The two factors inside the square root are at most $N[J+O(s)]$ and $O(Ns)$. This proves the detector claim.
+
+\emph{Deterministic lag.}
+Write $G_F=sR_F$ and choose a smooth compactly supported extension on the real line of $f(y)=\exp(1-1/y)$ on $0<y\le1$, $f(0)=0$, by zero to the left and a smooth cutoff to the right. Then $f(G_F)=e^{-F/s}$. Set
+\[
+ M_A=QG_AQ,\qquad M=M_A+U s(s+D)^{-1}U^\top .
+\]
+Since $f(0)=0$, $f(M)-f(M_A)=U e^{-D/s}U^\top$. The discrepancy $G_A-M_A$ has norm $O(s)$ and rank $O(N)$ by the bound on $R_AU$. Write $G_H-M=E_d+V$ into diagonal and off-diagonal blocks. The first has norm $O(s)$ and trace norm $O(Ns)$. The second has norm $O(\sqrt s)$ and rank $O(N)$, giving $\|G_H-M\|_F^2=O(Ns)$.
+
+For completeness let $f(X)=\int\widehat f(\xi)e^{\mathrm i \xi X}\dt\xi$, absorbing the Fourier convention into $\widehat f$. At first order the Duhamel integrand is $\mathrm i\xi$ times
+$\int_0^1 e^{\mathrm i\xi(1-v)M}(E_d+V)e^{\mathrm i\xi v M}\dt v$.
+The $V$ part stays off-diagonal, even after frequency integration, with rank at most $2\rank P$. A second insertion with one exact propagator bounds the remainder in operator norm by
+$\tfrac12\int\xi^2|\widehat f|\dt\xi\,\|E_d+V\|^2$ and in trace norm by the same scalar times $\|E_d+V\|_F^2$, using unitarity. Both Fourier moments are finite. Apply the first-order difference bound to $G_A-M_A$ as well. This yields the same diagonal and cross estimates for the deterministic exponential. It does not force a sign on the error or on the total compressed response.
+\end{proof}
+
+For a single equal triangle with reference rate $w$, the fine excess per site has exactly the form
+\[
+ \frac13\left(\frac{s}{s+6(w-g)}-\frac{s}{s+6w}\right).
+\]
+Thus an unrestricted assignment of a macroscopic time from one-particle relaxation would miss an arbitrarily long local lifetime. In \cref{ct:poles} even a diverging mixing time elsewhere in the graph does not enter the leading term. The assumption on active internal sums cannot be omitted from this expansion.

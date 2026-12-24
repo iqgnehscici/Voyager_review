@@ -1,0 +1,6 @@
+# Fixed arithmetic development note
+
+20 December 2026 UTC. The first n=6 test stopped at the zero-frequency assertion. Approximating i/s and j/s separately on the 60-bit fractional lattice need not sum to one with the third coefficient. Therefore zero frequency undergoes its own rounding error. The implementation now requires it to lie in the same proved 1600-unit budget and then replaces it by the exact retained mass. No n=57 fixed-arithmetic output had been computed at the time. The n=6 comparison that followed bounded the total variation in absolute mass (L¹, no factor half) against direct counting by 9.62e−16 and 5.23e−16 for the two arms. Both are far inside the analytic worst-case budget, which is used unchanged at n=57. No change to the discrimination target.
+
+The n=57 calculation enumerated 1,464,616 feasible outputs with 473,484 frequency orbits. The binary file itself is scratch. The SHA-256 digest of its little-endian int64 array is in results/tuned/fixed57.json. A second run may use a different worker count. The output must match before relying on it. No signed zero-mass atom assumption is made in the Hellinger inequality. Bounds in that JSON have exact rational versions. The floats are for legibility.
+

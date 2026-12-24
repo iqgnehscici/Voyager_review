@@ -1,0 +1,15 @@
+g++ -O3 -march=native -static src\pt-index.cpp -o env\pt-index.dll -std=c++20 -shared -ffp-contract=fast -fno-math-errno
+3dddf0392729c7b328da2f351cc0dfcf038fe64e9a188c1ea74cd31bff5ba2fc env\pt-index.dll
+g++ -O3 -march=native -static src\pt-skip.cpp -o env\pt-skip.dll -std=c++20 -shared -ffp-contract=fast -fno-math-errno
+037680d3cfe8f2f944b4163be625bcdf8546e226af383820273602eaa6c53178 env\pt-skip.dll
+g++ -O3 -march=native -static src\pt-mask.cpp -o env\pt-mask.dll -std=c++20 -shared -ffp-contract=fast -fno-math-errno
+47e405eb32e2d01b5e22656453525eb6c94c745030cdc635842ea5f8d30289fe env\pt-mask.dll
+2026-12-23T10:42:33+00:00 short 0 ref 1.22 ratio,exact [('hs', 1.0, True), ('pt-index', 1.011, True), ('pt-skip', 1.0139, True), ('pt-mask', 1.0009, True)]
+2026-12-23T10:42:38+00:00 short 1 ref 1.2 ratio,exact [('hs', 1.0, True), ('pt-index', 1.1433, True), ('pt-skip', 1.1165, True), ('pt-mask', 1.125, True)]
+2026-12-23T10:42:43+00:00 short 2 ref 1.13 ratio,exact [('hs', 1.0, True), ('pt-index', 1.0493, True), ('pt-skip', 1.1211, True), ('pt-mask', 1.1566, True)]
+2026-12-23T10:42:48+00:00 short 3 ref 1.19 ratio,exact [('hs', 1.0, True), ('pt-index', 1.1073, True), ('pt-skip', 1.0207, True), ('pt-mask', 1.0897, True)]
+2026-12-23T10:42:53+00:00 short 4 ref 1.17 ratio,exact [('hs', 1.0, True), ('pt-index', 1.0728, True), ('pt-skip', 1.1104, True), ('pt-mask', 1.1859, True)]
+2026-12-23T10:42:58+00:00 short 5 ref 1.14 ratio,exact [('hs', 1.0, True), ('pt-index', 1.2342, True), ('pt-skip', 1.1287, True), ('pt-mask', 1.101, True)]
+2026-12-23T10:43:04+00:00 short 6 ref 1.28 ratio,exact [('hs', 1.0, True), ('pt-index', 1.1382, True), ('pt-skip', 1.3943, True), ('pt-mask', 1.0673, True)]
+2026-12-23T10:43:09+00:00 short 7 ref 1.13 ratio,exact [('hs', 1.0, True), ('pt-index', 1.0233, True), ('pt-skip', 1.1198, True), ('pt-mask', 1.3407, True)]
+short [{'kernel': 'hs', 'median': 1.0, 'all_exact': True}, {'kernel': 'pt-index', 'median': 1.0900360575093266, 'all_exact': True}, {'kernel': 'pt-skip', 'median': 1.1181775660264615, 'all_exact': True}, {'kernel': 'pt-mask', 'median': 1.1130328174406343, 'all_exact': True}]

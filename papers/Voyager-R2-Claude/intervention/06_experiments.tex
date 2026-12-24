@@ -1,0 +1,78 @@
+\pstart
+\section{Controlled tests and failures}\label{s:experiments}
+
+The two locally locked plans are \code{protocol/38_return.md} and \code{protocol/39_photo.md}. Their numerical cases concern different resources. No numerical result below estimates the worst-case false-alarm probability over an infinite-dimensional family by sampling representative nulls.
+
+\subsection{T38. A randomized return}
+
+The independent checks included all six-site permutations with two cameras and the full edge and face generator at chosen settings. A separate matrix calculation applied moves directly to two ordered coordinates before antisymmetrizing. The largest six-site discrepancy was $1.78\times10^{-15}$ or less. Both cameras give conditional supremum $1.5$ for $\E(F^2\mid R)$ at $n=2$. On the six-site collective alternative the mean forward-minus-twist response was positive in 17 tested settings and negative in 7. Its sign away from the aligned geometry is not protected. For the connected heterogeneous checks the two-walk and exterior expressions agreed within $1.12\times10^{-16}$, and the Laplace comparison within $1.67\times10^{-15}$. The free and interacting contact ranks and errors are in \code{results/echo/connected.csv}.
+
+For each of 16 cases we used 512 independent sequences and 4,096 launches each, retaining first crossings and prefix summaries by 64, 256, 1,024 and 4,096 launches. Take the equally weighted mixture of \eqref{eq:eprod} at $\lambda=.01,.02,.04,.08,.16$ and trigger when the mixture first reaches 20. On each segment draw a Poisson number of moves at the total rate times duration, and choose each move with probability proportional to its rate. The return uses fresh events. We required simultaneous lower binomial bounds above .80 by 1,024 launches for two cases designated in advance. Intervals are Clopper--Pearson with two tails at $.025/64$. They cover 64 rows by the union bound even though prefixes are shared. Selected comparisons follow. The remaining controls and prefixes are retained in \code{scored.csv}.
+
+\begin{center}\small
+\begin{tabular}{lrrr}
+\toprule
+Case & Mean $F-U$ & By 1,024 & By 4,096\\
+\midrule
+16-ring, $g=1$ & .70362 &512&512\\
+16-ring, $g=.5$ & .16879&44&512\\
+16-ring, $g=1$, late & .06186&0&0\\
+Cubic, $g=1,c=.4$ & .29969&510&512\\
+Cubic, $g=1,c=1$ & .10483&0&171\\
+Heterogeneous, aligned & .41973&512&512\\
+Broken replay, swaps alone & .57962&512&512\\
+\bottomrule
+\end{tabular}
+\end{center}
+The two primary cases are the first and the aligned heterogeneous row. Both lower bounds were .98478 or higher. No valid pair control crossed, and no mean discrepancy triggered the diagnostic threshold of five empirical standard errors. The largest standardized discrepancy was 2.56 or less. In the broken control the original integrated exposure was .08 and the reverse segment used 1. This moves the mean return to $e^{-3.24}$ from the null target $e^{-.48}$. Its high alarm rate is a warning against using a different apparatus as a faithful return.
+
+In homogeneous rows $w=1,t=.4$ except for the late time $3.2$, the ring bridge weight is .25, and the cubic array has $4^3$ cells. In the aligned heterogeneous row each of two segments of length .2 has $w_i$ uniform on $[.5,1.5]$, $g_i=.8 w_i$, and independent ring-edge weights uniform on $[.05,.4]$. Draw a uniform environment from four fixed profiles before the arm coin. Additional cases include alternating bridge misalignments, two return choices and nulls with per-edge internal weights in $[.2,1.4]$. Profile seeds use PCG64 with $621460$ and class number as components. Simulation streams use MT19937-64 with the eight-byte big-endian BLAKE2b digest of \code{621490,case,sequence}.
+
+\begin{figure}[!ht]
+\centering\includegraphics[width=\linewidth]{../figures/return_compare.pdf}
+\caption{Two distinct restrictions on detection. (a) T38, exact model means on a ring with 16 triples, $c=.25$, $g=w=1$. Spacing enumerates the actual exposures. A large late ratio has little absolute signal. (b) T39, one-endpoint simulated decisions at side 768 on pure turns, $x=n^{-2/3}$. Uniform samples of the ordered origin and destination classes, without individual identities. Counts out of 4,096 with pointwise 95\% binomial intervals. Changing the resolution of the detector has a large cost for this reading.}
+\end{figure}
+
+\subsection{T39. A single endpoint}
+
+Use the triangular torus with $3n=\ell^2$ sites, nearest-neighbor directions $e_1,e_2,e_1-e_2$ and their negatives, bins $i-j\bmod3$. There are $6n$ elementary faces, each with integrated weight $x_f=x/6$. Set $b_f=\theta x_f$, $y_f=(1-\theta)x_f$. The up-only control instead assigns $x/3$ to the up family, zero to the other. Then $M_0=nx$ and $O_*=2nx^2$ for either layout. In contrast $n$ disjoint triples each of weight $x$ give $O_*=0$. For homogeneous triangular turns, the leading words give $\E A\sim8nx^2,\ \E J^2\sim3nx$ at small $x$. With fixed swap fraction $\theta>0$, $\E A\sim6n\theta x$. Full six-site matrix checks and the two-site propagation check are recorded in \code{results/photo/}. The former maximum discrepancy was $2.67\times10^{-14}$ or less. Exact in this context refers to finite-state propagation of the stipulated dynamics, computed numerically.
+
+For a prespecified finite decision at zero bias allowance require
+\[
+ D\ge48,\qquad |J|>.08\sqrt D,\qquad A\le.002D .
+\]
+The code also reports shifted thresholds and two other choices, requiring $A=0$ exactly or using slowly shrinking cuts. This finite decision is distinct from the proof in Section 3. For the primary size $\ell=768$, $x=n^{-2/3}$ the full detector triggered on $3445/4096$ pure triangular trials and $0/4096$ homogeneous matched swap trials. The simultaneous one-sided binomial lower and upper bounds at tail .025 were .82950 and .000901, rounded outward. They clear the goals .75 and .025. A less constrained time-ordered program of \emph{only} pair contacts triggered on $4096/4096$ at $n=6{,}144$. The palindromic version had zero alarms. At this same size the random full shuffle, hot-or-idle and independent swap triples gave 22, 39 and one alarm, respectively. A fixed schedule with nonzero expected skew is outside the guarantee.
+
+With sampled pairs $G_{ij}$ and sampled off-diagonal total $d'$, estimate the return deviations by
+\[
+ \widehat R_i=\{(G_{jk}+G_{kj})/2-d'/6\}/p,\quad
+ \{i,j,k\}=\{0,1,2\}.
+\]
+This averages the row and column reconstructions by conservation. At 90\% sampling, only $192/4096$ pure-turn trials triggered. Using raw diagonals gave zero triggers. An ideal sample restricted to true movers, supplied with exact $D$, gave $863/4096$ on a budget of 314 pairs. It uses additional information. On a separate calibrated six-triple example at $x=6^{-2/3}$ the exact equal-prior error for pure turns versus matched swaps with nine of 18 pairs was .29230. Targeting nine movers and supplying $D$ gave .05660, while a full table gave .05166. This uses convolution over six independent single-triple laws followed by multivariate hypergeometric probabilities, evaluated in floating point.
+
+\lead{Balance is not the decision}
+At $\ell=3{,}072,x=n^{-1/2}$, pure turns gave $294/4096$ triggers on the strict equality rule and $3400/4096$ on the finite-width rule. The very slow threshold rule gave $813/4096$. This is compatible with \eqref{eq:one}. Equality can fail with a finite number of overlapping pairs even when their contribution is negligible relative to the signal scale.
+
+\subsection{T39. A controlled source comparison}
+
+Take $x=z/\sqrt n$, $z=1/2,1$. Compare A (pure triangular turns), B (pure up-only turns), C (disjoint triples with $\theta=4z/(3\sqrt n)$), and D (triangular dynamics with this same $\theta$). All have the same expected table: the two tag contrasts attenuate by $e^{-3x}$. Their full tag matrices need not be the same between geometries. A and B predict $(V_2,V_3)=(4z^2,0)$, C predicts $(4z^2,4z^2)$ and D predicts $(8z^2,4z^2)$ in the limit. With equal rates per color in \eqref{eq:steps}, the probability of zero imbalance is the sum over integers of the cubes of the one-coordinate Poisson-difference masses. Color symmetry gives zero means of $R_i$ so use raw powers.
+
+At the largest size, 768, all 24 comparisons of $V_2,V_3$ and zero-imbalance probability had their simultaneous intervals inside the specified tolerance bands. There were 32,768 releases per setting. The following are observed differences C minus A, with approximate two-sided normal intervals at error $.05/4$ per comparison. Replacing per-release estimates by uncertainty from 32 contiguous batches gives the same four decisions.
+\begin{center}\small
+\begin{tabular}{rrrrr}
+\toprule
+$z$ & $\Delta V_2$ & Interval & $\Delta V_3$ & Interval\\
+\midrule
+.5 &.00815&$[-.01949,.03579]$&.99310&$[.93013,1.05607]$\\
+1&.06909&$[-.01872,.15691]$&3.91867&$[3.57226,4.26508]$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The $V_2$ intervals lie inside $\pm .15(4z^2)$, the lower limits for $V_3$ exceed $2z^2$. These tests concern the source of a fluctuation on specified synthetic systems. They do not label a measured trajectory's microscopic cause.
+
+\lead{Reproduction}
+The T39 design generated 132 cases and 1,798,144 launches. Streams again use eight-byte BLAKE2b, now on \code{622590,case,batch}. T38 uses the \code{echo} program family and \code{results/echo/}, T39 the \code{photo} family and \code{results/photo/}. All size, loss and time comparisons, including the misses, are retained in these directories. The figure driver is \code{code/return_plots.py}. Run order and platform dependence are in \code{REPRODUCE.md}.
+
+\lead{Shared probability argument}
+The last two sections reproduce the common argument used in the color supplement. Their purpose here is to justify normality when only a vanishing fraction of the sites have changed bins. They require no time or spatial mixing estimate.
+

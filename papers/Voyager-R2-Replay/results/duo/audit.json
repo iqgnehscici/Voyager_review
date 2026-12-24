@@ -1,0 +1,30 @@
+{
+  "contrasts": {
+    "A": true,
+    "B": true,
+    "C": true,
+    "D": true,
+    "E": true
+  },
+  "panels": 1280,
+  "queries": 38400,
+  "unique_maxima": 30720,
+  "check": {
+    "044": {
+      "root_rational_bracket": [
+        "2227797098301/2500000000000",
+        "1113898549151/1250000000000"
+      ],
+      "microbits_lower": 2740201,
+      "microbits_upper": 2740202
+    },
+    "056": {
+      "root_rational_bracket": [
+        "7160660263889/10000000000000",
+        "7160660263893/10000000000000"
+      ],
+      "microbits_lower": 1947407,
+      "microbits_upper": 1947408
+    }
+  }
+}

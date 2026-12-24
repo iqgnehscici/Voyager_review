@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<title>同一场集体运动，两种空间读法 · Voyager</title>
+<style>
+:root{--ink:#173450;--deep:#102c40;--muted:#556977;--sea:#006e72;--red:#b3401a;--blue:#3566a1;--violet:#84518c;--line:#cfdbdf;--paper:#fafaf7;--white:#fff;--gel:#e4f1ed;--err:#fbebe0;--mono:ui-monospace,"SF Mono","Menlo",Consolas,monospace}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);font:16px/1.62 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;color:var(--ink);font-variant-numeric:tabular-nums}main{max-width:1220px;padding:22px clamp(15px,4%,46px) 40px;margin:auto}
+header{display:flex;justify-content:space-between;align-items:center;border-top:4px solid var(--ink);padding:13px 0 14px;font-size:13px;gap:12px;letter-spacing:.06em}header strong{font:700 15px var(--mono);letter-spacing:.13em}header span{color:var(--muted)}
+h1,h2,h3,p{margin:0}h1{font:650 clamp(26px,4vw,40px)/1.38 "Songti SC",STSong,"Noto Serif CJK SC",Georgia,serif;letter-spacing:.01em;color:var(--deep)}.intro{max-width:950px;color:var(--muted);margin:8px 0 20px;line-height:1.8}small,.small{font-size:13px;color:var(--muted)}
+.panel{display:grid;grid-template-columns:1.05fr 1fr 1fr;gap:18px 28px;padding:16px 22px;background:#f0f4f3;border:1px solid #ccd9d8;border-radius:12px}.panel label,.panel legend{display:flex;align-items:baseline;justify-content:space-between;gap:10px;font-size:14px;font-weight:650}output{font:600 16px var(--mono);color:var(--sea)}input[type=range]{cursor:pointer;margin:9px 0 0;accent-color:var(--sea);width:100%;height:20px}
+button{color:var(--ink);background:white;border:1px solid #b5c6cd;cursor:pointer;line-height:1.4;font:inherit;font-size:14px;border-radius:7px;padding:5px 14px}button:hover{border-color:var(--sea)}button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #d98b2b;outline-offset:3px}
+.buttons{display:flex;margin-top:5px;gap:5px}.buttons button{flex:1;padding:6px 8px}button[aria-pressed=true]{color:white;background:var(--ink);border-color:var(--ink)}.sub{display:flex;align-items:center;gap:15px;flex-wrap:wrap;justify-content:space-between;padding:13px 0 15px;font-size:14px}input[type=checkbox]{accent-color:var(--sea);width:16px;height:16px;vertical-align:-2px}label{cursor:pointer}.sub button{background:none;border-color:var(--line);font-size:13px;padding:4px 11px}.sub button+button{margin-left:6px}
+.band{display:flex;align-items:center;gap:12px;justify-content:space-between;border-radius:8px;background:var(--gel);padding:13px 18px;margin-bottom:15px;border-left:4px solid var(--sea);flex-wrap:wrap}.band[data-sign=mixed]{background:var(--err);border-color:var(--red)}.band strong{font-size:18px}.band .small{color:var(--ink);font-size:14px}.answer{font:600 15px var(--mono)}
+.split{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}.split>article{background:white;border:1px solid var(--line);border-radius:12px;padding:14px 17px 10px;min-width:0}.card-head{display:flex;align-items:center;justify-content:space-between;gap:5px;flex-wrap:wrap}h2{font-size:18px}.card-head b{font:600 14px var(--mono);color:var(--muted)}.number{font:600 clamp(16px,2vw,22px) var(--mono)}.negative{color:var(--red)}.positive{color:var(--sea)}
+.graph,.plot{display:block;margin:0 auto;width:100%;max-width:360px;overflow:visible}.graph{height:151px;margin:4px auto}.plot{max-width:560px;cursor:crosshair;touch-action:pan-y}.plot text{font:13px var(--mono);fill:var(--muted)}.plot .point{fill:white;stroke-width:2.5}.plot .label{font:13px -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif}
+.key{display:flex;align-items:center;gap:9px 20px;flex-wrap:wrap;font-size:13px;margin:10px 0;color:var(--muted)}.k{display:flex;align-items:center;gap:7px}.k i{height:0;width:25px;border-top:2.5px solid var(--red)}.k:nth-child(2) i{border-top-style:dashed;border-color:var(--sea)}
+.note{margin:16px 0 20px;display:grid;grid-template-columns:1fr 1fr;gap:24px;background:transparent;font-size:15px}.note>p{padding-top:11px;border-top:1px solid var(--line)}.muted{color:var(--muted)}.math{font-family:Georgia,"Times New Roman",serif;font-weight:500}details{border-top:1px solid var(--line);padding:11px 0}summary{font-size:16px;font-weight:650;cursor:pointer}details p{max-width:960px;margin:9px 0}a{color:var(--sea);text-underline-offset:3px}table{font:14px/1.7 var(--mono);width:100%;border-collapse:collapse;margin:11px auto}td,th{text-align:right;padding:7px;border-bottom:1px solid var(--line)}th{font:600 14px -apple-system,sans-serif}th:first-child,td:first-child{text-align:left;white-space:nowrap}.scroll{overflow-x:auto}.tip{font-size:13px;color:var(--muted);margin-top:8px}footer{padding-top:16px;border-top:2px solid var(--ink);font-size:13px;color:var(--muted)}.formula{background:#edf2f5;padding:8px 15px;border-radius:6px;overflow-wrap:anywhere}svg text{user-select:none}
+@media(max-width:760px){.panel{grid-template-columns:1fr 1fr;gap:11px 18px;padding:13px}.mode{grid-column:1/-1}.split,.note{grid-template-columns:1fr;gap:12px}.graph{height:129px}.intro{font-size:15px}.band{gap:5px}.panel label{flex-wrap:wrap;gap:2px}.band strong{font-size:17px}.split>article{padding:12px 13px 6px}.plot text{font-size:14px}.sub{gap:9px}.note{font-size:14px}main{padding-top:14px}.number{font-size:18px}.card-head h2{font-size:17px}.key{gap:6px 14px}header strong{font-size:13px}header span{font-size:12px}header{gap:7px}th,td{padding:6px 4px}}
+@media print{body{background:white}main{max-width:100%;padding:0}.panel,.sub,details{display:none}.split,.note{grid-template-columns:1fr 1fr}.graph{height:130px}article,.band{break-inside:avoid}*{print-color-adjust:exact}}
+</style>
+<main>
+<header><strong>VOYAGER</strong><span>精读讲义 · 第 6 章 / 可交互算例</span></header>
+<h1>同一场集体运动，两种空间读法</h1>
+<p class="intro">在六个位置上，把三角形 012 的一部分两两交换改成三颗粒子一起转动。每颗粒子单独看的运动规律保持原样。现在把同一对照片分成三个区，比较加入转动前后，<strong>各区返回比例之和</strong>的方差变化。</p>
+<section aria-label="调整实验条件" class="panel">
+<div><label for="t">平均间隔 <i class="math">t</i><output id="to">0.80</output></label><input type="range" id="t" min="0.05" max="2" value="0.80" step="0.01"></div>
+<div><label for="g">替代强度 <i class="math">g</i><output id="go">1.00</output></label><input type="range" id="g" min="0" max="1" value="1" step="0.01"></div>
+<div class="mode"><strong style="font-size:14px">两张照片之间的间隔</strong><div class="buttons" role="group" aria-label="拍摄间隔的分布"><button id="fixed" aria-pressed="true">固定间隔</button><button id="exponential" aria-pressed="false">指数间隔</button></div></div>
+</section>
+<div class="sub"><label><input id="edge" type="checkbox"> 加入边 45，检查另一张图</label><span><button id="zero">对照 · 无替代</button><button id="reset">恢复论文数值</button></span></div>
+<section class="band" id="band" aria-live="polite"><strong id="verdict">正在计算</strong><span class="small">保留全部六点时的方差变化　<span class="answer" id="fine"></span></span></section>
+<div class="split">
+<article><div class="card-head"><h2>分区 P　<b>01 / 23 / 45</b></h2><span id="xp" class="number"></span></div>
+<svg viewBox="0 0 310 184" class="graph" role="img" aria-label="分区 P 中 0 和 1 同区，2 和 3 同区，4 和 5 同区" id="np"></svg>
+<svg viewBox="0 0 456 187" class="plot" role="img" aria-label="分区 P 的方差增量随平均间隔变化" id="cp"></svg></article>
+<article><div class="card-head"><h2>分区 Q　<b>31 / 20 / 45</b></h2><span id="xq" class="number"></span></div>
+<svg viewBox="0 0 310 184" class="graph" role="img" aria-label="分区 Q 中 3 和 1 同区，2 和 0 同区，4 和 5 同区" id="nq"></svg>
+<svg viewBox="0 0 456 187" class="plot" role="img" aria-label="分区 Q 的方差增量随平均间隔变化" id="cq"></svg></article>
+</div>
+<div class="key"><span class="k"><i></i>固定间隔</span><span class="k"><i></i>指数间隔</span><span>横轴为平均间隔，纵轴为方差变化。两图纵轴倍率不同。点选曲线可改间隔。</span></div>
+<p class="small">同色位置属于同一区。线表示基准交换，橙色三角形标出替代位置。三组粒子都能被辨认，颜色仅用于画分区。4、5 同区并不要求它们彼此相连。</p>
+<div class="note"><p id="explain"></p><p><strong>如何读数？</strong> 先算每个区的两颗粒子中有几颗在第二张照片回到原区，除以二后把三个数相加。对大量独立照片对求方差，再减去没有转动时的方差。负号表示这种波动减弱。</p></div>
+<details open><summary>相同平均间隔下的完整读数</summary><div class="scroll"><table><thead><tr><th>两张照片相隔</th><th>P</th><th>Q</th><th>全部位置</th></tr></thead><tbody id="rows"></tbody></table></div>
+<p class="small">固定间隔时每次等同样长的时间。选指数间隔时每次独立抽取等待时间，保持平均间隔不变。表格给出模型期望。公式使用对称交换、正反等速转动和已知的粒子对应关系。</p></details>
+<details><summary>为什么换个时间规则就能保护符号？</summary>
+<p>基准图中，0 和 3 都只连到 1、2。交换 0 与 3 的名字就能把 P 变成 Q。我们把三体转动固定在 012，破坏了两种视角在基准下的等价性。每条基准边的速率为 1。三角形的三条边各保留 1 − g 的互换速率，两种转向各占速率 g。间隔用单位互换速率的倒数来计。</p>
+<p>让 A 和 H 分别描述基准组和干预组的有向点对传播。隐藏的转动使 H ≤ A，这里用的是二次型意义的大小关系。投影到分区能看到的点对空间记为 Π。模型的方差变化有两种表达。</p>
+<p class="formula">固定间隔　tr Π [ exp(−tH) − exp(−tA) ]<br>指数间隔　tr Π [ (I + tH)⁻¹ − (I + tA)⁻¹ ]</p>
+<p>第二行的逆矩阵把大小顺序反过来，因此括号中的差是半正定的。第一行在一般的非对易矩阵上没有这个保证。主文还证明，如果要求所有这类图和分区都受到保护，就必须从指数间隔的尺度混合中选时间分布。</p>
+<p>这里的指数间隔由外部独立抽取。若等到发生某种事件再拍照，或只保留两种不可区分的粒子颜色，这个比较就可能失去意义。</p></details>
+<details><summary>这组数值说明了什么？</summary>
+<p>这是一项有限图模型计算。程序在本地由两两互换和三粒子转动逐项建立 15 维有向点对算子，再分解两个实对称矩阵。两张曲线均为直接计算。小于数值容差的量显示为零。默认设置的符号另有整数展开和余项证书。任意拖动滑块得到的数值是教学演示。</p>
+<p>六点例子中的负号很小，检出分区差异比直接认出负号容易得多。实验中若只有一组录像，整体转动也能引起类似的符号变化。请先核对基准条件。</p></details>
+<footer>Voyager · 2026 年 12 月　｜　<a href="Guide.pdf">中文讲义</a>　<a href="../flowLetter/Letter.pdf">英文主稿</a>　<a href="../flowSM/SM.pdf">完整推导 S5、S12、S23</a>　<span class="muted">所有计算均在本机完成</span></footer>
+<noscript>请启用本地 JavaScript 进行交互计算，或直接阅读讲义第六章。</noscript>
+</main>
+<script id="compute">
+"use strict";
+const m=15, edges=[[0,1],[1,3],[0,2],[2,3],[1,2],[1,4],[2,4],[2,5]];
+const groups=[[0,0,1,1,2,2],[1,0,1,0,2,2]];
+const pairs=[],idx=Array.from({length:6},()=>Array(6));
+for(let i=0;i<6;i++)for(let j=i+1;j<6;j++){idx[i][j]=idx[j][i]=pairs.length;pairs.push([i,j]);}
+const mat=(diagonal=0)=>Array.from({length:m},(_,i)=>Array.from({length:m},(_,j)=>i===j?diagonal:0));
+function generator(g,extra){
+ const a=mat();
+ function add(permutation,rate){
+  let dest=[0,1,2,3,4,5];
+  permutation.forEach((v,i)=>dest[v]=permutation[(i+1)%permutation.length]);
+  pairs.forEach(([i,j],k)=>{
+   const x=dest[i],y=dest[j];
+   a[k][k]+=rate;
+   a[idx[x][y]][k]-=(x<y?1:-1)*rate;
+  });
+ }
+ for(let e of edges)add(e,Math.max(...e)<3?1-g:1);
+ add([0,1,2],g);add([0,2,1],g);
+ if(extra)add([4,5],1);
+ return a;
+}
+function modes(g,extra){
+ const a=generator(g,extra),v=mat(1);
+ for(let sweep=0;sweep<65;sweep++){
+  let peak=0;
+  for(let i=0;i<m-1;i++)for(let j=i+1;j<m;j++){
+   const b=a[i][j],ai=a[i][i],aj=a[j][j];peak=Math.max(peak,Math.abs(b));if(Math.abs(b)<1e-15)continue;
+   const z=(aj-ai)/(2*b),t=(z<0?-1:1)/(Math.abs(z)+Math.hypot(1,z)),c=1/Math.hypot(1,t),s=c*t;
+   a[i][i]=ai-b*t;a[j][j]=aj+b*t;a[i][j]=a[j][i]=0;
+   for(let k=0;k<m;k++){
+    if(k!==i&&k!==j){
+     const p=a[k][i],q=a[k][j];a[k][i]=a[i][k]=c*p-s*q;a[k][j]=a[j][k]=s*p+c*q;
+    }
+    const p=v[k][i],q=v[k][j];v[k][i]=c*p-s*q;v[k][j]=s*p+c*q;
+   }
+  }
+  if(peak<1e-14)break;
+ }
+ return a.map((row,col)=>{
+  let w=groups.map(gr=>{
+   let sums=[0,0,0];
+   pairs.forEach(([i,j],k)=>{
+    let x=gr[i],y=gr[j];if(x!==y)sums[x+y-1]+=(x<y?1:-1)*v[k][col]/2;
+   });
+   return sums.reduce((s,x)=>s+x*x,0);
+  });
+  return {lambda:row[col],w:[w[0],w[1],1]};
+ });
+}
+function evaluate(ref,alt,t,exponential){
+ const result=[0,0,0];
+ for(const [spec,sign] of [[ref,-1],[alt,1]])for(const {lambda,w} of spec){
+   const a=sign*(exponential?1/(1+t*lambda):Math.exp(-t*lambda));
+   for(let k=0;k<3;k++)result[k]+=a*w[k];
+ }
+ return result.map(x=>Math.abs(x)<5e-13?0:x);
+}
+</script>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+let expo=false,cached,ref,alt,lines;
+const positive="#006e72",negative="#b3401a",ink="#173450",blue="#3566a1",violet="#84518c";
+function fmt(x){
+ let a=Math.abs(x);return a===0?"0.00000000":(x<0?"−":"+")+(a<.000001?a.toExponential(4):a.toFixed(8));
+}
+function net(id,gr,g,extra){
+ const xy=[[155,32],[99,85],[211,85],[155,138],[25,85],[285,85]],col=[positive,blue,violet];
+ let d='<path d="M155 32 L99 85 L211 85 Z" fill="#e57b42" fill-opacity="'+g*.31+'"/>';
+ if(extra)d+='<path d="M25 85 C25 -21 285 -21 285 85" fill="none" stroke="'+ink+'" stroke-width="2.2"/>';
+ for(const [i,j] of edges){
+   let path="M"+xy[i].join(" ")+(i===2&&j===4?" C187 202 50 202 25 85":" L"+xy[j].join(" "));
+   let face=Math.max(i,j)<3;
+   d+='<path d="'+path+'" fill="none" stroke="'+(face&&g>0?negative:"#536c82")+'" stroke-width="'+(face?2.8:2.2)+'"/>';
+ }
+ xy.forEach(([x,y],i)=>{d+='<circle cx="'+x+'" cy="'+y+'" r="16" stroke="white" stroke-width="2" fill="'+col[gr[i]]+'"/><text x="'+x+'" y="'+(y+5.8)+'" font-family="sans-serif" font-size="17" font-weight="600" text-anchor="middle" fill="white">'+i+"</text>"});
+ $(id).innerHTML=d;
+}
+function renderGraph(id,k,t,vals){
+ const xs=x=>57+192*x,min=k===0?-2.7:-1, max=k===0?4.9:7.3,scale=k===0?1e4:1e3;
+ const ys=y=>18+(max-y)*134/(max-min);
+ let s='';
+ for(let i of [0,.5,1,1.5,2]){
+  s+='<path d="M'+xs(i)+' 18 V152" stroke="#e6ecee"/><text x="'+xs(i)+'" y="174" text-anchor="middle">'+i+"</text>";
+ }
+ for(let i of (k===0?[-2,0,2,4]:[0,2,4,6])){
+  s+='<path d="M57 '+ys(i)+' H441" stroke="'+(i===0?"#678093":"#dce6e9")+'" stroke-width="'+(i===0?1.4:1)+'"/><text x="47" y="'+(ys(i)+4)+'" text-anchor="end">'+(i<0?"−"+(-i):i)+"</text>";
+ }
+ s+='<text x="4" y="12" class="label">'+(k===0?"×10⁻⁴":"×10⁻³")+'</text>';
+ s+='<path d="M'+xs(t)+' 18 V152" stroke="#74899c" stroke-dasharray="2 4"/>';
+ for(let h of [0,1]){
+  let pts=lines[h].map((v,i)=>xs(i/100).toFixed(2)+","+ys(scale*v[k]).toFixed(3)).join(" ");
+  s+='<polyline points="'+pts+'" fill="none" stroke="'+(h?positive:negative)+'" stroke-width="'+(h===Number(expo)?3:2)+'" '+(h?'stroke-dasharray="7 4"':'')+'/>';
+ }
+ let y=ys(vals[+expo][k]*scale);
+ s+='<circle class="point" cx="'+xs(t)+'" cy="'+y+'" r="5" stroke="'+(expo?positive:negative)+'"/>';
+ $(id).innerHTML=s;
+}
+function paint(el,v){
+ $(el).className="number "+(v<0?"negative":v>0?"positive":"");$(el).textContent=fmt(v);
+}
+function update(){
+ const t=+$("t").value,g=+$("g").value,extra=$("edge").checked;
+ const cache=g+"-"+extra;
+ if(cache!==cached){
+  ref=modes(0,extra);alt=modes(g,extra);
+  lines=[0,1].map(h=>Array.from({length:201},(_,i)=>evaluate(ref,alt,i/100,h)));
+  net("np",groups[0],g,extra);net("nq",groups[1],g,extra);cached=cache;
+ }
+ let values=[0,1].map(h=>evaluate(ref,alt,t,h)),[p,q,f]=values[+expo];
+ $("to").textContent=t.toFixed(2);$("go").textContent=g.toFixed(2);
+ $("fixed").setAttribute("aria-pressed",String(!expo));$("exponential").setAttribute("aria-pressed",String(expo));
+ paint("xp",p);paint("xq",q);$("fine").textContent=fmt(f);
+ let mixed=p*q<0, both=p>0&&q>0;
+ $("band").dataset.sign=mixed?"mixed":"same";
+ $("verdict").textContent=g===0?"无替代，两种读数都为零":mixed?"同一场转动，P 读出减弱，Q 读出增强":both?"两种分区都读出波动增强":"至少一项接近数值零";
+ $("explain").innerHTML="<strong>可以试一试。</strong> "+(g===0?"将替代强度从 0 向右调。基准和干预在单粒子层面始终一致。":expo?"指数间隔保护了两种分区的符号。切回固定间隔，观察橙色实线在零线下方的部分。":mixed?"只把固定间隔换成指数间隔，保持同一平均值。留意分区 P 的数值如何穿过零。":"将间隔移到 0.80，强度设为 1。只要分区 P 的橙色实线落在零线下，就出现了波动减弱。");
+ $("rows").innerHTML=values.map((r,i)=>'<tr><td>'+(i?"指数":"固定")+'</td>'+r.map(x=>'<td class="'+(x<0?'negative':x>0?'positive':'')+'">'+fmt(x)+'</td>').join("")+'</tr>').join("");
+ renderGraph("cp",0,t,values);renderGraph("cq",1,t,values);
+}
+for(const id of ["t","g","edge"])$(id).oninput=update;
+$("fixed").onclick=()=>{expo=false;update()};
+$("exponential").onclick=()=>{expo=true;update()};
+$("zero").onclick=()=>{$("g").value=0;update()};
+$("reset").onclick=()=>{expo=false;$("edge").checked=false;$("t").value=.8;$("g").value=1;update()};
+function pick(e){const r=e.currentTarget.getBoundingClientRect();let x=((e.clientX-r.left)/r.width*456-57)/192;$("t").value=Math.max(.05,Math.min(2,x)).toFixed(2);update()}
+for(const id of ["cp","cq"]){$(id).onpointerdown=pick;$(id).onpointermove=e=>{if(e.buttons===1&&e.pointerType==="mouse")pick(e)}}
+update();
+</script>
+</html>

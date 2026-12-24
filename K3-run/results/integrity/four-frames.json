@@ -1,0 +1,26 @@
+{
+  "sha256_three_frames": "976c4f3bac90348c79407dfb0c1ea7ff2b86fe776f0ea3593d3fbb3a66b34edc",
+  "unchanged": 3408,
+  "strata": [
+    {
+      "arm": "dev-nve",
+      "unchanged": 288
+    },
+    {
+      "arm": "train-nve",
+      "unchanged": 624
+    },
+    {
+      "arm": "val-nve",
+      "unchanged": 384
+    },
+    {
+      "arm": "val-alt",
+      "unchanged": 192
+    },
+    {
+      "arm": "test-nve",
+      "unchanged": 1920
+    }
+  ]
+}

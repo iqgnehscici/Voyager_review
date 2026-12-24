@@ -1,0 +1,64 @@
+\section{Computations, controls and finite-resolution failures}\label{c:tests}
+\subsection{Algebra and long-lived modes}
+The work uses local analysis plans in \ttt{protocol/} and executable calculations in \ttt{code/}. Local registration records analysis order without a third-party timestamp. Unless explicitly designated as rational, integer or interval calculations, the numerical results use floating-point arithmetic.
+
+\block{Independent state spaces}
+List every nonidentity permutation, act on every color word and take the rank of the off-diagonal transition signatures. Positive rates cannot add a transition impossible by swaps. The support test selects the allowed columns before taking the restricted kernel.
+\begin{center}\small
+\begin{tabular}{rrrrrrr}\toprule
+$N$ & candidates & allowed & binary nullity & restricted & ternary nullity & restricted\\\midrule
+3&5&5&1&1&0&0\\
+4&23&14&10&4&1&0\\
+5&119&30&78&10&17&0\\
+6&719&55&588&20&207&0\\\bottomrule
+\end{tabular}
+\end{center}
+The restricted binary dimensions agree with $\binom N3$ and the restricted ternary dimensions vanish. We also propagated the permutation group, ordered pairs and signed pairs independently, and tested the noise-free logarithmic inversion. The ordered-pair discrepancy was below $10^{-13}$ in these cases. See \ttt{enumeration.csv}, \ttt{group_audit.csv}, \ttt{rational_local.json} and \ttt{fixed_witnesses.json} under \ttt{results/}.
+
+\block{Competition with the exterior}
+Replace each of 12 host vertices by a triple of unit reference weights with $g=1-\delta$. Normalize the host weights $W$ to unit maximum weighted degree. Use a path, a star, three four-cliques joined by weight $0.1$, preferential attachment with two edges per new site, a random weighted augmentation of a path, and a clique. For each host link $ij$ put $3\lambda W_{ij}$ through one designated site per triple or distribute it equally among all nine site pairs. In both cases the compressed diagonal of $H$ on the sign lines is $d_i^{\rm loc}=6\delta+2\lambda\sum_j W_{ij}$. In the balanced case the lines are invariant. The excess per site with projection $\Pi$ equals
+\begin{equation}
+ \frac1{36}\sum_i\|\Pi u_i\|^2
+ \left(\frac{s}{s+d_i^{\rm loc}}-
+       \frac{s}{s+d_i^{\rm loc}+6(1-\delta)}\right).
+\end{equation}
+The leading pole keeps the first fraction. The linear comparison uses $s R_A C R_A$. We evaluated each response by two positive solves and by a low-rank update. At $\delta=10^{-4}$, $\lambda=\delta$, $s=6\delta$ all six balanced hosts were within $0.024\%$ of the leading pole at full resolution (target $5\%$). With fixed strong contacts the signal can vanish and small absolute error no longer guarantees small relative error. Also examined were single-contact links, two other contact laws $\lambda=\delta^2,1$, rates $s=\sqrt\delta,1$, and three nontrivial partitions. See \ttt{host_inputs.json}, \ttt{host_observables.csv}, \ttt{host_errors.csv} and the atlas tests of \cref{c:pack}.
+
+\begin{figure}[htbp]
+ \centering\figfile{flow_pole}
+ \caption{Local parity in a network. Full resolution, one contact site per triple, $s=6\delta$. (a) On the modular host with $\lambda=\delta^2$ the linear term is small as the actual excess approaches $1/6$. (b) Six relative error curves for the leading pole at that contact law nearly coincide. (c) Strong, linear and quadratic refer to $\lambda=1,\delta,\delta^2$ on the modular host. These are calculated responses without sampling error.}
+ \label{cf:poles}
+\end{figure}
+
+\block{Mark and particle checks} The integer calculation in \ttt{qchecks.py} sums equality patterns on up to nine sites, with 1,146 variance comparisons. We tested 2,610 identities on individual permutations and partitions using three mark laws (\ttt{current_identity.csv}). At lag $0.1$ on the five-site host below, independent uniform ternary probes estimated fractions of particles in net cycles of length at least three of $0.04745$ for swaps and $0.15405$ for the substituted process with $(g_{012},g_{123},g_{234})=(0.82,0.44,0.31)$. The sampler draws a Poisson number of elementary permutations at the sum of all rates and applies them before observation. There are 160,000 trials per law and lag. See \ttt{current_movie.csv} for Monte Carlo errors and corrupted readouts. Redrawing a persistent mark during a movie violates the marking assumption.
+
+\subsection{Testing the exposure clock on small chains}
+The examples in \ttt{protocol/CLOCK.md} use sorted initial words. Edges absent from the table have zero weight.
+\begin{center}\small
+\begin{tabularx}{\linewidth}{@{}llX@{}}\toprule
+Graph & populations & weights\\\midrule
+Triangle & $1,1,1$ & all one\\
+Clique & $2,1,1$ & $1,0.7,0.45,1.15,0.9,0.35$ in order $01,02,03,12,13,23$\\
+Overlapping & $2,2,1$ & $1,0.9,1.35,0.8,0.85,0.4,1.1$ on $01,02,12,13,23,24,34$\\
+Bridge & $2,2,2$ & $1$ on triangle $012$, $0.6$ on $345$, $0.015$ on $23$\\\bottomrule
+\end{tabularx}
+\end{center}
+For $\lambda=.01,.1,1,3$ set $h=\lambda r/B_*$. Solve $\mathcal E(c,\lambda)=.1$ in the limiting experiment and round $T=c/(pr)$ up to a grid multiple. Use $r=.15,.05,.015,.005,.001$. Include concentrated allocations on least and most exposed faces where different, the least favorable mixture, and a separate fast-camera control. The Poisson threshold is $K>c/\log(1+1/\lambda)$ with either tie decision.
+
+\block{A lower bound} Let $P,Q$ be the exact transitions and $X$ the flag indicator matrix. For each $S=P,Q,\sqrt{P\circ Q}$ tilt entries as $S_{ij}z^{X_{ij}}$, propagate through all frames and sum final states. Use roots of unity to obtain probabilities and within-bin affinities $(p_j,q_j,A_j)$ for the count modulo a chosen integer. Cauchy applied within each bin to the sum and difference of square-root path masses gives
+\[
+ \frac14\sum_j\left(p_j+q_j-\sqrt{(p_j+q_j)^2-4A_j^2}\right)
+ \le R^*_{\rm simple}\le\frac12\sum_j\min(p_j,q_j).
+\]
+This bounds the optimum against a specified direction. The upper bound need not cover all directions. We evaluated the Poisson rule with a Chernoff tail bound from the largest one-step probability. For numerical stability \ttt{risks.py} propagates the perturbation of a normalized base separately. Roundoff diagnostics, including clamped negative masses, accompany the floating estimates.
+
+\begin{figure}[htbp]
+ \centering\figfile{flow_time}
+ \caption{Resolution and time. (a) Reference bridge, $\lambda=3$, known hard direction. Shading brackets the simple optimum in the floating calculation. (b) Harmonic price \eqref{c:harmonic} at $m=256$ relative to individual sites. IDs denotes $q=768$. (c) The Poisson time at error 0.1 with its two asymptotes. The horizontal limit is the time to see an elementary rainbow rotation at least once with probability 0.8.}
+ \label{cf:time}
+\end{figure}
+
+\block{Finite-system failures}
+At $r=.001$ the first three graphs met the absolute $0.02$ risk tolerance. On the weak bridge the flag rule at $\lambda=3$ gave $0.12749$ and the affinity lower bound $0.07766$. Reducing $r$ by $64$ at fixed $\lambda$ gave $0.10046$ and $0.09885$. This refinement followed the miss. The Gaussian check used $\lambda=4,16,64,256$ and $h=.24,.12,.06,.03$ respectively with $r=B_*h/\lambda$. At the finest of these all four hosts still missed the $0.15$ tolerance for standardized moments even with exact conditional centering. The largest tested mean error was about $0.619$. See \ttt{risk_gaussian.csv}, \ttt{refine_gauss.csv} for reduced $h$ and \ttt{finite_fisher.csv} for the finite-step loss. All 18 simulation cases with 2,400 paths per class compare the known-direction likelihood, the flag rule and same-record calibration in \ttt{movie_errors.csv}. Pointwise asymptotic calibration does not guarantee acceptable performance in a slow finite sample.
+
+\block{Spatial comparisons} Direct multiplication of nine aggregate-chain generators checked \eqref{c:bobs} to within $4\times10^{-15}$. For $m=k=256$ and $q=3$ the arithmetic factor is $171$ and the harmonic one $170.55585$. At $m=k=2$, $q=3$, $w=1$ the latter gives $B_{\rm cell}=8.70968$ against $B_*=6$. Four alternative projection checks have nonzero residual under nonuniform activity (\ttt{nested_lump.csv}). The test of \eqref{c:immigration} used 221,184 paths, including reference and two allocations. At $m=2$ the worst cumulative probability discrepancy fell from about $0.326$ at $r=.18$ to $0.0343$ at $r=.01125$. This finite-step bias restricts the usefulness of a Poisson approximation for a coarse instrument.

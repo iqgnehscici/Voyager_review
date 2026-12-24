@@ -1,0 +1,20 @@
+small
+fixed
+twin_checks
+twin_power
+closure
+ports_census
+ports_box
+ports_trial
+pass restricted kernel dimensions
+pass full group and pair comparison
+pass six-site paired and direct planning numbers
+pass connected six-site census
+pass all 34461 sign decisions
+pass one-face criterion on 3829 hosts
+pass nominal joint detector power
+Nominal successes 3594 of 4096
+pass quick inventory of 21 files
+Separate byte check (sensitive to BLAS and platform)
+21 identical, 0 changed or extra, 674 not produced
+Both scientific checks and reference hashes passed.

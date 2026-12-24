@@ -1,0 +1,46 @@
+\section{What one collective calibration buys}
+Let the list of candidate faces be known, write $Q_f=u_fu_f\T$ and assume a calibrated tracer $L$. On a fresh preparation with endpoint $P$, measure $u_f\T(\wedge^2P)u_f$ for each candidate and average, giving
+\[
+ y_f(\gamma)=u_f\T\E_T[e^{-TH}]u_f.
+\]
+This local signed score is bounded by one. It requires more information than single tracers. Different faces may reuse one permutation.
+
+\begin{theorem}[Sharp uniform conditioning]
+For any two admissible vectors at the same $L$ with $\|A\|\le\Lambda$, $\Lambda>0$, and an independent delay $T$ nonnegative and finite almost surely,
+\[
+ \norm{y(\gamma)-y(\gamma')}_2\ \ge\
+ \tfrac23\,\E[T e^{-\Lambda T}]\norm{\gamma-\gamma'}_2.
+\]
+The infimum of the ratio across such graphs attains this constant in the limit.
+\end{theorem}
+\begin{proof}
+For fixed $t>0$ the response vector is the gradient of $\tr e^{-tH}/t$. For a direction $d$, set $W=\sum d_fQ_f$. Its quadratic derivative is
+\[
+ \int_0^t\tr(W e^{-(t-u)H}W e^{-uH})\,du
+ \ \ge\ t e^{-\Lambda t}\norm{W}_F^2
+\]
+by diagonalizing $H$. The left side is the Hessian of the potential evaluated twice on $d$. Distinct faces sharing an edge have squared inner product $1/9$ and all other distinct pairs give zero. Thus for unsigned edge--face incidence $P_F$,
+\[
+ \norm{W}_F^2=\tfrac23\norm d^2+\tfrac19\norm{P_Fd}^2.
+\]
+Integrate the derivative along the feasible segment and only then average the resulting scalar monotonicity inequality over $T$. This avoids a finite-mean assumption. Apply Cauchy--Schwarz.
+
+On six sites take all edge rates $\Lambda/12$. Centered site eigenvalues are $\Lambda/2$, hence $A=\Lambda I$ on centered areas. There are 20 faces and just 15 edges. Choose $d\ne0$ with $P_Fd=0$ and compare $\gamma=\epsilon d_+$ with $\gamma'=\epsilon d_-$ at small $\epsilon$. The derivative at zero on this direction is exactly the asserted scalar times $d$. In that sector the perturbed eigenvalues are at least $\Lambda/2$ for sufficiently small $\epsilon$, so $t e^{-\Lambda t/2}$ permits integration of the directional limit.
+\end{proof}
+
+For positive probability of a positive delay this proves identification of all strengths from their mean scores. At known $\Lambda$ the maximal lower slope over unrestricted delays is $(2/3)/(e\Lambda)$, at $1/\Lambda$. Within scale mixtures of independent exponential waits it is $(2/3)/(4\Lambda)$, since a rate $s$ gives $s/(s+\Lambda)^2$. The ratio $e/4$ compares inverse conditioning alone. It says nothing about the variance of a particular camera, unknown tracer rates, or the time to collect repeated preparations. A perturbation of $A$ by at most $\delta$ shifts each score at fixed $t$ by at most $t\delta$ when both final generators are positive, by contraction and Duhamel. Reconstruction near a feasibility boundary requires particular care.
+
+\subsection{A one-arm check on future data}
+For a three-cell endpoint let $F$ be the $2\times2$ restriction of $Y$ to the centered plane. At a fixed lag the matched reference has mean determinant $\det\E_g F$, by the passive exterior identity and equality of tracer means. Therefore
+\[
+ X=\E\det F-\det\E F=\E\,K(F,F'),\qquad K(F,F')=\tfrac12\det(F-F')
+\]
+for an independent replica $F'$. Averaging over the $\binom{l}{2}$ pairs is unbiased. Write $v_1=\Var(\E[K\mid F])$, $v_2=\Var(K)-2v_1$. Pairs sharing a single release have covariance $v_1$ and disjoint pairs are independent, giving variance $4v_1/l+2v_2/[l(l-1)]$. If lags are variable, averaging an unconditional determinant generally includes a between-lag term. Use a matched reference or stratify by delay.
+
+We selected one five-site example during development, with the following rates in lexicographic edge order,
+\[
+ (.53,.53,.125,.125,.78,.001,3.25,3.25,.001,.125).
+\] Candidate triangles 012 and 034 have intensities $g=(.53,.125)$ at their feasible boundary. In each of 20 independent simulations, 30\% of releases at delay .09 provided the symmetrized tracer and the two local scores, 20\% at .18 checked that fit, and only the coarse view $0|13|24$ at delay 1 was used on the remaining half. We used the symmetric matrix logarithm for the tracer, truncated negative conductances to zero and restored the diagonal. The constrained face fit minimizes the trace-exponential potential minus the observed linear score, using the estimated feasible box. We retained the unconstrained fit, a full-area logarithm fit and an additive forecast as controls.
+
+The two isolated gains were $+.000457410$ and $+.002017689$, while the joint gain was $-.000431709$. At the six-standard-error planning size of 37,444,430 held-out releases per seed, all 20 constrained forecasts and all 20 independent sign checks were negative. The additive forecast missed all 20 and the unrestricted local inverse was infeasible in 19. The fitted-discrepancy bootstrap covered all 20 under the preset criterion. We do not assert uniform bootstrap coverage at the boundary. Independently corrupting the final labels by a transposition of 12 with probability .02 moved the held-out contrast to $-.000730876$. Applying the error to the calibration as well moved its prediction to $-.001025054$. Thus the 74,888,860 simulated releases per seed are a serious scale restriction. All counts were drawn as multinomials on the 120 permutations. Our computation did not physically run this many trials. See protocol 11 and \file{results/forecast}.
+

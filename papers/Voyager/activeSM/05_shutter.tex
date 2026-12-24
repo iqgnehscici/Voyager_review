@@ -1,0 +1,35 @@
+\section{Very short exposures and the loss of a fast protocol}\label{a:fast}
+
+Throughout this section $\alpha\ge a_0$. Put $\delta=1-\alpha$. A transposition changes the cells of either zero or two labels. A direct three-cycle changes exactly three. At high acquisition rate, this is a first-order event competing with an accidental sequence of at least two swaps. This difference sets the time saved by very short trials.
+
+\subsection{A uniform small-time comparison}
+Uniformize the two continuous-time chains with the same Poisson attempt rate larger than either total rate. Include null self moves. Any new rotation can be made with two of the available swaps. For a terminal word $w$ let $l$ be the minimum number of events reaching it from $z$ in the union of the two supports. For $w\ne z$ the probability difference is at most $Cg t^l$ at $0<t\le1$. Indeed every shorter power of the embedded chain gives zero in that entry and at step $m$ the matrix difference is at most $Cmg$ by telescoping. Poisson averaging proves the claim. The starting entry has difference $O(gt)$. The null probability of $w$ is at least $ct^{2l}$ by replacing rotations, and that of $z$ is bounded below. Thus the full terminal word has chi-square divergence $O(g^2)$ uniformly up to time one. For $t\ge1$ combine the Duhamel bound with uniform positive reference probabilities, using irreducibility at time one and stationarity of the uniform law. This proves the missing trial lower bound in \eqref{a:priceone}, even with a noiseless image.
+
+If the changed face has repeated initial colors, a first rotation is either immaterial or agrees on $z$ with one swap. Every shortest path of length $l\ge1$ therefore has a reference realization of length at most $2l-1$. Its chi-square contribution is $O(g^2t)$. For $\alpha\ge a_0$ and at least one indirect visible face choose that face for the hard pair. The time lower bound now follows for any tax and cap.
+
+\subsection{When all the visible faces are direct}
+For the simple pair there is only one modified triangle. Any word needing at least two events has a shortest realization containing a swap, since repeated rotations of this triangle collapse into one rotation or identity. Its contribution is again $O(g^2t)$. All single-jump outcomes have the same bound except possibly the two rotations. Push the signed change at a single word through the noisy channel and use $(\sum_w x_w)^2\le|\word|\sum_w x_w^2$. The denominator after the channel is at least the null probability of that word times the corresponding conditional count probability. Thus all the preceding terms obey the same bound after reading the count.
+
+For the exceptional words let $B_j$ be the count distribution after $j$ true changes. For $\delta>0$,
+\begin{equation}
+ B_3(l)\le\delta^{-1} B_2(l).
+\end{equation}
+Replace one Bernoulli hit probability $\alpha$ by $b$. The likelihood ratio on a hit is $b/\alpha\le1$ and on a miss it is $(1-b)/\delta\le1/\delta$. Marginalizing over the other sites preserves the inequality. Since two changes are available by one swap, $P_0^t\ge ct B_2$. The two exceptional contributions together are at most $Cg^2t/\delta$. This gives a live-time lower bound of order $\delta/g^2$. At $\delta=0$ this term is zero.
+
+There is also a limit from waiting for the first unmatched clock. Until then the two protocols can be coupled with identical observations, common settings and the same stopping rule. Under the reference, the expected number of unmatched events before stopping is bounded by $Cg$ times expected live time, using the Poisson intensities conditional on the start of each trial. Hence a decision of fixed accuracy needs live time at least $c/g$. The trial lower bound adds $(\tau+\sigma^{-1})/g^2$. The maximum of these lower bounds is comparable with their sum. This proves the lower half of \eqref{a:pricetime}.
+
+\subsection{A statistic with small variance at high rates}
+Take $q=3$ in the corrected polynomial for the \emph{misses}. Use the unnormalized version
+\begin{equation}\label{a:miss}
+ V=\sum_{i<j<k}\frac{\prod_{l\in\{i,j,k\}}(1-I_l-\delta)}{(\alpha-b)^3}.
+\end{equation}
+It is a polynomial of $K$ with conditional mean $\binom{N-Z}3$. Under a true return each factor has second moment at most $C\delta$. All factors are bounded in the current parameter range. With no event the second moment of $V$ is $O(\delta^3)$. With a swap or an indirect rotation, every triple contains a return. Direct rotations need no such return. At two or more events use boundedness. Averaging at $s\ge1$ gives
+\begin{equation}
+ \E V^2\le C(\delta^3+\delta/s+G/s+s^{-2}).
+\end{equation}
+The expected excess over the known null is $2G/s+O(G/s^2)$. To see uniformity when invisible diversions are large, compare with the mechanism obtained by deleting all direct diversions. Its endpoint mean is the known null. In the common-rate uniformization the embedded chains differ by $O(G)$, and the contribution to the difference after two or more attempts is $O(G/s^2)$. Both orientations count at the first attempt.
+
+Let $h=\max(\delta,\eps,\sigma^{-1})$. For small $h$ take $s=1/h$ and $M=\lceil C_0\eps^{-2}\rceil$ trials. At the null $G=0$, and on the alternative $G\ge c\eps$. A threshold a constant times $\eps/s$ above the reference expectation succeeds for large fixed $C_0$. Indeed $(\delta^3+\delta/s+s^{-2})s^2$ is bounded and $Gs/MG^2\le C/C_0$. This proves the desired time bound. If $h$ is bounded below use the ordinary band test. Spurious returns on movers do not by themselves create a three-miss event after one swap. This feature depends on the allowed one-step changes; Sec.~\ref{a:clocks} shows when it fails.
+
+\block{Changing the charge}
+If resets are parallel, the expected serial sum of the waiting times need not be the wall-clock cost. The result also does not apply to a continuously read preparation, to adaptive triggers inside the waiting period, to unknown label-dependent censoring, or to uncalibrated exchange rates. A fixed positive tax or finite cap removes the improvement in the power of $\eps$ even when the ideal fast protocol is available.

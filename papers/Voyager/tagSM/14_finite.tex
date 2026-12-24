@@ -1,0 +1,48 @@
+\section{Testing the forecast on finite Markov movies}\label{s:simulation}
+\subsection{Small experiments that can be exhausted}
+A forward recursion, using all 24 permutations, computes each probability
+\[
+ \nu P_i\,\diagf{E_{y_1}}\cdots P_i\,\diagf{E_{y_m}}\one .
+\]
+We enumerated every output through $m=6$ at the primary graph and $r$ of Table~\ref{tab:code}, both interval laws, two starts (identity and uniform), five codes (pool, tag, flip, miss, erasure), and $\alpha=2^{-k}$ for $k=2,4,8,12$. For each start we compare $\HH^2$ with $\alpha^J$ times the sum of leading squared root differences divided by two for patterns fitting in the actual window, $J=2$ for identity and $4$ for uniform. A relative stationary pattern of span $d$ has $(m-d)_+$ placements. There are 480 rows. At $k=12$ the 110 nonzero cases all have relative deviation below $0.000524$, under the specified $0.02$ threshold. In the other ten rows at this yield a stationary one-frame marginal agrees exactly.
+
+We evaluated the positive transition kernels at 110 decimal digits, rounded each entry to a multiple of $10^{-64}$ and restored unit row sums on the diagonal. A TV cost below $10^{-60}$ for six steps follows for these rounding operations by a row-wise bound and coupling. Subsequent word probability operations were integer arithmetic with exact common denominators. We differenced the integer probabilities before converting to floating point to avoid subtractive cancellation in $\HH^2$. The 110-digit matrix evaluations themselves are high-precision calculations, in contrast with the interval proof of Sec.~\ref{s:cert}.
+
+\subsection{A registered finite follow-up}
+The follow-up \ttt{TAG_MOVIES.md} was written after the limiting design grid and before the generation of long four-site movies. Both the original primary condition and the planned secondary contrast were retained. At $k=2,3,4$ let $B=t/\alpha^4$, $\tau=\theta/\alpha^2$ and compare
+\begin{itemize}
+ \item $\lfloor B/(\tau+8k)\rfloor$ new films of $8k$ frames each,
+ \item one film of $\lfloor B-\tau\rfloor$ frames.
+\end{itemize}
+Unused resources are left unused. The hypothesis is drawn once per overall experimental replicate from the equal mixture. All short films in it use that same hypothesis. We apply the complete forward likelihood separately to the pooled and tagged records formed from the same reports. For each policy the more expensive setup uses a prefix of the same simulation. There is no feedback from the scores.
+
+\block{Skipping silent reports exactly}
+Conjugating the permutation by $(01)$ leaves the rates, initial state and output probabilities unchanged. The resulting 14 classes are verified by summing transition probabilities into each class from every member. Only eight classes can emit a nonempty report. In the quotient let $M_y=P_i\diagf{E_y}$ and let $0$ denote the blank. For a hidden state sample the next nonempty report and destination using the rows of $M_0^{j-1}M_y$ for $1\le j\le c$ and $y\ne0$, adding the rows of $M_0^c$ for a blank run of length $c$. The code uses an alias table. After $c$ blanks continue from the sampled destination. Use $c=\max(64,12/\alpha)$. Every sequence advances by exactly the sampled number of frames, with the last stretch censored to the budget. In either filter the likelihood for an observed run is the row sum of the corresponding updated distribution. Normalize and continue. A last partial run of $l$ blanks uses $M_0^l$. No reports are ignored. Pooling replaces both possible tag matrices by their sum \emph{before} multiplication. The largest absolute discrepancy in a six-frame path probability between grouped and single-step computations was below $2.1\times10^{-17}$. A second comparison of six-frame Bayes errors with the preceding 24-state enumeration used 32,768 samples per run at $k=2,4$ and caps 4 and the production cap. All eight estimates fell in the simultaneous 99\% Hoeffding bounds of radius $0.00531$.
+
+\block{Uncertainty}
+The posterior error for a mixture draw is $[1+\exp(|\log\Lambda|)]^{-1}$. Conditional on the observed record this is the smaller posterior probability. Its expectation under the equal mixture is exactly \eqref{eq:error} at $p_1=1/2$. Using $n=8192$ independent replicates per policy, the score lies in $[0,1/2]$ so a simultaneous 95\% Hoeffding radius allowing up to 32 endpoints is $\sqrt{\log(1280)/(8n)}=0.01045$. We use twice that radius for the gaps. This conservative rule needs no independence between the codes or the prices. It concerns sampling uncertainty only.
+
+\begin{table}[ht]
+\centering
+\caption{Finite full-likelihood gaps, fresh minus long. Add and subtract 0.02090 in each finite column entry. The final row is a separate limit calculation with the smaller tolerances in Sec.~\ref{s:tag}.}
+\begin{tabular}{lrrrr}
+\toprule
+&\multicolumn{2}{c}{$\theta=12$ (primary)}&\multicolumn{2}{c}{$\theta=20$ (secondary)}\\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+$\alpha$ & Pool & Tag & Pool & Tag\\\midrule
+$1/4$ & $-.05776$ & $+.00915$ & $+.00054$ & $+.04363$\\
+$1/8$ & $-.09230$ & $+.00628$ & $-.03271$ & $+.04008$\\
+$1/16$ & $-.10454$ & $+.00314$ & $-.04279$ & $+.03931$\\
+Limit & $-.11030$ & $+.00061$ & $-.04883$ & $+.03895$\\
+\bottomrule
+\end{tabular}
+\label{tab:finite}
+\end{table}
+
+At $\theta=12$ the finite-sample tagged signs remain unresolved. At $\theta=20$ both gains clear the signed $0.01$ target at $1/8$ and $1/16$. At $1/4$ the pooled sign is unresolved. Since both signs at $\theta=20$ are resolved at $1/16$, the predeclared expansion to $1/32$ was not triggered. As an example of scale, at $\alpha=1/16$, $\theta=20$, the short design uses 4,629 preparations of 32 frames, whereas the long design uses 23,845,086 frames. Their equal-prior risks are $0.18708$ and $0.22987$ when pooled and $0.05754$ and $0.01823$ when tagged. The same physical events can be processed in both ways within each design. The finite analysis compares specified protocols, with optimal inference conditional on the design. It is not a proof of a globally optimal finite schedule.
+\begin{figure}[htbp]
+\centering
+\figfile{tag_finite}
+\caption{Finite films decoded by their full likelihood. Markers in the first three columns show Monte Carlo estimates with simultaneous 95\% Hoeffding bars. The open points show the limiting experiment computed independently, with error below 0.002 percentage points. Increasing $1/\alpha$ also increases the budget and setup time as specified in the text. The change of sign at the primary price does not satisfy the one-point margin in the limit.}
+\label{fig:finite}
+\end{figure}

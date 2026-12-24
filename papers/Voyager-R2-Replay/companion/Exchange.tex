@@ -1,0 +1,57 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,booktabs,graphicx,microtype}
+\usepackage[a4paper,margin=24mm,headheight=16pt]{geometry}
+\usepackage{xcolor,fancyhdr,enumitem}
+\definecolor{navy}{HTML}{13365C}
+\definecolor{sea}{HTML}{12665B}
+\usepackage[colorlinks=true,allcolors=sea,bookmarksnumbered]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{navy}Voyager-R2\quad|\quad Controlled exchanges}
+\fancyhead[R]{\small\color{navy}Theory and numerical checks}
+\fancyfoot[C]{\thepage}
+\setlength{\parindent}{1.1em}
+\setlength{\parskip}{3pt}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prb}{\mathbb P}
+\DeclareMathOperator{\Var}{Var}
+\DeclareMathOperator{\Cov}{Cov}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\TV}{TV}
+\DeclareMathOperator{\Exp}{Exp}
+\newcommand{\R}{\mathbb R}
+\newcommand{\T}{^{\mathsf T}}
+\newcommand{\1}{\mathbf 1}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\newcommand{\file}[1]{\texttt{\detokenize{#1}}}
+\begin{document}
+\begin{center}
+{\small\bfseries\color{sea}VOYAGER-R2 \quad / \quad MATHEMATICAL COMPANION}\\[12pt]
+{\LARGE\bfseries\color{navy}When can a single tracer forecast a collective response?}\\[6pt]
+{\large Signed returns, controlled preparations and finite sampling}\\[9pt]
+{\small Research draft \quad 20 December 2026}
+\end{center}
+\begin{abstract}
+A concerted rotation and three ordinary exchanges can move every binary pattern according to the same stochastic law. We ask what a separately calibrated tracer predicts about changes in aggregate fluctuations. For one candidate triangle a zero of a signed tracer transfer forces two reversals with observation delay. Even at a common mean delay the change in variance can be positive after one exponential wait and negative after the sum of two exponential waits. With several active triangles the separate signs can fail jointly. We construct calibrations, sharp limits for an experiment with active preparation, and a passive test on a patch open to an unknown bath. We state the cost of weak signals and report negative controls. These are controlled models. No molecular intervention, physical detection or human proof audit is claimed.
+\end{abstract}
+\setcounter{tocdepth}{1}\tableofcontents
+\medskip
+\noindent\textbf{Scope.} This companion answers the tracer question left by the frozen R1 report. It is independent of the main Letter. The glass application uses an implication of the exchange identity, with a different observation model. It cannot tell us which elementary gates occurred. All numerical counts refer to our specified protocols. The scripts, failure records and signed reviews are in the R2 tree.
+\input{foundation}
+\input{transfers}
+\input{calibration}
+\input{echo}
+\input{camera}
+\input{parity}
+\input{patch}
+\input{closing}
+\end{document}
+

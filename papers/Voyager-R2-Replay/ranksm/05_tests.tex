@@ -1,0 +1,59 @@
+\pstart
+\section{A finite test of ratios of ensemble averages}\label{sec:tests}
+
+\subsection{Quantities and caps}
+
+At each launch select exactly the 1638 lowest squared displacements among A and 410 among B. A binary score is 1 on that list, 0 otherwise. Its sum is exactly 2048. The neighborhood-relative score uses this prescription after the subtraction in Sec.~\ref{sec:starts}. For the smooth score use all the within-species raw ranks as in Sec.~\ref{sec:rank}. All ties are settled by initial particle index. We report the ratio of sums, with equal weights on starts. In particular we do not average single-start ratios and do not discard starts with a small individual denominator.
+
+Write $U=\min(W,C)$ for a pair of independent launches and $Z$ for its denominator, either $S$ in Eq.~\eqref{eq:Gamma} or $D_{\rm ord}$ in Eq.~\eqref{eq:Xi}. Use
+\[
+ r=\frac{\sum_s\E_s U}{\sum_s\E_s Z},\qquad 0\le Z\le B,\quad 0\le U\le C.
+\]
+The cap $C$ is $6k$ for G6 and G6B, and $2k$ for the G7 decisions. A lower limit for $r$ is also a lower limit on the corresponding uncapped ratio. An upper limit or a contrast of the capped ratios need not transfer. This caveat applies even if all observed values satisfy $W\le C$. If the pooled expected denominator vanishes, $Z=0$ almost surely at every start. Then $W=0$ by the individual score definition or Eq.~\eqref{eq:compare}. Use zero for this case in the tests. It cannot generate a positive lower claim.
+
+For binary $S$, use $B=k$. For smooth $S$, the rearrangement inequality applied to the reverse permutation gives $B=k/3$, since a species contributes at most $(n_\alpha^2-1)/(3n_\alpha)$. For $D_{\rm ord}$ take
+\[
+ B=\max_s\sum_\alpha \frac{\lambda_\alpha}{2n_\alpha}
+       \left(n_\alpha^2-\sum_b n_{\alpha b}^2\right).
+\]
+Here and below the geometry and $\lambda_\alpha$ depend on $s$. Counting changes in order of one species amounts to counting inversions in the array of second ranks sorted by first rank, less the corresponding count restricted to each cell. A merge sort counts the inversions without forming an array of all comparisons. A second method explicitly enumerates pairs for the selected checks. All region sums and all comparison counts use the same ordering.
+
+\subsection{A construction that respects reused launches}
+
+Use 32 matchings per structure, made from 32 consecutive permutations with PCG64 seed $[621213,T_{\rm code},{\rm ID},2]$ for G6 and G6B and $[621423,T_{\rm code},{\rm ID},2]$ for G7. Pair adjacent entries within each permutation. Keep the same matchings over variables, states' respective lags and paired step sizes. Let $\mathcal B=\{.25,.50,.90,1\}$. For each $\beta\in\mathcal B$ form the individual factors
+\begin{equation}
+ f^-_\beta(u)=1+\frac{\beta}{B}(U/u-Z),\quad u>0,
+ \qquad f^+_\beta(u)=1+\frac{\beta}{C}(uZ-U),\quad u\ge0 .
+ \label{eq:factors}
+\end{equation}
+All factors are nonnegative. Form a statistic from either sign by
+\begin{equation}
+ E^\pm(u)=\frac1{4}\sum_{\beta\in\mathcal B}
+ \prod_s\left\{\frac1{32}\sum_{j=1}^{32}
+                 \prod_{(i,i')\in{\cal M}_{sj}}
+                 f^\pm_{\beta,sii'}(u)\right\}.
+ \label{eq:evalue}
+\end{equation}
+$E^-$ decreases as $u$ increases, and $E^+$ increases. They test $r\le u$ and $r\ge u$, respectively. Use non-strict monotonicity throughout.
+
+\begin{proof}
+Fix a sign and bet. Write $g_s$ for the expectation of one factor in structure $s$. Within one matching the inputs of its pairs are disjoint, so its expected product is $g_s^h$ for $h=12$ or 6. The mean over matchings has the same expectation by linearity, whether or not they overlap. Launches are independent across structures, giving $(\prod_s g_s)^h$. Under the respective pooled null, $\sum_s g_s$ is no larger than the number of structures. The arithmetic--geometric mean inequality then bounds the expected product by one. Averaging over bets preserves that bound. If the denominator vanishes neither arm can cross a threshold greater than one.
+\end{proof}
+
+A nonnegative test statistic of null expectation at most one is an e-value \cite{vovk}. A threshold $t$ gives one-sided error at most $1/t$ by Markov's inequality. Inverting the same monotone curve gives the entire one-sided confidence set. Indeed crossing the threshold on the wrong side requires crossing at the true ratio. No extra tests are needed for intermediate values on a single curve. We use separate families of six curves at 120 and eight at 160. Each has family error at most $.05$ by addition. The two families combined are not a $.05$ experiment. Alternative cutoffs 940 and 1100 are reported as sensitivity calculations, not retroactive registration of an entire research program.
+
+\subsection{Comparing two temperatures without fitting an intermediate level}
+
+At fixed step and lag, denote the cold lower statistic by $L$ and the warm upper statistic by $H$. To test the null $r_{\rm c}\le r_{\rm w}+\delta$, take $\delta\ge0$. A valid statistic is
+\begin{equation}
+ G_\delta=\inf_{u\ge0} L(u+\delta)H(u).
+ \label{eq:gap}
+\end{equation}
+Under the null evaluate at the fixed population value $u=r_{\rm w}$. Both factors now have expectation at most one and they use independent velocity launches in the two states. This bounds the expectation of the infimum. At $u=\delta=0$ interpret the lower factor by its right limit. Under this null $U_{\rm c}=0$ almost surely, so for the computation it suffices to use the first bracket below. This argument does not suppose the two estimates are Gaussian.
+
+Use the following certified lower approximation. On $[a,b]$ bound the product from below by $L(b+\delta)H(a)$. Cover $[0,8]$ in steps of $.01$. For the remaining ray at $a=8$ first try the lower bound $L(\infty)H(a)$, obtained by dropping $U/u$ in the lower factor. If it does not reach threshold, certify $[a,2a]$ with the same interval formula and double $a$. Stop after at most 32 doublings. If the tail remains uncertified include its possibly too-small lower bound and do not claim rejection. Use the minimum over all intervals. At zero no lower factor is evaluated at zero. The whole construction is conservative even if the endpoints are poorly matched. It cannot certify equality from failure to clear a threshold.
+
+The mesh for $\delta$ is $0,.01,\ldots,4$. The functions and the certified comparisons are nested. For example, whether a tail is already sufficient depends on $L(\infty)$ and $H$ alone. A wrong strict lower statement at any accepted mesh point would imply threshold crossing at the smallest mesh point no smaller than the true difference. The mesh search therefore requires only one error allocation per step. Failure at the next grid value need not locate the true difference or the exact infimum to that precision.
+
+\lead{Integer implementation}
+A common denominator for smooth ranks' \emph{differences} is $\operatorname{lcm}(3277,819)$. Square this and multiply by $10^6$ to put all $W$, $D_{\rm ord}$ and bounds on a common integer lattice. For $B=k/3$ use an additional factor of three if needed. Denominators of the bets divide twenty. All comparisons at rational $u$ can therefore use integer products. For G7 the lower curve is also a polynomial in $1/u$ with nonnegative coefficients, and the upper curve a polynomial in $u$ with nonnegative coefficients. This follows from the nonnegative constant terms in Eq.~\eqref{eq:factors}. Multiply polynomials within matchings, add before multiplying between structures and then add across the four bets. At 16 structures with six disjoint pairs its degree is at most 96. This procedure lets the many endpoints for Eq.~\eqref{eq:gap} reuse the same coefficients. We verify the polynomial against unexpanded products by cross multiplication. Decimal e-values are for display. All numerical decisions condition on the stored scores, including the effects of floating-point integration.

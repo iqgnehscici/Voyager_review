@@ -1,0 +1,74 @@
+results\review\HS55-pilot\structure-zero.npz 1151960 f288aaab6909b1b45a8483584ef763b7a147ad81d89a0f7659d7814d6f9e5845
+results\review\HS55-pilot\all\structure-000.npz 1151960 f288aaab6909b1b45a8483584ef763b7a147ad81d89a0f7659d7814d6f9e5845
+results\review\HS55-pilot\all\structure-001.npz 1151200 bd22f2298a35a49ee321cc4b1632eda8de3f1a341efdc7cb52c87167e31757a4
+results\review\HS55-pilot\all\structure-002.npz 1152207 e016e968ad93bfbb4fd319ca6ff054821f655ebbe3e93f34c7fa402ecebd225f
+results\review\HS55-pilot\all\structure-003.npz 1151540 03a5dc6a6833d72bcf10a1ae7a4f6747bea9c106f42e2fa83f58417cf090ec65
+results\review\HS55-pilot\all\structure-004.npz 1151489 59c3c00058ca924522ce41193b38b30632c03917e6d244bf6285e5a712322dd3
+results\review\HS55-pilot\all\structure-005.npz 1151791 1e981dd0163ee6508e76d9b92ae9d08c06e53d12256017e3b0e1f68a7108b3d0
+results\review\HS55-pilot\all\structure-006.npz 1152246 69907faf9d06ebc1e0a98f838f60669b67a88bfa2262f04aa5218c18cab04639
+results\review\HS55-pilot\all\structure-007.npz 1151938 6ab140b8bb2d0e75c1d12118242389cfda8b6d6595c5dc283c526630299e0494
+results\review\HS55-pilot\all\structure-008.npz 1152319 f117ff3e1a4c9a2397aadde3449c18577431270b48faa2b23883cd88dad9874a
+results\review\HS55-pilot\all\structure-009.npz 1151674 8d4b5af6c064b4062c1b587d19979828f2be7ac7719020e52740b06b30ccc6f1
+results\review\HS55-pilot\all\structure-010.npz 1151714 ba8533108b016a9faad16e5c9554915e33f9fc055e2115e7d64ba932b7149833
+results\review\HS55-pilot\all\structure-011.npz 1152129 a3ef9db0a33d43b4a5a4e509cc8113a0415859db87e731ab76113312ff096844
+HS55-pilot structure 0 at t 5.809156681721662
+raw pairs 276 mean W, D, ratio 1056.540482 449.782827 2.349001
+cage pairs 276 mean W, D, ratio 1022.535531 444.767023 2.299036
+group pairs 276 mean W, D, ratio 38.811228 41.753153 0.92954
+All recorded comparisons on the selected structure reproduced.
+HS55-pilot structure 1 at t 5.809156681721662
+raw pairs 276 mean W, D, ratio 1120.866907 443.172991 2.529186
+cage pairs 276 mean W, D, ratio 1099.712927 436.811974 2.517589
+group pairs 276 mean W, D, ratio 34.440776 40.056174 0.859812
+All recorded comparisons on the selected structure reproduced.
+HS55-pilot structure 2 at t 5.809156681721662
+raw pairs 276 mean W, D, ratio 1060.720149 452.771524 2.342727
+cage pairs 276 mean W, D, ratio 929.819929 448.40785 2.073603
+group pairs 276 mean W, D, ratio 34.201065 41.511515 0.823893
+All recorded comparisons on the selected structure reproduced.
+HS55-pilot structure 3 at t 5.809156681721662
+raw pairs 276 mean W, D, ratio 1297.331257 449.190693 2.888153
+cage pairs 276 mean W, D, ratio 1198.375607 443.420693 2.70257
+group pairs 276 mean W, D, ratio 42.873511 41.873972 1.02387
+All recorded comparisons on the selected structure reproduced.
+HS55-pilot structure 4 at t 5.809156681721662
+raw pairs 276 mean W, D, ratio 1217.189828 446.76321 2.724463
+cage pairs 276 mean W, D, ratio 1048.770351 439.001041 2.388993
+group pairs 276 mean W, D, ratio 36.526507 39.806849 0.917594
+All recorded comparisons on the selected structure reproduced.
+HS55-pilot structure 5 at t 5.809156681721662
+raw pairs 276 mean W, D, ratio 1142.171316 442.331643 2.582161
+cage pairs 276 mean W, D, ratio 1089.257489 440.243561 2.474216
+group pairs 276 mean W, D, ratio 41.122489 40.202531 1.022883
+All recorded comparisons on the selected structure reproduced.
+HS55-pilot structure 6 at t 5.809156681721662
+raw pairs 276 mean W, D, ratio 1236.638433 453.271117 2.728253
+cage pairs 276 mean W, D, ratio 1159.643918 447.481133 2.591492
+group pairs 276 mean W, D, ratio 40.443539 40.557735 0.997184
+All recorded comparisons on the selected structure reproduced.
+HS55-pilot structure 7 at t 5.809156681721662
+raw pairs 276 mean W, D, ratio 1194.259495 454.426244 2.62806
+cage pairs 276 mean W, D, ratio 1204.739096 448.232534 2.687755
+group pairs 276 mean W, D, ratio 41.77661 41.401241 1.009067
+All recorded comparisons on the selected structure reproduced.
+HS55-pilot structure 8 at t 5.809156681721662
+raw pairs 276 mean W, D, ratio 1252.386174 449.691976 2.784987
+cage pairs 276 mean W, D, ratio 1125.605521 443.260358 2.539378
+group pairs 276 mean W, D, ratio 38.590795 41.162695 0.937519
+All recorded comparisons on the selected structure reproduced.
+HS55-pilot structure 9 at t 5.809156681721662
+raw pairs 276 mean W, D, ratio 1053.990262 452.235974 2.33062
+cage pairs 276 mean W, D, ratio 1103.085898 448.038853 2.462032
+group pairs 276 mean W, D, ratio 38.707182 41.827765 0.925394
+All recorded comparisons on the selected structure reproduced.
+HS55-pilot structure 10 at t 5.809156681721662
+raw pairs 276 mean W, D, ratio 1208.565656 449.331064 2.6897
+cage pairs 276 mean W, D, ratio 1181.485325 443.332312 2.665011
+group pairs 276 mean W, D, ratio 41.084872 40.777335 1.007542
+All recorded comparisons on the selected structure reproduced.
+HS55-pilot structure 11 at t 5.809156681721662
+raw pairs 276 mean W, D, ratio 1089.858706 452.697417 2.407477
+cage pairs 276 mean W, D, ratio 1021.065342 446.847838 2.28504
+group pairs 276 mean W, D, ratio 37.1245 41.68351 0.890628
+All recorded comparisons on the selected structure reproduced.
+All 12 distinct coordinate panels reproduce the inputs to the decision tests.
